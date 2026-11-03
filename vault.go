@@ -329,6 +329,19 @@ func migrateVault(dir string) {
 	}
 }
 
+// importFile dépose un coffre existant quand aucun coffre n'est présent.
+func (v *vault) importFile(b []byte) error {
+	v.Lock()
+	defer v.Unlock()
+	if v.exists() {
+		return errors.New("un coffre existe déjà")
+	}
+	if _, _, _, err := split(b); err != nil {
+		return err
+	}
+	return writeAtomic(v.path(), b)
+}
+
 func legacyPaths(dir string) []string {
 	out := []string{filepath.Join(dir, plainName), filepath.Join(dir, legacyName)}
 	if c, err := os.UserConfigDir(); err == nil {

@@ -2,7 +2,7 @@
 
 Application Windows locale pour suivre son activité d'administrateur système et réseau : journal des tâches Run/Build, check up des serveurs, tâches à faire, notes, statistiques et compte rendu.
 
-WorkBoard tient dans un seul exécutable, sans installation ni droits administrateur. Les données restent sur le poste, dans un coffre chiffré protégé par un mot de passe maître.
+WorkBoard existe en version installable et en version portable, sans droits administrateur. Il s'ouvre dans sa propre fenêtre Windows, et les données restent sur le poste, dans un coffre chiffré protégé par un mot de passe maître.
 
 ## Sommaire
 
@@ -56,32 +56,47 @@ WorkBoard tient dans un seul exécutable, sans installation ni droits administra
 ## Prérequis
 
 - Windows 64 bits
-- Microsoft Edge ou Google Chrome, utilisés pour afficher la fenêtre de l'application
+- Composant Microsoft Edge WebView2, présent sur Windows 11 et la plupart des Windows 10
+- À défaut de WebView2, Microsoft Edge ou Google Chrome, utilisés pour ouvrir l'application dans une fenêtre
 
 ## Démarrage
 
-1. Placez `WorkBoard.exe` dans un dossier personnel, par exemple `Documents\WorkBoard`.
-2. Lancez-le. Le fichier n'étant pas signé, Windows SmartScreen peut afficher un avertissement.
+### Version installable
+
+1. Lancez `WorkBoard-Setup.exe`. Aucun droit administrateur n'est demandé.
+2. Ouvrez WorkBoard depuis le menu Démarrer ou le Bureau.
 3. Créez votre mot de passe maître, d'au moins 8 caractères.
+
+La désinstallation se fait depuis les Paramètres de Windows. Le coffre est conservé, sauf si vous demandez sa suppression.
+
+### Version portable
+
+1. Placez `WorkBoard-Portable.exe` dans un dossier personnel.
+2. Lancez-le.
+3. Créez votre mot de passe maître, d'au moins 8 caractères.
+
+Les fichiers ne sont pas signés : Windows SmartScreen peut afficher un avertissement.
 
 > **Important :** le mot de passe maître n'est enregistré nulle part. S'il est perdu, les données sont irrécupérables.
 
-Le port local `47613` doit être libre. Si WorkBoard est déjà lancé, un nouveau lancement ouvre une fenêtre sur l'application existante. Déverrouiller cette fenêtre reverrouille la précédente.
+Le port local `47613` doit être libre. Si WorkBoard est déjà lancé, un nouveau lancement ramène sa fenêtre au premier plan.
 
 ### Reprise d'une ancienne version
 
 - **SatelBoard chiffré :** `satelboard.vault` est copié vers `workboard.vault` au premier lancement, et le mot de passe reste le même.
+- **Coffre existant :** sur l'écran de création du mot de passe, **J'ai déjà un coffre WorkBoard** permet de choisir un fichier `.vault`, par exemple pour passer de la version portable à la version installée.
 - **Données non chiffrées :** `satelboard.json` ou `journal-de-bord.json` sont repris à la création du mot de passe. Une fois le coffre vérifié, ces fichiers et leurs anciennes copies du dossier `backups` sont supprimés.
 
 ## Fichiers créés
 
-Les fichiers sont créés à côté de l'exécutable. Si ce dossier n'est pas accessible en écriture, WorkBoard utilise `%APPDATA%\WorkBoard`.
+La version installée garde ses données dans `%APPDATA%\WorkBoard`. La version portable les garde à côté de l'exécutable, ou dans `%APPDATA%\WorkBoard` si ce dossier n'est pas accessible en écriture.
 
 | Emplacement | Contenu |
 | --- | --- |
 | `workboard.vault` | Coffre chiffré contenant toutes les données |
 | `backups\workboard-AAAA-MM-JJ.vault` | Copie chiffrée quotidienne, conservée 30 jours |
-| `%LOCALAPPDATA%\WorkBoard\fenetre` | Profil dédié à la fenêtre Edge ou Chrome |
+| `%LOCALAPPDATA%\WorkBoard\webview` | Cache de la fenêtre, sans données métier |
+| `%LOCALAPPDATA%\WorkBoard\fenetre` | Profil de secours pour Edge ou Chrome |
 
 Pour restaurer une sauvegarde, fermez WorkBoard puis remplacez `workboard.vault` par la copie voulue. Une copie s'ouvre avec le mot de passe en vigueur à sa création.
 
@@ -134,6 +149,13 @@ Depuis Linux ou macOS :
 GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o WorkBoard.exe .
 ```
 
+Créer les deux livrables, avec NSIS installé :
+
+```bash
+cp WorkBoard.exe WorkBoard-Portable.exe
+makensis -DSRC=$PWD -DBIN=$PWD/WorkBoard.exe -DOUTFILE=$PWD/WorkBoard-Setup.exe installer/workboard.nsi
+```
+
 Lancer les tests du coffre :
 
 ```bash
@@ -142,22 +164,25 @@ go test .
 
 ## Architecture
 
-WorkBoard est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il ouvre l'interface dans une fenêtre Edge ou Chrome sans barre d'adresse, puis s'arrête quelques secondes après la fermeture de celle-ci. La clé n'existe qu'en mémoire pendant que le coffre est ouvert.
+WorkBoard est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'interface dans une fenêtre native WebView2 et s'arrête à sa fermeture. Si WebView2 n'est pas disponible, il ouvre une fenêtre Edge ou Chrome et s'arrête quelques secondes après sa fermeture. La clé n'existe qu'en mémoire pendant que le coffre est ouvert.
 
 | Fichier | Rôle |
 | --- | --- |
-| `main.go` | Serveur local, routes de l'API et ouverture de la fenêtre |
+| `main.go` | Serveur local, routes de l'API et lancement |
+| `window_windows.go` | Fenêtre native WebView2 et instance unique |
+| `installer/workboard.nsi` | Script de l'installateur |
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |
 | `vault_test.go` | Tests du cycle de vie, de la falsification et de la migration |
 | `app.html` | Interface complète, intégrée à l'exécutable à la compilation |
 | `msg_windows.go`, `msg_other.go` | Affichage des erreurs fatales |
-| `rsrc_windows_amd64.syso`, `icon.ico` | Icône de l'exécutable |
-| `third/` | Sources de `golang.org/x/crypto` et `golang.org/x/sys` |
+| `resource_windows_amd64.syso`, `icon.ico`, `versioninfo.json`, `workboard.manifest` | Icône, version et manifeste de l'exécutable |
+| `third/` | Sources de `golang.org/x/crypto`, `golang.org/x/sys`, `jchv/go-webview2` et `jchv/go-winloader` |
 
 ## Limites connues
 
-- L'exécutable n'est pas signé. AppLocker ou un antivirus peuvent le bloquer.
-- Une seule fenêtre reste active à la fois.
+- La fenêtre native et l'installateur n'ont pas encore été validés sous Windows.
+- Les exécutables ne sont pas signés. AppLocker ou un antivirus peuvent les bloquer.
+- Les versions portable et installée utilisent le même port : une seule peut être ouverte à la fois.
 - Une alerte oubliée lors d'un contrôle apparaît comme absente du contrôle suivant.
 - Les sujets récurrents dépendent de noms proches : deux formulations différentes comptent comme deux sujets.
 - Le compte rendu Gemini peut contenir des erreurs : vérifiez les chiffres avant diffusion.

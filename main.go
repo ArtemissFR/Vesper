@@ -33,10 +33,14 @@ const (
 )
 
 // dataDir privilégie le dossier de l'exe, sinon le profil utilisateur.
+// La version installée (fichier installed.flag) garde toujours ses données
+// dans le profil ; la version portable les garde à côté de l'exécutable.
 func dataDir() (string, error) {
 	var tries []string
 	if exe, err := os.Executable(); err == nil {
-		tries = append(tries, filepath.Dir(exe))
+		if _, err := os.Stat(filepath.Join(filepath.Dir(exe), "installed.flag")); err != nil {
+			tries = append(tries, filepath.Dir(exe))
+		}
 	}
 	if d, err := os.UserConfigDir(); err == nil {
 		tries = append(tries, filepath.Join(d, "WorkBoard"))
@@ -105,13 +109,17 @@ func alreadyRunning() bool {
 	return string(b) == signature
 }
 
+var nativeFailed func()
+
 func main() {
 	dir, err := dataDir()
 	if err != nil {
 		fatal("WorkBoard ne peut pas enregistrer ses données : " + err.Error())
 	}
 	if alreadyRunning() {
-		openWindow(dir)
+		if !focusExisting() {
+			openWindow(dir)
+		}
 		return
 	}
 	ln, err := net.Listen("tcp", addr)
@@ -134,7 +142,7 @@ func main() {
 		deadline = time.Now().Add(d)
 		mu.Unlock()
 	}
-	go func() {
+	watchIdle := func() {
 		for range time.Tick(time.Second) {
 			mu.Lock()
 			over := time.Now().After(deadline)
@@ -143,7 +151,7 @@ func main() {
 				os.Exit(0)
 			}
 		}
-	}()
+	}
 
 	param := func(r *http.Request, h, q string) string {
 		if v := r.Header.Get(h); v != "" {
@@ -250,6 +258,21 @@ func main() {
 		}
 		sendSession(w, s)
 	})
+	mux.HandleFunc("/api/importvault", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) || r.Method != http.MethodPost {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 200<<20))
+		if err == nil {
+			err = vlt.importFile(b)
+		}
+		if err != nil {
+			http.Error(w, err.Error(), 400)
+			return
+		}
+		w.WriteHeader(204)
+	})
 	mux.HandleFunc("/api/lock", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)
@@ -311,8 +334,20 @@ func main() {
 		mux.ServeHTTP(w, r)
 	})
 
-	go openWindow(dir)
-	if err := http.Serve(ln, guard); err != nil {
-		fatal(err.Error())
+	go func() {
+		if err := http.Serve(ln, guard); err != nil {
+			fatal(err.Error())
+		}
+	}()
+	// Fenêtre native ; si WebView2 manque, repli sur une fenêtre Edge ou Chrome.
+	nativeFailed = func() {
+		go openWindow(dir)
+		watchIdle()
 	}
+	if runNative(dir) {
+		time.Sleep(400 * time.Millisecond) // dernier enregistrement éventuel
+		return
+	}
+	go openWindow(dir)
+	watchIdle()
 }

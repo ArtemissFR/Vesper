@@ -1,0 +1,5 @@
+{
+ "FixedFileInfo":{"FileVersion":{"Major":1,"Minor":0,"Patch":0,"Build":0},"ProductVersion":{"Major":1,"Minor":0,"Patch":0,"Build":0},"FileFlagsMask":"3f","FileFlags":"00","FileOS":"040004","FileType":"01","FileSubType":"00"},
+ "StringFileInfo":{"CompanyName":"ArtemissFR","FileDescription":"WorkBoard","FileVersion":"1.0.0.0","InternalName":"WorkBoard","LegalCopyright":"ArtemissFR","OriginalFilename":"WorkBoard.exe","ProductName":"WorkBoard","ProductVersion":"1.0.0"},
+ "VarFileInfo":{"Translation":{"LangID":"040C","CharsetID":"04B0"}}
+}

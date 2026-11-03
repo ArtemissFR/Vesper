@@ -258,6 +258,8 @@ dialog h3{margin:16px 0 6px}
     <label class="check" id="lAckWrap" hidden><input type="checkbox" id="lAck">J'ai compris et je conserve ce mot de passe en lieu sûr</label>
     <p class="lockerr" id="lErr" role="alert"></p>
     <button class="btn primary" id="lBtn"></button>
+    <button class="btn link" type="button" id="lImport" hidden>J'ai déjà un coffre WorkBoard</button>
+    <input type="file" id="lFile" accept=".vault" hidden>
   </form>
 </div>
 <div class="wrap">
@@ -696,12 +698,16 @@ function showLock(st){
   $('lTitle').textContent=setup?'Créez votre mot de passe maître':'Coffre verrouillé';
   $('lMsg').textContent=setup?(st.legacy?'Vos données existantes vont être chiffrées, puis les fichiers non chiffrés seront supprimés.':'Il protégera toutes les données de WorkBoard.'):'';
   $('lMsg').hidden=!$('lMsg').textContent;
-  for(const i of['lPw2Wrap','lWarn','lAckWrap'])$(i).hidden=!setup;
+  for(const i of['lPw2Wrap','lWarn','lAckWrap','lImport'])$(i).hidden=!setup;
   $('lPw2').required=setup;$('lAck').required=setup;
   $('lBtn').textContent=setup?'Créer le coffre':'Déverrouiller';
   $('lPw').autocomplete=setup?'new-password':'current-password';
   $('lPw').focus();
 }
+$('lImport').onclick=()=>$('lFile').click();
+$('lFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;$('lErr').textContent='';
+  try{const r=await api('/api/importvault',{method:'POST',body:await f.arrayBuffer()});if(!r.ok){$('lErr').textContent='Ce fichier n\'est pas un coffre WorkBoard valide.';return}
+    showLock(await(await api('/api/status')).json())}catch(e){$('lErr').textContent='Le coffre n\'a pas pu être importé.'}};
 async function openVault(){
   const r=await api('/api/data');if(!r.ok)throw new Error(await r.text());
   const t=await r.text();state=t.trim()?normalize(JSON.parse(t)):blank();
@@ -727,6 +733,8 @@ async function lockNow(){
 async function deskInit(){
   $('rGem').hidden=false;$('aiBtn').hidden=false;$('lockBtn').hidden=false;$('setSec').hidden=false;$('dlgWarn').hidden=false;$('expJson').textContent='Télécharger une copie non chiffrée';
   $('lockBtn').onclick=lockNow;
+  addEventListener('contextmenu',ev=>{if(!ev.target.closest('input,textarea'))ev.preventDefault()});
+  addEventListener('keydown',ev=>{if(ev.key==='F5'||(ev.ctrlKey&&ev.key.toLowerCase()==='r'))ev.preventDefault()});
   saveLabel();
   const ping=()=>api('/api/ping').then(r=>{if(r.status===401&&session)expired()}).catch(()=>{});
   setInterval(ping,1e4);ping();
