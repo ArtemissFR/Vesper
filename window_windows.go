@@ -17,7 +17,7 @@ func init() { runtime.LockOSThread() }
 
 var user32 = syscall.NewLazyDLL("user32.dll")
 
-// runNative affiche WorkBoard dans sa propre fenêtre et retourne à sa fermeture.
+// runNative affiche Vesper dans sa propre fenêtre et retourne à sa fermeture.
 // Il renvoie false si le composant WebView2 n'est pas disponible.
 func runNative(dir string) (ok bool) {
 	defer func() {
@@ -28,12 +28,12 @@ func runNative(dir string) (ok bool) {
 	edge.OnFail = nativeFailed
 	cache := filepath.Join(dir, ".webview")
 	if d, err := os.UserCacheDir(); err == nil {
-		cache = filepath.Join(d, "WorkBoard", "webview")
+		cache = filepath.Join(d, "Vesper", "webview")
 	}
 	w := webview2.NewWithOptions(webview2.WebViewOptions{
 		DataPath:      cache,
 		AutoFocus:     true,
-		WindowOptions: webview2.WindowOptions{Title: "WorkBoard", Width: 1280, Height: 860, IconId: iconResource, Center: true},
+		WindowOptions: webview2.WindowOptions{Title: "Vesper", Width: 1280, Height: 860, IconId: iconResource, Center: true},
 	})
 	if w == nil {
 		return false
@@ -48,7 +48,7 @@ func runNative(dir string) (ok bool) {
 // focusExisting ramène au premier plan la fenêtre déjà ouverte.
 func focusExisting() bool {
 	class, _ := syscall.UTF16PtrFromString("webview")
-	title, _ := syscall.UTF16PtrFromString("WorkBoard")
+	title, _ := syscall.UTF16PtrFromString("Vesper")
 	h, _, _ := user32.NewProc("FindWindowW").Call(uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(title)))
 	if h == 0 {
 		return false

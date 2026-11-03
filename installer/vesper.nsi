@@ -1,9 +1,9 @@
-; Installateur WorkBoard : installation par utilisateur, sans droits administrateur.
+; Installateur Vesper : installation par utilisateur, sans droits administrateur.
 Unicode true
 !include "MUI2.nsh"
 !include "FileFunc.nsh"
 
-!define APP "WorkBoard"
+!define APP "Vesper"
 !define VERSION "1.0.0"
 !define UNINST "Software\Microsoft\Windows\CurrentVersion\Uninstall\${APP}"
 

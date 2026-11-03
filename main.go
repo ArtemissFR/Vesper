@@ -1,4 +1,4 @@
-// WorkBoard : petit serveur local (127.0.0.1) qui sert l'interface et
+// Vesper : petit serveur local (127.0.0.1) qui sert l'interface et
 // enregistre les données dans un fichier JSON, affichée dans une fenêtre Edge/Chrome.
 package main
 
@@ -29,7 +29,7 @@ const (
 	port      = "47613"
 	addr      = "127.0.0.1:" + port
 	url       = "http://" + addr + "/"
-	signature = "workboard"
+	signature = "vesper"
 )
 
 // dataDir privilégie le dossier de l'exe, sinon le profil utilisateur.
@@ -43,7 +43,7 @@ func dataDir() (string, error) {
 		}
 	}
 	if d, err := os.UserConfigDir(); err == nil {
-		tries = append(tries, filepath.Join(d, "WorkBoard"))
+		tries = append(tries, filepath.Join(d, "Vesper"))
 	}
 	for _, d := range tries {
 		if os.MkdirAll(d, 0o700) != nil {
@@ -81,7 +81,7 @@ func openWindow(dir string) {
 	}
 	profile := filepath.Join(dir, ".fenetre")
 	if d, err := os.UserCacheDir(); err == nil {
-		profile = filepath.Join(d, "WorkBoard", "fenetre")
+		profile = filepath.Join(d, "Vesper", "fenetre")
 	}
 	for _, p := range browserPaths() {
 		if _, err := os.Stat(p); err == nil {
@@ -114,7 +114,7 @@ var nativeFailed func()
 func main() {
 	dir, err := dataDir()
 	if err != nil {
-		fatal("WorkBoard ne peut pas enregistrer ses données : " + err.Error())
+		fatal("Vesper ne peut pas enregistrer ses données : " + err.Error())
 	}
 	if alreadyRunning() {
 		if !focusExisting() {

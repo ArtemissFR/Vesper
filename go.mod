@@ -1,4 +1,4 @@
-module workboard
+module vesper
 
 go 1.23.0
 

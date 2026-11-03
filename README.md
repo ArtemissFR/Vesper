@@ -1,8 +1,8 @@
-# WorkBoard
+# Vesper
 
 Application Windows locale pour suivre son activité d'administrateur système et réseau : journal des tâches Run/Build, check up des serveurs, tâches à faire, notes, statistiques et compte rendu.
 
-WorkBoard existe en version installable et en version portable, sans droits administrateur. Il s'ouvre dans sa propre fenêtre Windows, et les données restent sur le poste, dans un coffre chiffré protégé par un mot de passe maître.
+Vesper existe en version installable et en version portable, sans droits administrateur. Il s'ouvre dans sa propre fenêtre Windows, et les données restent sur le poste, dans un coffre chiffré protégé par un mot de passe maître.
 
 ## Sommaire
 
@@ -66,15 +66,15 @@ WorkBoard existe en version installable et en version portable, sans droits admi
 
 ### Version installable
 
-1. Lancez `WorkBoard-Setup.exe`. Aucun droit administrateur n'est demandé.
-2. Ouvrez WorkBoard depuis le menu Démarrer ou le Bureau.
+1. Lancez `Vesper-Setup.exe`. Aucun droit administrateur n'est demandé.
+2. Ouvrez Vesper depuis le menu Démarrer ou le Bureau.
 3. Créez votre mot de passe maître, d'au moins 8 caractères.
 
 La désinstallation se fait depuis les Paramètres de Windows. Le coffre est conservé, sauf si vous demandez sa suppression.
 
 ### Version portable
 
-1. Placez `WorkBoard-Portable.exe` dans un dossier personnel.
+1. Placez `Vesper-Portable.exe` dans un dossier personnel.
 2. Lancez-le.
 3. Créez votre mot de passe maître, d'au moins 8 caractères.
 
@@ -82,26 +82,26 @@ Les fichiers ne sont pas signés : Windows SmartScreen peut afficher un avertiss
 
 > **Important :** le mot de passe maître n'est enregistré nulle part. S'il est perdu, les données sont irrécupérables.
 
-Le port local `47613` doit être libre. Si WorkBoard est déjà lancé, un nouveau lancement ramène sa fenêtre au premier plan.
+Le port local `47613` doit être libre. Si Vesper est déjà lancé, un nouveau lancement ramène sa fenêtre au premier plan.
 
 ### Reprise d'une ancienne version
 
-- **SatelBoard chiffré :** `satelboard.vault` est copié vers `workboard.vault` au premier lancement, et le mot de passe reste le même.
-- **Coffre existant :** sur l'écran de création du mot de passe, **J'ai déjà un coffre WorkBoard** permet de choisir un fichier `.vault`, par exemple pour passer de la version portable à la version installée.
+- **WorkBoard ou SatelBoard chiffré :** l'ancien coffre est repris au premier lancement, à côté de l'exécutable ou dans le profil Windows, et le mot de passe reste le même. L'ancien fichier reste en place.
+- **Coffre existant :** sur l'écran de création du mot de passe, **J'ai déjà un coffre Vesper** permet de choisir un fichier `.vault`, par exemple pour passer de la version portable à la version installée.
 - **Données non chiffrées :** `satelboard.json` ou `journal-de-bord.json` sont repris à la création du mot de passe. Une fois le coffre vérifié, ces fichiers et leurs anciennes copies du dossier `backups` sont supprimés.
 
 ## Fichiers créés
 
-La version installée garde ses données dans `%APPDATA%\WorkBoard`. La version portable les garde à côté de l'exécutable, ou dans `%APPDATA%\WorkBoard` si ce dossier n'est pas accessible en écriture.
+La version installée garde ses données dans `%APPDATA%\Vesper`. La version portable les garde à côté de l'exécutable, ou dans `%APPDATA%\Vesper` si ce dossier n'est pas accessible en écriture.
 
 | Emplacement | Contenu |
 | --- | --- |
-| `workboard.vault` | Coffre chiffré contenant toutes les données |
-| `backups\workboard-AAAA-MM-JJ.vault` | Copie chiffrée quotidienne, conservée 30 jours |
-| `%LOCALAPPDATA%\WorkBoard\webview` | Cache de la fenêtre, sans données métier |
-| `%LOCALAPPDATA%\WorkBoard\fenetre` | Profil de secours pour Edge ou Chrome |
+| `vesper.vault` | Coffre chiffré contenant toutes les données |
+| `backups\vesper-AAAA-MM-JJ.vault` | Copie chiffrée quotidienne, conservée 30 jours |
+| `%LOCALAPPDATA%\Vesper\webview` | Cache de la fenêtre, sans données métier |
+| `%LOCALAPPDATA%\Vesper\fenetre` | Profil de secours pour Edge ou Chrome |
 
-Pour restaurer une sauvegarde, fermez WorkBoard puis remplacez `workboard.vault` par la copie voulue. Une copie s'ouvre avec le mot de passe en vigueur à sa création.
+Pour restaurer une sauvegarde, fermez Vesper puis remplacez `vesper.vault` par la copie voulue. Une copie s'ouvre avec le mot de passe en vigueur à sa création.
 
 ## Sécurité
 
@@ -117,7 +117,7 @@ Le coffre se verrouille avec le cadenas, `Ctrl+L`, à la fermeture de la fenêtr
 
 **Protège contre** la lecture du fichier du coffre, sa modification et l'accès à l'application verrouillée.
 
-**Ne protège pas contre** un logiciel malveillant actif pendant que le coffre est ouvert, ni contre un poste laissé déverrouillé avec l'application ouverte. Le verrouillage de la session Windows ne verrouille pas WorkBoard.
+**Ne protège pas contre** un logiciel malveillant actif pendant que le coffre est ouvert, ni contre un poste laissé déverrouillé avec l'application ouverte. Le verrouillage de la session Windows ne verrouille pas Vesper.
 
 Les exports CSV et « Télécharger une copie non chiffrée » produisent des fichiers en clair. Les fichiers supprimés lors d'une migration peuvent rester récupérables sur le disque.
 
@@ -145,20 +145,20 @@ Sous Windows PowerShell :
 
 ```powershell
 $env:CGO_ENABLED = "0"
-go build -trimpath -ldflags "-H windowsgui -s -w" -o WorkBoard.exe .
+go build -trimpath -ldflags "-H windowsgui -s -w" -o Vesper.exe .
 ```
 
 Depuis Linux ou macOS :
 
 ```bash
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o WorkBoard.exe .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o Vesper.exe .
 ```
 
 Créer les deux livrables, avec NSIS installé :
 
 ```bash
-cp WorkBoard.exe WorkBoard-Portable.exe
-makensis -DSRC=$PWD -DBIN=$PWD/WorkBoard.exe -DOUTFILE=$PWD/WorkBoard-Setup.exe installer/workboard.nsi
+cp Vesper.exe Vesper-Portable.exe
+makensis -DSRC=$PWD -DBIN=$PWD/Vesper.exe -DOUTFILE=$PWD/Vesper-Setup.exe installer/vesper.nsi
 ```
 
 Lancer les tests du coffre :
@@ -169,18 +169,18 @@ go test .
 
 ## Architecture
 
-WorkBoard est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'interface dans une fenêtre native WebView2 et s'arrête à sa fermeture. Si WebView2 n'est pas disponible, il ouvre une fenêtre Edge ou Chrome et s'arrête quelques secondes après sa fermeture. La clé n'existe qu'en mémoire pendant que le coffre est ouvert.
+Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'interface dans une fenêtre native WebView2 et s'arrête à sa fermeture. Si WebView2 n'est pas disponible, il ouvre une fenêtre Edge ou Chrome et s'arrête quelques secondes après sa fermeture. La clé n'existe qu'en mémoire pendant que le coffre est ouvert.
 
 | Fichier | Rôle |
 | --- | --- |
 | `main.go` | Serveur local, routes de l'API et lancement |
 | `window_windows.go` | Fenêtre native WebView2 et instance unique |
-| `installer/workboard.nsi` | Script de l'installateur |
+| `installer/vesper.nsi` | Script de l'installateur |
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |
 | `vault_test.go` | Tests du cycle de vie, de la falsification et de la migration |
 | `app.html` | Interface complète, intégrée à l'exécutable à la compilation |
 | `msg_windows.go`, `msg_other.go` | Affichage des erreurs fatales |
-| `resource_windows_amd64.syso`, `icon.ico`, `versioninfo.json`, `workboard.manifest` | Icône, version et manifeste de l'exécutable |
+| `resource_windows_amd64.syso`, `icon.ico`, `versioninfo.json`, `vesper.manifest` | Icône, version et manifeste de l'exécutable |
 | `third/` | Sources de `golang.org/x/crypto`, `golang.org/x/sys`, `jchv/go-webview2` et `jchv/go-winloader` |
 
 ## Limites connues

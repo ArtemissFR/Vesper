@@ -25,8 +25,7 @@ import (
 )
 
 const (
-	vaultName  = "workboard.vault"
-	oldVault   = "satelboard.vault"
+	vaultName  = "vesper.vault"
 	plainName  = "satelboard.json"
 	legacyName = "journal-de-bord.json"
 	magic      = "SBV1\n"
@@ -80,7 +79,7 @@ func wipe(b []byte) {
 }
 
 func newHeader() ([]byte, kdfParams) {
-	p := kdfParams{Format: "workboard-vault", V: 1, KDF: "argon2id", Time: 3, MemKiB: 128 * 1024, Threads: 4, Salt: randomBytes(16)}
+	p := kdfParams{Format: "vesper-vault", V: 1, KDF: "argon2id", Time: 3, MemKiB: 128 * 1024, Threads: 4, Salt: randomBytes(16)}
 	h, _ := json.Marshal(p)
 	return append(append([]byte(magic), h...), '\n'), p
 }
@@ -293,7 +292,7 @@ func writeAtomic(path string, b []byte) error {
 // backup garde une copie chiffrée par jour, pendant 30 jours.
 func (v *vault) backup() {
 	dir := filepath.Join(v.dir, "backups")
-	dst := filepath.Join(dir, "workboard-"+time.Now().Format("2006-01-02")+".vault")
+	dst := filepath.Join(dir, "vesper-"+time.Now().Format("2006-01-02")+".vault")
 	if _, err := os.Stat(dst); err == nil {
 		return
 	}
@@ -301,7 +300,7 @@ func (v *vault) backup() {
 	if err != nil || os.MkdirAll(dir, 0o700) != nil || os.WriteFile(dst, cur, 0o600) != nil {
 		return
 	}
-	old, _ := filepath.Glob(filepath.Join(dir, "workboard-*.vault"))
+	old, _ := filepath.Glob(filepath.Join(dir, "vesper-*.vault"))
 	sort.Strings(old)
 	for len(old) > 30 {
 		os.Remove(old[0])
@@ -309,16 +308,16 @@ func (v *vault) backup() {
 	}
 }
 
-// migrateVault reprend le coffre de l'ancienne version « SatelBoard ».
+// migrateVault reprend le coffre des anciennes versions WorkBoard et SatelBoard.
 // L'ancien fichier, toujours chiffré, reste en place par sécurité.
 func migrateVault(dir string) {
 	dst := filepath.Join(dir, vaultName)
 	if _, err := os.Stat(dst); err == nil {
 		return
 	}
-	src := []string{filepath.Join(dir, oldVault)}
+	src := []string{filepath.Join(dir, "workboard.vault"), filepath.Join(dir, "satelboard.vault")}
 	if c, err := os.UserConfigDir(); err == nil {
-		src = append(src, filepath.Join(c, "SatelBoard", oldVault))
+		src = append(src, filepath.Join(c, "WorkBoard", "workboard.vault"), filepath.Join(c, "SatelBoard", "satelboard.vault"))
 	}
 	for _, p := range src {
 		if b, err := os.ReadFile(p); err == nil {

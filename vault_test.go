@@ -118,7 +118,8 @@ func TestMigrateVault(t *testing.T) {
 		t.Fatal(err)
 	}
 	v.lockNow()
-	os.Rename(v.path(), filepath.Join(v.dir, oldVault))
+	old := filepath.Join(v.dir, "workboard.vault")
+	os.Rename(v.path(), old)
 	migrateVault(v.dir)
 	if _, err := v.unlock("bon-mot-de-passe"); err != nil {
 		t.Fatal(err)
@@ -126,7 +127,22 @@ func TestMigrateVault(t *testing.T) {
 	if b, _ := v.read(); !bytes.Contains(b, []byte(secret)) {
 		t.Fatal("données perdues")
 	}
-	if _, err := os.Stat(filepath.Join(v.dir, oldVault)); err != nil {
+	if _, err := os.Stat(old); err != nil {
 		t.Fatal("ancien coffre retiré")
+	}
+}
+
+func TestMigrateFromProfile(t *testing.T) {
+	v := setup(t)
+	if _, err := v.create("bon-mot-de-passe"); err != nil {
+		t.Fatal(err)
+	}
+	v.lockNow()
+	cfg, _ := os.UserConfigDir()
+	os.MkdirAll(filepath.Join(cfg, "WorkBoard"), 0o700)
+	os.Rename(v.path(), filepath.Join(cfg, "WorkBoard", "workboard.vault"))
+	migrateVault(v.dir)
+	if _, err := v.unlock("bon-mot-de-passe"); err != nil {
+		t.Fatal(err)
 	}
 }
