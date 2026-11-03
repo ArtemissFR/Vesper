@@ -1,0 +1,6 @@
+*.exe
+*.vault
+*.tmp
+satelboard.json
+journal-de-bord.json
+backups/

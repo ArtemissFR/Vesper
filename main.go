@@ -1,0 +1,317 @@
+// SatelBoard : petit serveur local (127.0.0.1) qui sert l'interface et
+// enregistre les données dans un fichier JSON, affichée dans une fenêtre Edge/Chrome.
+package main
+
+import (
+	"bytes"
+	"crypto/subtle"
+	_ "embed"
+	"encoding/hex"
+	"encoding/json"
+	"errors"
+	"fmt"
+	"io"
+	"net"
+	"net/http"
+	"os"
+	"os/exec"
+	"path/filepath"
+	"runtime"
+	"strings"
+	"sync"
+	"time"
+)
+
+//go:embed app.html
+var page []byte
+
+const (
+	port      = "47613"
+	addr      = "127.0.0.1:" + port
+	url       = "http://" + addr + "/"
+	signature = "satelboard"
+)
+
+// dataDir privilégie le dossier de l'exe, sinon le profil utilisateur.
+func dataDir() (string, error) {
+	var tries []string
+	if exe, err := os.Executable(); err == nil {
+		tries = append(tries, filepath.Dir(exe))
+	}
+	if d, err := os.UserConfigDir(); err == nil {
+		tries = append(tries, filepath.Join(d, "SatelBoard"))
+	}
+	for _, d := range tries {
+		if os.MkdirAll(d, 0o700) != nil {
+			continue
+		}
+		if f, err := os.CreateTemp(d, ".test*"); err == nil {
+			f.Close()
+			os.Remove(f.Name())
+			return d, nil
+		}
+	}
+	return "", fmt.Errorf("aucun dossier accessible en écriture")
+}
+
+func browserPaths() []string {
+	var roots []string
+	for _, e := range []string{"ProgramFiles(x86)", "ProgramFiles", "LocalAppData"} {
+		if v := os.Getenv(e); v != "" {
+			roots = append(roots, v)
+		}
+	}
+	var out []string
+	for _, rel := range []string{`Microsoft\Edge\Application\msedge.exe`, `Google\Chrome\Application\chrome.exe`} {
+		for _, r := range roots {
+			out = append(out, filepath.Join(r, rel))
+		}
+	}
+	return out
+}
+
+// openWindow ouvre une fenêtre sans barre d'adresse, dans un profil dédié.
+func openWindow(dir string) {
+	if os.Getenv("JOURNAL_NO_BROWSER") != "" {
+		return
+	}
+	profile := filepath.Join(dir, ".fenetre")
+	if d, err := os.UserCacheDir(); err == nil {
+		profile = filepath.Join(d, "SatelBoard", "fenetre")
+	}
+	for _, p := range browserPaths() {
+		if _, err := os.Stat(p); err == nil {
+			cmd := exec.Command(p, "--app="+url, "--user-data-dir="+profile, "--lang=fr-FR",
+				"--no-first-run", "--no-default-browser-check", "--disable-save-password-bubble", "--window-size=1280,860")
+			if cmd.Start() == nil {
+				go cmd.Wait()
+				return
+			}
+		}
+	}
+	if runtime.GOOS == "windows" {
+		exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+	}
+}
+
+func alreadyRunning() bool {
+	c := http.Client{Timeout: 800 * time.Millisecond}
+	r, err := c.Get(url + "health")
+	if err != nil {
+		return false
+	}
+	defer r.Body.Close()
+	b, _ := io.ReadAll(io.LimitReader(r.Body, 64))
+	return string(b) == signature
+}
+
+func main() {
+	dir, err := dataDir()
+	if err != nil {
+		fatal("SatelBoard ne peut pas enregistrer ses données : " + err.Error())
+	}
+	if alreadyRunning() {
+		openWindow(dir)
+		return
+	}
+	ln, err := net.Listen("tcp", addr)
+	if err != nil {
+		fatal("Le port local " + port + " est déjà utilisé par une autre application.")
+	}
+
+	token := hex.EncodeToString(randomBytes(24))
+	vlt := &vault{dir: dir}
+	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path()})
+	html := bytes.Replace(page, []byte("<!--DESK-->"), []byte("<script>window.DESK="+string(cfg)+";document.documentElement.classList.add('locked')</script>"), 1)
+
+	// Délai d'arrêt : long tant qu'une fenêtre est censée être ouverte,
+	// court quand la fenêtre signale sa fermeture.
+	var mu sync.Mutex
+	deadline := time.Now().Add(90 * time.Second)
+	touch := func(d time.Duration) {
+		mu.Lock()
+		deadline = time.Now().Add(d)
+		mu.Unlock()
+	}
+	go func() {
+		for range time.Tick(time.Second) {
+			mu.Lock()
+			over := time.Now().After(deadline)
+			mu.Unlock()
+			if over {
+				os.Exit(0)
+			}
+		}
+	}()
+
+	param := func(r *http.Request, h, q string) string {
+		if v := r.Header.Get(h); v != "" {
+			return v
+		}
+		return r.URL.Query().Get(q)
+	}
+	authed := func(r *http.Request) bool {
+		return subtle.ConstantTimeCompare([]byte(param(r, "X-Token", "t")), []byte(token)) == 1
+	}
+	inSession := func(r *http.Request) bool { return authed(r) && vlt.validSession(param(r, "X-Session", "s")) }
+	type creds struct{ Password, Current, Next string }
+	readCreds := func(w http.ResponseWriter, r *http.Request) (c creds, ok bool) {
+		b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 8<<10))
+		if r.Method != http.MethodPost || err != nil || json.Unmarshal(b, &c) != nil {
+			http.Error(w, "requête invalide", 400)
+			return c, false
+		}
+		return c, true
+	}
+	sendSession := func(w http.ResponseWriter, s string) {
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]string{"session": s})
+	}
+	fail := func(w http.ResponseWriter, err error) {
+		code := 500
+		if errors.Is(err, errBadPassword) {
+			time.Sleep(700 * time.Millisecond)
+			code = 401
+		} else if errors.Is(err, errWeak) {
+			code = 400
+		}
+		http.Error(w, err.Error(), code)
+	}
+	mux := http.NewServeMux()
+	mux.HandleFunc("/health", func(w http.ResponseWriter, r *http.Request) { io.WriteString(w, signature) })
+	mux.HandleFunc("/", func(w http.ResponseWriter, r *http.Request) {
+		if r.URL.Path != "/" {
+			http.NotFound(w, r)
+			return
+		}
+		w.Header().Set("Cache-Control", "no-store")
+		w.Header().Set("Content-Type", "text/html; charset=utf-8")
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		w.Write(html)
+	})
+	mux.HandleFunc("/api/ping", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		touch(150 * time.Second)
+		if s := r.Header.Get("X-Session"); s != "" && !vlt.validSession(s) {
+			w.WriteHeader(401)
+			return
+		}
+		w.WriteHeader(204)
+	})
+	mux.HandleFunc("/api/bye", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		touch(6 * time.Second)
+		w.WriteHeader(204)
+	})
+	mux.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]bool{"exists": vlt.exists(), "legacy": !vlt.exists() && hasLegacy(dir)})
+	})
+	mux.HandleFunc("/api/setup", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		c, ok := readCreds(w, r)
+		if !ok {
+			return
+		}
+		s, err := vlt.create(c.Password)
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		sendSession(w, s)
+	})
+	mux.HandleFunc("/api/unlock", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		c, ok := readCreds(w, r)
+		if !ok {
+			return
+		}
+		s, err := vlt.unlock(c.Password)
+		if err != nil {
+			fail(w, err)
+			return
+		}
+		sendSession(w, s)
+	})
+	mux.HandleFunc("/api/lock", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		vlt.lockNow()
+		w.WriteHeader(204)
+	})
+	mux.HandleFunc("/api/password", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		c, ok := readCreds(w, r)
+		if !ok {
+			return
+		}
+		if err := vlt.change(c.Current, c.Next); err != nil {
+			fail(w, err)
+			return
+		}
+		w.WriteHeader(204)
+	})
+	mux.HandleFunc("/api/data", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		switch r.Method {
+		case http.MethodGet:
+			b, err := vlt.read()
+			if err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+			w.Header().Set("Cache-Control", "no-store")
+			w.Write(b)
+		case http.MethodPost:
+			b, err := io.ReadAll(http.MaxBytesReader(w, r.Body, 100<<20))
+			if err != nil || !json.Valid(b) {
+				http.Error(w, "données invalides", 400)
+				return
+			}
+			if err := vlt.write(b); err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+			w.WriteHeader(204)
+		default:
+			http.Error(w, "méthode refusée", 405)
+		}
+	})
+	// Refuse tout nom d'hôte autre que l'adresse locale (protection DNS rebinding).
+	guard := http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		if h := strings.ToLower(r.Host); h != addr && h != "localhost:"+port {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		mux.ServeHTTP(w, r)
+	})
+
+	go openWindow(dir)
+	if err := http.Serve(ln, guard); err != nil {
+		fatal(err.Error())
+	}
+}
