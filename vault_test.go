@@ -111,3 +111,22 @@ func TestTamper(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestMigrateVault(t *testing.T) {
+	v := setup(t)
+	if _, err := v.create("bon-mot-de-passe"); err != nil {
+		t.Fatal(err)
+	}
+	v.lockNow()
+	os.Rename(v.path(), filepath.Join(v.dir, oldVault))
+	migrateVault(v.dir)
+	if _, err := v.unlock("bon-mot-de-passe"); err != nil {
+		t.Fatal(err)
+	}
+	if b, _ := v.read(); !bytes.Contains(b, []byte(secret)) {
+		t.Fatal("données perdues")
+	}
+	if _, err := os.Stat(filepath.Join(v.dir, oldVault)); err != nil {
+		t.Fatal("ancien coffre retiré")
+	}
+}

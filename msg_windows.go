@@ -7,7 +7,7 @@ import (
 )
 
 func fatal(msg string) {
-	t, _ := syscall.UTF16PtrFromString("SatelBoard")
+	t, _ := syscall.UTF16PtrFromString("WorkBoard")
 	m, _ := syscall.UTF16PtrFromString(msg)
 	syscall.NewLazyDLL("user32.dll").NewProc("MessageBoxW").Call(0, uintptr(unsafe.Pointer(m)), uintptr(unsafe.Pointer(t)), 0x10)
 	os.Exit(1)

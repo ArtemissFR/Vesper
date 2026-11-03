@@ -25,7 +25,8 @@ import (
 )
 
 const (
-	vaultName  = "satelboard.vault"
+	vaultName  = "workboard.vault"
+	oldVault   = "satelboard.vault"
 	plainName  = "satelboard.json"
 	legacyName = "journal-de-bord.json"
 	magic      = "SBV1\n"
@@ -79,7 +80,7 @@ func wipe(b []byte) {
 }
 
 func newHeader() ([]byte, kdfParams) {
-	p := kdfParams{Format: "satelboard-vault", V: 1, KDF: "argon2id", Time: 3, MemKiB: 128 * 1024, Threads: 4, Salt: randomBytes(16)}
+	p := kdfParams{Format: "workboard-vault", V: 1, KDF: "argon2id", Time: 3, MemKiB: 128 * 1024, Threads: 4, Salt: randomBytes(16)}
 	h, _ := json.Marshal(p)
 	return append(append([]byte(magic), h...), '\n'), p
 }
@@ -292,7 +293,7 @@ func writeAtomic(path string, b []byte) error {
 // backup garde une copie chiffrée par jour, pendant 30 jours.
 func (v *vault) backup() {
 	dir := filepath.Join(v.dir, "backups")
-	dst := filepath.Join(dir, "satelboard-"+time.Now().Format("2006-01-02")+".vault")
+	dst := filepath.Join(dir, "workboard-"+time.Now().Format("2006-01-02")+".vault")
 	if _, err := os.Stat(dst); err == nil {
 		return
 	}
@@ -300,11 +301,31 @@ func (v *vault) backup() {
 	if err != nil || os.MkdirAll(dir, 0o700) != nil || os.WriteFile(dst, cur, 0o600) != nil {
 		return
 	}
-	old, _ := filepath.Glob(filepath.Join(dir, "satelboard-*.vault"))
+	old, _ := filepath.Glob(filepath.Join(dir, "workboard-*.vault"))
 	sort.Strings(old)
 	for len(old) > 30 {
 		os.Remove(old[0])
 		old = old[1:]
+	}
+}
+
+// migrateVault reprend le coffre de l'ancienne version « SatelBoard ».
+// L'ancien fichier, toujours chiffré, reste en place par sécurité.
+func migrateVault(dir string) {
+	dst := filepath.Join(dir, vaultName)
+	if _, err := os.Stat(dst); err == nil {
+		return
+	}
+	src := []string{filepath.Join(dir, oldVault)}
+	if c, err := os.UserConfigDir(); err == nil {
+		src = append(src, filepath.Join(c, "SatelBoard", oldVault))
+	}
+	for _, p := range src {
+		if b, err := os.ReadFile(p); err == nil {
+			if _, _, _, err := split(b); err == nil && writeAtomic(dst, b) == nil {
+				return
+			}
+		}
 	}
 }
 

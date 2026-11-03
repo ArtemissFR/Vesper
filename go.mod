@@ -1,4 +1,4 @@
-module satelboard
+module workboard
 
 go 1.23.0
 

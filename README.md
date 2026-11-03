@@ -1,4 +1,4 @@
-# SatelBoard
+# WorkBoard
 
 Application Windows locale de suivi d'activité pour administrateur système et réseau : journal des tâches Run/Build, check up des serveurs, tâches à faire, notes, statistiques et compte rendu.
 
@@ -9,7 +9,7 @@ Les données restent sur le poste, dans un coffre chiffré protégé par un mot 
 Go 1.23 ou plus récent :
 
 ```
-GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o SatelBoard.exe .
+GOOS=windows GOARCH=amd64 CGO_ENABLED=0 go build -trimpath -ldflags "-H windowsgui -s -w" -o WorkBoard.exe .
 ```
 
 ## Tester

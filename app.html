@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SatelBoard</title>
+<title>WorkBoard</title>
 <style>
 :root{
   --bg:#12161F;--panel:#1A2030;--panel2:#242C3F;--ink:#E8ECF4;--muted:#9AA6BB;--line:#2E3850;
@@ -249,7 +249,7 @@ dialog h3{margin:16px 0 6px}
 <body>
 <div id="lock">
   <form class="lockcard" id="lForm" autocomplete="off">
-    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><rect x="7" y="9" width="18" height="4" rx="2" fill="#fff"/><rect x="7" y="15" width="12" height="4" rx="2" fill="#F5B14C"/><rect x="7" y="21" width="7" height="4" rx="2" fill="#4FC3E8"/></svg>SatelBoard</h1>
+    <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><rect x="7" y="9" width="18" height="4" rx="2" fill="#fff"/><rect x="7" y="15" width="12" height="4" rx="2" fill="#F5B14C"/><rect x="7" y="21" width="7" height="4" rx="2" fill="#4FC3E8"/></svg>WorkBoard</h1>
     <h2 id="lTitle"></h2>
     <p id="lMsg"></p>
     <label class="f">Mot de passe maître<input type="password" id="lPw" required autocomplete="current-password"></label>
@@ -262,7 +262,7 @@ dialog h3{margin:16px 0 6px}
 </div>
 <div class="wrap">
 <header>
-  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><rect x="7" y="9" width="18" height="4" rx="2" fill="#fff"/><rect x="7" y="15" width="12" height="4" rx="2" fill="#F5B14C"/><rect x="7" y="21" width="7" height="4" rx="2" fill="#4FC3E8"/></svg>SatelBoard</h1>
+  <h1><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" style="fill:var(--accent)"/><rect x="7" y="9" width="18" height="4" rx="2" fill="#fff"/><rect x="7" y="15" width="12" height="4" rx="2" fill="#F5B14C"/><rect x="7" y="21" width="7" height="4" rx="2" fill="#4FC3E8"/></svg>WorkBoard</h1>
   <nav role="tablist" aria-label="Sections">
     <button role="tab" data-tab="journal" aria-selected="true">Journal</button>
     <button role="tab" data-tab="checks" aria-selected="false">Check up<span class="count" id="cChecks"></span></button>
@@ -652,18 +652,18 @@ async function connect(h){ /* garde la version la plus récente entre le fichier
   saveLabel();
 }
 async function fsNew(){
-  try{const h=await showSaveFilePicker({suggestedName:'satelboard.json',types:[{description:'SatelBoard',accept:{'application/json':['.json']}}]});
+  try{const h=await showSaveFilePicker({suggestedName:'workboard.json',types:[{description:'WorkBoard',accept:{'application/json':['.json']}}]});
     fh=h;fileState='ok';await idbSet(h);await writeFile();hideBanner();$('dlg').close();toast('Fichier de sauvegarde créé')}
   catch(e){if(e.name!=='AbortError')toast('Le fichier n\'a pas pu être créé : '+e.message)}
 }
 async function fsOpen(){
-  try{const[h]=await showOpenFilePicker({types:[{description:'SatelBoard',accept:{'application/json':['.json']}}]});
+  try{const[h]=await showOpenFilePicker({types:[{description:'WorkBoard',accept:{'application/json':['.json']}}]});
     const d=await readFile(h);
     if(await h.requestPermission({mode:'readwrite'})!=='granted'){toast('Autorisez l\'écriture pour utiliser ce fichier');return}
     const snap=JSON.stringify(state);fh=h;fileState='ok';await idbSet(h);hideBanner();
     if(d)adopt(d);else await writeFile();
     saveLabel();$('dlg').close();toast('Fichier ouvert','Annuler',()=>{state=JSON.parse(snap);commit();render()})}
-  catch(e){if(e.name==='AbortError')return;toast(e.message==='format'||e instanceof SyntaxError?'Ce fichier n\'est pas une sauvegarde SatelBoard':'Le fichier n\'a pas pu être ouvert : '+e.message)}
+  catch(e){if(e.name==='AbortError')return;toast(e.message==='format'||e instanceof SyntaxError?'Ce fichier n\'est pas une sauvegarde WorkBoard':'Le fichier n\'a pas pu être ouvert : '+e.message)}
 }
 function showBanner(txt,btn,fn){$('bannerTxt').textContent=txt;$('bannerBtn').textContent=btn;$('bannerBtn').onclick=fn;$('banner').classList.add('on')}
 function hideBanner(){$('banner').classList.remove('on')}
@@ -694,7 +694,7 @@ async function deskWrite(){
 function showLock(st){
   lockMode=st.exists?'unlock':'setup';const setup=lockMode==='setup';
   $('lTitle').textContent=setup?'Créez votre mot de passe maître':'Coffre verrouillé';
-  $('lMsg').textContent=setup?(st.legacy?'Vos données existantes vont être chiffrées, puis les fichiers non chiffrés seront supprimés.':'Il protégera toutes les données de SatelBoard.'):'';
+  $('lMsg').textContent=setup?(st.legacy?'Vos données existantes vont être chiffrées, puis les fichiers non chiffrés seront supprimés.':'Il protégera toutes les données de WorkBoard.'):'';
   $('lMsg').hidden=!$('lMsg').textContent;
   for(const i of['lPw2Wrap','lWarn','lAckWrap'])$(i).hidden=!setup;
   $('lPw2').required=setup;$('lAck').required=setup;
@@ -737,7 +737,7 @@ async function deskInit(){
     if(session&&dirty)navigator.sendBeacon(`/api/data?t=${DESK.token}&s=${session}`,JSON.stringify(state));
     navigator.sendBeacon('/api/bye?t='+DESK.token)});
   try{const st=await(await api('/api/status')).json();showLock(st)}
-  catch(e){$('lErr').textContent='Le service local ne répond pas. Fermez puis relancez SatelBoard.'}
+  catch(e){$('lErr').textContent='Le service local ne répond pas. Fermez puis relancez WorkBoard.'}
 }
 async function initFile(){
   if(DESK)return deskInit();
@@ -840,7 +840,7 @@ $('csvBtn').onclick=()=>{
   const fr=d=>fmtD(d,{day:'2-digit',month:'2-digit',year:'numeric'});
   const rows=[['Semaine','Début de semaine','Date','Flux','Catégorie','Nom / référence','Statut','Durée (min)','Durée (h)','Avancement (%)','Commentaire'].join(';')];
   for(const e of filtered())rows.push([weekNo(e.date),fr(monday(e.date)),fr(e.date),e.flux,e.categorie,safe(e.nom),e.statut,e.duree||'',e.duree?String(+(e.duree/60).toFixed(2)).replace('.',','):'',e.avancement??'',safe(e.commentaire)].join(';'));
-  download(`satelboard-journal-${today()}.csv`,'﻿'+rows.join('\r\n'),'text/csv;charset=utf-8');
+  download(`workboard-journal-${today()}.csv`,'﻿'+rows.join('\r\n'),'text/csv;charset=utf-8');
 };
 
 /* À faire */
@@ -1088,7 +1088,7 @@ $('cCopy').onclick=()=>{const p=prevDate(ui.chk);if(!p)return;const have=new Set
   undoable(`${plural(add.length,'ligne')} ${add.length>1?'reprises':'reprise'}`,()=>{add.forEach((c,i)=>state.checks.push({...c,id:uid(),date:ui.chk,created:Date.now()+i}))})};
 $('cCsv').onclick=()=>{const since=sinceMap(),rows=['Date;Outil;Serveur;Service;Statut;Détail;Depuis le'];
   for(const c of chkView())rows.push([frDate(c.date),safe(c.source),safe(c.hote),safe(c.service),c.statut,safe(c.message),frDate(since[c.id])].join(';'));
-  download(`satelboard-checkup-${today()}.csv`,'﻿'+rows.join('\r\n'),'text/csv;charset=utf-8')};
+  download(`workboard-checkup-${today()}.csv`,'﻿'+rows.join('\r\n'),'text/csv;charset=utf-8')};
 
 /* Collage depuis Excel */
 const STAT=/^(critical|critique|warning|unknown)$/i;
@@ -1275,11 +1275,11 @@ $('saveBtn').onclick=()=>{
 $('dlgClose').onclick=()=>$('dlg').close();
 $('fsNew').onclick=fsNew;$('fsOpen').onclick=fsOpen;
 $('fsOff').onclick=async()=>{fh=null;fileState='none';await idbSet(null);hideBanner();saveLabel();$('dlg').close();toast('Fichier déconnecté')};
-$('expJson').onclick=()=>download(`satelboard-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');
+$('expJson').onclick=()=>download(`workboard-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');
 $('impJson').onclick=()=>$('impFile').click();
 $('impFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;
   try{const d=normalize(JSON.parse(await f.text()));d.secrets=state.secrets;$('dlg').close();undoable('Copie restaurée',()=>{state=d;ui.editId=null;ui.noteId=null})}
-  catch(e){toast('Ce fichier n\'est pas une sauvegarde SatelBoard')}};
+  catch(e){toast('Ce fichier n\'est pas une sauvegarde WorkBoard')}};
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{state=normalize(JSON.parse(e.newValue));if(document.activeElement!==$('nBody')&&document.activeElement!==$('nTitle'))render()}catch(x){}}});
 
 resetForm();render();initFile();

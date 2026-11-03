@@ -1,4 +1,4 @@
-// SatelBoard : petit serveur local (127.0.0.1) qui sert l'interface et
+// WorkBoard : petit serveur local (127.0.0.1) qui sert l'interface et
 // enregistre les données dans un fichier JSON, affichée dans une fenêtre Edge/Chrome.
 package main
 
@@ -29,7 +29,7 @@ const (
 	port      = "47613"
 	addr      = "127.0.0.1:" + port
 	url       = "http://" + addr + "/"
-	signature = "satelboard"
+	signature = "workboard"
 )
 
 // dataDir privilégie le dossier de l'exe, sinon le profil utilisateur.
@@ -39,7 +39,7 @@ func dataDir() (string, error) {
 		tries = append(tries, filepath.Dir(exe))
 	}
 	if d, err := os.UserConfigDir(); err == nil {
-		tries = append(tries, filepath.Join(d, "SatelBoard"))
+		tries = append(tries, filepath.Join(d, "WorkBoard"))
 	}
 	for _, d := range tries {
 		if os.MkdirAll(d, 0o700) != nil {
@@ -77,7 +77,7 @@ func openWindow(dir string) {
 	}
 	profile := filepath.Join(dir, ".fenetre")
 	if d, err := os.UserCacheDir(); err == nil {
-		profile = filepath.Join(d, "SatelBoard", "fenetre")
+		profile = filepath.Join(d, "WorkBoard", "fenetre")
 	}
 	for _, p := range browserPaths() {
 		if _, err := os.Stat(p); err == nil {
@@ -108,7 +108,7 @@ func alreadyRunning() bool {
 func main() {
 	dir, err := dataDir()
 	if err != nil {
-		fatal("SatelBoard ne peut pas enregistrer ses données : " + err.Error())
+		fatal("WorkBoard ne peut pas enregistrer ses données : " + err.Error())
 	}
 	if alreadyRunning() {
 		openWindow(dir)
@@ -120,6 +120,7 @@ func main() {
 	}
 
 	token := hex.EncodeToString(randomBytes(24))
+	migrateVault(dir)
 	vlt := &vault{dir: dir}
 	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path()})
 	html := bytes.Replace(page, []byte("<!--DESK-->"), []byte("<script>window.DESK="+string(cfg)+";document.documentElement.classList.add('locked')</script>"), 1)
