@@ -7,7 +7,7 @@
 <style>
 :root{
   --bg:#12161F;--panel:#1A2030;--panel2:#242C3F;--ink:#E8ECF4;--muted:#9AA6BB;--line:#2E3850;
-  --accent:#5B7CFA;--accent2:#7F9BFF;--run:#4FC3E8;--build:#F5B14C;--run-m:#2A97BE;--build-m:#C4841C;--doing:#B79CFF;--ok:#5FD3A2;--danger:#FF8A80;--focus:#7F9BFF;
+  --accent:#5B7CFA;--accent2:#7F9BFF;--run:#4FC3E8;--build:#F5B14C;--run-m:#2A97BE;--build-m:#C4841C;--doing:#B79CFF;--warn:#FFB14A;--ok:#5FD3A2;--danger:#FF8A80;--focus:#7F9BFF;
   --hover:rgba(255,255,255,.025);--r-l:16px;--r-m:10px;
   --head:"Bahnschrift","Segoe UI",system-ui,sans-serif;
   --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
@@ -15,7 +15,7 @@
 }
 :root[data-theme=light]{
   --bg:#EEF1F7;--panel:#FFFFFF;--panel2:#E6EBF4;--ink:#1A2233;--muted:#5A667C;--line:#D5DCE8;
-  --run:#0B7CA3;--build:#A86400;--run-m:#0B7CA3;--build-m:#A86400;--doing:#6D45C7;--ok:#0E8058;--danger:#C7322B;--hover:rgba(0,0,0,.025);
+  --run:#0B7CA3;--build:#A86400;--run-m:#0B7CA3;--build-m:#A86400;--doing:#6D45C7;--warn:#B35C00;--ok:#0E8058;--danger:#C7322B;--hover:rgba(0,0,0,.025);
   color-scheme:light;
 }
 *{box-sizing:border-box}
@@ -82,6 +82,27 @@ html.locked .wrap{display:none}
 .aifoot{justify-content:flex-end;margin-top:6px}
 .aifoot .left{margin-right:auto}
 .okmsg{color:var(--ok);font-size:.92rem;min-height:1.4em;margin:6px 0 0}
+.editrow td{padding:6px 12px;background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.editrow .entry{background:none;margin:0;padding:2px 0 4px;border-radius:0}
+.editrow .entry input[type],.editrow .entry select{background:var(--panel)}
+tbody tr[data-id]:not(.editrow) td{cursor:default}
+details.gd{background:var(--panel2);border-radius:var(--r-m);padding:8px 12px;margin-bottom:12px}
+details.gd summary{cursor:pointer;font-weight:600}
+details.gd .gdt{width:100%;border-collapse:collapse;margin-top:8px;font-size:.92rem}
+details.gd .gdt th,details.gd .gdt td{border:0;padding:3px 0;vertical-align:top;overflow-wrap:anywhere}
+details.gd .gdt th{color:var(--muted);font-weight:400;width:42%;padding-right:12px}
+details.gd textarea{min-height:120px;resize:vertical;font-size:.84rem;background:var(--panel);white-space:pre;overflow:auto;margin-top:2px}
+details.gd label.f{margin-top:8px}
+#gErrD{margin-top:6px}
+#gErrD pre{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font:inherit;font-size:.88rem;color:var(--muted)}
+html.lisible tr.rs-ok>td{background:color-mix(in srgb,var(--ok) 13%,transparent)}
+html.lisible tr.rs-doing>td{background:color-mix(in srgb,var(--warn) 15%,transparent)}
+html.lisible tr.rs-crit>td{background:color-mix(in srgb,var(--danger) 15%,transparent)}
+html.lisible tr.rs-ok>td:first-child{box-shadow:inset 4px 0 0 var(--ok)}
+html.lisible tr.rs-doing>td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
+html.lisible tr.rs-crit>td:first-child{box-shadow:inset 4px 0 0 var(--danger)}
+html.lisible select.st.encours{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -470,6 +491,7 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
   <p id="gInfo"></p>
   <label class="f">Données envoyées à Google, en plus du format choisi<textarea id="gPrev" readonly spellcheck="false"></textarea></label>
   <p class="lockerr" id="gErr" role="alert"></p>
+  <details class="gd" id="gErrD" hidden><summary>Détails de l'erreur</summary><pre id="gErrT"></pre></details>
   <div class="row aifoot">
     <button class="btn left" id="gCfg">Configurer</button>
     <button class="btn" id="gClose">Fermer</button>
@@ -520,6 +542,14 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
     <label class="check"><input type="checkbox" id="rCom" checked>Inclure les commentaires</label>
   </div>
   <textarea id="rTxt" aria-label="Texte du compte rendu"></textarea>
+  <details class="gd" id="rDet" hidden>
+    <summary>Détails de la génération</summary>
+    <table class="gdt"><tbody id="rDetT"></tbody></table>
+    <label class="f">Correspondance du masquage, conservée sur ce poste<textarea id="rDetMap" readonly spellcheck="false"></textarea></label>
+    <label class="f">Données envoyées<textarea id="rDetSent" readonly spellcheck="false"></textarea></label>
+    <label class="f">Format envoyé<textarea id="rDetTpl" readonly spellcheck="false"></textarea></label>
+    <label class="f">Réponse brute de Gemini<textarea id="rDetRaw" readonly spellcheck="false"></textarea></label>
+  </details>
   <div class="row" style="justify-content:flex-end">
     <button class="btn" id="rGem" hidden style="margin-right:auto">Générer avec Gemini</button>
     <button class="btn" id="rClose">Fermer</button>
@@ -538,6 +568,8 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
   </div>
   <h3>Couleur d'accent</h3>
   <div class="swatches" id="setAccent"></div>
+  <h3>Affichage</h3>
+  <label class="check"><input type="checkbox" id="setLis">Lisibilité + : colorer les lignes selon leur statut dans le Journal et le Check up</label>
   <div id="setSec" hidden>
     <h3>Sécurité</h3>
     <label class="f">Verrouillage automatique après inactivité<select id="setLock"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="0">Jamais</option></select></label>
@@ -784,14 +816,43 @@ function renderStrip(){
   $('wTitle').textContent=`Semaine ${weekNo(ui.week)}, du ${short(ui.week)} au ${short(addDays(ui.week,6))}`;
   $('wSum').innerHTML=N?`<b>${fmtDur(R+B)||'0 min'}</b> sur ${N} ${N>1?'tâches':'tâche'}, <span class="k-run">Run ${fmtDur(R)||'0'}</span>, <span class="k-build">Build ${fmtDur(B)||'0'}</span>`:'Aucune tâche cette semaine';
 }
+const optsOf=(l,v)=>l.map(x=>`<option${x===v?' selected':''}>${esc(x)}</option>`).join('');
+function editRowJ(e){
+  const h=e.duree&&e.duree%60===0,build=e.flux==='Build';
+  return `<tr class="editrow" data-id="${esc(e.id)}"><td colspan="7"><div class="entry${build?' isbuild':''}">
+    <label class="f">Date<input type="date" data-f="date" value="${esc(e.date)}"></label>
+    <label class="f">Flux<select data-f="flux">${optsOf(['Run','Build'],e.flux)}</select></label>
+    <label class="f">Catégorie<select data-f="categorie">${optsOf(CATS,e.categorie)}</select></label>
+    <label class="f wide">Nom / référence<input type="text" data-f="nom" value="${esc(e.nom)}"></label>
+    <label class="f">Statut<select data-f="statut">${optsOf(['Résolu','Terminé','En cours'],e.statut)}</select></label>
+    <div class="f" style="display:flex;flex-direction:column;gap:4px;font-size:.84rem;color:var(--muted)"><span>Durée</span><div class="dur" style="font-size:1rem;color:var(--ink)"><input type="text" inputmode="decimal" data-f="dur" aria-label="Durée" value="${e.duree?(h?e.duree/60:e.duree):''}"><select data-f="unit" aria-label="Unité">${['min','h'].map(u=>`<option${(h?'h':'min')===u?' selected':''}>${u}</option>`).join('')}</select></div></div>
+    <label class="f" data-w="avc"${build?'':' hidden'}>Avancement %<input type="text" inputmode="numeric" data-f="avc" value="${esc(e.avancement??'')}"></label>
+    <label class="f wide">Commentaire<input type="text" data-f="commentaire" value="${esc(e.commentaire)}"></label>
+    <div class="actions"><button class="btn primary" data-a="save">Enregistrer</button><button class="btn" data-a="cancel">Annuler</button></div>
+  </div></td></tr>`;
+}
+const rowVal=(tr,f)=>tr.querySelector(`[data-f=${f}]`).value.trim();
+function saveRowJ(tr){
+  const e=state.entries.find(x=>x.id===ui.rowJ);if(!e)return;
+  const nom=rowVal(tr,'nom'),date=rowVal(tr,'date'),flux=rowVal(tr,'flux'),raw=rowVal(tr,'dur').replace(',','.'),av=rowVal(tr,'avc').replace('%','').trim();
+  if(!nom||!date){toast('Renseignez la date et le nom');return}
+  let duree=0;if(raw){const n=Number(raw);if(!isFinite(n)||n<0){toast('Saisissez la durée en chiffres, par exemple 30 ou 1,5');return}duree=Math.round(rowVal(tr,'unit')==='h'?n*60:n)}
+  let avancement=null;if(flux==='Build'&&av){const a=Number(av);if(!Number.isInteger(a)||a<0||a>100){toast('Saisissez un avancement entre 0 et 100');return}avancement=a}
+  Object.assign(e,{date,flux,categorie:rowVal(tr,'categorie'),nom,statut:rowVal(tr,'statut'),duree,avancement,commentaire:rowVal(tr,'commentaire')});
+  ui.rowJ=null;if($('fPer').value==='week'&&monday(date)!==ui.week){ui.week=monday(date);ui.day=null}
+  commit();render();toast('Tâche enregistrée');
+  flash(document.querySelector(`#eBody tr[data-id="${CSS.escape(e.id)}"]`));
+}
+const startRowJ=id=>{ui.rowJ=id;renderTable();const n=document.querySelector('#eBody .editrow [data-f=nom]');if(n){n.focus();n.select()}};
 function renderTable(){
   const list=filtered(),all=$('fPer').value==='all';let html='',cur=null;
   for(const e of list){
     if(e.date!==cur){cur=e.date;const tot=list.filter(x=>x.date===cur).reduce((a,x)=>a+(x.duree||0),0);
       const lab=fmtD(cur,{weekday:'long',day:'numeric',month:'long',...(all?{year:'numeric'}:{})});
       html+=`<tr class="dayrow"><th colspan="7" scope="colgroup">${esc(lab[0].toUpperCase()+lab.slice(1))}${all?`, semaine ${weekNo(cur)}`:''}<span>${fmtDur(tot)}</span></th></tr>`}
+    if(e.id===ui.rowJ){html+=editRowJ(e);continue}
     const opts=['Résolu','Terminé','En cours'].map(s=>`<option${s===e.statut?' selected':''}>${s}</option>`).join('');
-    html+=`<tr data-id="${esc(e.id)}"><td><span class="tag ${e.flux==='Build'?'Build':'Run'}">${esc(e.flux)}</span></td><td>${esc(e.categorie)}</td><td class="nom">${esc(e.nom)}</td>
+    html+=`<tr data-id="${esc(e.id)}" class="${e.statut==='En cours'?'rs-doing':'rs-ok'}"><td><span class="tag ${e.flux==='Build'?'Build':'Run'}">${esc(e.flux)}</span></td><td>${esc(e.categorie)}</td><td class="nom">${esc(e.nom)}</td>
       <td><select class="st${e.statut==='En cours'?' encours':''}" aria-label="Statut">${opts}</select></td>
       <td class="dure">${fmtDur(e.duree)}${e.avancement!=null?`<span class="avc">${esc(e.avancement)} %</span>`:''}</td><td class="com">${esc(e.commentaire)}</td>
       <td class="act"><button class="btn link" data-a="edit">Modifier</button><button class="btn link" data-a="dup">Dupliquer</button><button class="btn link del" data-a="del">Supprimer</button></td></tr>`}
@@ -829,15 +890,23 @@ $('eForm').addEventListener('submit',ev=>{ev.preventDefault();
 $('eCancel').onclick=()=>resetForm();
 $('eBody').addEventListener('click',ev=>{
   const a=ev.target.dataset.a;if(!a)return;const id=ev.target.closest('tr').dataset.id,e=state.entries.find(x=>x.id===id);
-  if(a==='edit')fillForm(e,true);
+  if(a==='edit')startRowJ(id);
+  if(a==='save')saveRowJ(ev.target.closest('tr'));
+  if(a==='cancel'){ui.rowJ=null;renderTable()}
   if(a==='dup'){resetForm();fillForm({...e,date:today()},false);toast('Vérifiez puis cliquez sur Ajouter')}
-  if(a==='del')undoable('Tâche supprimée',()=>{state.entries=state.entries.filter(x=>x.id!==id);if(ui.editId===id)resetForm()});
+  if(a==='del')undoable('Tâche supprimée',()=>{state.entries=state.entries.filter(x=>x.id!==id);if(ui.rowJ===id)ui.rowJ=null});
 });
-$('eBody').addEventListener('change',ev=>{if(!ev.target.classList.contains('st'))return;
+$('eBody').addEventListener('dblclick',ev=>{const tr=ev.target.closest('tr[data-id]');if(tr&&!tr.classList.contains('editrow')&&!ev.target.closest('select,button'))startRowJ(tr.dataset.id)});
+$('eBody').addEventListener('keydown',ev=>{const tr=ev.target.closest('.editrow');if(!tr)return;
+  if(ev.key==='Escape'){ui.rowJ=null;renderTable()}
+  if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){ev.preventDefault();saveRowJ(tr)}});
+$('eBody').addEventListener('change',ev=>{
+  if(ev.target.dataset.f==='flux'){const tr=ev.target.closest('tr'),b=ev.target.value==='Build';tr.querySelector('[data-w=avc]').hidden=!b;tr.querySelector('.entry').classList.toggle('isbuild',b);return}
+  if(!ev.target.classList.contains('st'))return;
   const e=state.entries.find(x=>x.id===ev.target.closest('tr').dataset.id);e.statut=ev.target.value;commit();render()});
 $('strip').addEventListener('click',ev=>{const b=ev.target.closest('.day');if(!b)return;
   ui.day=ui.day===b.dataset.day?null:b.dataset.day;if(!ui.editId)$('eDate').value=ui.day||$('eDate').value;render()});
-const goWeek=w=>{ui.week=w;ui.day=null;if(!ui.editId)resetForm();render()};
+const goWeek=w=>{ui.week=w;ui.day=null;ui.rowJ=null;if(!ui.editId)resetForm();render()};
 $('prevW').onclick=()=>goWeek(addDays(ui.week,-7));$('nextW').onclick=()=>goWeek(addDays(ui.week,7));
 $('todayW').onclick=()=>{goWeek(monday(today()));$('fPer').value='week';render()};
 ['fQ','fFlux','fCat','fStat','fPer'].forEach(i=>$(i).addEventListener('input',renderTable));
@@ -969,7 +1038,7 @@ function buildReport(){
   if(cd)L.push(`Check up du ${frDate(cd)}`,...state.checks.filter(c=>c.date===cd).map(c=>`- ${c.hote}, ${c.service}, ${c.statut}${c.message?` : ${c.message}`:''}`),'');
   const todo=state.todos.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999'));
   if(todo.length)L.push('À faire',...todo.map(t=>`- ${t.text}${t.due?` (échéance ${frDate(t.due)})`:''}`));
-  $('rTxt').value=L.join('\n').trim();$('rPlain').hidden=true;
+  $('rTxt').value=L.join('\n').trim();$('rPlain').hidden=true;$('rDet').hidden=true;
 }
 function openReport(k){$('rPer').value=k;buildReport();$('repDlg').showModal()}
 $('repBtn').onclick=()=>openReport('week');
@@ -1060,8 +1129,9 @@ function renderChecks(){
   for(const c of list){
     if(c.date!==cur){if(!filtered)html+=closeDay(cur);cur=c.date;const lab=fmtD(cur,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
       html+=`<tr class="dayrow"><th colspan="7" scope="colgroup">${esc(lab[0].toUpperCase()+lab.slice(1))}<span>${plural(state.checks.filter(x=>x.date===cur).length,'alerte')}</span></th></tr>`}
+    if(c.id===ui.rowC){html+=editRowC(c);continue}
     const s=since[c.id],isNew=s===c.date;
-    html+=`<tr data-id="${esc(c.id)}"><td>${esc(c.source)}</td><td class="nom">${esc(c.hote)}</td><td>${esc(c.service)}</td><td><span class="pill ${['Critical','Warning'].includes(c.statut)?c.statut:'Unknown'}">${esc(c.statut)}</span></td>
+    html+=`<tr data-id="${esc(c.id)}" class="${c.statut==='Critical'?'rs-crit':c.statut==='Warning'?'rs-doing':''}"><td>${esc(c.source)}</td><td class="nom">${esc(c.hote)}</td><td>${esc(c.service)}</td><td><span class="pill ${['Critical','Warning'].includes(c.statut)?c.statut:'Unknown'}">${esc(c.statut)}</span></td>
       <td><textarea class="cdetail" rows="1" aria-label="Détail">${esc(c.message)}</textarea></td>
       <td class="since${isNew?' new':''}">${isNew?'Nouveau':'Depuis le '+short(s)}</td>
       <td class="act"><button class="btn link" data-a="edit">Modifier</button><button class="btn link del" data-a="del">Supprimer</button></td></tr>`}
@@ -1071,8 +1141,27 @@ function renderChecks(){
   opt('dSrc',state.checks.map(c=>c.source));opt('dHost',state.checks.map(c=>c.hote));opt('dSvc',state.checks.map(c=>c.service));
   if(!ui.chkEdit)$('cDate').value=ui.chk;
 }
+function editRowC(c){
+  return `<tr class="editrow" data-id="${esc(c.id)}"><td colspan="7"><div class="entry centry">
+    <label class="f">Date<input type="date" data-f="date" value="${esc(c.date)}"></label>
+    <label class="f">Outil<input type="text" data-f="source" list="dSrc" value="${esc(c.source)}"></label>
+    <label class="f wide">Serveur<input type="text" data-f="hote" list="dHost" value="${esc(c.hote)}"></label>
+    <label class="f">Service<input type="text" data-f="service" list="dSvc" value="${esc(c.service)}"></label>
+    <label class="f">Statut<select data-f="statut">${optsOf(['Critical','Warning','Unknown'],c.statut)}</select></label>
+    <label class="f wide">Détail<input type="text" data-f="message" value="${esc(c.message)}"></label>
+    <div class="actions"><button class="btn primary" data-a="save">Enregistrer</button><button class="btn" data-a="cancel">Annuler</button></div>
+  </div></td></tr>`;
+}
+function saveRowC(tr){
+  const c=state.checks.find(x=>x.id===ui.rowC);if(!c)return;
+  const date=rowVal(tr,'date'),hote=rowVal(tr,'hote');if(!date||!hote){toast('Renseignez la date et le serveur');return}
+  c.vol=chkVol(c);Object.assign(c,{date,hote,source:rowVal(tr,'source'),service:rowVal(tr,'service'),statut:rowVal(tr,'statut'),message:rowVal(tr,'message')});
+  ui.rowC=null;ui.chk=date;commit();render();toast('Alerte enregistrée');
+  flash(document.querySelector(`#cBody tr[data-id="${CSS.escape(c.id)}"]`));
+}
+const startRowC=id=>{ui.rowC=id;renderChecks();const n=document.querySelector('#cBody .editrow [data-f=hote]');if(n){n.focus();n.select()}};
 function chkReset(){ui.chkEdit=null;$('cForm').classList.remove('editing');$('cSubmit').textContent='Ajouter';$('cCancel').hidden=true;$('cHost').value='';$('cMsg').value='';$('cDate').value=ui.chk}
-const chkGo=d=>{ui.chk=d;if(ui.chkEdit)chkReset();renderChecks()};
+const chkGo=d=>{ui.chk=d;ui.rowC=null;renderChecks()};
 $('cPrev').onclick=()=>chkGo(prevDate(ui.chk)||addDays(ui.chk,-1));
 $('cNext').onclick=()=>chkGo(chkDates().find(x=>x>ui.chk)||(ui.chk<today()?today():ui.chk));
 $('cToday').onclick=()=>{$('cPer').value='day';chkGo(today())};
@@ -1085,9 +1174,14 @@ $('cForm').addEventListener('submit',ev=>{ev.preventDefault();
   ui.chk=v.date;commit();chkReset();render();$('cHost').focus()});
 $('cCancel').onclick=chkReset;
 $('cBody').addEventListener('click',ev=>{const a=ev.target.dataset.a;if(!a)return;const id=ev.target.closest('tr').dataset.id,c=state.checks.find(x=>x.id===id);
-  if(a==='del')undoable('Alerte supprimée',()=>{state.checks=state.checks.filter(x=>x.id!==id);if(ui.chkEdit===id)chkReset()});
-  if(a==='edit'){ui.chkEdit=id;$('cDate').value=c.date;$('cSrc').value=c.source;$('cHost').value=c.hote;$('cSvc').value=c.service;$('cStat').value=c.statut;$('cMsg').value=c.message;
-    $('cForm').classList.add('editing');$('cSubmit').textContent='Enregistrer';$('cCancel').hidden=false;$('cForm').scrollIntoView({block:'nearest'});$('cHost').focus()}});
+  if(a==='del')undoable('Alerte supprimée',()=>{state.checks=state.checks.filter(x=>x.id!==id);if(ui.rowC===id)ui.rowC=null});
+  if(a==='edit')startRowC(id);
+  if(a==='save')saveRowC(ev.target.closest('tr'));
+  if(a==='cancel'){ui.rowC=null;renderChecks()}});
+$('cBody').addEventListener('dblclick',ev=>{const tr=ev.target.closest('tr[data-id]');if(tr&&!tr.classList.contains('editrow')&&!ev.target.closest('textarea,button'))startRowC(tr.dataset.id)});
+$('cBody').addEventListener('keydown',ev=>{const tr=ev.target.closest('.editrow');if(!tr)return;
+  if(ev.key==='Escape'){ui.rowC=null;renderChecks()}
+  if(ev.key==='Enter'&&ev.target.tagName==='INPUT'){ev.preventDefault();saveRowC(tr)}});
 $('cBody').addEventListener('change',ev=>{if(!ev.target.classList.contains('cdetail'))return;const c=state.checks.find(x=>x.id===ev.target.closest('tr').dataset.id);c.vol=chkVol(c);c.message=ev.target.value.replace(/\s*\n\s*/g,' ').trim();commit()});
 $('cBody').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.classList.contains('cdetail')){ev.preventDefault();ev.target.blur()}});
 $('cCopy').onclick=()=>{const p=prevDate(ui.chk);if(!p)return;const have=new Set(state.checks.filter(c=>c.date===ui.chk).map(chkKey));
@@ -1186,33 +1280,53 @@ function gemPreview(){
   $('gInfo').textContent=parts.join(', ')+'.';$('gSend').disabled=!d.n;
 }
 function fillTpls(id){const a=ai();$(id).innerHTML=a.templates.map(t=>`<option value="${esc(t.id)}">${esc(t.name)}</option>`).join('');$(id).value=a.tplId}
-function openGem(){const a=ai();fillTpls('gTpl');$('gCom').checked=a.comments;$('gMask').checked=a.mask;$('gErr').textContent='';gemPreview();$('gemDlg').showModal()}
+function openGem(){const a=ai();fillTpls('gTpl');$('gCom').checked=a.comments;$('gMask').checked=a.mask;$('gErr').textContent='';$('gErrD').hidden=true;gemPreview();$('gemDlg').showModal()}
 $('rGem').onclick=()=>openGem();
 $('gClose').onclick=()=>$('gemDlg').close();
 $('gCom').addEventListener('input',ev=>{setAi({comments:ev.target.checked});gemPreview()});
 $('gMask').addEventListener('input',ev=>{setAi({mask:ev.target.checked});gemPreview()});
 $('gTpl').addEventListener('input',ev=>setAi({tplId:ev.target.value}));
-const gemError=async r=>{let m='';try{m=(await r.json()).error.message}catch(e){}
+let gemRaw='';
+const gemError=async r=>{let m='';gemRaw='';try{gemRaw=await r.text();m=JSON.parse(gemRaw).error.message}catch(e){}
   if(r.status===400&&/api key/i.test(m)||r.status===401||r.status===403)return 'Clé API refusée par Google. Vérifiez-la dans Configurer.';
   if(r.status===404)return 'Ce modèle n\'est pas disponible. Choisissez-en un autre dans Configurer.';
   if(r.status===429)return 'Quota Gemini atteint. Réessayez plus tard ou vérifiez votre offre.';
   if(r.status>=500)return 'Le service Gemini est indisponible. Réessayez dans quelques minutes.';
   return 'Gemini a refusé la demande'+(m?' : '+m:'.')};
+const gemShowErr=(msg,detail)=>{$('gErr').textContent=msg;$('gErrT').textContent=detail||'';$('gErrD').hidden=!detail};
+const FINISH={STOP:'Terminée normalement',MAX_TOKENS:'Tronquée, limite de longueur atteinte',SAFETY:'Bloquée par les filtres de sécurité',RECITATION:'Bloquée pour récitation',OTHER:'Autre raison'};
+const num=n=>n==null?'Non indiqué':Number(n).toLocaleString('fr-FR');
+function gemDetails(d){
+  const rows=[['Date',new Date(d.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'medium'})],['Modèle demandé',d.model],['Modèle utilisé',d.version||'Non indiqué'],
+    ['Format',d.tpl],['Durée',(d.ms/1000).toFixed(1).replace('.',',')+' s'],['Fin de génération',FINISH[d.finish]||d.finish||'Non indiqué'],
+    ['Lignes et tickets envoyés',`${plural(d.lines,'ligne')}, ${plural(d.tickets,'ticket')}`],['Commentaires',d.com?'Envoyés':'Non envoyés'],
+    ['Termes masqués',d.mask?String(Object.keys(d.map).length):'Masquage désactivé'],
+    ['Jetons en entrée',num(d.u.promptTokenCount)],['Jetons en sortie',num(d.u.candidatesTokenCount)]];
+  if(d.u.thoughtsTokenCount)rows.push(['Jetons de réflexion',num(d.u.thoughtsTokenCount)]);
+  rows.push(['Jetons au total',num(d.u.totalTokenCount)],['Identifiant de réponse',d.id||'Non indiqué']);
+  $('rDetT').innerHTML=rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  const map=Object.entries(d.map);$('rDetMap').parentElement.hidden=!map.length;$('rDetMap').value=map.map(([a,b])=>`${a} = ${b}`).join('\n');
+  $('rDetSent').value=d.sent;$('rDetTpl').value=d.tplText;$('rDetRaw').value=d.raw;$('rDet').hidden=false;$('rDet').open=false;
+}
 const NET='Gemini est injoignable depuis ce poste. Vérifiez le réseau et le proxy.';
 $('gSend').onclick=async()=>{
-  const k=gemKey(),tp=curTpl(),e=$('gErr'),b=$('gSend');e.textContent='';
-  if(!k){e.textContent='Ajoutez votre clé API dans Configurer.';return}
-  b.disabled=true;b.textContent='Génération en cours';lastUse=Date.now();
+  const k=gemKey(),tp=curTpl(),b=$('gSend'),model=ai().model;gemShowErr('','');
+  if(!k){gemShowErr('Ajoutez votre clé API dans Configurer.');return}
+  const t0=performance.now(),tick=()=>b.textContent=`Génération en cours (${Math.round((performance.now()-t0)/1000)} s)`;
+  b.disabled=true;tick();const timer=setInterval(tick,1000);lastUse=Date.now();
   const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),18e4);
   try{const r=await fetch(`${GEM}/models/${encodeURIComponent(ai().model)}:generateContent`,{method:'POST',signal:ctl.signal,
       headers:{'Content-Type':'application/json','x-goog-api-key':k},
       body:JSON.stringify({systemInstruction:{parts:[{text:tp.text}]},contents:[{role:'user',parts:[{text:gemPayload.text}]}],generationConfig:{temperature:0.2}})});
-    if(!r.ok){e.textContent=await gemError(r);return}
+    if(!r.ok){const m=await gemError(r);gemShowErr(m,`Code HTTP ${r.status}\nModèle : ${model}${gemRaw?'\n\n'+gemRaw:''}`);return}
     const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).map(p=>p.text||'').join('').trim();
-    if(!out){e.textContent='Gemini n\'a renvoyé aucun texte'+(j.promptFeedback&&j.promptFeedback.blockReason?` (blocage : ${j.promptFeedback.blockReason})`:'')+'.';return}
-    $('rTxt').value=unmask(out,gemPayload.map)+(c.finishReason==='MAX_TOKENS'?'\n\n[Réponse tronquée par Gemini]':'');$('rPlain').hidden=false;$('gemDlg').close();toast('Compte rendu généré')}
-  catch(x){e.textContent=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET}
-  finally{clearTimeout(to);b.disabled=false;b.textContent='Envoyer à Gemini';lastUse=Date.now()}
+    if(!out){gemShowErr('Gemini n\'a renvoyé aucun texte'+(j.promptFeedback&&j.promptFeedback.blockReason?` (blocage : ${j.promptFeedback.blockReason})`:'')+'.',JSON.stringify(j,null,1));return}
+    const ms=performance.now()-t0,dd=gemData($('gCom').checked);
+    $('rTxt').value=unmask(out,gemPayload.map)+(c.finishReason==='MAX_TOKENS'?'\n\n[Réponse tronquée par Gemini]':'');$('rPlain').hidden=false;
+    gemDetails({at:Date.now(),model,version:j.modelVersion,id:j.responseId,tpl:tp.name,tplText:tp.text,ms,finish:c.finishReason,lines:dd.n,tickets:dd.tickets,com:$('gCom').checked,mask:$('gMask').checked,map:gemPayload.map,u:j.usageMetadata||{},sent:gemPayload.text,raw:out});
+    $('gemDlg').close();toast('Compte rendu généré')}
+  catch(x){gemShowErr(x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET,String(x.message||x))}
+  finally{clearTimeout(to);clearInterval(timer);b.disabled=false;b.textContent='Envoyer à Gemini';lastUse=Date.now()}
 };
 $('rPlain').onclick=async()=>{const t=$('rTxt').value.replace(/\*\*/g,'').replace(/^(\s*)\*\s+/gm,'$1• ');
   try{await navigator.clipboard.writeText(t);toast('Texte copié sans astérisques')}catch(e){toast('La copie a échoué')}};
@@ -1244,20 +1358,21 @@ $('aiTest').onclick=async()=>{const k=gemKey(),m=$('aiMsg'),b=$('aiTest');if(!k)
 /* Thème */
 const ACCENTS={bleu:['Bleu','#4A6CF0','#8AA4FF'],violet:['Violet','#7C4DDB','#B79CFF'],vert:['Vert','#0E8A63','#5FD3A2'],rose:['Rose','#D13C7E','#FF8DBD'],orange:['Orange','#C75C12','#FFA866']};
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,...state.settings});
+const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const mode=p.theme==='system'?(sysDark.matches?'dark':'light'):p.theme;
-  r.dataset.theme=mode;r.style.setProperty('--accent',a[1]);r.style.setProperty('--accent2',mode==='dark'?a[2]:a[1]);
+  r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;r.style.setProperty('--accent',a[1]);r.style.setProperty('--accent2',mode==='dark'?a[2]:a[1]);
   r.style.setProperty('--focus',mode==='dark'?a[2]:a[1]);
 }
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
 function renderSettings(){const p=prefs();
   document.querySelector(`input[name=theme][value=${p.theme}]`).checked=true;
-  $('setLock').value=String(p.autoLock);
+  $('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
 }
 $('setBtn').onclick=()=>{renderSettings();$('pwForm').hidden=true;$('setDlg').showModal()};
+$('setLis').addEventListener('input',ev=>setPref('lisibilite',ev.target.checked));
 $('setLock').addEventListener('input',ev=>setPref('autoLock',+ev.target.value));
 $('pwBtn').onclick=()=>{$('pwForm').hidden=false;$('pwErr').textContent='';$('pwCur').focus()};
 $('setClose').onclick=()=>$('setDlg').close();

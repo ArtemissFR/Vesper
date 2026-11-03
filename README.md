@@ -23,13 +23,15 @@ WorkBoard existe en version installable et en version portable, sans droits admi
 - Saisie de la date, du flux (Run ou Build), de la catégorie (Incident, Demande, Maintenance, Projet, Autre), du nom ou de la référence, du statut (Résolu, Terminé, En cours), de la durée en minutes ou en heures et d'un commentaire.
 - Avancement en pourcentage pour les tâches Build.
 - Vue par semaine avec le temps Run et Build de chaque jour.
-- Filtres, recherche, modification, duplication et changement rapide du statut.
+- Filtres, recherche, duplication et changement rapide du statut.
+- Modification directement dans la ligne, par double-clic ou avec **Modifier**.
 - Export CSV compatible avec Excel.
 
 ### Check up
 
 - Suivi des alertes par jour : date, outil, serveur, service, statut et détail.
 - Reprise du dernier contrôle en un clic, puis correction directe du détail dans le tableau.
+- Modification complète d'une alerte directement dans sa ligne.
 - Import par copier-coller depuis Excel. Une date vide reprend celle de la ligne du dessus, et les doublons sont ignorés.
 - Colonne « Depuis » calculée sur les contrôles consécutifs, avec suivi séparé des volumes d'un même serveur.
 - Signalement des alertes présentes au contrôle précédent et absentes du contrôle affiché.
@@ -51,6 +53,7 @@ WorkBoard existe en version installable et en version portable, sans droits admi
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
 - Thèmes sombre, clair et système, avec cinq couleurs d'accent.
+- Option **Lisibilité +** pour colorer les lignes du Journal et du Check up selon leur statut.
 - Verrouillage avec le cadenas ou `Ctrl+L`.
 
 ## Prérequis
@@ -129,6 +132,8 @@ Rien n'est envoyé automatiquement. La fenêtre **Générer avec Gemini** affich
 - **Commentaires :** exclus par défaut, envoyés seulement si l'option est cochée.
 - **Masquage :** actif par défaut. Les adresses IP et les termes de votre liste sont remplacés par `SERVEUR-1` ou `IP-1`, puis rétablis dans la réponse.
 - **Limite du masquage :** seuls les termes listés sont couverts, et le format lui-même est envoyé tel quel.
+
+Après chaque génération, **Détails de la génération** affiche le modèle, la durée, les jetons, les données envoyées, la réponse brute et la correspondance du masquage. Ces détails ne sont pas enregistrés.
 
 Avant de l'utiliser, vérifiez que la politique de sécurité de votre entreprise autorise cet envoi. L'accès réseau à `generativelanguage.googleapis.com` est nécessaire.
 
