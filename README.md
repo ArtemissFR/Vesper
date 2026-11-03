@@ -181,6 +181,7 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | `app.html` | Interface complète, intégrée à l'exécutable à la compilation |
 | `msg_windows.go`, `msg_other.go` | Affichage des erreurs fatales |
 | `resource_windows_amd64.syso`, `icon.ico`, `versioninfo.json`, `vesper.manifest` | Icône, version et manifeste de l'exécutable |
+| `assets/` | Icône de Vesper en SVG et en PNG |
 | `third/` | Sources de `golang.org/x/crypto`, `golang.org/x/sys`, `jchv/go-webview2` et `jchv/go-winloader` |
 
 ## Limites connues
