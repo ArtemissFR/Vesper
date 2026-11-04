@@ -148,6 +148,7 @@ func main() {
 			over := time.Now().After(deadline)
 			mu.Unlock()
 			if over {
+				vlt.pushIfDirty(0)
 				os.Exit(0)
 			}
 		}
@@ -273,11 +274,67 @@ func main() {
 		}
 		w.WriteHeader(204)
 	})
+	mux.HandleFunc("/api/backup", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		if r.Method == http.MethodPost {
+			var c struct {
+				Dir  string
+				Now  bool
+				Pick bool
+			}
+			b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 8<<10))
+			if json.Unmarshal(b, &c) != nil {
+				http.Error(w, "requête invalide", 400)
+				return
+			}
+			if c.Pick {
+				w.Header().Set("Content-Type", "application/json")
+				json.NewEncoder(w).Encode(map[string]string{"path": pickFolder()})
+				return
+			}
+			var err error
+			if c.Now {
+				err = vlt.pushExtra()
+			} else {
+				err = vlt.setExtra(c.Dir)
+			}
+			if err != nil {
+				http.Error(w, err.Error(), 400)
+				return
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(vlt.status())
+	})
+	mux.HandleFunc("/api/autostart", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		if r.Method == http.MethodPost {
+			var c struct{ Enabled bool }
+			b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<10))
+			if json.Unmarshal(b, &c) != nil {
+				http.Error(w, "requête invalide", 400)
+				return
+			}
+			if err := setAutostart(c.Enabled); err != nil {
+				http.Error(w, err.Error(), 500)
+				return
+			}
+		}
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]bool{"available": autostartAvailable, "enabled": autostartEnabled()})
+	})
 	mux.HandleFunc("/api/lock", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)
 			return
 		}
+		vlt.pushIfDirty(0)
 		vlt.lockNow()
 		w.WriteHeader(204)
 	})
@@ -339,6 +396,12 @@ func main() {
 			fatal(err.Error())
 		}
 	}()
+	refreshAutostart()
+	go func() {
+		for range time.Tick(time.Minute) {
+			vlt.pushIfDirty(5 * time.Minute)
+		}
+	}()
 	// Fenêtre native ; si WebView2 manque, repli sur une fenêtre Edge ou Chrome.
 	nativeFailed = func() {
 		go openWindow(dir)
@@ -346,6 +409,7 @@ func main() {
 	}
 	if runNative(dir) {
 		time.Sleep(400 * time.Millisecond) // dernier enregistrement éventuel
+		vlt.pushIfDirty(0)
 		return
 	}
 	go openWindow(dir)

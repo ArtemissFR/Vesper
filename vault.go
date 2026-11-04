@@ -55,6 +55,11 @@ type vault struct {
 	key     []byte
 	aad     []byte
 	session string
+
+	extra    string // dossier de sauvegarde supplémentaire
+	dirty    bool
+	lastPush time.Time
+	pushErr  string
 }
 
 func (v *vault) path() string { return filepath.Join(v.dir, vaultName) }
@@ -235,6 +240,7 @@ func (v *vault) write(plain []byte) error {
 		return errLocked
 	}
 	v.backup()
+	v.dirty = true
 	return writeAtomic(v.path(), seal(v.key, v.aad, plain))
 }
 
@@ -269,6 +275,85 @@ func (v *vault) change(cur, next string) error {
 	wipe(v.key)
 	v.key, v.aad = key, naad
 	return nil
+}
+
+type extraStatus struct {
+	Dir  string `json:"dir"`
+	Last string `json:"last"`
+	Err  string `json:"err"`
+}
+
+func (v *vault) status() extraStatus {
+	v.Lock()
+	defer v.Unlock()
+	st := extraStatus{Dir: v.extra, Err: v.pushErr}
+	if !v.lastPush.IsZero() {
+		st.Last = v.lastPush.Format(time.RFC3339)
+	}
+	return st
+}
+
+// setExtra choisit le dossier supplémentaire, puis y dépose une première copie.
+func (v *vault) setExtra(dir string) error {
+	if dir != "" {
+		abs, err := filepath.Abs(dir)
+		if err != nil {
+			return err
+		}
+		if same, _ := filepath.Abs(v.dir); abs == same {
+			return errors.New("choisissez un dossier différent de celui du coffre")
+		}
+		if fi, err := os.Stat(abs); err != nil || !fi.IsDir() {
+			return errors.New("ce dossier est introuvable")
+		}
+	}
+	v.Lock()
+	v.extra, v.pushErr, v.lastPush = dir, "", time.Time{}
+	v.Unlock()
+	if dir == "" {
+		return nil
+	}
+	return v.pushExtra()
+}
+
+// pushExtra copie le coffre chiffré : dernière version et copie du jour.
+func (v *vault) pushExtra() error {
+	v.Lock()
+	dir := v.extra
+	b, err := os.ReadFile(v.path())
+	v.Unlock()
+	if dir == "" {
+		return nil
+	}
+	if err == nil {
+		if err = writeAtomic(filepath.Join(dir, vaultName), b); err == nil {
+			err = writeAtomic(filepath.Join(dir, "vesper-"+time.Now().Format("2006-01-02")+".vault"), b)
+		}
+	}
+	v.Lock()
+	defer v.Unlock()
+	if err != nil {
+		v.pushErr = err.Error()
+		return err
+	}
+	v.pushErr, v.dirty, v.lastPush = "", false, time.Now()
+	old, _ := filepath.Glob(filepath.Join(dir, "vesper-*.vault"))
+	sort.Strings(old)
+	for len(old) > 30 {
+		os.Remove(old[0])
+		old = old[1:]
+	}
+	return nil
+}
+
+// pushIfDirty envoie les changements en attente, au plus tous les délais donnés.
+func (v *vault) pushIfDirty(min time.Duration) {
+	v.Lock()
+	ok := v.extra != "" && v.dirty && time.Since(v.lastPush) >= min
+	v.Unlock()
+	if ok {
+		v.pushExtra()
+	}
 }
 
 func writeAtomic(path string, b []byte) error {

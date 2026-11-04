@@ -1,6 +1,6 @@
 # Vesper
 
-Application Windows locale pour suivre son activité d'administrateur système et réseau : journal des tâches Run/Build, check up des serveurs, tâches à faire, notes, statistiques et compte rendu.
+Application Windows locale pour suivre son activité d'administrateur système et réseau : journal des tâches Run/Build, check up des serveurs, suivi du temps de travail, tâches à faire, notes, statistiques et compte rendu.
 
 Vesper existe en version installable et en version portable, sans droits administrateur. Il s'ouvre dans sa propre fenêtre Windows, et les données restent sur le poste, dans un coffre chiffré protégé par un mot de passe maître.
 
@@ -37,6 +37,14 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Signalement des alertes présentes au contrôle précédent et absentes du contrôle affiché.
 - Export CSV.
 
+### Suivi de travail
+
+- Bouton de pointage d'arrivée et de départ, et saisie manuelle des horaires.
+- Horaires de base par jour de la semaine, avec tolérance réglable.
+- Calcul automatique des heures supplémentaires et du solde, à la semaine ou au mois.
+- Raison demandée pour chaque journée avec des heures supplémentaires.
+- Export CSV.
+
 ### À faire et notes
 
 - Tâches avec échéance, retards mis en évidence et envoi d'une tâche terminée vers le Journal.
@@ -52,7 +60,12 @@ Vesper existe en version installable et en version portable, sans droits adminis
 ### Interface
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
-- Thèmes sombre, clair et système, avec cinq couleurs d'accent.
+- Page Paramètres regroupant tous les réglages.
+- Neuf thèmes et dix couleurs d'accent.
+- Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
+- Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
+- Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
+- Disposition adaptée à la taille de la fenêtre.
 - Option **Lisibilité +** pour colorer les lignes du Journal et du Check up selon leur statut.
 - Verrouillage avec le cadenas ou `Ctrl+L`.
 
@@ -100,6 +113,8 @@ La version installée garde ses données dans `%APPDATA%\Vesper`. La version por
 | `backups\vesper-AAAA-MM-JJ.vault` | Copie chiffrée quotidienne, conservée 30 jours |
 | `%LOCALAPPDATA%\Vesper\webview` | Cache de la fenêtre, sans données métier |
 | `%LOCALAPPDATA%\Vesper\fenetre` | Profil de secours pour Edge ou Chrome |
+
+Un dossier de sauvegarde supplémentaire peut être défini dans les Paramètres. Une copie chiffrée y est déposée au plus toutes les 5 minutes en cas de changement, puis au verrouillage et à la fermeture, avec une copie quotidienne conservée 30 jours.
 
 Pour restaurer une sauvegarde, fermez Vesper puis remplacez `vesper.vault` par la copie voulue. Une copie s'ouvre avec le mot de passe en vigueur à sa création.
 
@@ -175,6 +190,7 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | --- | --- |
 | `main.go` | Serveur local, routes de l'API et lancement |
 | `window_windows.go` | Fenêtre native WebView2 et instance unique |
+| `autostart_windows.go` | Lancement avec Windows et sélecteur de dossier |
 | `installer/vesper.nsi` | Script de l'installateur |
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |
 | `vault_test.go` | Tests du cycle de vie, de la falsification et de la migration |
@@ -186,7 +202,9 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 
 ## Limites connues
 
-- La fenêtre native et l'installateur n'ont pas encore été validés sous Windows.
+- La fenêtre native, l'installateur, le lancement avec Windows et le sélecteur de dossier n'ont pas encore été validés sous Windows.
+- Le suivi de travail ne gère pas les congés ni les jours fériés, et une plage ne peut pas passer minuit.
+- Changer les horaires de base recalcule aussi les jours passés.
 - Les exécutables ne sont pas signés. AppLocker ou un antivirus peuvent les bloquer.
 - Les versions portable et installée utilisent le même port : une seule peut être ouverte à la fois.
 - Une alerte oubliée lors d'un contrôle apparaît comme absente du contrôle suivant.

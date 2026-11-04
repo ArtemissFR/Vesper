@@ -82,6 +82,7 @@ Section "Uninstall"
   Delete "$INSTDIR\Desinstaller ${APP}.exe"
   RMDir "$INSTDIR"
   DeleteRegKey HKCU "${UNINST}"
+  DeleteRegValue HKCU "Software\Microsoft\Windows\CurrentVersion\Run" "${APP}"
   RMDir /r "$LOCALAPPDATA\${APP}"
   MessageBox MB_YESNO|MB_ICONEXCLAMATION|MB_DEFBUTTON2 "Supprimer aussi votre coffre et ses sauvegardes ?$\n$\nCette action est définitive. Répondez Non pour les conserver dans %APPDATA%\${APP}." /SD IDNO IDNO keep
     RMDir /r "$APPDATA\${APP}"

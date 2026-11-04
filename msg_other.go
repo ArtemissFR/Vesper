@@ -15,3 +15,13 @@ func fatal(msg string) {
 func runNative(string) bool { return false }
 
 func focusExisting() bool { return false }
+
+const autostartAvailable = false
+
+func autostartEnabled() bool { return false }
+
+func setAutostart(bool) error { return nil }
+
+func refreshAutostart() {}
+
+func pickFolder() string { return "" }

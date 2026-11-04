@@ -146,3 +146,35 @@ func TestMigrateFromProfile(t *testing.T) {
 		t.Fatal(err)
 	}
 }
+
+func TestExtraBackup(t *testing.T) {
+	v := setup(t)
+	v.create("bon-mot-de-passe")
+	if err := v.setExtra(v.dir); err == nil {
+		t.Fatal("dossier du coffre accepté")
+	}
+	if err := v.setExtra(v.dir + "/absent"); err == nil {
+		t.Fatal("dossier absent accepté")
+	}
+	ex := t.TempDir()
+	if err := v.setExtra(ex); err != nil {
+		t.Fatal(err)
+	}
+	v.write([]byte(`{"x":1}`))
+	if !v.dirty {
+		t.Fatal("changement non signalé")
+	}
+	v.pushIfDirty(0)
+	got, _ := os.ReadFile(filepath.Join(ex, vaultName))
+	cur, _ := os.ReadFile(v.path())
+	if !bytes.Equal(got, cur) || v.dirty {
+		t.Fatal("copie différente")
+	}
+	if m, _ := filepath.Glob(ex + "/vesper-*.vault"); len(m) != 1 {
+		t.Fatal(m)
+	}
+	os.RemoveAll(ex)
+	if v.pushExtra() == nil || v.status().Err == "" {
+		t.Fatal("erreur non signalée")
+	}
+}
