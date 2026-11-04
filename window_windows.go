@@ -2,6 +2,7 @@ package main
 
 import (
 	"os"
+	"os/exec"
 	"path/filepath"
 	"runtime"
 	"syscall"
@@ -59,3 +60,5 @@ func focusExisting() bool {
 	user32.NewProc("SetForegroundWindow").Call(h)
 	return true
 }
+
+func openExternal(u string) { exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start() }

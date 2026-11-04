@@ -25,3 +25,5 @@ func setAutostart(bool) error { return nil }
 func refreshAutostart() {}
 
 func pickFolder() string { return "" }
+
+func openExternal(string) {}

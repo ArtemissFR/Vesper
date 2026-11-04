@@ -39,7 +39,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 
 ### Suivi de travail
 
-- Bouton de pointage d'arrivée et de départ, et saisie manuelle des horaires.
+- Boutons de pointage de l'arrivée et du départ, et saisie manuelle des horaires.
 - Horaires de base par jour de la semaine, avec tolérance réglable.
 - Calcul automatique des heures supplémentaires et du solde, à la semaine ou au mois.
 - Raison demandée pour chaque journée avec des heures supplémentaires.
@@ -61,11 +61,12 @@ Vesper existe en version installable et en version portable, sans droits adminis
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
 - Page Paramètres regroupant tous les réglages.
-- Neuf thèmes et dix couleurs d'accent.
+- Neuf thèmes, dix couleurs d'accent et quatre styles complets : Rétro, Cyberpunk, Steampunk et Pink glass.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
 - Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
 - Disposition adaptée à la taille de la fenêtre.
+- Section À propos avec la version et la recherche de mises à jour.
 - Option **Lisibilité +** pour colorer les lignes du Journal et du Check up selon leur statut.
 - Verrouillage avec le cadenas ou `Ctrl+L`.
 
@@ -151,6 +152,10 @@ Rien n'est envoyé automatiquement. La fenêtre **Générer avec Gemini** affich
 Après chaque génération, **Détails de la génération** affiche le modèle, la durée, les jetons, les données envoyées, la réponse brute et la correspondance du masquage. Ces détails ne sont pas enregistrés.
 
 Avant de l'utiliser, vérifiez que la politique de sécurité de votre entreprise autorise cet envoi. L'accès réseau à `generativelanguage.googleapis.com` est nécessaire.
+
+## Mises à jour
+
+**Paramètres**, **À propos**, **Rechercher des mises à jour** compare la version de l'application (`appVersion` dans `main.go`) à la dernière *Release* GitHub. L'étiquette doit suivre la forme `v1.2.0`. Vesper ne contacte GitHub que lors du clic et n'installe rien automatiquement. Pour un dépôt privé, un jeton GitHub en lecture seule est nécessaire. Il est conservé dans le coffre.
 
 ## Compiler depuis les sources
 

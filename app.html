@@ -8,7 +8,7 @@
 :root{
   --bg:#12161F;--panel:#1A2030;--panel2:#242C3F;--ink:#E8ECF4;--muted:#9AA6BB;--line:#2E3850;
   --accent:#5B7CFA;--accent2:#7F9BFF;--run:#4FC3E8;--build:#F5B14C;--run-m:#2A97BE;--build-m:#C4841C;--doing:#B79CFF;--warn:#FFB14A;--ok:#5FD3A2;--danger:#FF8A80;--focus:#7F9BFF;
-  --hover:rgba(255,255,255,.025);--r-l:16px;--r-m:10px;
+  --onacc:#fff;--r-p:999px;--hover:rgba(255,255,255,.025);--r-l:16px;--r-m:10px;
   --head:"Bahnschrift","Segoe UI",system-ui,sans-serif;
   --body:"Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
   color-scheme:dark;
@@ -31,12 +31,12 @@ option{background:var(--panel);color:var(--ink)}
 header{display:flex;align-items:center;gap:20px;flex-wrap:wrap;padding:16px 0 14px}
 h1{display:flex;align-items:center;gap:9px;font-family:var(--head);font-weight:600;font-size:1.35rem;margin:0}
 h1 svg{width:26px;height:26px;flex:none}
-nav{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:999px}
-nav button{background:none;border:0;border-radius:999px;padding:6px 16px;cursor:pointer;font-family:var(--head);font-size:1rem;color:var(--muted)}
+nav{display:flex;gap:4px;background:var(--panel);padding:4px;border-radius:var(--r-p)}
+nav button{background:none;border:0;border-radius:var(--r-p);padding:6px 16px;cursor:pointer;font-family:var(--head);font-size:1rem;color:var(--muted)}
 nav button:hover{color:var(--ink)}
-nav button[aria-selected=true]{color:#fff;background:var(--accent)}
+nav button[aria-selected=true]{color:var(--onacc);background:var(--accent)}
 nav .count{font-size:.8rem;margin-left:6px;opacity:.8}
-#saveBtn{margin-left:auto;background:var(--panel);border:0;border-radius:999px;padding:6px 14px;cursor:pointer;font-size:.87rem;color:var(--ok)}
+#saveBtn{margin-left:auto;background:var(--panel);border:0;border-radius:var(--r-p);padding:6px 14px;cursor:pointer;font-size:.87rem;color:var(--ok)}
 #saveBtn.warn{color:var(--danger)}
 .iconbtn{display:grid;place-items:center;width:34px;height:34px;background:var(--panel);border:0;border-radius:50%;cursor:pointer;color:var(--muted)}
 .iconbtn:hover{color:var(--ink)}
@@ -44,14 +44,14 @@ nav .count{font-size:.8rem;margin-left:6px;opacity:.8}
 .swatches{display:flex;gap:10px;flex-wrap:wrap}
 .swatch{width:36px;height:36px;border-radius:50%;border:0;cursor:pointer;box-shadow:0 0 0 2px var(--panel)}
 .swatch[aria-pressed=true]{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
-.searchbtn{display:flex;align-items:center;gap:8px;background:var(--panel);border:0;border-radius:999px;padding:6px 14px;color:var(--muted);cursor:pointer;font-size:.9rem}
+.searchbtn{display:flex;align-items:center;gap:8px;background:var(--panel);border:0;border-radius:var(--r-p);padding:6px 14px;color:var(--muted);cursor:pointer;font-size:.9rem}
 .searchbtn:hover{color:var(--ink)}
 .searchbtn svg{width:15px;height:15px}
 kbd{font:inherit;font-size:.78rem;background:var(--panel2);border-radius:6px;padding:0 6px}
 .entry.centry{grid-template-columns:128px 120px minmax(150px,1fr) 100px 108px minmax(200px,1.7fr) auto}
 .cdetail{display:block;width:100%;min-width:320px;field-sizing:content;resize:none;background:none;border:1px solid transparent;padding:3px 6px;font-size:.92rem;line-height:1.35}
 .cdetail:hover{border-color:var(--line)}
-.pill{display:inline-block;padding:1px 11px;border-radius:999px;font-size:.9rem;font-weight:600;white-space:nowrap}
+.pill{display:inline-block;padding:1px 11px;border-radius:var(--r-p);font-size:.9rem;font-weight:600;white-space:nowrap}
 .pill.Critical{color:var(--danger);background:color-mix(in srgb,var(--danger) 16%,transparent)}
 .pill.Warning{color:var(--build);background:color-mix(in srgb,var(--build) 16%,transparent)}
 .pill.Unknown{color:var(--muted);background:var(--panel2)}
@@ -109,7 +109,7 @@ html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--
 :root[data-pal=graphite]{--bg:#161719;--panel:#212326;--panel2:#2D3034;--ink:#ECEDEF;--muted:#A3A7AD;--line:#3B3F44}
 :root[data-pal=sand]{--bg:#F3EDE2;--panel:#FFFBF4;--panel2:#EBE2D3;--ink:#2A2419;--muted:#6B6150;--line:#DDD2BF}
 :root[data-pal=mist]{--bg:#E8EFEE;--panel:#FAFDFC;--panel2:#DCE7E5;--ink:#172725;--muted:#536664;--line:#CADAD7}
-.iconbtn[aria-pressed=true]{color:#fff;background:var(--accent)}
+.iconbtn[aria-pressed=true]{color:var(--onacc);background:var(--accent)}
 .setpage{display:grid;grid-template-columns:230px minmax(0,900px);gap:16px;align-items:start}
 .setnav{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;background:var(--panel);border-radius:var(--r-l);padding:6px}
 .setnav button{justify-content:flex-start;text-align:left;border-radius:var(--r-m);padding:8px 12px;font-family:var(--body);font-size:.95rem;color:var(--ink)}
@@ -139,10 +139,11 @@ html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--
 .punch .pst b{color:var(--ink);font-weight:600}
 .punch .btn{padding:11px 22px;font-size:1.05rem}
 .punch .btn.out{background:var(--danger);color:var(--bg)}
+.punch .btn:disabled{opacity:.4;cursor:not-allowed}
 .wwarn{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--danger) 13%,transparent);border-radius:var(--r-m);padding:8px 12px;margin-bottom:12px}
 .wwarn .btn{margin-left:auto;white-space:nowrap}
 .entry.wentry{grid-template-columns:140px 110px 110px auto}
-.wseg{display:inline-block;padding:1px 9px;border-radius:999px;background:var(--panel2);font-size:.9rem;margin:1px 4px 1px 0;white-space:nowrap;font-variant-numeric:tabular-nums}
+.wseg{display:inline-block;padding:1px 9px;border-radius:var(--r-p);background:var(--panel2);font-size:.9rem;margin:1px 4px 1px 0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wseg.open{color:var(--ok);font-weight:600}
 .wseg.bad{color:var(--danger);font-weight:600}
 td.wnum{white-space:nowrap;font-variant-numeric:tabular-nums}
@@ -162,6 +163,49 @@ input[type=time]{background:var(--panel2);border:1px solid transparent;border-ra
 .sched thead th{color:var(--muted);font-size:.86rem}
 .sched input[type=time]{width:100%;max-width:130px}
 .tabchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px;margin-bottom:8px}
+:root[data-pal=retro]{--bg:#050A06;--panel:#0A140C;--panel2:#102014;--ink:#7DFF9B;--muted:#55B774;--line:#1F5A33;--run:#7DFF9B;--run-m:#1F9E96;--build:#FFB000;--build-m:#B88200;--doing:#B8FF5C;--warn:#FFB000;--ok:#7DFF9B;--danger:#FF6A55;--onacc:#04140A;--r-p:0;--r-l:0;--r-m:0;--body:"Cascadia Mono","Consolas","Lucida Console",monospace;--head:"Cascadia Mono","Consolas","Lucida Console",monospace}
+:root[data-pal=cyber]{--bg:#0B0714;--panel:#15102A;--panel2:#211A3E;--ink:#EAF6FF;--muted:#A79DD4;--line:#3D2F78;--run:#00F0FF;--run-m:#0098B5;--build:#FCEE0A;--build-m:#A08F00;--doing:#FF6FE0;--warn:#FCEE0A;--ok:#39FF9C;--danger:#FF5C80;--onacc:#0B0714;--r-p:0;--r-l:2px;--r-m:0;--head:"Bahnschrift","Segoe UI",sans-serif}
+:root[data-pal=steam]{--bg:#17100A;--panel:#261A10;--panel2:#36261A;--ink:#F1E2C4;--muted:#BFA883;--line:#6B4E2A;--run:#8FD0C0;--run-m:#2E9A86;--build:#E0A040;--build-m:#B27A26;--doing:#E7B75F;--warn:#E8A33D;--ok:#9CCB7C;--danger:#EC7A5E;--onacc:#1C1207;--r-p:6px;--r-l:6px;--r-m:4px;--body:"Palatino Linotype","Book Antiqua",Georgia,serif;--head:"Georgia","Palatino Linotype",serif}
+:root[data-pal=pink]{--bg:#FBD9EA;--panel:rgba(255,255,255,.48);--panel2:rgba(255,255,255,.58);--ink:#4A1E3A;--muted:#7E4468;--line:rgba(170,80,130,.25);--run:#A0267C;--run-m:#C2318F;--build:#5E36B0;--build-m:#7C4FD4;--doing:#7A2FB0;--warn:#A85300;--ok:#0E7C58;--danger:#C22B4E;--hover:rgba(255,255,255,.2);--r-l:22px;--r-m:14px}
+/* Rétro : terminal à phosphore */
+html[data-pal=retro] *{border-radius:0!important}
+html[data-pal=retro] .card,html[data-pal=retro] .tile,html[data-pal=retro] .entry,html[data-pal=retro] .tablewrap,html[data-pal=retro] .punch,html[data-pal=retro] .day,html[data-pal=retro] .tlist,html[data-pal=retro] .nlist,html[data-pal=retro] .nedit,html[data-pal=retro] .addtodo,html[data-pal=retro] .setnav,html[data-pal=retro] .lockcard,html[data-pal=retro] dialog,html[data-pal=retro] header nav{border:1px solid var(--line)}
+html[data-pal=retro] h1,html[data-pal=retro] h2,html[data-pal=retro] .clock,html[data-pal=retro] .tile b{text-shadow:0 0 8px color-mix(in srgb,var(--ink) 55%,transparent)}
+html[data-pal=retro] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
+html[data-pal=retro]{font-size:14px}
+/* Cyberpunk : néons et coins coupés */
+html[data-pal=cyber] body{background:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(255,42,157,.05) 1px,transparent 1px) 0 0/34px 100%,var(--bg)}
+html[data-pal=cyber] .card,html[data-pal=cyber] .tile,html[data-pal=cyber] .entry,html[data-pal=cyber] .tablewrap,html[data-pal=cyber] .punch,html[data-pal=cyber] .day,html[data-pal=cyber] .tlist,html[data-pal=cyber] .nlist,html[data-pal=cyber] .nedit,html[data-pal=cyber] .addtodo,html[data-pal=cyber] .setnav,html[data-pal=cyber] .lockcard,html[data-pal=cyber] dialog{border:1px solid var(--line);box-shadow:0 0 14px rgba(0,240,255,.1)}
+html[data-pal=cyber] .btn.primary,html[data-pal=cyber] header nav button[aria-selected=true]{clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);box-shadow:none}
+html[data-pal=cyber] h1,html[data-pal=cyber] .clock{color:#00F0FF;text-shadow:2px 0 0 #FF2A9D}
+html[data-pal=cyber] h2,html[data-pal=cyber] h3{letter-spacing:.03em}
+html[data-pal=cyber] .seg label{border-radius:0}
+html[data-pal=cyber] .seg{border-radius:0}
+html[data-pal=cyber] .tile b{color:#FCEE0A;text-shadow:0 0 10px rgba(252,238,10,.45)}
+/* Steampunk : laiton, cuir et rivets */
+html[data-pal=steam] body{background:radial-gradient(ellipse at 50% 0,#2D1E12,var(--bg) 70%) fixed}
+html[data-pal=steam] .tablewrap,html[data-pal=steam] .day{border:1px solid #8A6A36}
+html[data-pal=steam] .card,html[data-pal=steam] .tile,html[data-pal=steam] .entry,html[data-pal=steam] .punch,html[data-pal=steam] .tlist,html[data-pal=steam] .nlist,html[data-pal=steam] .nedit,html[data-pal=steam] .addtodo,html[data-pal=steam] .setnav,html[data-pal=steam] .lockcard,html[data-pal=steam] dialog{border:1px solid #8A6A36;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(176,141,74,.45)}
+html[data-pal=steam] .tile,html[data-pal=steam] .punch,html[data-pal=steam] .card{background-image:radial-gradient(circle at 9px 9px,#C8A45C 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 9px,#C8A45C 2.2px,transparent 3px),radial-gradient(circle at 9px calc(100% - 9px),#C8A45C 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#C8A45C 2.2px,transparent 3px)}
+html[data-pal=steam] .btn.primary,html[data-pal=steam] header nav button[aria-selected=true]{background:linear-gradient(#E7C17A,#B8893B 55%,#8F6A2B);border:1px solid #5F4520;text-shadow:0 1px 0 rgba(255,235,190,.4)}
+html[data-pal=steam] h1,html[data-pal=steam] h2,html[data-pal=steam] .clock,html[data-pal=steam] .tile b{color:#E7C17A}
+/* Pink glass : verre dépoli */
+html[data-pal=pink] body{background:radial-gradient(circle at 15% 12%,#FFF0F7,transparent 42%),radial-gradient(circle at 85% 80%,#D9C2FF,transparent 50%),linear-gradient(135deg,#FFD0E5,#F6AFD3 55%,#E5B8F2);background-attachment:fixed;min-height:100vh}
+html[data-pal=pink]{background:#F6AFD3}
+html[data-pal=pink].lisible tr.rs-ok>td{background:rgba(120,225,180,.3)}
+html[data-pal=pink].lisible tr.rs-doing>td{background:rgba(255,190,110,.34)}
+html[data-pal=pink].lisible tr.rs-crit>td{background:rgba(255,120,140,.3)}
+html[data-pal=pink] .card,html[data-pal=pink] .tile,html[data-pal=pink] .entry,html[data-pal=pink] .tablewrap,html[data-pal=pink] .punch,html[data-pal=pink] .day,html[data-pal=pink] .tlist,html[data-pal=pink] .nlist,html[data-pal=pink] .nedit,html[data-pal=pink] .addtodo,html[data-pal=pink] .setnav,html[data-pal=pink] .lockcard,html[data-pal=pink] header nav,html[data-pal=pink] #saveBtn,html[data-pal=pink] .searchbtn,html[data-pal=pink] .iconbtn{background:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 28px rgba(190,60,130,.14)}
+html[data-pal=pink] dialog{background:rgba(255,245,250,.9);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 50px rgba(190,60,130,.28)}
+html[data-pal=pink] dialog::backdrop{background:rgba(120,40,90,.28)}
+html[data-pal=pink] option{background:#FFF0F7;color:#4A1E3A}
+html[data-pal=pink] tr.dayrow th{background:rgba(255,255,255,.32)}
+html[data-pal=pink] #toast{background:rgba(255,245,250,.94)}
+.abt{width:100%;border-collapse:collapse;font-size:.95rem}
+.abt th,.abt td{border:0;padding:3px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+.abt th{color:var(--muted);font-weight:400;width:34%;padding-right:12px}
+#upNotesT{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font:inherit;font-size:.9rem}
+#upErr:empty,#upMsg:empty{display:none}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -209,7 +253,7 @@ dialog.wide{max-width:680px}
 #banner.on{display:flex}
 .btn{background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:6px 13px;cursor:pointer}
 .btn:hover{border-color:var(--muted)}
-.btn.primary{background:var(--accent);color:#fff;font-weight:600}
+.btn.primary{background:var(--accent);color:var(--onacc);font-weight:600}
 .btn.primary:hover{background:var(--accent2);border-color:transparent}
 .btn.link{border:0;background:none;padding:3px 7px;color:var(--muted);font-size:.87rem;border-radius:8px}
 .btn.link:hover{color:var(--ink);background:var(--panel2)}
@@ -233,9 +277,9 @@ label.f>*{color:var(--ink);font-size:1rem}
 .day .n{font-family:var(--head);font-size:.95rem;display:flex;justify-content:space-between;gap:6px;white-space:nowrap}
 .day.today .n span:first-child{color:var(--accent2);font-weight:700}
 .day .t{color:var(--muted);font-size:.86rem}
-.bar{display:flex;gap:2px;height:8px;margin-top:8px;background:var(--panel2);border-radius:999px;overflow:hidden}
+.bar{display:flex;gap:2px;height:8px;margin-top:8px;background:var(--panel2);border-radius:var(--r-p);overflow:hidden}
 .day:hover .bar{background:var(--bg)}
-.bar i{display:block;height:100%;border-radius:999px}
+.bar i{display:block;height:100%;border-radius:var(--r-p)}
 .bar .r{background:var(--run-m)}.bar .b{background:var(--build-m)}
 
 .entry{display:grid;grid-template-columns:128px 120px 118px minmax(150px,1.3fr) 104px 134px minmax(150px,1.5fr) auto;gap:8px;align-items:end;background:var(--panel);border-radius:var(--r-l);padding:12px 14px 14px;margin-bottom:14px}
@@ -243,7 +287,7 @@ label.f>*{color:var(--ink);font-size:1rem}
 .seg{display:flex;background:var(--panel2);border-radius:var(--r-m);padding:3px;gap:3px}
 .seg label{flex:1;text-align:center;cursor:pointer;padding:4px 0;margin:0;border-radius:8px}
 .seg input{position:absolute;opacity:0;pointer-events:none}
-.seg label:has(input:checked){background:var(--accent);color:#fff;font-weight:600}
+.seg label:has(input:checked){background:var(--accent);color:var(--onacc);font-weight:600}
 .seg label:has(input:focus-visible){outline:2px solid var(--focus)}
 .dur{display:flex;gap:4px}.dur input{flex:1}.dur select{width:64px;flex:none;padding:7px 4px}
 .actions{display:flex;gap:6px}
@@ -259,14 +303,14 @@ thead th{border-top:0;font-size:.84rem;font-weight:600;color:var(--muted)}
 tr.dayrow th{background:var(--panel2);font-family:var(--head);font-weight:600;border-top:0}
 tr.dayrow span{float:right;font-weight:400;color:var(--muted);font-family:var(--body);font-size:.9rem}
 tbody tr[data-id]:hover{background:var(--hover)}
-.tag{display:inline-block;padding:1px 11px;border-radius:999px;font-family:var(--head);font-weight:600;font-size:.9rem}
+.tag{display:inline-block;padding:1px 11px;border-radius:var(--r-p);font-family:var(--head);font-weight:600;font-size:.9rem}
 .tag.Run{color:var(--run);background:color-mix(in srgb,var(--run) 16%,transparent)}
 .tag.Build{color:var(--build);background:color-mix(in srgb,var(--build) 16%,transparent)}
 td.nom{font-weight:600;overflow-wrap:anywhere}
 td.com{color:var(--muted);white-space:pre-wrap;overflow-wrap:anywhere}
 td.dure{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.act{white-space:nowrap;text-align:right}
-select.st{border:0;background:rgba(95,211,162,.13);color:var(--ok);border-radius:999px;padding:2px 8px;width:auto;cursor:pointer;font-size:.9rem;font-weight:600}
+select.st{border:0;background:rgba(95,211,162,.13);color:var(--ok);border-radius:var(--r-p);padding:2px 8px;width:auto;cursor:pointer;font-size:.9rem;font-weight:600}
 select.st.encours{background:rgba(183,156,255,.15);color:var(--doing)}
 .empty{padding:36px 16px;text-align:center;color:var(--muted)}
 
@@ -287,7 +331,7 @@ h3{font-family:var(--head);font-weight:600;font-size:1rem;margin:0 0 6px 4px}
 .nlist{background:var(--panel);border-radius:var(--r-l);flex:1;overflow:auto;min-height:0;padding:6px}
 .nlist button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:var(--r-m);padding:8px 10px;cursor:pointer}
 .nlist button:hover{background:var(--panel2)}
-.nlist button[aria-current=true]{background:var(--accent);color:#fff}
+.nlist button[aria-current=true]{background:var(--accent);color:var(--onacc)}
 .nlist button[aria-current=true] small{color:inherit;opacity:.85}
 .nlist b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .nlist small{color:var(--muted)}
@@ -296,7 +340,7 @@ h3{font-family:var(--head);font-weight:600;font-size:1rem;margin:0 0 6px 4px}
 #nBody{flex:1;resize:none;border:0;background:none;padding:4px 2px;line-height:1.55;min-height:300px}
 .nfoot{display:flex;justify-content:space-between;align-items:center;color:var(--muted);font-size:.87rem}
 
-#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel2);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.45);padding:9px 18px;border-radius:999px;display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
+#toast{position:fixed;left:50%;bottom:22px;transform:translateX(-50%);background:var(--panel2);color:var(--ink);box-shadow:0 8px 24px rgba(0,0,0,.45);padding:9px 18px;border-radius:var(--r-p);display:none;gap:14px;align-items:center;z-index:9;max-width:calc(100vw - 32px)}
 #toast.on{display:flex}
 #toast button{background:none;border:0;color:var(--accent2);font-weight:700;cursor:pointer}
 dialog{background:var(--panel);color:var(--ink);border:0;border-radius:18px;padding:22px;max-width:520px;width:calc(100vw - 32px)}
@@ -452,7 +496,9 @@ dialog h3{margin:16px 0 6px}
   <div class="punch">
     <div class="clock" id="wClock"></div>
     <div class="pst" id="wState"></div>
-    <button class="btn primary" id="wPunch"></button>
+    <button class="btn primary" id="wIn">Pointer l'arrivée</button>
+    <button class="btn primary out" id="wOut">Pointer le départ</button>
+    <button class="btn primary" id="wFix" hidden>Corriger le pointage</button>
   </div>
   <div class="wwarn" id="wWarn" hidden><span id="wWarnT"></span><button class="btn" id="wWarnB"></button></div>
   <div class="weekhead">
@@ -532,14 +578,18 @@ dialog h3{margin:16px 0 6px}
       <button data-s="sSave">Sauvegarde</button>
       <button data-s="setSec">Sécurité</button>
       <button data-s="sGem">Gemini</button>
+      <button data-s="sAbout">À propos</button>
     </nav>
     <div class="setbody" id="setBody">
       <section class="card" id="sApp">
         <h2>Apparence</h2>
         <h3>Thème</h3>
         <div class="themes" id="setTheme"></div>
-        <h3>Couleur d'accent</h3>
-        <div class="swatches" id="setAccent"></div>
+        <h3>Styles</h3>
+        <div class="themes" id="setStyle"></div>
+        <div id="setAccWrap"><h3>Couleur d'accent</h3>
+        <div class="swatches" id="setAccent"></div></div>
+        <p class="hint" id="setAccNote" hidden>Ce style a ses propres couleurs. Choisissez un thème pour utiliser une couleur d'accent.</p>
       </section>
       <section class="card" id="sDisp">
         <h2>Affichage et onglets</h2>
@@ -619,6 +669,17 @@ dialog h3{margin:16px 0 6px}
         </div>
         <label class="f" style="margin-top:8px">Nom<input type="text" id="aiName"></label>
         <label class="f" style="margin-top:8px">Consignes données à Gemini<textarea id="aiText" spellcheck="false"></textarea></label>
+      </section>
+      <section class="card" id="sAbout">
+        <h2>À propos de Vesper</h2>
+        <table class="gdt abt"><tbody id="abT"></tbody></table>
+        <h3>Mises à jour</h3>
+        <div class="row"><button class="btn primary" id="upBtn">Rechercher des mises à jour</button><button class="btn" id="upOpen" hidden>Ouvrir la page de téléchargement</button></div>
+        <p class="okmsg" id="upMsg" role="status"></p>
+        <p class="lockerr" id="upErr" role="alert"></p>
+        <details class="gd" id="upNotes" hidden><summary>Nouveautés de cette version</summary><pre id="upNotesT"></pre></details>
+        <label class="f" style="margin-top:10px">Jeton GitHub en lecture seule, nécessaire si le dépôt est privé<input type="password" id="upTok" autocomplete="off" spellcheck="false"></label>
+        <p class="hint" style="margin-top:6px">Il est conservé dans le coffre chiffré. Vesper ne contacte GitHub que lorsque vous cliquez sur le bouton.</p>
       </section>
     </div>
   </div>
@@ -701,6 +762,19 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
     <button class="btn" id="cImpClose">Fermer</button>
     <button class="btn primary" id="cImp" disabled>Importer</button>
   </div>
+</dialog>
+
+<dialog id="inDlg">
+  <h2>Heure d'arrivée</h2>
+  <p id="inInfo">Aucune arrivée n'est pointée aujourd'hui. Indiquez votre heure d'arrivée pour enregistrer le départ.</p>
+  <form id="inForm" autocomplete="off">
+    <label class="f">Arrivée<input type="time" id="inTime" required></label>
+    <p class="lockerr" id="inErr" role="alert"></p>
+    <div class="row" style="margin-top:14px;justify-content:flex-end">
+      <button class="btn" type="button" id="inCancel">Annuler</button>
+      <button class="btn primary">Pointer le départ</button>
+    </div>
+  </form>
 </dialog>
 
 <dialog id="otDlg">
@@ -1534,7 +1608,7 @@ const checkOt=d=>{if(needReason(d))askReason(d)};
 function renderPunch(){
   const o=openSeg(),t=today(),c=dayCalc(t),old=o&&o.date!==t;
   $('wClock').textContent=hm();
-  const b=$('wPunch');b.textContent=old?'Corriger le pointage':o?'Pointer le départ':'Pointer l\'arrivée';b.classList.toggle('out',!!o&&!old);
+  $('wFix').hidden=!old;$('wIn').hidden=$('wOut').hidden=!!old;$('wIn').disabled=!!o;
   $('wState').innerHTML=old?`<b>Pointage du ${esc(frDate(o.date))} non terminé.</b> Indiquez l'heure de départ de cette journée.`:o?`Présent depuis <b>${esc(o.start)}</b>, ${fmtDur(c.worked)||'0 min'} aujourd'hui sur ${fmtDur(c.base)||'0 min'} prévus.`
     :c.segs.length?`Absent, <b>${fmtDur(c.worked)||'0 min'}</b> travaillées aujourd'hui sur ${fmtDur(c.base)||'0 min'} prévus.`:`Pas encore pointé. Horaire de base du jour : ${fmtDur(c.base)||'aucun'}.`;
 }
@@ -1568,13 +1642,21 @@ function wkValidate(list){ /* list : plages d'une journée */
   for(let i=0;i<s.length;i++){if(!s[i].start)return 'Indiquez l\'heure d\'arrivée.';if(s[i].end&&s[i].end<=s[i].start)return 'Le départ doit être après l\'arrivée. Pour une nuit, créez une plage sur chaque jour.';
     if(!s[i].end&&i<s.length-1)return 'Seule la dernière plage peut rester sans départ.';if(i&&(!s[i-1].end||s[i-1].end>s[i].start))return 'Deux plages se chevauchent.'}
   return ''}
-function punch(){const o=openSeg(),t=today(),n=hm();
-  if(o&&o.date!==t){ui.wk={mode:'week',at:o.date};$('wMode').value='week';ui.wkEdit=o.date;renderWork();return}
-  if(o){if(n<=o.start)state.work=state.work.filter(w=>w!==o);else o.end=n;commit();renderWork();toast(`Départ pointé à ${n}`);checkOt(t);return}
-  const last=daySegs(t).pop();if(last&&last.end>n){toast('Une plage déjà saisie se termine plus tard.');return}
-  state.work.push({id:uid(),date:t,start:n,end:''});commit();renderWork();toast(`Arrivée pointée à ${n}`);
-}
-$('wPunch').onclick=punch;
+const openOldDay=()=>{const o=openSeg();ui.wk={mode:'week',at:o.date};$('wMode').value='week';ui.wkEdit=o.date;renderWork()};
+function punchIn(){const n=hm(),t=today(),last=daySegs(t).pop();
+  if(openSeg())return;
+  if(last&&last.end>n){toast('Une plage déjà saisie se termine plus tard.');return}
+  state.work.push({id:uid(),date:t,start:n,end:''});commit();renderWork();toast(`Arrivée pointée à ${n}`)}
+function closeOut(o,n){const t=today();if(n<=o.start)state.work=state.work.filter(w=>w!==o);else o.end=n;commit();renderWork();toast(`Départ pointé à ${n}`);checkOt(t)}
+function punchOut(){const o=openSeg(),t=today();
+  if(o){closeOut(o,hm());return}
+  const last=daySegs(t).pop(),first=baseSlots(t)[last?1:0];
+  $('inTime').value=last?'':(first?first[0]:'');$('inErr').textContent='';$('inDlg').showModal();$('inTime').focus()}
+$('wIn').onclick=punchIn;$('wOut').onclick=punchOut;$('wFix').onclick=openOldDay;
+$('inCancel').onclick=()=>$('inDlg').close();
+$('inForm').addEventListener('submit',ev=>{ev.preventDefault();const start=$('inTime').value,n=hm(),t=today();
+  const err=start>=n?'L\'arrivée doit être avant l\'heure actuelle.':wkValidate([...daySegs(t),{start,end:n}]);if(err){$('inErr').textContent=err;return}
+  $('inDlg').close();state.work.push({id:uid(),date:t,start,end:n});commit();renderWork();toast(`Départ pointé à ${n}`);checkOt(t)});
 $('wWarnB').onclick=()=>{const d=missingDays()[0];if(d)askReason(d)};
 $('otLater').onclick=()=>$('otDlg').close();
 $('otForm').addEventListener('submit',ev=>{ev.preventDefault();const r=$('otReason').value.trim();if(!r)return;state.otReasons[ui.otDay]=r;commit();$('otDlg').close();render();toast('Raison enregistrée')});
@@ -1614,29 +1696,56 @@ $('schedB').addEventListener('change',()=>{const{out,err}=readSched();$('schedEr
 $('schedCopy').onclick=()=>{const s=prefs().schedule;setPref('schedule',[s[0],s[0],s[0],s[0],s[0],s[5]||[],s[6]||[]]);toast('Lundi copié du mardi au vendredi')};
 $('setTol').addEventListener('input',ev=>setPref('otTol',+ev.target.value));
 
+/* À propos et mises à jour */
+const REPO='ArtemissFR/WorkBoard';
+function renderAbout(){if(!DESK)return;const ua=(navigator.userAgent.match(/Edg\/([\d.]+)/)||navigator.userAgent.match(/Chrome\/([\d.]+)/)||[])[1];
+  const rows=[['Version',DESK.version],['Type',DESK.mode],['Compilée le',DESK.built?frDate(DESK.built):'Non indiqué'],['Emplacement du coffre',DESK.file],['Moteur d\'affichage',ua||'Non indiqué'],['Go',DESK.go],['Éditeur','ArtemissFR']];
+  $('abT').innerHTML=rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
+  if(document.activeElement!==$('upTok'))$('upTok').value=(state.secrets||{}).githubToken||''}
+$('upTok').addEventListener('input',ev=>{state.secrets={...state.secrets,githubToken:ev.target.value.trim()};commit()});
+const verParts=v=>String(v).replace(/^v/i,'').split('-')[0].split('.').map(n=>parseInt(n,10)||0);
+const verNewer=(a,b)=>{const x=verParts(a),y=verParts(b);for(let i=0;i<3;i++){if((x[i]||0)!==(y[i]||0))return (x[i]||0)>(y[i]||0)}return false};
+let upUrl='';
+$('upBtn').onclick=async()=>{const b=$('upBtn'),m=$('upMsg'),e=$('upErr'),tok=(state.secrets||{}).githubToken;m.textContent='';e.textContent='';$('upOpen').hidden=true;$('upNotes').hidden=true;b.disabled=true;b.textContent='Recherche en cours';
+  try{const h={Accept:'application/vnd.github+json'};if(tok)h.Authorization='Bearer '+tok;
+    const r=await fetch(`https://api.github.com/repos/${REPO}/releases/latest`,{headers:h});
+    if(r.status===404){e.textContent=tok?'Aucune version publiée trouvée sur le dépôt.':'Aucune version publiée trouvée. Si le dépôt est privé, ajoutez un jeton GitHub ci-dessous.';return}
+    if(r.status===401){e.textContent='Jeton GitHub refusé. Vérifiez-le ci-dessous.';return}
+    if(r.status===403||r.status===429){e.textContent='GitHub limite les requêtes pour le moment. Réessayez plus tard.';return}
+    if(!r.ok){e.textContent=`GitHub a répondu avec le code ${r.status}.`;return}
+    const j=await r.json();if(!j.tag_name){e.textContent='La réponse de GitHub ne contient pas de version.';return}
+    if(verNewer(j.tag_name,DESK.version)){const v=j.tag_name.replace(/^v/i,'');upUrl=j.html_url;m.textContent=`Version ${v} disponible. Vous utilisez la version ${DESK.version}.`;$('upOpen').hidden=false;
+      if(j.body){$('upNotesT').textContent=j.body;$('upNotes').hidden=false}}
+    else m.textContent=`Vesper est à jour : version ${DESK.version}.`}
+  catch(x){e.textContent='GitHub est injoignable depuis ce poste. Vérifiez le réseau et le proxy.'}
+  finally{b.disabled=false;b.textContent='Rechercher des mises à jour'}};
+$('upOpen').onclick=async()=>{if(!upUrl)return;try{const r=await api('/api/open',{method:'POST',body:JSON.stringify({url:upUrl})});if(!r.ok)throw 0}catch(e){$('upErr').textContent='La page n\'a pas pu être ouverte : '+upUrl}};
+
 /* Thème */
 const ACCENTS={bleu:['Bleu','#4A6CF0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#D13C7E','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#C75C12','#FFA866'],ambre:['Ambre','#A87400','#F2C14E'],vert:['Vert','#0E8A63','#5FD3A2'],sarcelle:['Sarcelle','#0B8493','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
 const THEMES={system:['Système','','#6B7280','#E5E7EB'],dark:['Nuit','dark','#12161F','#242C3F'],dusk:['Crépuscule','dark','#1A1426','#322648'],ocean:['Océan','dark','#0C1A24','#1A3445'],forest:['Forêt','dark','#111A15','#22332A'],graphite:['Graphite','dark','#161719','#2D3034'],light:['Clair','light','#EEF1F7','#FFFFFF'],sand:['Sable','light','#F3EDE2','#FFFBF4'],mist:['Brume','light','#E8EFEE','#FAFDFC']};
 const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['stats','Statistiques']];
 const tabOn=t=>!prefs().offTabs.includes(t);
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
+const STYLES={retro:['Rétro','dark','#050A06','#102014','#33D65C','#7DFF9B'],cyber:['Cyberpunk','dark','#0B0714','#211A3E','#FF2A9D','#00F0FF'],steam:['Steampunk','dark','#17100A','#36261A','#C8963E','#E7C17A'],pink:['Pink glass','light','#F6AFD3','#FFF0F7','#D6337E','#B01E66']};
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
 const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:[],...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
-  const th=THEMES[p.theme]||THEMES.dark,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th[1];
-  if(['dusk','ocean','forest','graphite','sand','mist'].includes(p.theme))r.dataset.pal=p.theme;else delete r.dataset.pal;
+  const sty=STYLES[p.theme],th=sty||THEMES[p.theme]||THEMES.dark,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th[1];
+  if(sty||['dusk','ocean','forest','graphite','sand','mist'].includes(p.theme))r.dataset.pal=p.theme;else delete r.dataset.pal;
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.hidden=b.dataset.tab!=='journal'&&!tabOn(b.dataset.tab));
-  r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;r.style.setProperty('--accent',a[1]);r.style.setProperty('--accent2',mode==='dark'?a[2]:a[1]);
-  r.style.setProperty('--focus',mode==='dark'?a[2]:a[1]);
+  r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?sty[4]:a[1],a2=sty?sty[5]:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
 }
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
 function renderSettings(){const p=prefs();
   $('setTheme').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${t[0]}</span></button>`).join('');
   $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
-  renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
+  renderAbout();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
+  $('setStyle').innerHTML=Object.entries(STYLES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${t[4]}"></b></i><span>${t[0]}</span></button>`).join('');
+  $('setAccWrap').hidden=!!STYLES[p.theme];$('setAccNote').hidden=!STYLES[p.theme];
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
@@ -1668,7 +1777,7 @@ $('setBtn').onclick=()=>openSettings();
 $('setLis').addEventListener('input',ev=>setPref('lisibilite',ev.target.checked));
 $('setLock').addEventListener('input',ev=>setPref('autoLock',+ev.target.value));
 $('pwBtn').onclick=()=>{$('pwForm').hidden=false;$('pwErr').textContent='';$('pwCur').focus()};
-$('setTheme').addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
+for(const i of['setTheme','setStyle'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
 $('setAccent').addEventListener('click',ev=>{const b=ev.target.closest('.swatch');if(b)setPref('accent',b.dataset.k)});
 sysDark.addEventListener('change',applyTheme);
 

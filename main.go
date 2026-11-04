@@ -109,6 +109,11 @@ func alreadyRunning() bool {
 	return string(b) == signature
 }
 
+const appVersion = "1.1.0"
+
+// buildDate est renseignée à la compilation.
+var buildDate = ""
+
 var nativeFailed func()
 
 func main() {
@@ -130,7 +135,13 @@ func main() {
 	token := hex.EncodeToString(randomBytes(24))
 	migrateVault(dir)
 	vlt := &vault{dir: dir}
-	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path()})
+	mode := "Portable"
+	if exe, err := os.Executable(); err == nil {
+		if _, err := os.Stat(filepath.Join(filepath.Dir(exe), "installed.flag")); err == nil {
+			mode = "Installée"
+		}
+	}
+	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path(), "version": appVersion, "built": buildDate, "mode": mode, "go": runtime.Version()})
 	html := bytes.Replace(page, []byte("<!--DESK-->"), []byte("<script>window.DESK="+string(cfg)+";document.documentElement.classList.add('locked')</script>"), 1)
 
 	// Délai d'arrêt : long tant qu'une fenêtre est censée être ouverte,
@@ -196,7 +207,7 @@ func main() {
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 		w.Write(html)
 	})
 	mux.HandleFunc("/api/ping", func(w http.ResponseWriter, r *http.Request) {
@@ -328,6 +339,20 @@ func main() {
 		}
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]bool{"available": autostartAvailable, "enabled": autostartEnabled()})
+	})
+	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
+		if !inSession(r) {
+			http.Error(w, "refusé", 401)
+			return
+		}
+		var c struct{ URL string }
+		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 2<<10))
+		if json.Unmarshal(b, &c) != nil || !strings.HasPrefix(c.URL, "https://github.com/ArtemissFR/") {
+			http.Error(w, "adresse refusée", 400)
+			return
+		}
+		openExternal(c.URL)
+		w.WriteHeader(204)
 	})
 	mux.HandleFunc("/api/lock", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
