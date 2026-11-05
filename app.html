@@ -157,6 +157,26 @@ td.wnum{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.wsup{font-weight:600;color:var(--warn);white-space:nowrap}
 tr.wtoday>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.wday{white-space:nowrap;font-weight:600}
+.wgstat{justify-content:space-between;margin-bottom:6px;min-height:30px}
+.wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.wdow{font-size:.8rem;color:var(--muted);text-align:center;padding:2px 0}
+.wcell{min-height:108px;min-width:0;background:var(--panel);border:2px solid transparent;border-radius:var(--r-m);padding:6px;text-align:left;color:var(--ink);cursor:pointer;display:flex;flex-direction:column;gap:2px;overflow:hidden;font:inherit}
+.wcell.out{opacity:.6}
+.wcell.we{background:var(--panel2)}
+.wcell.sel{border-color:var(--accent)}
+.wcn{font-weight:600;display:inline-block;min-width:1.7em;line-height:1.7em;text-align:center;align-self:flex-start;border-radius:var(--r-p)}
+.wcell.td .wcn{background:var(--accent);color:var(--onacc)}
+.wcell small{font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;color:var(--muted)}
+.wcell small.f{color:var(--accent2)}
+.wev{display:block;font-style:normal;font-size:.78rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-left:3px solid var(--c,var(--accent));padding-left:4px}
+.wdaybox{margin-top:10px}
+.wdaybox h3{margin:0 0 6px;font-family:var(--head);font-weight:600}
+.wdev{display:flex;gap:10px;align-items:baseline;padding:7px 0 7px 8px;border-left:3px solid var(--c,var(--accent));margin-bottom:6px}
+.wdev b{font-weight:600}
+.wdev small{display:block;color:var(--muted)}
+.wdev>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.wdev time{flex:none;min-width:5.6em;color:var(--muted);font-size:.9rem}
+@media (max-width:640px){#wForm{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}#wForm .f:first-child,#wForm .actions{grid-column:1/-1}#wForm input{min-width:0;width:100%}.wcell{min-height:64px;padding:3px}.wcell small{display:none}.wev{font-size:0;height:4px;padding:0;border-left:0;background:var(--c,var(--accent));border-radius:2px}}
 .wvac{display:block;font-weight:400;font-size:.8rem;color:var(--accent2);white-space:normal}
 .wreason{overflow-wrap:anywhere}
 .wedit{display:flex;flex-direction:column;gap:6px;padding:4px 0}
@@ -364,6 +384,35 @@ html.tabs-icons nav button[aria-selected=true] .count{background:var(--bg)}
 .sev.HIGH{color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
 .wl{min-height:96px;resize:vertical}
 .day .fer{display:block;font-size:.76rem;color:var(--accent2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#hello{display:none;position:fixed;left:50%;top:22%;transform:translateX(-50%);z-index:60;pointer-events:none;background:var(--panel);color:var(--ink);font-family:var(--head);font-weight:600;font-size:1.6rem;padding:18px 34px;border-radius:20px;max-width:calc(100vw - 32px);overflow-wrap:anywhere;text-align:center;border:var(--p-border,0);box-shadow:0 12px 36px rgba(0,0,0,.4)}
+#hello.on{display:block;animation:hello 2.6s ease both}
+@keyframes hello{0%{opacity:0;margin-top:10px}12%,76%{opacity:1;margin-top:0}100%{opacity:0}}
+@media (prefers-reduced-motion:reduce){#hello.on{animation:none}}
+#wiz{display:none}
+html.wizard #wiz{display:grid;place-items:center;min-height:100vh;padding:16px}
+html.wizard .wrap{display:none}
+.wizcard{background:var(--panel);border-radius:20px;padding:24px 30px;width:100%;max-width:780px;border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none)}
+.wzhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:6px}
+.wzbar{height:6px;border-radius:var(--r-p);background:var(--panel2);overflow:hidden;margin-bottom:16px}
+.wzbar i{display:block;height:100%;background:var(--accent);transition:width .2s}
+.wizcard h2{font-family:var(--head);font-weight:600;font-size:1.45rem;margin:0 0 4px}
+.wizcard .lead{color:var(--muted);margin:0 0 14px}
+.gcsteps{margin:0;padding-left:1.3em;line-height:1.6}
+.gcsteps .btn.link{padding:0;font:inherit}
+.wizcard h3{font-family:var(--head);font-weight:600;font-size:1rem;margin:16px 0 8px}
+.wzfoot{justify-content:space-between;margin-top:18px}
+.wztabs{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.wztab{display:flex;gap:10px;align-items:flex-start;background:var(--panel2);border-radius:var(--r-m);padding:10px 12px;cursor:pointer}
+.wztab input{margin-top:4px;flex:none}
+.wztab b{display:block;font-weight:600}
+.wztab small{color:var(--muted);font-size:.86rem;line-height:1.35;display:block}
+.wzgrid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.wzgrid textarea{min-height:110px;resize:vertical}
+.wzhours{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.wizcard .themes{grid-template-columns:repeat(auto-fill,minmax(160px,1fr))}
+.wizcard .setf{max-width:340px;margin-top:10px}
+#wzErr:empty{display:none}
+@media (max-width:640px){.wztabs,.wzgrid,.wzhours{grid-template-columns:1fr}}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -554,6 +603,18 @@ dialog h3{margin:16px 0 6px}
     <input type="file" id="lFile" accept=".vault" hidden>
   </form>
 </div>
+<div id="hello" role="status"></div>
+<div id="wiz" role="dialog" aria-modal="true" aria-labelledby="wzTitle">
+  <div class="wizcard">
+    <div class="wzhead"><span class="since" id="wzStep"></span><button class="btn link" id="wzSkip">Passer la configuration</button></div>
+    <div class="wzbar"><i id="wzBar"></i></div>
+    <h2 id="wzTitle"></h2>
+    <p class="lead" id="wzLead"></p>
+    <div id="wzBody"></div>
+    <p class="lockerr" id="wzErr" role="alert"></p>
+    <div class="row wzfoot"><button class="btn" id="wzBack">Précédent</button><button class="btn primary" id="wzNext">Suivant</button></div>
+  </div>
+</div>
 <div class="wrap">
 <header>
   <h1><svg viewBox="0 0 512 512" aria-hidden="true"><defs><linearGradient id="vg2" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#11183C"/><stop offset=".52" stop-color="#2C2A6E"/><stop offset=".8" stop-color="#8B4A8E"/><stop offset="1" stop-color="#F0A25C"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="url(#vg2)"/><path fill="#FFF3D2" d="M256 56Q290 222 456 256Q290 290 256 456Q222 290 56 256Q222 222 256 56Z"/></svg>Vesper</h1>
@@ -674,7 +735,7 @@ dialog h3{margin:16px 0 6px}
     <button class="btn" id="wNext" aria-label="Période suivante">›</button>
     <button class="btn" id="wToday">Aujourd'hui</button>
     <h2 id="wTitleP"></h2>
-    <select id="wMode" aria-label="Affichage" style="width:auto;margin-left:auto;background:var(--panel)"><option value="week">Semaine</option><option value="month">Mois</option></select>
+    <select id="wMode" aria-label="Affichage" style="width:auto;margin-left:auto;background:var(--panel)"><option value="week">Semaine</option><option value="month">Mois</option><option value="cal">Calendrier</option></select>
     <button class="btn" id="wCsv" style="background:var(--panel)">Exporter la liste (CSV)</button>
   </div>
   <div class="tiles" id="wTiles"></div>
@@ -684,7 +745,12 @@ dialog h3{margin:16px 0 6px}
     <label class="f">Départ<input type="time" id="wfEnd" required></label>
     <div class="actions"><button class="btn primary">Ajouter la plage</button></div>
   </form>
-  <div class="tablewrap"><table>
+  <div id="wGridBox" hidden>
+    <div class="row wgstat"><span class="since" id="wgStat" role="status"></span><button class="btn link" id="wgAct" type="button"></button></div>
+    <div class="wgrid" id="wGrid"></div>
+    <section class="card wdaybox" id="wDay"></section>
+  </div>
+  <div class="tablewrap" id="wTable"><table>
     <thead><tr><th>Jour</th><th>Plages</th><th>Travaillé</th><th>Horaire de base</th><th>Heures sup</th><th>Raison</th><th class="act"><span hidden>Actions</span></th></tr></thead>
     <tbody id="wBody"></tbody>
   </table></div>
@@ -763,7 +829,7 @@ dialog h3{margin:16px 0 6px}
 <main id="v-watch" hidden>
   <div class="statbar">
     <div class="seg vtabs" id="vTabs" role="tablist" aria-label="Sections de la veille">
-      <button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
+      <button data-v="bull">Bulletins</button><button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
     </div>
     <span class="since" id="vAt"></span>
     <button class="btn" id="vCfg" style="margin-left:auto;background:var(--panel)">Configurer</button>
@@ -804,6 +870,7 @@ dialog h3{margin:16px 0 6px}
       <button data-s="setSec">Sécurité</button>
       <h4>Services</h4>
       <button data-s="sGem">Gemini</button>
+      <button data-s="sGcal">Google Agenda</button>
       <button data-s="sWatch">Veille</button>
       <button data-s="sAbout">À propos</button>
     </nav>
@@ -834,7 +901,9 @@ dialog h3{margin:16px 0 6px}
         <div class="tabchk" id="setTabs"></div>
         <label class="f setf" style="margin-top:10px">Présentation des onglets<select id="setTabStyle"><option value="text">Noms</option><option value="both">Icônes et noms</option><option value="icons">Icônes seules</option></select></label>
         <p class="hint">Le Journal reste toujours affiché. Un onglet désactivé garde ses données, mais il disparaît aussi de la recherche et du compte rendu.</p>
+        <div class="row" style="margin-top:12px"><button class="btn" id="wzRestart" type="button">Relancer l'assistant de configuration</button></div>
         <h3>Démarrage</h3>
+        <label class="f setf">Votre prénom ou nom<input type="text" id="setName" maxlength="40" autocomplete="off" spellcheck="false" placeholder="Pour le message d'accueil"></label>
         <label class="f setf">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="favs">Favoris</option><option value="rss">Flux RSS</option><option value="watch">Veille</option><option value="stats">Statistiques</option></select></label>
         <div class="optrow" id="setAutoWrap" hidden><label class="check"><input type="checkbox" id="setAuto"><span><b>Lancer Vesper avec Windows</b><small>Vesper s'ouvre verrouillé à l'ouverture de votre session.</small></span></label></div>
         <p class="lockerr" id="setAutoErr" role="alert"></p>
@@ -933,6 +1002,26 @@ dialog h3{margin:16px 0 6px}
         </div>
         <label class="f" style="margin-top:8px">Nom<input type="text" id="aiName"></label>
         <label class="f" style="margin-top:8px">Consignes données à Gemini<textarea id="aiText" spellcheck="false"></textarea></label>
+      </section>
+      <section class="card" id="sGcal">
+        <h2>Google Agenda</h2>
+        <p class="lead">Facultatif. Affiche vos évènements dans le Suivi de travail, en vue Calendrier. L'accès est en lecture seule : Vesper ne peut ni créer ni modifier un évènement.</p>
+        <h3>État</h3>
+        <p id="gcState" role="status"></p>
+        <div class="row"><button class="btn primary" id="gcGo" type="button">Connecter mon compte Google</button><button class="btn" id="gcOut" type="button">Déconnecter</button></div>
+        <p class="lockerr" id="gcErr" role="alert"></p>
+        <h3>Identifiants de votre projet Google</h3>
+        <p class="hint">Google exige un projet à votre nom. Ces identifiants et l'accès obtenu restent dans le coffre chiffré et ne figurent pas dans les exports.</p>
+        <div class="wzgrid"><label class="f">ID client<input type="text" id="gcId" autocomplete="off" spellcheck="false" placeholder="….apps.googleusercontent.com"></label><label class="f">Code secret du client<input type="password" id="gcSec" autocomplete="off" spellcheck="false"></label></div>
+        <h3>Créer le projet, une seule fois</h3>
+        <ol class="gcsteps">
+          <li>Ouvrez <button class="btn link" id="gcConsole" type="button">Google Cloud Console</button> et créez un projet.</li>
+          <li>Dans la bibliothèque d'API, activez <b>Google Calendar API</b>.</li>
+          <li>Dans <b>Google Auth Platform</b>, configurez l'écran de connexion avec l'audience <b>Externe</b>, ou <b>Interne</b> pour un compte professionnel si votre organisation le permet.</li>
+          <li>Dans <b>Audience</b>, choisissez <b>Publier l'application</b>. En mode Test, Google coupe l'accès au bout de 7 jours.</li>
+          <li>Dans <b>Clients</b>, créez un client de type <b>Application de bureau</b>, puis copiez l'ID et le code secret ci-dessus.</li>
+          <li>Cliquez sur <b>Connecter</b>. Google signale une application non vérifiée : c'est votre propre projet. Choisissez <b>Paramètres avancés</b>, puis l'accès au projet.</li>
+        </ol>
       </section>
       <section class="card" id="sWatch">
         <h2>Veille</h2>
@@ -1275,8 +1364,9 @@ async function openVault(){
   const r=await api('/api/data');if(!r.ok)throw new Error(await r.text());
   const t=await r.text();state=t.trim()?normalize(JSON.parse(t)):blank();
   fileState='ok';lastUse=Date.now();document.documentElement.classList.remove('locked');
+  if(!state.feedsSeeded){state.feedsSeeded=1;if(!state.feeds.some(f=>/korben\.info/i.test(f.url)))state.feeds.push({id:'korben',url:'https://korben.info/feed',title:'Korben',at:0});commit()}
   renderSelects();resetForm();chkReset();$('cSrc').value=L('tools')[0];$('cSvc').value=L('svcs')[0];
-  setTab(prefs().startTab);
+  ui.wk.mode=prefs().wkView;$('wMode').value=ui.wk.mode;setTab(prefs().startTab);
   const d=prefs().backupDir;if(d)bkCall({dir:d}).catch(()=>{});
 }
 $('lForm').addEventListener('submit',async ev=>{ev.preventDefault();
@@ -1286,11 +1376,12 @@ $('lForm').addEventListener('submit',async ev=>{ev.preventDefault();
   const b=$('lBtn'),label=b.textContent;b.disabled=true;b.textContent=setup?'Chiffrement en cours':'Déverrouillage en cours';
   try{const r=await api(setup?'/api/setup':'/api/unlock',{method:'POST',body:JSON.stringify({password:pw})});
     if(!r.ok){err.textContent=r.status===401?'Mot de passe incorrect.':await r.text();$('lPw').select();return}
-    session=(await r.json()).session;$('lPw').value='';$('lPw2').value='';await openVault()}
+    session=(await r.json()).session;$('lPw').value='';$('lPw2').value='';await openVault();if(setup)wzStart();else greet()}
   catch(e){err.textContent='Le coffre n\'a pas pu être ouvert : '+e.message}
   finally{b.disabled=false;b.textContent=label}
 });
 async function lockNow(){
+  gcReset();
   if(!session)return;clearTimeout(wTimer);if(dirty)await deskWrite();
   try{await api('/api/lock',{method:'POST'})}catch(e){}
   session='';location.reload();
@@ -1918,9 +2009,9 @@ function dayCalc(d){
 const needReason=d=>{const c=dayCalc(d);return c.sup>0&&!c.open&&!(state.otReasons[d]||'').trim()};
 const missingDays=()=>[...new Set(state.work.map(w=>w.date))].filter(needReason).sort();
 function wkRange(){const{mode,at}=ui.wk;
-  if(mode==='month'){const x=parse(at),f=toISO(new Date(x.getFullYear(),x.getMonth(),1));return{from:f,to:lastOfMonth(x.getFullYear(),x.getMonth())}}
+  if(mode!=='week'){const x=parse(at),f=toISO(new Date(x.getFullYear(),x.getMonth(),1));return{from:f,to:lastOfMonth(x.getFullYear(),x.getMonth())}}
   const m=monday(at);return{from:m,to:addDays(m,6)}}
-function wkDays(){const{from,to}=wkRange(),out=[],month=ui.wk.mode==='month',used=new Set(state.work.map(w=>w.date));
+function wkDays(){const{from,to}=wkRange(),out=[],month=ui.wk.mode!=='week',used=new Set(state.work.map(w=>w.date));
   for(let d=from;d<=to;d=addDays(d,1)){const we=parse(d).getDay()%6===0;
     if(used.has(d)||d===today()||(!month&&!(we&&prefs().workWeek)))out.push(d)}
   return out}
@@ -1945,7 +2036,7 @@ function wkEditRow(d){
 function renderWork(){
   renderPunch();
   const r=wkRange(),days=wkDays(),rows=days.map(d=>({d,...dayCalc(d)}));
-  const lab=ui.wk.mode==='month'?fmtD(r.from,{month:'long',year:'numeric'}):`Semaine ${weekNo(r.from)}, du ${short(r.from)} au ${short(r.to)}`;$('wTitleP').textContent=lab[0].toUpperCase()+lab.slice(1);
+  const lab=ui.wk.mode!=='week'?fmtD(r.from,{month:'long',year:'numeric'}):`Semaine ${weekNo(r.from)}, du ${short(r.from)} au ${short(r.to)}`;$('wTitleP').textContent=lab[0].toUpperCase()+lab.slice(1);
   const act=rows.filter(x=>x.segs.length),W=act.reduce((a,x)=>a+x.worked,0),BB=act.reduce((a,x)=>a+x.base,0),S=act.reduce((a,x)=>a+x.sup,0);
   $('wTiles').innerHTML=[['Temps travaillé',fmtDur(W)||'0 min'],['Horaire de base des jours pointés',fmtDur(BB)||'0 min'],['Heures sup',fmtDur(S)||'0 min'],['Solde',signed(W-BB)]].map(([k,v])=>`<div class="tile"><small>${k}</small><b>${esc(v)}</b></div>`).join('');
   const miss=missingDays(),o=openSeg(),oldOpen=o&&o.date!==today();
@@ -1959,6 +2050,7 @@ function renderWork(){
     ||'<tr><td colspan="7" class="empty" style="border:0">Aucun pointage sur cette période.</td></tr>';
   if(!$('wfDate').value)$('wfDate').value=today();
   workCal();
+  const cal=ui.wk.mode==='cal';$('wTable').hidden=cal;$('wGridBox').hidden=!cal;if(cal){renderGrid();gcLoad()}
 }
 function wkValidate(list){ /* list : plages d'une journée */
   const s=[...list].sort((a,b)=>a.start.localeCompare(b.start));
@@ -1983,9 +2075,9 @@ $('inForm').addEventListener('submit',ev=>{ev.preventDefault();const start=$('in
 $('wWarnB').onclick=()=>{const d=missingDays()[0];if(d)askReason(d)};
 $('otLater').onclick=()=>$('otDlg').close();
 $('otForm').addEventListener('submit',ev=>{ev.preventDefault();const r=$('otReason').value.trim();if(!r)return;state.otReasons[ui.otDay]=r;commit();$('otDlg').close();render();toast('Raison enregistrée')});
-const wkShift=n=>{const{mode,at}=ui.wk;ui.wkEdit=null;if(mode==='month'){const x=parse(at);ui.wk.at=toISO(new Date(x.getFullYear(),x.getMonth()+n,1))}else ui.wk.at=addDays(at,7*n);renderWork()};
-$('wPrev').onclick=()=>wkShift(-1);$('wNext').onclick=()=>wkShift(1);$('wToday').onclick=()=>{ui.wk.at=today();ui.wkEdit=null;renderWork()};
-$('wMode').addEventListener('input',ev=>{ui.wk.mode=ev.target.value;ui.wkEdit=null;renderWork()});
+const wkShift=n=>{const{mode,at}=ui.wk;ui.wkEdit=null;ui.wkSel=null;if(mode!=='week'){const x=parse(at);ui.wk.at=toISO(new Date(x.getFullYear(),x.getMonth()+n,1))}else ui.wk.at=addDays(at,7*n);renderWork()};
+$('wPrev').onclick=()=>wkShift(-1);$('wNext').onclick=()=>wkShift(1);$('wToday').onclick=()=>{ui.wk.at=today();ui.wkEdit=null;ui.wkSel=null;renderWork()};
+$('wMode').addEventListener('input',ev=>{ui.wk.mode=ev.target.value;ui.wkEdit=null;state.settings={...prefs(),wkView:ui.wk.mode};commit();renderWork()});
 $('wForm').addEventListener('submit',ev=>{ev.preventDefault();const date=$('wfDate').value,start=$('wfStart').value,end=$('wfEnd').value;
   const err=wkValidate([...daySegs(date),{start,end}]);if(err){toast(err);return}
   state.work.push({id:uid(),date,start,end});ui.wk.at=date;commit();$('wfStart').value='';$('wfEnd').value='';renderWork();toast('Plage ajoutée');checkOt(date)});
@@ -2175,19 +2267,21 @@ $('fvForm').addEventListener('submit',ev=>{ev.preventDefault();const name=$('fvN
   commit();$('fvDlg').close();renderFavs();toast('Favori enregistré')});
 
 /* Veille : seules des données publiques sont demandées, et affichées comme du texte */
-const VW={sec:'cve',busy:{},err:{}};
-const VTTL={school:864e5,eol:864e5,cve:216e5,release:216e5,status:3e5};
+const VW={sec:'bull',busy:{},err:{},seen:null};
+const BULL=[['certfr','Alertes CERT-FR'],['msrc','Bulletins de sécurité Microsoft']];
+const VTTL={bulletin:36e5,school:864e5,eol:864e5,cve:216e5,release:216e5,status:3e5};
 const vKey=(k,a)=>`${k}|${a}`;
 const vGet=(k,a)=>(state.vcache||{})[vKey(k,a)];
 const vReduce={school:j=>{const seen={},out=[];for(const r of j.results||[]){if(/enseignant/i.test(r.population||''))continue;const s=(r.start_date||'').slice(0,10),e=(r.end_date||'').slice(0,10),k=`${r.description}|${s}`;if(!seen[k]&&s){seen[k]=1;out.push({n:r.description,s:r.start_date,e:r.end_date})}}return out},
  cve:j=>(j.vulnerabilities||[]).map(v=>{const c=v.cve||{},m=c.metrics||{},x=(m.cvssMetricV31||m.cvssMetricV40||m.cvssMetricV30||m.cvssMetricV2||[])[0]||{},d=x.cvssData||{};return{id:c.id,at:c.published,txt:((c.descriptions||[]).find(z=>z.lang==='en')||{}).value||'',sc:d.baseScore??null,sv:d.baseSeverity||x.baseSeverity||''}}).sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,15),
  status:j=>({n:(j.page||{}).name||'',url:(j.page||{}).url||'',ind:(j.status||{}).indicator||'',txt:(j.status||{}).description||'',bad:(j.components||[]).filter(c=>c.status!=='operational'&&!c.group).map(c=>({n:c.name,s:c.status})).slice(0,8),inc:(j.incidents||[]).map(i=>({n:i.name,u:i.shortlink,s:i.status})).slice(0,5)}),
  eol:j=>(Array.isArray(j)?j:[]).map(c=>({c:c.cycle,e:c.eol,l:c.latest||'',lts:!!c.lts,r:c.releaseDate||''})),
+ bulletin:j=>(j.items||[]).slice(0,20).map(i=>({t:i.title,u:i.link,at:i.date,x:i.text})),
  release:j=>({t:j.tag_name,n:j.name||'',at:j.published_at||'',u:j.html_url||''})};
 async function vFetch(kind,arg,force){const c=vGet(kind,arg);if(!force&&c&&Date.now()-c.at<VTTL[kind])return;
   const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind,arg})}),t=await r.text();if(!r.ok)throw new Error(t.trim());
   state.vcache=state.vcache||{};state.vcache[vKey(kind,arg)]={at:Date.now(),d:vReduce[kind](JSON.parse(t))}}
-const vArgs=()=>({cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
+const vArgs=()=>({bull:BULL.map(([k])=>['bulletin',k]),cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
 const sleep=m=>new Promise(r=>setTimeout(r,m));
 const vBtn=()=>$('vRefresh').textContent=VW.busy[VW.sec]?'Actualisation':'Actualiser';
 /* Chaque section charge de son côté : la pause imposée pour les vulnérabilités ne bloque pas les autres */
@@ -2207,6 +2301,8 @@ function workCal(){const t=today(),y=+t.slice(0,4),end=addDays(t,365),z=prefs().
   const next=[y,y+1].flatMap(a=>Object.entries(feries(a,prefs().ferieZone))).filter(([d])=>d>=t&&d<=end).sort().slice(0,6);
   $('wCal').innerHTML=`<section class="vcard"><h3>Prochains jours fériés</h3>${next.map(([d,n])=>`<div class="vrow"><span>${esc(n)}</span><span class="since">${esc(fmtD(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span></div>`).join('')}</section>
   <section class="vcard"><h3>Vacances scolaires, ${esc(z)}</h3>${c&&c.length?c.slice(0,6).map(v=>`<div class="vrow"><span>${esc(v.n)}</span><span class="since">${esc(fD(v.s))} au ${esc(fD(v.e))}</span></div>`).join(''):`<p class="vmore">${e?esc('Calendrier indisponible : '+e):c?'Aucune période à venir trouvée.':'Chargement.'}</p>`}</section>`}
+const bullNew=()=>BULL.flatMap(([k])=>(vGet('bulletin',k)||{d:[]}).d).filter(i=>i.at&&new Date(i.at).getTime()>((state.vSeen||{}).bullAt||0));
+function vBull(){const since=VW.seen??((state.vSeen||{}).bullAt||0);return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k);return `<section class="vcard"><h3>${esc(n)}</h3>${c?c.d.map(i=>`<button class="vcve" data-u="${esc(i.u||'')}"><b>${esc(i.t)}</b>${i.at&&new Date(i.at).getTime()>since?' <span class="vok">Nouveau</span>':''}<small>${esc(fD(i.at))}${i.x?', '+esc(i.x.slice(0,170))+(i.x.length>170?'…':''):''}</small></button>`).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
 function vCve(){return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?c.d.map(v=>`<button class="vcve" data-u="https://nvd.nist.gov/vuln/detail/${esc(encodeURIComponent(v.id))}"><span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span><b>${esc(v.id)}</b> <small>${esc(fD(v.at))}, ${esc(v.txt.slice(0,190))}${v.txt.length>190?'…':''}</small></button>`).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
 function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']};
   return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${d.inc.map(i=>`<button class="vcve" data-u="${esc(i.u)}"><b>${esc(i.n)}</b><small>${esc(i.s)}</small></button>`).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
@@ -2215,18 +2311,136 @@ function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{c
   const list=c?[...c.d].sort((x,y)=>String(y.r).localeCompare(String(x.r))).slice(0,8):[];
   return `<section class="vcard"><h3>${esc(a)}</h3>${list.map(row).join('')}${c&&!list.length?'<p class="vmore">Aucune version trouvée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
 function vRel(){return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),d=c&&c.d,isNew=d&&d.t&&state.vSeen[a]!==d.t;return `<section class="vcard"><h3>${esc(a)}</h3>${d?`<div class="vrow"><span><b>${esc(d.t||'')}</b>${isNew?' <span class="vok">Nouveau</span>':''}</span><span class="since">${esc(fD(d.at))}</span></div><div class="row" style="margin-top:8px">${d.u?`<button class="btn" data-u="${esc(d.u)}">Voir la version</button>`:''}${isNew?`<button class="btn" data-seen="${esc(a)}">Marquer comme vue</button>`:''}</div>`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vBadge(){const n=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length;$('cWatch').textContent=n||''}
+function vBadge(){const n=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length+bullNew().length;$('cWatch').textContent=n||''}
+function vMarkSeen(){if(VW.seen==null)return;if(bullNew().length){state.vSeen={...state.vSeen,bullAt:Date.now()};commit()}VW.seen=null}
 function renderWatch(auto){document.querySelectorAll('#vTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===VW.sec));
-  $('vBody').innerHTML={cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
+  if(VW.sec==='bull'&&VW.seen==null)VW.seen=(state.vSeen||{}).bullAt||0;
+  $('vBody').innerHTML={bull:vBull,cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
   const ats=vArgs().map(([k,a])=>(vGet(k,a)||{}).at).filter(Boolean);$('vAt').textContent=ats.length?`Mis à jour le ${new Date(Math.min(...ats)).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}`:'';vBadge();
   vBtn();if(auto)vLoad(false)}
-$('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){VW.sec=b.dataset.v;renderWatch(true)}});
+$('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){if(VW.sec==='bull'&&b.dataset.v!=='bull')vMarkSeen();VW.sec=b.dataset.v;renderWatch(true)}});
 $('vRefresh').onclick=()=>vLoad(true);
 $('vCfg').onclick=()=>openSettings('sWatch');
 $('vBody').addEventListener('click',ev=>{const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);
   if(s){const a=s.dataset.seen,c=vGet('release',a);state.vSeen=state.vSeen||{};state.vSeen[a]=c.d.t;commit();renderWatch()}});
 $('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
 $('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
+
+/* Calendrier du Suivi de travail et Google Agenda */
+const GC={key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false,seq:0};
+const gc=()=>(state.secrets||{}).gcal||{};
+const gcOn=()=>!!gc().refresh;
+const gcReset=()=>{GC.seq++;Object.assign(GC,{key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false})};
+const gridRange=()=>{const r=wkRange();return{from:monday(r.from),to:addDays(monday(r.to),6)}};
+const gcPost=b=>api('/api/gcal',{method:'POST',body:JSON.stringify(b)});
+async function gcLoad(force){if(!gcOn())return;const r=gridRange(),key=r.from+r.to;
+  if(!force&&(GC.key===key&&(GC.busy||Date.now()-GC.at<6e5)))return;
+  if(GC.key!==key)GC.ev=[];const seq=++GC.seq,g=gc();GC.key=key;GC.busy=true;GC.err='';gridStat();
+  try{const x=await gcPost({op:'events',id:g.id,secret:g.secret,refresh:g.refresh,from:new Date(r.from+'T00:00').toISOString(),to:new Date(addDays(r.to,1)+'T00:00').toISOString()}),j=await x.json();
+    if(seq!==GC.seq)return;if(!x.ok)throw new Error(j.error||'Google Agenda est indisponible.');
+    GC.ev=j.events||[];GC.acc=j.account||'';GC.partial=!!j.partial;GC.at=Date.now()}
+  catch(e){if(seq!==GC.seq)return;GC.err=e.message||'Google Agenda est injoignable.';GC.at=0}
+  GC.busy=false;if(ui.tab==='work'&&ui.wk.mode==='cal')renderGrid();if(ui.tab==='settings')renderGcal()}
+const evDay=v=>toISO(new Date(v));
+function evDays(e){if(e.allDay){const o=[];for(let d=e.start;d<e.end&&o.length<70;d=addDays(d,1))o.push(d);return o.length?o:[e.start]}
+  const a=evDay(e.start),b=toISO(new Date(new Date(e.end).getTime()-1)),o=[];for(let d=a;d<=b&&o.length<70;d=addDays(d,1))o.push(d);return o.length?o:[a]}
+const evMap=()=>{const m={};for(const e of GC.ev)for(const d of evDays(e))(m[d]=m[d]||[]).push(e);return m};
+const evCol=e=>/^#[0-9a-f]{6}$/i.test(e.color||'')?` style="--c:${e.color}"`:'';
+const evHm=v=>{const x=new Date(v);return pad(x.getHours())+':'+pad(x.getMinutes())};
+const evTime=(e,d)=>{if(e.allDay)return'Journée';const a=evDay(e.start)===d,b=toISO(new Date(new Date(e.end).getTime()-1))===d;return a&&b?`${evHm(e.start)} à ${evHm(e.end)}`:a?`Dès ${evHm(e.start)}`:b?`Jusqu'à ${evHm(e.end)}`:'Journée'};
+function gridStat(){const b=$('wgAct');if(!b)return;
+  $('wgStat').textContent=!gcOn()?'':GC.busy?'Lecture de Google Agenda':GC.err?GC.err:`Google Agenda${GC.acc?', '+GC.acc:''}`+(GC.partial?', certains évènements manquent':'');
+  b.textContent=gcOn()?'Actualiser':'Connecter Google Agenda';b.disabled=GC.busy}
+function renderGrid(){const r=wkRange(),g=gridRange(),t=today(),m=evMap();
+  if(!ui.wkSel||ui.wkSel<g.from||ui.wkSel>g.to)ui.wkSel=t>=r.from&&t<=r.to?t:r.from;
+  let h=['Lun','Mar','Mer','Jeu','Ven','Sam','Dim'].map(x=>`<div class="wdow">${x}</div>`).join('');
+  for(let d=g.from;d<=g.to;d=addDays(d,1)){const c=dayCalc(d),fer=ferieOf(d),vac=schoolOf(d),ev=m[d]||[],we=parse(d).getDay()%6===0;
+    const lab=[fmtD(d,{weekday:'long',day:'numeric',month:'long'}),fer,vac&&vac.n,c.worked?fmtDur(c.worked)+' travaillées':'',ev.length?plural(ev.length,'évènement'):''].filter(Boolean).join(', ');
+    h+=`<button class="wcell${d<r.from||d>r.to?' out':''}${we?' we':''}${d===t?' td':''}${d===ui.wkSel?' sel':''}" data-d="${d}" aria-label="${esc(lab)}" aria-pressed="${d===ui.wkSel}"><span class="wcn">${+d.slice(8)}</span>${fer?`<small class="f">${esc(fer)}</small>`:vac?`<small class="f">${esc(vac.n)}</small>`:''}${c.worked?`<small>${esc(fmtDur(c.worked))}${c.sup?' dont +'+esc(fmtDur(c.sup)):''}</small>`:''}${ev.slice(0,3).map(e=>`<i class="wev"${evCol(e)}>${e.allDay||evDay(e.start)!==d?'':esc(evHm(e.start))+' '}${esc(e.title)}</i>`).join('')}${ev.length>3?`<small>+ ${ev.length-3} autres</small>`:''}</button>`}
+  $('wGrid').innerHTML=h;gridStat();renderGridDay(m)}
+function renderGridDay(m){const d=ui.wkSel,c=dayCalc(d),fer=ferieOf(d),vac=schoolOf(d),ev=(m||evMap())[d]||[],ti=fmtD(d,{weekday:'long',day:'numeric',month:'long'});
+  const info=[fer&&'Férié : '+fer,vac&&vac.n].filter(Boolean).join(', ');
+  $('wDay').innerHTML=`<h3>${esc(ti[0].toUpperCase()+ti.slice(1))}</h3>${info?`<p class="since" style="margin:0 0 8px">${esc(info)}</p>`:''}
+   <div class="row" style="margin-bottom:10px">${c.segs.map(w=>`<span class="wseg">${esc(w.start)} à ${esc(w.end||'en cours')}</span>`).join('')||'<span class="since">Aucun pointage</span>'}${c.worked?`<span class="since">${esc(fmtDur(c.worked))}</span>`:''}<button class="btn link" data-gd="edit" type="button">Modifier le pointage</button></div>
+   ${ev.map((e,i)=>`<div class="wdev"${evCol(e)}><time>${esc(evTime(e,d))}</time><div><b>${esc(e.title)}</b><small>${esc([e.location,e.cal].filter(Boolean).join(', '))}</small></div>${e.link?`<button class="btn link" data-gd="open" data-i="${i}" type="button">Ouvrir</button>`:''}</div>`).join('')||(gcOn()?'<p class="since" style="margin:0">Aucun évènement.</p>':'')}`}
+$('wGrid').addEventListener('click',ev=>{const b=ev.target.closest('.wcell');if(!b)return;ui.wkSel=b.dataset.d;const p=$('wGrid').querySelector('.sel');if(p){p.classList.remove('sel');p.setAttribute('aria-pressed','false')}b.classList.add('sel');b.setAttribute('aria-pressed','true');renderGridDay()});
+$('wDay').addEventListener('click',ev=>{const b=ev.target.closest('[data-gd]');if(!b)return;const d=ui.wkSel;
+  if(b.dataset.gd==='edit'){ui.wk={mode:'week',at:d};$('wMode').value='week';ui.wkEdit=d;$('dReason').innerHTML=L('reasons').map(r=>`<option value="${esc(r)}"></option>`).join('');renderWork();return}
+  const e=(evMap()[d]||[])[+b.dataset.i];if(e&&e.link)favOpen({target:e.link})});
+$('wgAct').onclick=()=>{if(gcOn())gcLoad(true);else{setTab('settings');setShow('sGcal')}};
+function renderGcal(){const g=gc(),a=document.activeElement;if(a!==$('gcId')&&g.id)$('gcId').value=g.id;if(a!==$('gcSec')&&g.secret)$('gcSec').value=g.secret;
+  $('gcOut').hidden=!gcOn();$('gcGo').textContent=gcOn()?'Reconnecter':'Connecter mon compte Google';
+  if(!ui.gcWait)$('gcState').textContent=gcOn()?(GC.err?GC.err:`Connecté${GC.acc?' : '+GC.acc:''}.`):'Non connecté. Le calendrier fonctionne aussi sans Google.'}
+$('gcGo').onclick=async()=>{const id=$('gcId').value.trim(),secret=$('gcSec').value.trim(),e=$('gcErr'),b=$('gcGo');e.textContent='';if(!id||!secret){e.textContent='Saisissez d\'abord l\'ID client et le code secret.';return}
+  b.disabled=true;ui.gcWait=true;const stop=m=>{ui.gcWait=false;b.disabled=false;if(m)e.textContent=m;renderGcal()};
+  try{const r=await gcPost({op:'start',id,secret}),j=await r.json();if(!r.ok)return stop(j.error||'Connexion impossible.');
+    $('gcState').textContent='Terminez la connexion dans votre navigateur.';
+    for(let i=0;i<220&&session;i++){await new Promise(z=>setTimeout(z,1500));const p=await(await gcPost({op:'poll'})).json();if(p.status==='wait')continue;
+      if(p.status==='ok'){state.secrets={...state.secrets,gcal:{id,secret,refresh:p.refresh}};commit();gcReset();stop();toast('Google Agenda connecté');gcLoad(true);return}
+      return stop(p.status==='error'?'Échec : '+p.error+'.':'Connexion interrompue.')}
+    stop('Délai de connexion dépassé.')}catch(x){stop('Vesper n\'a pas pu joindre son service local.')}};
+$('gcOut').onclick=async()=>{const g=gc();gcPost({op:'revoke',refresh:g.refresh}).catch(()=>{});state.secrets={...state.secrets,gcal:{id:g.id,secret:g.secret}};commit();gcReset();renderGcal();toast('Google Agenda déconnecté')};
+$('gcConsole').onclick=()=>favOpen({target:'https://console.cloud.google.com/'});
+/* Message d'accueil, une fois par lancement */
+let greeted=false;
+function greet(){if(greeted)return;greeted=true;const h=new Date().getHours(),n=prefs().userName,e=$('hello');
+  e.textContent=(h>=18||h<5?'Bonsoir':'Bonjour')+(n?' '+n:'');e.classList.add('on');setTimeout(()=>e.classList.remove('on'),2700)}
+$('setName').addEventListener('change',ev=>setPref('userName',ev.target.value.trim()));
+/* Assistant de premier lancement */
+const TAB_INFO={journal:['Journal','Vos tâches du jour : flux Run ou Build, catégorie, statut, durée et commentaire.'],
+ checks:['Check up','Les alertes relevées sur vos serveurs, jour après jour, avec le suivi de leur durée.'],
+ work:['Suivi de travail','Pointage, heures supplémentaires et calendrier avec jours fériés, vacances scolaires et Google Agenda en option.'],
+ todo:['À faire','Une liste de tâches avec échéances, à reporter dans le Journal une fois faites.'],
+ notes:['Notes','Vos notes libres, procédures et mémos, avec recherche.'],
+ shots:['Captures','Une galerie de vos captures d\'écran Windows, avec lecteur.'],
+ favs:['Favoris','Vos sites et applications à ouvrir en un clic, avec icônes.'],
+ rss:['Flux RSS','Un lecteur de flux pour suivre vos sites, avec Korben déjà ajouté.'],
+ watch:['Veille','Alertes CERT-FR, bulletins Microsoft, vulnérabilités, mises à jour et état des services.'],
+ stats:['Statistiques','Temps par période, répartition Run et Build, catégories et sujets récurrents.']};
+const WZ={i:0,steps:[]};
+const wzTxt=(id,l)=>`<textarea id="${id}" spellcheck="false">${esc(l.join('\n'))}</textarea>`;
+const wzLines=id=>$(id).value.split('\n');
+const WZS={
+ who:{t:'Bienvenue dans Vesper',l:'Comment souhaitez-vous être appelé ? Ce nom sert au message d\'accueil, reste dans votre coffre et n\'est pas obligatoire.',
+  draw:()=>`<label class="f setf">Votre prénom ou nom<input type="text" id="wzName" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(prefs().userName)}"></label>`,
+  save:()=>setPref('userName',$('wzName').value.trim())},
+ tabs:{t:'Choisissez vos onglets',l:'Activez ce qui vous sert. Tout reste modifiable plus tard dans les Paramètres.',
+  draw:()=>`<div class="wztabs">${Object.entries(TAB_INFO).map(([k,[n,d]])=>`<label class="wztab"><input type="checkbox" data-t="${k}"${k==='journal'||tabOn(k)?' checked':''}${k==='journal'?' disabled':''}><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>`,
+  save:()=>{const off=[...document.querySelectorAll('#wzBody [data-t]')].filter(c=>!c.checked).map(c=>c.dataset.t);setPref('offTabs',off);wzBuild()}},
+ journal:{t:'Journal',l:'Adaptez les listes proposées à la saisie.',
+  draw:()=>`<div class="wzgrid"><label class="f">Catégories, une par ligne${wzTxt('wzCats',L('cats'))}</label><label class="f">Statuts, un par ligne${wzTxt('wzStats',L('stats'))}</label></div><label class="check" style="margin-top:12px"><input type="checkbox" id="wzLis"${prefs().lisibilite?' checked':''}>Colorer les lignes selon leur statut (Lisibilité +)</label>`,
+  save:()=>{setList('cats',wzLines('wzCats'));setList('stats',wzLines('wzStats'));setPref('lisibilite',$('wzLis').checked)}},
+ checks:{t:'Check up',l:'Indiquez vos outils de supervision et les services surveillés.',
+  draw:()=>`<div class="wzgrid"><label class="f">Outils, un par ligne${wzTxt('wzTools',L('tools'))}</label><label class="f">Services, un par ligne${wzTxt('wzSvcs',L('svcs'))}</label></div>`,
+  save:()=>{setList('tools',wzLines('wzTools'));setList('svcs',wzLines('wzSvcs'));$('cSrc').value=L('tools')[0];$('cSvc').value=L('svcs')[0]}},
+ work:{t:'Suivi de travail',l:'Ces horaires servent à calculer vos heures supplémentaires. Ils s\'appliquent du lundi au vendredi et s\'ajustent par jour dans les Paramètres.',
+  draw:()=>{const d=prefs().schedule[0]||[],a=d[0]||['',''],b=d[1]||['',''];return `<h3>Horaires de base</h3><div class="wzhours"><label class="f">Matin, début<input type="time" id="wzH0" value="${a[0]}"></label><label class="f">Matin, fin<input type="time" id="wzH1" value="${a[1]}"></label><label class="f">Après-midi, début<input type="time" id="wzH2" value="${b[0]}"></label><label class="f">Après-midi, fin<input type="time" id="wzH3" value="${b[1]}"></label></div>
+   <h3>Calendrier</h3><div class="wzgrid"><label class="f">Zone de vacances scolaires<select id="wzZone">${['Zone A','Zone B','Zone C','Corse'].map(z=>`<option${z===prefs().schoolZone?' selected':''}>${z}</option>`).join('')}</select></label><label class="f">Jours fériés<select id="wzFer"><option value="metropole">Métropole</option><option value="alsace"${prefs().ferieZone==='alsace'?' selected':''}>Alsace-Moselle</option></select></label></div><p class="hint since" style="margin:10px 0 0">Google Agenda peut être connecté plus tard dans les Paramètres.</p>`},
+  save:()=>{const v=[0,1,2,3].map(i=>$('wzH'+i).value),sl=[];for(const[s,e]of[[v[0],v[1]],[v[2],v[3]]]){if(!s&&!e)continue;if(!s||!e||e<=s)return'Chaque plage a besoin d\'un début et d\'une fin plus tardive.';sl.push([s,e])}
+   if(sl.length===2&&sl[0][1]>sl[1][0])return'Les deux plages se chevauchent.';const c=prefs().schedule;setPref('schedule',[sl,sl,sl,sl,sl,c[5]||[],c[6]||[]]);setPref('schoolZone',$('wzZone').value);setPref('ferieZone',$('wzFer').value)}},
+ shots:{t:'Captures',l:'Laissez vide pour utiliser le dossier Images\\Captures d\'écran de Windows.',
+  draw:()=>`<label class="f">Dossier des captures<input type="text" id="wzShots" spellcheck="false" value="${esc(prefs().shotDir)}"></label>`,save:()=>setPref('shotDir',$('wzShots').value.trim())},
+ rss:{t:'Flux RSS',l:'Korben est déjà prêt. Ajoutez d\'autres adresses si vous le souhaitez.',
+  draw:()=>`<label class="check"><input type="checkbox" id="wzKor"${state.feeds.some(f=>/korben\.info/i.test(f.url))?' checked':''}>Garder le flux Korben</label><label class="f" style="margin-top:10px">Autres flux, une adresse par ligne<textarea id="wzFeeds" spellcheck="false" placeholder="https://…" style="min-height:90px"></textarea></label>`,
+  save:()=>{const bad=wzLines('wzFeeds').map(x=>x.trim()).filter(Boolean);if(bad.some(u=>!/^https?:\/\//i.test(u)))return'Chaque adresse doit commencer par http:// ou https://.';
+   if(!$('wzKor').checked)state.feeds=state.feeds.filter(f=>!/korben\.info/i.test(f.url));for(const u of bad)if(!state.feeds.some(f=>f.url===u))state.feeds.push({id:uid(),url:u,title:'',at:0});commit()}},
+ watch:{t:'Veille',l:'Indiquez ce que vous voulez suivre, avec des noms génériques, sans nom de serveur.',
+  draw:()=>`<div class="wzgrid"><label class="f">Produits pour les vulnérabilités${wzTxt('wzCve',L('wcve'))}</label><label class="f">Produits pour la fin de vie (endoflife.date)${wzTxt('wzEol',L('weol'))}</label><label class="f">Dépôts GitHub suivis${wzTxt('wzRepo',L('wrepo'))}</label><label class="f">Pages d'état des services${wzTxt('wzStat',L('wstatus'))}</label></div>`,
+  save:()=>{setList('wcve',wzLines('wzCve'));setList('weol',wzLines('wzEol'));setList('wrepo',wzLines('wzRepo'));setList('wstatus',wzLines('wzStat'))}},
+ look:{t:'Apparence et démarrage',l:'Choisissez une présentation. Elle s\'applique tout de suite.',
+  draw:()=>{const on=['journal',...OPT_TABS.filter(([k])=>tabOn(k)).map(([k])=>k)];return `<div class="themes" id="wzThemes">${['dark','light','contrast','sepia','dusk','ocean'].map(k=>themeCard([k,THEMES[k]])).join('')}</div><p class="hint since" style="margin:8px 0 0">Les autres présentations sont dans les Paramètres.</p><div class="wzgrid" style="margin-top:12px"><label class="f">Onglet à l'ouverture<select id="wzStart">${on.map(k=>`<option value="${k}"${k===prefs().startTab?' selected':''}>${esc(TAB_INFO[k][0])}</option>`).join('')}</select></label><label class="f">Présentation des onglets<select id="wzStyle">${[['text','Noms'],['both','Icônes et noms'],['icons','Icônes seules']].map(([v,n])=>`<option value="${v}"${v===prefs().tabStyle?' selected':''}>${n}</option>`).join('')}</select></label></div>`},
+  save:()=>{setPref('startTab',$('wzStart').value);setPref('tabStyle',$('wzStyle').value)}}};
+function wzBuild(){const on=Object.keys(WZS).filter(k=>k==='who'||k==='tabs'||k==='look'||k==='journal'||tabOn(k));WZ.steps=on}
+function wzShow(){const k=WZ.steps[WZ.i],s=WZS[k],n=WZ.steps.length;$('wzStep').textContent=`Étape ${WZ.i+1} sur ${n}`;$('wzBar').style.width=`${(WZ.i+1)/n*100}%`;$('wzTitle').textContent=s.t;$('wzLead').textContent=s.l;$('wzBody').innerHTML=s.draw();$('wzErr').textContent='';if(k==='who')$('wzName').focus();
+  $('wzBack').style.visibility=WZ.i?'visible':'hidden';$('wzNext').textContent=WZ.i===n-1?'Terminer':'Suivant';scrollTo(0,0)}
+function wzStart(){WZ.i=0;wzBuild();document.documentElement.classList.add('wizard');wzShow()}
+function wzEnd(){state.onboarded=1;commit();document.documentElement.classList.remove('wizard');renderSelects();setTab(prefs().startTab);$('cRss').textContent=rssUnread()||'';greet()}
+$('wzNext').onclick=()=>{const err=WZS[WZ.steps[WZ.i]].save();if(err){$('wzErr').textContent=err;return}if(WZ.i>=WZ.steps.length-1)wzEnd();else{WZ.i++;wzShow()}};
+$('wzBody').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='wzName'){ev.preventDefault();$('wzNext').click()}});
+$('wzBack').onclick=()=>{if(WZ.i>0){WZ.i--;wzShow()}};
+$('wzSkip').onclick=wzEnd;
+$('wzBody').addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b){setPref('theme',b.dataset.k);document.querySelectorAll('#wzThemes .thm').forEach(x=>x.setAttribute('aria-pressed',x===b))}});
+$('wzRestart').onclick=wzStart;
 
 /* Thème */
 const ACCENTS={bleu:['Bleu','#3F5FE0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#C22F6F','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#B4500F','#FFA866'],ambre:['Ambre','#8F6200','#F2C14E'],vert:['Vert','#0C7F5B','#5FD3A2'],sarcelle:['Sarcelle','#0A7886','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
@@ -2275,7 +2489,7 @@ document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=
   b.title=n;b.setAttribute('aria-label',n)});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
+const prefs=()=>({userName:'',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
@@ -2285,12 +2499,12 @@ function applyTheme(){
   r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?th.acc:a[1],a2=sty?th.acc2:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
 }
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
+const themeCard=([k,t])=>{const p=prefs();return `<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t.bg};color:${t.ink};font-family:${esc(t.font)}"><em>Aa</em><b style="background:${t.pa}"></b><b style="background:${t.acc||(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${esc(t.n)}</span><small>${esc(t.d)}</small></button>`};
 function renderSettings(){const p=prefs();
-  const card=([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t.bg};color:${t.ink};font-family:${esc(t.font)}"><em>Aa</em><b style="background:${t.pa}"></b><b style="background:${t.acc||(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${esc(t.n)}</span><small>${esc(t.d)}</small></button>`;
-  for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(card).join('');
+  for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(themeCard).join('');
   $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
-  $('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
+  $('setName').value=p.userName;renderGcal();$('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
   const fixed=!!(THEMES[p.theme]||{}).acc;$('setAccWrap').hidden=fixed;$('setAccNote').hidden=!fixed;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
@@ -2331,7 +2545,7 @@ $('setAccent').addEventListener('click',ev=>{const b=ev.target.closest('.swatch'
 sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
-function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
+function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';if(ui.tab==='watch'&&t!=='watch'&&VW.sec==='bull')vMarkSeen();ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
   $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();

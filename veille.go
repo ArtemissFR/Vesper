@@ -22,6 +22,12 @@ var (
 	zones  = map[string]bool{"Zone A": true, "Zone B": true, "Zone C": true, "Corse": true}
 )
 
+// bulletins : flux officiels, désignés par une clé et jamais par une adresse libre.
+var bulletins = map[string]string{
+	"certfr": "https://www.cert.ssi.gouv.fr/alerte/feed/",
+	"msrc":   "https://api.msrc.microsoft.com/update-guide/rss",
+}
+
 // veilleURL construit l'adresse à interroger pour un type de donnée.
 func veilleURL(kind, arg string, now time.Time) (string, error) {
 	arg = strings.TrimSpace(arg)
@@ -71,6 +77,21 @@ func registerVeille(mux *http.ServeMux, inSession func(*http.Request) bool) {
 		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 4<<10))
 		if json.Unmarshal(b, &c) != nil {
 			http.Error(w, "requête invalide", 400)
+			return
+		}
+		if c.Kind == "bulletin" {
+			src, ok := bulletins[c.Arg]
+			if !ok {
+				http.Error(w, "bulletin inconnu", 400)
+				return
+			}
+			res, err := fetchFeed(r.Context(), src)
+			if err != nil {
+				http.Error(w, err.Error(), 502)
+				return
+			}
+			w.Header().Set("Content-Type", "application/json")
+			json.NewEncoder(w).Encode(res)
 			return
 		}
 		u, err := veilleURL(c.Kind, c.Arg, time.Now())

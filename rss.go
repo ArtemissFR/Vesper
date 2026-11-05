@@ -16,13 +16,14 @@ import (
 	"net/http"
 	"net/url"
 	"regexp"
+	"sort"
 	"strings"
 	"syscall"
 	"time"
 )
 
 const (
-	feedMaxBody  = 5 << 20
+	feedMaxBody  = 32 << 20
 	feedMaxItems = 40
 	feedMaxText  = 1500
 )
@@ -168,9 +169,6 @@ func parseFeed(b []byte, base *url.URL) (*feedResult, error) {
 	}
 	res := &feedResult{Title: title, Items: []feedItem{}}
 	for _, e := range src {
-		if len(res.Items) >= feedMaxItems {
-			break
-		}
 		link := ""
 		for _, l := range e.Links {
 			if l.Rel == "" || l.Rel == "alternate" {
@@ -188,6 +186,11 @@ func parseFeed(b []byte, base *url.URL) (*feedResult, error) {
 			Date:  feedDate(first(e.Published, e.PubDate, e.DCDate, e.Updated)),
 			Text:  plainText(first(e.Encoded, e.Content, e.Desc, e.Summary), feedMaxText),
 		})
+	}
+	// Certains flux listent d'abord les plus anciens : on garde les plus récents.
+	sort.SliceStable(res.Items, func(i, j int) bool { return res.Items[i].Date > res.Items[j].Date })
+	if len(res.Items) > feedMaxItems {
+		res.Items = res.Items[:feedMaxItems]
 	}
 	return res, nil
 }

@@ -12,6 +12,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - [Fichiers créés](#fichiers-créés)
 - [Sécurité](#sécurité)
 - [Compte rendu avec Gemini](#compte-rendu-avec-gemini)
+- [Calendrier et Google Agenda](#calendrier-et-google-agenda)
 - [Compiler depuis les sources](#compiler-depuis-les-sources)
 - [Architecture](#architecture)
 - [Limites connues](#limites-connues)
@@ -46,6 +47,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Jours fériés français calculés localement, sans horaire de base ces jours-là.
 - Vacances scolaires de votre zone affichées à titre indicatif.
 - Export CSV.
+- Vue Calendrier du mois, avec Google Agenda en option.
 
 ### À faire et notes
 
@@ -65,6 +67,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Actualisation à l'ouverture de l'onglet si la dernière date de plus de 30 minutes, ou à la demande.
 - Affichage en texte seul : scripts et images sont retirés.
 - Proxy manuel de Windows pris en charge, sans les scripts PAC.
+- Le flux de Korben est proposé par défaut.
 
 ### Favoris
 
@@ -77,6 +80,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Mises à jour : versions GitHub suivies et fin de vie des produits via endoflife.date.
 - État des services publiés au format Statuspage.
 - Utilisez des noms de produits génériques : ces services voient l'adresse IP et les termes demandés.
+- Alertes CERT-FR et bulletins de sécurité Microsoft.
 
 ### Statistiques et compte rendu
 
@@ -99,6 +103,8 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Section À propos avec la version et la recherche de mises à jour.
 - Option **Lisibilité +** pour colorer les lignes du Journal et du Check up selon leur statut.
 - Verrouillage avec le cadenas ou `Ctrl+L`.
+- Assistant de premier lancement : choix du nom, des onglets et réglages de base, relançable depuis les Paramètres.
+- Message d'accueil personnalisé à l'ouverture.
 
 ## Prérequis
 
@@ -182,6 +188,14 @@ Rien n'est envoyé automatiquement. La fenêtre **Générer avec Gemini** affich
 Après chaque génération, **Détails de la génération** affiche le modèle, la durée, les jetons, les données envoyées, la réponse brute et la correspondance du masquage. Ces détails ne sont pas enregistrés.
 
 Avant de l'utiliser, vérifiez que la politique de sécurité de votre entreprise autorise cet envoi. L'accès réseau à `generativelanguage.googleapis.com` est nécessaire.
+
+## Calendrier et Google Agenda
+
+L'onglet **Suivi de travail** propose une vue **Calendrier** : un mois complet avec les pointages, les jours fériés et les vacances scolaires. Un clic sur un jour affiche son détail.
+
+La connexion à Google Agenda est facultative et se fait en lecture seule, avec la portée `calendar.readonly`. Elle se configure dans **Paramètres**, **Google Agenda**, avec un projet Google Cloud personnel : API Google Calendar activée, application publiée et client de type *Application de bureau*. En mode Test, Google coupe l'accès au bout de 7 jours.
+
+L'ID client, le code secret et le jeton restent dans le coffre chiffré et ne figurent pas dans les exports. Les évènements restent en mémoire, sont effacés au verrouillage et ne sont jamais transmis à Gemini.
 
 ## Mises à jour
 

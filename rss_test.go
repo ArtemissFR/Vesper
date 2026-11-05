@@ -2,6 +2,7 @@ package main
 
 import (
 	"context"
+	"fmt"
 	"net"
 	"net/http"
 	"net/http/httptest"
@@ -72,5 +73,20 @@ func TestFetchLimits(t *testing.T) {
 	}
 	if err := refuseLoopback("tcp", net.JoinHostPort("192.0.2.1", "80"), nil); err != nil {
 		t.Fatal(err)
+	}
+}
+
+func TestNewestFirst(t *testing.T) {
+	var b strings.Builder
+	b.WriteString("<rss><channel><title>t</title>")
+	for d := 1; d <= 28; d++ {
+		for m := 1; m <= 2; m++ {
+			b.WriteString(fmt.Sprintf("<item><title>a</title><pubDate>2026-%02d-%02d</pubDate></item>", m, d))
+		}
+	}
+	b.WriteString("</channel></rss>")
+	f, err := parseFeed([]byte(b.String()), nil)
+	if err != nil || len(f.Items) != feedMaxItems || !strings.HasPrefix(f.Items[0].Date, "2026-02-28") {
+		t.Fatal(err, f.Items[0])
 	}
 }
