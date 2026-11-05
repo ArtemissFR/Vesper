@@ -157,6 +157,7 @@ td.wnum{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.wsup{font-weight:600;color:var(--warn);white-space:nowrap}
 tr.wtoday>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.wday{white-space:nowrap;font-weight:600}
+.wvac{display:block;font-weight:400;font-size:.8rem;color:var(--accent2);white-space:normal}
 .wreason{overflow-wrap:anywhere}
 .wedit{display:flex;flex-direction:column;gap:6px;padding:4px 0}
 .wedit .wline{display:flex;gap:8px;align-items:center}
@@ -312,6 +313,57 @@ html[data-pal=pink] #toast{background:rgba(255,245,250,.94)}
 .rread .meta{color:var(--muted);font-size:.9rem;margin:0 0 14px}
 .rread .body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;max-width:72ch;margin:0 0 16px}
 #rErr:empty{display:none}
+.fvgroup{font-family:var(--head);font-weight:600;font-size:1rem;margin:16px 0 8px}
+.fvgroup:first-child{margin-top:0}
+.fvgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px}
+.fav{position:relative;background:var(--panel);border-radius:var(--r-l);border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none)}
+.fav:hover{outline:2px solid var(--accent)}
+.fav .go{display:flex;gap:12px;align-items:center;width:100%;background:none;border:0;padding:12px 14px;cursor:pointer;text-align:left;color:inherit;border-radius:inherit;min-width:0}
+.fav .go span{min-width:0;display:block}
+.fav b{display:block;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fav small{display:block;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-size:.82rem}
+.fav .ed{position:absolute;top:4px;right:4px;opacity:0}
+.fav:hover .ed,.fav .ed:focus-visible{opacity:1}
+.ficon{flex:none;display:grid;place-items:center;width:42px;height:42px;border-radius:var(--r-m);background:var(--panel2);font-size:1.5rem;font-weight:700;overflow:hidden;font-family:"Segoe UI Emoji","Noto Color Emoji",var(--body)}
+.ficon img{width:100%;height:100%;object-fit:cover;display:block}
+.ficon.big{width:72px;height:72px;font-size:2.4rem}
+.fvform{display:flex;gap:14px;align-items:flex-start}
+.fvfields{flex:1;min-width:0;display:flex;flex-direction:column;gap:8px}
+.emojis{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:4px;max-height:176px;overflow:auto}
+.emojis button{height:38px;background:var(--panel2);border:2px solid transparent;border-radius:var(--r-m);cursor:pointer;font-size:1.25rem;font-family:"Segoe UI Emoji","Noto Color Emoji",sans-serif;padding:0}
+.emojis button[aria-pressed=true]{border-color:var(--accent)}
+#fvDlg h3{margin:14px 0 6px}
+#fvErr:empty{display:none}
+nav .tico{width:17px;height:17px;flex:none;display:none}
+header nav button{display:inline-flex;align-items:center;gap:6px}
+html.tabs-both nav .tico,html.tabs-icons nav .tico{display:block}
+html.tabs-icons nav .tl{display:none}
+html.tabs-icons header nav button{position:relative;padding:8px 11px}
+html.tabs-icons nav .tico{width:19px;height:19px}
+html.tabs-icons nav .count{margin:0;position:absolute;top:-1px;right:0;font-size:.68rem;font-weight:700;background:var(--panel2);color:var(--ink);border-radius:var(--r-p);padding:0 4px;line-height:1.35}
+html.tabs-icons nav .count:empty{display:none}
+html.tabs-icons nav button[aria-selected=true] .count{background:var(--bg)}
+.vtabs{padding:3px;gap:3px}
+.vtabs button{background:none;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted)}
+.vtabs button[aria-selected=true]{background:var(--accent);color:var(--onacc);font-weight:600}
+.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.vcard{background:var(--panel);border-radius:var(--r-l);padding:14px 16px;border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);min-width:0}
+.vcard h3{margin:0 0 8px;font-family:var(--head);font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
+.vrow{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
+.vrow:first-of-type{border-top:0}
+.vrow span:first-child{min-width:0;overflow-wrap:anywhere}
+.vrow .since{flex:none}
+.vbad{color:var(--danger);font-weight:600}.vwarn{color:var(--warn);font-weight:600}.vok{color:var(--ok);font-weight:600}
+.vcve{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:9px 2px;cursor:pointer;color:inherit}
+.vcve:hover{background:var(--hover)}
+.vcve b{font-weight:600}
+.vcve small{display:block;color:var(--muted);line-height:1.4;overflow-wrap:anywhere}
+.vmore{color:var(--muted);font-size:.9rem;margin:6px 0 0}
+.sev{display:inline-block;padding:0 8px;border-radius:var(--r-p);font-size:.8rem;font-weight:700;margin-right:6px;background:var(--panel2)}
+.sev.CRITICAL{color:var(--danger);background:color-mix(in srgb,var(--danger) 18%,transparent)}
+.sev.HIGH{color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.wl{min-height:96px;resize:vertical}
+.day .fer{display:block;font-size:.76rem;color:var(--accent2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -512,7 +564,9 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="todo" aria-selected="false">À faire<span class="count" id="cTodo"></span></button>
     <button role="tab" data-tab="notes" aria-selected="false">Notes<span class="count" id="cNotes"></span></button>
     <button role="tab" data-tab="shots" aria-selected="false">Captures<span class="count" id="cShots"></span></button>
+    <button role="tab" data-tab="favs" aria-selected="false">Favoris</button>
     <button role="tab" data-tab="rss" aria-selected="false">Flux RSS<span class="count" id="cRss"></span></button>
+    <button role="tab" data-tab="watch" aria-selected="false">Veille<span class="count" id="cWatch"></span></button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
   <button class="searchbtn" id="qBtn" title="Rechercher (Ctrl+K)" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Rechercher</span> <kbd>Ctrl+K</kbd></button>
@@ -634,6 +688,7 @@ dialog h3{margin:16px 0 6px}
     <thead><tr><th>Jour</th><th>Plages</th><th>Travaillé</th><th>Horaire de base</th><th>Heures sup</th><th>Raison</th><th class="act"><span hidden>Actions</span></th></tr></thead>
     <tbody id="wBody"></tbody>
   </table></div>
+  <div class="vgrid" id="wCal" style="margin-top:12px"></div>
 </main>
 
 <main id="v-todo" hidden>
@@ -676,6 +731,13 @@ dialog h3{margin:16px 0 6px}
   <div id="shList"></div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="shMore" hidden>Afficher plus</button></div>
 </main>
+<main id="v-favs" hidden>
+  <div class="statbar">
+    <input type="search" id="fvQ" placeholder="Filtrer les favoris" aria-label="Filtrer les favoris" style="width:240px;background:var(--panel)">
+    <button class="btn primary" id="fvAdd" style="margin-left:auto">Ajouter un favori</button>
+  </div>
+  <div id="fvList"></div>
+</main>
 <main id="v-rss" hidden>
   <form class="statbar" id="rForm" autocomplete="off">
     <input type="text" id="rUrl" placeholder="Adresse du flux, https://…" aria-label="Adresse du flux" style="flex:1;min-width:240px;background:var(--panel)">
@@ -697,6 +759,17 @@ dialog h3{margin:16px 0 6px}
     </div>
     <article class="rread" id="rRead"></article>
   </div>
+</main>
+<main id="v-watch" hidden>
+  <div class="statbar">
+    <div class="seg vtabs" id="vTabs" role="tablist" aria-label="Sections de la veille">
+      <button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
+    </div>
+    <span class="since" id="vAt"></span>
+    <button class="btn" id="vCfg" style="margin-left:auto;background:var(--panel)">Configurer</button>
+    <button class="btn" id="vRefresh" style="background:var(--panel)">Actualiser</button>
+  </div>
+  <div id="vBody"></div>
 </main>
 <main id="v-stats" hidden>
 
@@ -731,6 +804,7 @@ dialog h3{margin:16px 0 6px}
       <button data-s="setSec">Sécurité</button>
       <h4>Services</h4>
       <button data-s="sGem">Gemini</button>
+      <button data-s="sWatch">Veille</button>
       <button data-s="sAbout">À propos</button>
     </nav>
     <div class="setbody" id="setBody">
@@ -758,9 +832,10 @@ dialog h3{margin:16px 0 6px}
         <p class="lead">Gardez uniquement les onglets utiles et choisissez comment Vesper s'ouvre.</p>
         <h3>Onglets affichés</h3>
         <div class="tabchk" id="setTabs"></div>
+        <label class="f setf" style="margin-top:10px">Présentation des onglets<select id="setTabStyle"><option value="text">Noms</option><option value="both">Icônes et noms</option><option value="icons">Icônes seules</option></select></label>
         <p class="hint">Le Journal reste toujours affiché. Un onglet désactivé garde ses données, mais il disparaît aussi de la recherche et du compte rendu.</p>
         <h3>Démarrage</h3>
-        <label class="f setf">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="rss">Flux RSS</option><option value="stats">Statistiques</option></select></label>
+        <label class="f setf">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="favs">Favoris</option><option value="rss">Flux RSS</option><option value="watch">Veille</option><option value="stats">Statistiques</option></select></label>
         <div class="optrow" id="setAutoWrap" hidden><label class="check"><input type="checkbox" id="setAuto"><span><b>Lancer Vesper avec Windows</b><small>Vesper s'ouvre verrouillé à l'ouverture de votre session.</small></span></label></div>
         <p class="lockerr" id="setAutoErr" role="alert"></p>
       </section>
@@ -791,6 +866,12 @@ dialog h3{margin:16px 0 6px}
         <table class="sched"><thead><tr><th>Jour</th><th>Début</th><th>Fin</th><th>Début</th><th>Fin</th><th>Total</th></tr></thead><tbody id="schedB"></tbody></table>
         <div class="row" style="margin-top:8px"><button class="btn" id="schedCopy">Copier le lundi sur la semaine</button></div>
         <p class="lockerr" id="schedErr" role="alert"></p>
+        <h3>Calendrier</h3>
+        <div class="listgrid">
+          <label class="f">Zone de vacances scolaires<select id="setZone"><option>Zone A</option><option>Zone B</option><option>Zone C</option><option>Corse</option></select></label>
+          <label class="f">Jours fériés<select id="setFer"><option value="metropole">Métropole</option><option value="alsace">Alsace-Moselle</option></select></label>
+        </div>
+        <p class="hint">Un jour férié n'a pas d'horaire de base. Les vacances scolaires sont affichées à titre indicatif.</p>
         <h3>Calcul</h3>
         <label class="f setf">Tolérance avant de compter des heures sup<select id="setTol"><option value="0">Aucune</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
       </section>
@@ -852,6 +933,18 @@ dialog h3{margin:16px 0 6px}
         </div>
         <label class="f" style="margin-top:8px">Nom<input type="text" id="aiName"></label>
         <label class="f" style="margin-top:8px">Consignes données à Gemini<textarea id="aiText" spellcheck="false"></textarea></label>
+      </section>
+      <section class="card" id="sWatch">
+        <h2>Veille</h2>
+        <p class="lead">Réglez les vulnérabilités, mises à jour et services suivis par l'onglet Veille. Une valeur par ligne.</p>
+        <h3>Vulnérabilités</h3>
+        <label class="f">Produits surveillés<textarea data-l="wcve" spellcheck="false" class="wl"></textarea></label>
+        <p class="hint" style="margin-top:6px">Utilisez des noms de produits génériques, sans nom de serveur ni information interne.</p>
+        <h3>État des services</h3>
+        <label class="f">Adresses des pages d'état au format Statuspage<textarea data-l="wstatus" spellcheck="false" class="wl"></textarea></label>
+        <h3>Mises à jour</h3>
+        <label class="f">Identifiants endoflife.date<textarea data-l="weol" spellcheck="false" class="wl"></textarea></label>
+        <label class="f" style="margin-top:10px">Dépôts GitHub, au format propriétaire/projet<textarea data-l="wrepo" spellcheck="false" class="wl"></textarea></label>
       </section>
       <section class="card" id="sAbout">
         <h2>À propos de Vesper</h2>
@@ -978,6 +1071,30 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
   </div>
 </dialog>
 
+<dialog id="fvDlg" class="wide">
+  <h2 id="fvTitle"></h2>
+  <form id="fvForm" autocomplete="off">
+    <div class="fvform">
+      <div class="ficon big" id="fvPrev" aria-hidden="true"></div>
+      <div class="fvfields">
+        <label class="f">Nom<input type="text" id="fvName" required maxlength="60"></label>
+        <label class="f">Adresse web ou application<div class="row nowrap"><input type="text" id="fvTarget" required spellcheck="false" placeholder="https://… ou C:\Program Files\…"><button class="btn" type="button" id="fvPick" hidden>Parcourir</button></div></label>
+        <label class="f">Groupe<input type="text" id="fvGroup" list="dFvG" placeholder="Optionnel, par exemple Supervision"></label>
+        <datalist id="dFvG"></datalist>
+      </div>
+    </div>
+    <h3>Icône</h3>
+    <div class="row" style="margin-bottom:8px"><button class="btn" type="button" id="fvInit">Initiale du nom</button><button class="btn" type="button" id="fvImg">Choisir une image</button><input type="file" id="fvFile" accept="image/*" hidden></div>
+    <div class="emojis" id="fvEmo"></div>
+    <p class="lockerr" id="fvErr" role="alert"></p>
+    <div class="row" style="margin-top:12px;justify-content:flex-end">
+      <button class="btn link del" type="button" id="fvDel" style="margin-right:auto">Supprimer</button>
+      <button class="btn" type="button" id="fvCancel">Annuler</button>
+      <button class="btn primary">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
 <dialog id="otDlg">
   <h2>Heures supplémentaires</h2>
   <p id="otInfo"></p>
@@ -992,7 +1109,7 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
 </dialog>
 
 <dialog id="qDlg" aria-label="Recherche globale">
-  <input type="search" id="qIn" placeholder="Rechercher dans le journal, le check up, le suivi de travail, les tâches et les notes" aria-label="Recherche globale" autocomplete="off">
+  <input type="search" id="qIn" placeholder="Rechercher dans le journal, le check up, le suivi de travail, les favoris, les tâches et les notes" aria-label="Recherche globale" autocomplete="off">
   <div id="qRes"></div>
 </dialog>
 
@@ -1027,7 +1144,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,entries:[],checks:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,entries:[],checks:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -1229,12 +1346,12 @@ function renderStrip(){
   $('strip').style.gridTemplateColumns=shown.map((t,i)=>totals.indexOf(t)<5?'1fr':'.6fr').join(' ');
   $('strip').innerHTML=shown.map(t=>`<button class="day${t.d===today()?' today':''}${t.d===ui.day?' sel':''}" data-day="${t.d}" aria-pressed="${t.d===ui.day}">
     <span class="n"><span>${esc(fmtD(t.d,{weekday:'short'}).replace('.',''))} ${parse(t.d).getDate()}</span><span class="t">${t.n?fmtDur(t.r+t.b)||t.n:''}</span></span>
-    <span class="bar"><i class="r" style="width:${t.r/scale*100}%"></i><i class="b" style="width:${t.b/scale*100}%"></i></span></button>`).join('');
+    ${ferieOf(t.d)?`<span class="fer">${esc(ferieOf(t.d))}</span>`:''}<span class="bar"><i class="r" style="width:${t.r/scale*100}%"></i><i class="b" style="width:${t.b/scale*100}%"></i></span></button>`).join('');
   const R=totals.reduce((a,t)=>a+t.r,0),B=totals.reduce((a,t)=>a+t.b,0),N=totals.reduce((a,t)=>a+t.n,0);
   $('wTitle').textContent=`Semaine ${weekNo(ui.week)}, du ${short(ui.week)} au ${short(addDays(ui.week,6))}`;
   $('wSum').innerHTML=N?`<b>${fmtDur(R+B)||'0 min'}</b> sur ${N} ${N>1?'tâches':'tâche'}, <span class="k-run">Run ${fmtDur(R)||'0'}</span>, <span class="k-build">Build ${fmtDur(B)||'0'}</span>`:'Aucune tâche cette semaine';
 }
-const LISTS={cats:['Incident','Demande','Maintenance','Projet','Autre'],stats:['Résolu','Terminé','En cours'],cstats:['Critical','Warning','Unknown'],tools:['Centreon'],svcs:['Disk'],reasons:['Incident','Mise en production','Maintenance','Astreinte','Renfort projet']};
+const LISTS={cats:['Incident','Demande','Maintenance','Projet','Autre'],stats:['Résolu','Terminé','En cours'],cstats:['Critical','Warning','Unknown'],tools:['Centreon'],svcs:['Disk'],reasons:['Incident','Mise en production','Maintenance','Astreinte','Renfort projet'],wcve:['Windows Server','VMware vCenter','FortiOS'],wstatus:['https://www.githubstatus.com','https://www.cloudflarestatus.com'],weol:['windows-server','ubuntu','debian'],wrepo:['microsoft/PowerShell','git-for-windows/git']};
 const L=k=>{const v=(state.settings&&state.settings.lists&&state.settings.lists[k])||[];return v.length?v:LISTS[k]};
 function setList(k,v){const seen=new Set(),out=[];for(const x of v){const t=x.trim(),f=t.toLowerCase();if(t&&!seen.has(f)){seen.add(f);out.push(t)}}
   if(k==='stats'&&!seen.has('en cours'))out.push('En cours');
@@ -1483,6 +1600,7 @@ function runSearch(){
   const hit=t=>{const f=fold(t);return terms.every(x=>f.includes(x))};
   const J=state.entries.filter(e=>hit(`${e.nom} ${e.commentaire} ${e.categorie} ${e.flux} ${e.statut}`)).sort((a,b)=>b.date.localeCompare(a.date));
   const C=!tabOn('checks')?[]:state.checks.filter(c=>hit(`${c.hote} ${c.service} ${c.source} ${c.statut} ${c.message}`)).sort((a,b)=>b.date.localeCompare(a.date));
+  const F=!tabOn('favs')?[]:state.favs.filter(x=>hit(`${x.name} ${x.target} ${x.group||''}`));
   const O=!tabOn('work')?[]:Object.entries(state.otReasons||{}).filter(([d,r])=>hit(r)).sort((a,b)=>b[0].localeCompare(a[0])).map(([d,r])=>({id:d,r}));
   const T=!tabOn('todo')?[]:state.todos.filter(t=>hit(t.text)).sort((a,b)=>a.done-b.done);
   const N=!tabOn('notes')?[]:state.notes.filter(n=>hit(`${n.title} ${n.body}`)).sort((a,b)=>b.updated-a.updated);
@@ -1490,6 +1608,7 @@ function runSearch(){
   const group=(title,list,kind,fn)=>{if(!list.length)return '';
     return `<h4>${title} (${list.length})</h4>`+list.slice(0,6).map(x=>{const[a,b]=fn(x);qItems.push({kind,id:x.id});return `<button data-i="${qItems.length-1}"><b>${esc(a)}</b><small>${esc(b)}</small></button>`}).join('')};
   const html=group('Journal',J,'entry',e=>[e.nom,`${frDate(e.date)}, ${e.flux}, ${e.categorie}, ${e.statut}${e.commentaire?', '+e.commentaire:''}`])
+    +group('Favoris',F,'fav',x=>[x.name,x.target])
     +group('Check up',C,'check',c=>[`${c.hote}, ${c.service}`,`${frDate(c.date)}, ${c.statut}${c.message?', '+c.message:''}`])
     +group('Suivi de travail',O,'ot',o=>[o.r,`Heures sup du ${frDate(o.id)}`])
     +group('À faire',T,'todo',t=>[t.text,t.done?'Terminée':t.due?`Échéance ${frDate(t.due)}`:'À faire'])
@@ -1505,6 +1624,7 @@ function openHit(it){
     flash(document.querySelector(`#eBody tr[data-id="${CSS.escape(it.id)}"]`))}
   if(it.kind==='check'){const c=state.checks.find(x=>x.id===it.id);if(!c)return;$('cQ').value='';$('cPer').value='day';ui.chk=c.date;setTab('checks');
     flash(document.querySelector(`#cBody tr[data-id="${CSS.escape(it.id)}"]`))}
+  if(it.kind==='fav'){const x=state.favs.find(y=>y.id===it.id);if(x)favOpen(x)}
   if(it.kind==='ot'){ui.wk={mode:'week',at:it.id};$('wMode').value='week';setTab('work');flash(document.querySelector(`#wBody tr[data-d="${it.id}"]`))}
   if(it.kind==='todo'){setTab('todo');flash(document.querySelector(`#v-todo li[data-id="${CSS.escape(it.id)}"]`))}
   if(it.kind==='note'){ui.noteId=it.id;$('nQ').value='';setTab('notes')}
@@ -1787,7 +1907,7 @@ const toMin=t=>{const[h,m]=t.split(':').map(Number);return h*60+m};
 const signed=m=>(m<0?'- ':m>0?'+ ':'')+(fmtDur(Math.abs(m))||'0 min');
 const daySegs=d=>state.work.filter(w=>w.date===d).sort((a,b)=>a.start.localeCompare(b.start));
 const openSeg=()=>state.work.find(w=>!w.end);
-const baseSlots=d=>(prefs().schedule[(parse(d).getDay()+6)%7]||[]);
+const baseSlots=d=>ferieOf(d)?[]:(prefs().schedule[(parse(d).getDay()+6)%7]||[]);
 const baseOf=d=>baseSlots(d).reduce((a,[s,e])=>a+toMin(e)-toMin(s),0);
 function dayCalc(d){
   const segs=daySegs(d),isToday=d===today();
@@ -1835,9 +1955,10 @@ function renderWork(){
     const dn=fmtD(x.d,{weekday:'short',day:'numeric',month:'short'}).replace(/\./g,''),reason=state.otReasons[x.d]||'';
     const chips=x.segs.map(w=>`<span class="wseg${w.end?'':x.d===today()?' open':' bad'}">${esc(w.start)} à ${w.end?esc(w.end):x.d===today()?'en cours':'?'}</span>`).join('')||'<span class="since">Aucun pointage</span>';
     const rc=x.sup?(reason?`<span class="wreason">${esc(reason)}</span>`:x.open?'':`<button class="btn link del" data-a="wreason">À préciser</button>`):'';
-    return `<tr data-d="${x.d}" class="${x.d===today()?'wtoday':''}"><td class="wday">${esc(dn)}</td><td>${chips}</td><td class="wnum">${fmtDur(x.worked)}</td><td class="wnum">${fmtDur(x.base)||'Non travaillé'}</td><td class="${x.sup?'wsup':'wnum'}">${x.sup?'+ '+fmtDur(x.sup):''}</td><td>${rc}</td><td class="act"><button class="btn link" data-a="wedit">Modifier</button></td></tr>`}).join('')
+    const vac=schoolOf(x.d);return `<tr data-d="${x.d}" class="${x.d===today()?'wtoday':''}"><td class="wday">${esc(dn)}${vac?`<small class="wvac">${esc(vac.n)}</small>`:''}</td><td>${chips}</td><td class="wnum">${fmtDur(x.worked)}</td><td class="wnum">${esc(ferieOf(x.d)?'Férié : '+ferieOf(x.d):fmtDur(x.base)||'Non travaillé')}</td><td class="${x.sup?'wsup':'wnum'}">${x.sup?'+ '+fmtDur(x.sup):''}</td><td>${rc}</td><td class="act"><button class="btn link" data-a="wedit">Modifier</button></td></tr>`}).join('')
     ||'<tr><td colspan="7" class="empty" style="border:0">Aucun pointage sur cette période.</td></tr>';
   if(!$('wfDate').value)$('wfDate').value=today();
+  workCal();
 }
 function wkValidate(list){ /* list : plages d'une journée */
   const s=[...list].sort((a,b)=>a.start.localeCompare(b.start));
@@ -2017,6 +2138,96 @@ $('rOpmlF').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if
   const add=out.filter(x=>!state.feeds.some(y=>y.url===x.url));if(!add.length){$('rErr').textContent='Aucun nouveau flux dans ce fichier.';return}
   const list=add.map(x=>({id:uid(),url:x.url,title:x.title,at:0}));state.feeds.push(...list);commit();renderRss();toast(`${list.length} flux ${list.length>1?'importés':'importé'}`);rssRefresh(list)};
 
+/* Favoris */
+const EMOJIS='⭐🌐🖥️💻🖧📡🔒🔑🛡️🧰🔧⚙️🗄️💾📁📂📊📈📋📝📅✉️💬☎️🎫🚨🔔☁️🐧🪟🐳🚀🧪🧾🏢🎯🔍📚🎧🎨'.match(/\p{Extended_Pictographic}\uFE0F?/gu);
+const fv={edit:null,icon:''};
+const favImg=i=>/^data:image\/png;base64,[A-Za-z0-9+/=]+$/.test(i||'');
+const favIcon=(x,cls='')=>{const i=x.icon||'';return `<span class="ficon ${cls}">${favImg(i)?`<img src="${i}" alt="">`:esc(i||(x.name||'?').trim()[0].toUpperCase())}</span>`};
+const favTarget=t=>{t=t.trim();if(/^[a-z]:[\\/]|^\\\\/i.test(t)||/^https?:\/\//i.test(t))return t;if(/^[\w.-]+\.[a-z]{2,}(\/|:|$)/i.test(t))return 'https://'+t;return ''};
+async function favOpen(x){const r=await api('/api/fav',{method:'POST',body:JSON.stringify({target:x.target})}).catch(()=>null);
+  if(!r)return toast('Le favori n\'a pas pu être ouvert');if(!r.ok)toast(`Impossible d'ouvrir ${x.name} : ${(await r.text()).trim()}`)}
+function renderFavs(){const q=fold($('fvQ').value.trim()),list=state.favs.filter(x=>!q||fold(`${x.name} ${x.target} ${x.group||''}`).includes(q));
+  if(!list.length){$('fvList').innerHTML=`<div class="empty">${q?'Aucun favori ne correspond à ce filtre.':'Ajoutez vos sites et applications pour les ouvrir en un clic.'}</div>`;return}
+  const groups=[...new Set(list.map(x=>x.group||''))].sort((a,b)=>(!a)-(!b)||a.localeCompare(b,'fr'));
+  $('fvList').innerHTML=groups.map(g=>`${groups.length>1||g?`<h3 class="fvgroup">${esc(g||'Sans groupe')}</h3>`:''}<div class="fvgrid">${list.filter(x=>(x.group||'')===g).sort((a,b)=>a.name.localeCompare(b.name,'fr')).map(x=>
+    `<div class="fav" data-id="${esc(x.id)}"><button class="go" title="${esc(x.target)}">${favIcon(x)}<span><b>${esc(x.name)}</b><small>${esc(x.target)}</small></span></button><button class="btn link ed" data-a="edit">Modifier</button></div>`).join('')}</div>`).join('')}
+function fvPreview(){$('fvPrev').innerHTML=favIcon({icon:fv.icon,name:$('fvName').value||'?'}).replace(/^<span class="ficon ">|<\/span>$/g,'');
+  $('fvEmo').querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.textContent===fv.icon))}
+function fvOpen(x){fv.edit=x?x.id:null;fv.icon=x?x.icon||'':'';$('fvTitle').textContent=x?'Modifier le favori':'Ajouter un favori';$('fvName').value=x?x.name:'';$('fvTarget').value=x?x.target:'';$('fvGroup').value=x?x.group||'':'';$('fvErr').textContent='';$('fvDel').hidden=!x;
+  $('fvPick').hidden=!DESK||DESK.desktop!=='true';$('dFvG').innerHTML=[...new Set(state.favs.map(y=>y.group).filter(Boolean))].map(g=>`<option value="${esc(g)}"></option>`).join('');
+  $('fvEmo').innerHTML=EMOJIS.map(e=>`<button type="button" aria-label="Icône ${e}">${e}</button>`).join('');fvPreview();$('fvDlg').showModal();$('fvName').focus()}
+$('fvAdd').onclick=()=>fvOpen(null);
+$('fvQ').addEventListener('input',renderFavs);
+$('fvList').addEventListener('click',ev=>{const c=ev.target.closest('.fav');if(!c)return;const x=state.favs.find(y=>y.id===c.dataset.id);if(!x)return;if(ev.target.dataset.a==='edit')fvOpen(x);else favOpen(x)});
+$('fvName').addEventListener('input',fvPreview);
+$('fvEmo').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){fv.icon=b.textContent;fvPreview()}});
+$('fvInit').onclick=()=>{fv.icon='';fvPreview()};
+$('fvImg').onclick=()=>$('fvFile').click();
+$('fvFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;$('fvErr').textContent='';
+  try{const bmp=await createImageBitmap(f),c=document.createElement('canvas');c.width=c.height=96;const s=Math.min(bmp.width,bmp.height);c.getContext('2d').drawImage(bmp,(bmp.width-s)/2,(bmp.height-s)/2,s,s,0,0,96,96);fv.icon=c.toDataURL('image/png');fvPreview()}
+  catch(e){$('fvErr').textContent='Cette image n\'a pas pu être lue.'}};
+$('fvPick').onclick=async()=>{const r=await api('/api/fav',{method:'POST',body:JSON.stringify({pick:true})}).catch(()=>null);if(r&&r.ok){const j=await r.json();if(j.path){$('fvTarget').value=j.path;if(!$('fvName').value)$('fvName').value=j.path.split(/[\\/]/).pop().replace(/\.[^.]+$/,'');fvPreview()}}};
+$('fvCancel').onclick=()=>$('fvDlg').close();
+$('fvDel').onclick=()=>{const id=fv.edit;$('fvDlg').close();undoable('Favori supprimé',()=>{state.favs=state.favs.filter(x=>x.id!==id)})};
+$('fvForm').addEventListener('submit',ev=>{ev.preventDefault();const name=$('fvName').value.trim(),target=favTarget($('fvTarget').value),group=$('fvGroup').value.trim();
+  if(!target){$('fvErr').textContent='Indiquez une adresse web, ou le chemin complet d\'une application, par exemple C:\\Outils\\app.exe.';return}
+  const v={name,target,group,icon:fv.icon};if(fv.edit)Object.assign(state.favs.find(x=>x.id===fv.edit),v);else state.favs.push({id:uid(),...v});
+  commit();$('fvDlg').close();renderFavs();toast('Favori enregistré')});
+
+/* Veille : seules des données publiques sont demandées, et affichées comme du texte */
+const VW={sec:'cve',busy:{},err:{}};
+const VTTL={school:864e5,eol:864e5,cve:216e5,release:216e5,status:3e5};
+const vKey=(k,a)=>`${k}|${a}`;
+const vGet=(k,a)=>(state.vcache||{})[vKey(k,a)];
+const vReduce={school:j=>{const seen={},out=[];for(const r of j.results||[]){if(/enseignant/i.test(r.population||''))continue;const s=(r.start_date||'').slice(0,10),e=(r.end_date||'').slice(0,10),k=`${r.description}|${s}`;if(!seen[k]&&s){seen[k]=1;out.push({n:r.description,s:r.start_date,e:r.end_date})}}return out},
+ cve:j=>(j.vulnerabilities||[]).map(v=>{const c=v.cve||{},m=c.metrics||{},x=(m.cvssMetricV31||m.cvssMetricV40||m.cvssMetricV30||m.cvssMetricV2||[])[0]||{},d=x.cvssData||{};return{id:c.id,at:c.published,txt:((c.descriptions||[]).find(z=>z.lang==='en')||{}).value||'',sc:d.baseScore??null,sv:d.baseSeverity||x.baseSeverity||''}}).sort((a,b)=>(b.at||'').localeCompare(a.at||'')).slice(0,15),
+ status:j=>({n:(j.page||{}).name||'',url:(j.page||{}).url||'',ind:(j.status||{}).indicator||'',txt:(j.status||{}).description||'',bad:(j.components||[]).filter(c=>c.status!=='operational'&&!c.group).map(c=>({n:c.name,s:c.status})).slice(0,8),inc:(j.incidents||[]).map(i=>({n:i.name,u:i.shortlink,s:i.status})).slice(0,5)}),
+ eol:j=>(Array.isArray(j)?j:[]).map(c=>({c:c.cycle,e:c.eol,l:c.latest||'',lts:!!c.lts,r:c.releaseDate||''})),
+ release:j=>({t:j.tag_name,n:j.name||'',at:j.published_at||'',u:j.html_url||''})};
+async function vFetch(kind,arg,force){const c=vGet(kind,arg);if(!force&&c&&Date.now()-c.at<VTTL[kind])return;
+  const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind,arg})}),t=await r.text();if(!r.ok)throw new Error(t.trim());
+  state.vcache=state.vcache||{};state.vcache[vKey(kind,arg)]={at:Date.now(),d:vReduce[kind](JSON.parse(t))}}
+const vArgs=()=>({cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
+const sleep=m=>new Promise(r=>setTimeout(r,m));
+const vBtn=()=>$('vRefresh').textContent=VW.busy[VW.sec]?'Actualisation':'Actualiser';
+/* Chaque section charge de son côté : la pause imposée pour les vulnérabilités ne bloque pas les autres */
+async function vLoad(force){const sec=VW.sec;if(VW.busy[sec])return;const todo=vArgs().filter(([k,a])=>{const c=vGet(k,a);return force||!c||Date.now()-c.at>=VTTL[k]});if(!todo.length)return;
+  VW.busy[sec]=true;vBtn();
+  for(const[i,[k,a]]of todo.entries()){delete VW.err[vKey(k,a)];try{await vFetch(k,a,force)}catch(e){VW.err[vKey(k,a)]=e.message}if(VW.sec===sec&&ui.tab==='watch')renderWatch();if(k==='cve'&&i<todo.length-1)await sleep(6500)}
+  VW.busy[sec]=false;commit();if(ui.tab==='watch')renderWatch()}
+const vErr=(k,a)=>VW.err[vKey(k,a)];
+const fD=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('fr-FR')};
+const vOpen=u=>api('/api/feedopen',{method:'POST',body:JSON.stringify({url:u})}).catch(()=>{});
+/* Calendrier du Suivi de travail : fériés calculés, vacances via l'API de l'Éducation nationale */
+const schoolList=()=>{const c=vGet('school',prefs().schoolZone);return c?c.d:null};
+const schoolOf=d=>(schoolList()||[]).find(v=>toISO(new Date(v.s))<=d&&d<toISO(new Date(v.e)));
+async function schoolLoad(){const z=prefs().schoolZone;delete VW.err[vKey('school',z)];const had=vGet('school',z);
+  try{await vFetch('school',z);if(vGet('school',z)!==had)commit()}catch(e){VW.err[vKey('school',z)]=e.message}if(ui.tab==='work')renderWork()}
+function workCal(){const t=today(),y=+t.slice(0,4),end=addDays(t,365),z=prefs().schoolZone,e=vErr('school',z),c=schoolList();
+  const next=[y,y+1].flatMap(a=>Object.entries(feries(a,prefs().ferieZone))).filter(([d])=>d>=t&&d<=end).sort().slice(0,6);
+  $('wCal').innerHTML=`<section class="vcard"><h3>Prochains jours fériés</h3>${next.map(([d,n])=>`<div class="vrow"><span>${esc(n)}</span><span class="since">${esc(fmtD(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span></div>`).join('')}</section>
+  <section class="vcard"><h3>Vacances scolaires, ${esc(z)}</h3>${c&&c.length?c.slice(0,6).map(v=>`<div class="vrow"><span>${esc(v.n)}</span><span class="since">${esc(fD(v.s))} au ${esc(fD(v.e))}</span></div>`).join(''):`<p class="vmore">${e?esc('Calendrier indisponible : '+e):c?'Aucune période à venir trouvée.':'Chargement.'}</p>`}</section>`}
+function vCve(){return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?c.d.map(v=>`<button class="vcve" data-u="https://nvd.nist.gov/vuln/detail/${esc(encodeURIComponent(v.id))}"><span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span><b>${esc(v.id)}</b> <small>${esc(fD(v.at))}, ${esc(v.txt.slice(0,190))}${v.txt.length>190?'…':''}</small></button>`).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
+function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']};
+  return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${d.inc.map(i=>`<button class="vcve" data-u="${esc(i.u)}"><b>${esc(i.n)}</b><small>${esc(i.s)}</small></button>`).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{const c=vGet('eol',a),e=vErr('eol',a);
+  const row=x=>{const d=typeof x.e==='string'?x.e:'',over=x.e===true||(d&&d<t),soon=d&&!over&&d<addDays(t,180);return `<div class="vrow"><span>${esc(x.c)}${x.lts?' LTS':''}${x.l?` <small class="since">${esc(x.l)}</small>`:''}</span><span class="${over?'vbad':soon?'vwarn':'since'}">${over?esc(d?'Terminé le '+fD(d):'Terminé'):d?esc('Jusqu\'au '+fD(d)):'Sans date'}</span></div>`};
+  const list=c?[...c.d].sort((x,y)=>String(y.r).localeCompare(String(x.r))).slice(0,8):[];
+  return `<section class="vcard"><h3>${esc(a)}</h3>${list.map(row).join('')}${c&&!list.length?'<p class="vmore">Aucune version trouvée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vRel(){return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),d=c&&c.d,isNew=d&&d.t&&state.vSeen[a]!==d.t;return `<section class="vcard"><h3>${esc(a)}</h3>${d?`<div class="vrow"><span><b>${esc(d.t||'')}</b>${isNew?' <span class="vok">Nouveau</span>':''}</span><span class="since">${esc(fD(d.at))}</span></div><div class="row" style="margin-top:8px">${d.u?`<button class="btn" data-u="${esc(d.u)}">Voir la version</button>`:''}${isNew?`<button class="btn" data-seen="${esc(a)}">Marquer comme vue</button>`:''}</div>`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vBadge(){const n=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length;$('cWatch').textContent=n||''}
+function renderWatch(auto){document.querySelectorAll('#vTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===VW.sec));
+  $('vBody').innerHTML={cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
+  const ats=vArgs().map(([k,a])=>(vGet(k,a)||{}).at).filter(Boolean);$('vAt').textContent=ats.length?`Mis à jour le ${new Date(Math.min(...ats)).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}`:'';vBadge();
+  vBtn();if(auto)vLoad(false)}
+$('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){VW.sec=b.dataset.v;renderWatch(true)}});
+$('vRefresh').onclick=()=>vLoad(true);
+$('vCfg').onclick=()=>openSettings('sWatch');
+$('vBody').addEventListener('click',ev=>{const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);
+  if(s){const a=s.dataset.seen,c=vGet('release',a);state.vSeen=state.vSeen||{};state.vSeen[a]=c.d.t;commit();renderWatch()}});
+$('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
+$('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
+
 /* Thème */
 const ACCENTS={bleu:['Bleu','#3F5FE0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#C22F6F','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#B4500F','#FFA866'],ambre:['Ambre','#8F6200','#F2C14E'],vert:['Vert','#0C7F5B','#5FD3A2'],sarcelle:['Sarcelle','#0A7886','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
 const T=(n,g,m,bg,pa,ink,acc,acc2,font,d)=>({n,g,m,bg,pa,ink,acc,acc2,font,d});
@@ -2039,16 +2250,38 @@ const THEMES={
  cyber:T('Cyberpunk','style','dark','#0B0714','#211A3E','#EAF6FF','#FF2A9D','#00F0FF',SANS,'Néons et coins coupés'),
  steam:T('Steampunk','style','dark','#17100A','#36261A','#F1E2C4','#C8963E','#E7C17A','"Palatino Linotype",serif','Laiton, cuir et rivets'),
  pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose')};
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['rss','Flux RSS'],['stats','Statistiques']];
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['stats','Statistiques']];
 const tabOn=t=>!prefs().offTabs.includes(t);
+/* Jours fériés français : calculés localement, sans service externe */
+function easter(y){const a=y%19,b=y%4,c=y%7,k=Math.floor(y/100),p=Math.floor((13+8*k)/25),q=Math.floor(k/4),M=(15-p+k-q)%30,N=(4+k-q)%7,d=(19*a+M)%30,e=(2*b+4*c+6*d+N)%7;
+  let day=22+d+e,m=3;if(day>31){day-=31;m=4}if(d===29&&e===6&&m===4)day=19;if(d===28&&e===6&&(11*M+11)%30<19&&m===4)day=18;return `${y}-${pad(m)}-${pad(day)}`}
+const ferCache={};
+function feries(y,zone){const k=y+zone;if(ferCache[k])return ferCache[k];const e=easter(y),o={[`${y}-01-01`]:'Jour de l\'an',[addDays(e,1)]:'Lundi de Pâques',[`${y}-05-01`]:'Fête du Travail',[`${y}-05-08`]:'Victoire 1945',[addDays(e,39)]:'Ascension',[addDays(e,50)]:'Lundi de Pentecôte',[`${y}-07-14`]:'Fête nationale',[`${y}-08-15`]:'Assomption',[`${y}-11-01`]:'Toussaint',[`${y}-11-11`]:'Armistice 1918',[`${y}-12-25`]:'Noël'};
+  if(zone==='alsace'){o[addDays(e,-2)]='Vendredi saint';o[`${y}-12-26`]='Saint-Étienne'}return ferCache[k]=o}
+const ferieOf=d=>feries(+d.slice(0,4),prefs().ferieZone)[d]||'';
+const TAB_ICONS={journal:'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0 1 2-2h12M9 8h6M9 12h4',
+ checks:'M4 5h16v6H4zM4 13h16v6H4zM8 8h.01M8 16h.01M12 8h4M12 16h4',
+ work:'M12 3a9 9 0 1 0 0 18a9 9 0 0 0 0-18zM12 7v5l3.5 2',
+ todo:'M9 11l2.5 2.5L16 9M5 4h14a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1z',
+ notes:'M6 3h9l4 4v14H6zM14 3v5h5M9 13h6M9 17h6',
+ shots:'M3 8h4l2-3h6l2 3h4v12H3zM12 10a3.5 3.5 0 1 0 0 7a3.5 3.5 0 0 0 0-7z',
+ favs:'M12 3.5l2.6 5.4l5.9.8l-4.3 4.1l1 5.9l-5.2-2.8l-5.2 2.8l1-5.9L3.5 9.7l5.9-.8z',
+ rss:'M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14M6 18h.01',
+ watch:'M12 3l8 3v6c0 4.5-3.2 7.5-8 9c-4.8-1.5-8-4.5-8-9V6zM9 12l2 2l4-4',
+ stats:'M4 20V10M10 20V4M16 20v-7M21 20H3'};
+document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=b.firstChild,n=t.textContent.trim();
+  const l=document.createElement('span');l.className='tl';l.textContent=n;b.replaceChild(l,t);
+  b.insertAdjacentHTML('afterbegin',`<svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[k]}"/></svg>`);
+  b.title=n;b.setAttribute('aria-label',n)});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:[],shotDir:'',...state.settings});
+const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
   if(sty)r.dataset.pal=p.theme;else delete r.dataset.pal;
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.hidden=b.dataset.tab!=='journal'&&!tabOn(b.dataset.tab));
+  r.classList.toggle('tabs-both',p.tabStyle==='both');r.classList.toggle('tabs-icons',p.tabStyle==='icons');
   r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?th.acc:a[1],a2=sty?th.acc2:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
 }
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
@@ -2057,7 +2290,7 @@ function renderSettings(){const p=prefs();
   for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(card).join('');
   $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
-  renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
+  $('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
   const fixed=!!(THEMES[p.theme]||{}).acc;$('setAccWrap').hidden=fixed;$('setAccNote').hidden=!fixed;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
@@ -2069,6 +2302,7 @@ function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').fo
 $('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setShow(b.dataset.s)});
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
 $('setTabs').addEventListener('input',ev=>{const k=ev.target.dataset.k,off=prefs().offTabs.filter(x=>x!==k);if(!ev.target.checked)off.push(k);setPref('offTabs',off)});
+$('setTabStyle').addEventListener('input',ev=>setPref('tabStyle',ev.target.value));
 $('setStart').addEventListener('input',ev=>setPref('startTab',ev.target.value));
 document.querySelectorAll('[data-l]').forEach(t=>t.addEventListener('change',()=>{setList(t.dataset.l,t.value.split('\n'));t.value=L(t.dataset.l).join('\n')}));
 /* Dossier de sauvegarde */
@@ -2098,7 +2332,7 @@ sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','rss','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='journal'){renderStrip();renderTable()}
@@ -2106,9 +2340,11 @@ function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='notes')openNote(state.notes.some(n=>n.id===ui.noteId)?ui.noteId:null)
   if(ui.tab==='stats')renderStats()
   if(ui.tab==='checks')renderChecks()
-  if(ui.tab==='work')renderWork()
+  if(ui.tab==='work'){renderWork();schoolLoad()}
   if(ui.tab==='shots')loadShots()
   if(ui.tab==='rss')renderRss(true)
+  if(ui.tab==='favs')renderFavs()
+  if(ui.tab==='watch')renderWatch(true)
   if(ui.tab==='settings'){renderSettings();renderAi()}}
 $('saveBtn').onclick=()=>openSettings('sSave');
 $('expJson').onclick=()=>download(`vesper-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');

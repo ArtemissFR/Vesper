@@ -1,9 +1,12 @@
 package main
 
 import (
+	"errors"
 	"os"
+	"path/filepath"
 	"runtime"
 	"syscall"
+	"unicode/utf16"
 	"unsafe"
 
 	"golang.org/x/sys/windows/registry"
@@ -83,6 +86,69 @@ func pickFolder() string {
 		}
 		defer ole.NewProc("CoTaskMemFree").Call(pidl)
 		shell.NewProc("SHGetPathFromIDListW").Call(pidl, uintptr(unsafe.Pointer(&buf[0])))
+		out <- syscall.UTF16ToString(buf)
+	}()
+	return <-out
+}
+
+// launchFile demande à Windows d'ouvrir le fichier avec son application habituelle.
+func launchFile(p string) error {
+	verb, _ := syscall.UTF16PtrFromString("open")
+	file, err := syscall.UTF16PtrFromString(p)
+	if err != nil {
+		return err
+	}
+	dir, _ := syscall.UTF16PtrFromString(filepath.Dir(p))
+	r, _, _ := syscall.NewLazyDLL("shell32.dll").NewProc("ShellExecuteW").Call(0, uintptr(unsafe.Pointer(verb)), uintptr(unsafe.Pointer(file)), 0, uintptr(unsafe.Pointer(dir)), 1)
+	if r <= 32 {
+		return errors.New("Windows n'a pas pu ouvrir ce fichier")
+	}
+	return nil
+}
+
+type openFileName struct {
+	structSize      uint32
+	owner, instance uintptr
+	filter          *uint16
+	customFilter    *uint16
+	maxCustom       uint32
+	filterIndex     uint32
+	file            *uint16
+	maxFile         uint32
+	fileTitle       *uint16
+	maxFileTitle    uint32
+	initialDir      *uint16
+	title           *uint16
+	flags           uint32
+	fileOffset      uint16
+	fileExtension   uint16
+	defExt          *uint16
+	custData, hook  uintptr
+	templateName    *uint16
+	reserved        uintptr
+	reserved2       uint32
+	flagsEx         uint32
+}
+
+// pickFile ouvre le sélecteur de fichier de Windows, sans suivre les raccourcis.
+func pickFile() string {
+	out := make(chan string, 1)
+	go func() {
+		runtime.LockOSThread()
+		defer runtime.UnlockOSThread()
+		class, _ := syscall.UTF16PtrFromString("webview")
+		name, _ := syscall.UTF16PtrFromString("Vesper")
+		owner, _, _ := user32.NewProc("FindWindowW").Call(uintptr(unsafe.Pointer(class)), uintptr(unsafe.Pointer(name)))
+		filter := utf16.Encode([]rune("Applications et raccourcis\x00*.exe;*.lnk;*.bat;*.cmd;*.ps1;*.url\x00Tous les fichiers\x00*.*\x00\x00"))
+		title, _ := syscall.UTF16PtrFromString("Choisissez une application ou un fichier")
+		buf := make([]uint16, 4096)
+		o := openFileName{owner: owner, filter: &filter[0], filterIndex: 1, file: &buf[0], maxFile: uint32(len(buf)), title: title, flags: 0x1000 | 0x800 | 0x8 | 0x100000}
+		o.structSize = uint32(unsafe.Sizeof(o))
+		r, _, _ := syscall.NewLazyDLL("comdlg32.dll").NewProc("GetOpenFileNameW").Call(uintptr(unsafe.Pointer(&o)))
+		if r == 0 {
+			out <- ""
+			return
+		}
 		out <- syscall.UTF16ToString(buf)
 	}()
 	return <-out

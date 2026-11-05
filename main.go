@@ -141,7 +141,7 @@ func main() {
 			mode = "Installée"
 		}
 	}
-	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path(), "version": appVersion, "built": buildDate, "mode": mode, "go": runtime.Version()})
+	cfg, _ := json.Marshal(map[string]string{"token": token, "file": vlt.path(), "version": appVersion, "built": buildDate, "mode": mode, "go": runtime.Version(), "desktop": fmt.Sprint(canOpenFiles)})
 	html := bytes.Replace(page, []byte("<!--DESK-->"), []byte("<script>window.DESK="+string(cfg)+";document.documentElement.classList.add('locked')</script>"), 1)
 
 	// Délai d'arrêt : long tant qu'une fenêtre est censée être ouverte,
@@ -342,6 +342,8 @@ func main() {
 	})
 	registerShots(mux, inSession)
 	registerFeeds(mux, inSession)
+	registerFavs(mux, inSession)
+	registerVeille(mux, inSession)
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)

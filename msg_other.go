@@ -3,6 +3,7 @@
 package main
 
 import (
+	"errors"
 	"fmt"
 	"net/http"
 	"net/url"
@@ -41,3 +42,7 @@ func defaultShotDir() string {
 }
 
 func feedProxy(r *http.Request) (*url.URL, error) { return http.ProxyFromEnvironment(r) }
+
+func launchFile(string) error { return errors.New("disponible uniquement sous Windows") }
+
+func pickFile() string { return "" }

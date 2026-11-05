@@ -43,6 +43,8 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Horaires de base par jour de la semaine, avec tolérance réglable.
 - Calcul automatique des heures supplémentaires et du solde, à la semaine ou au mois.
 - Raison demandée pour chaque journée avec des heures supplémentaires.
+- Jours fériés français calculés localement, sans horaire de base ces jours-là.
+- Vacances scolaires de votre zone affichées à titre indicatif.
 - Export CSV.
 
 ### À faire et notes
@@ -64,6 +66,18 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Affichage en texte seul : scripts et images sont retirés.
 - Proxy manuel de Windows pris en charge, sans les scripts PAC.
 
+### Favoris
+
+- Sites, applications et fichiers à ouvrir en un clic, classés par groupe.
+- Icône au choix : emoji, initiale ou image personnelle.
+
+### Veille
+
+- Vulnérabilités récentes de vos produits, via la base publique du NIST.
+- Mises à jour : versions GitHub suivies et fin de vie des produits via endoflife.date.
+- État des services publiés au format Statuspage.
+- Utilisez des noms de produits génériques : ces services voient l'adresse IP et les termes demandés.
+
 ### Statistiques et compte rendu
 
 - Temps total, nombre de tâches, durée moyenne et tâches en cours sur la période choisie.
@@ -79,6 +93,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Dix couleurs d'accent pour Système, Nuit et Clair.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
+- Barre d'onglets en noms, en icônes et noms, ou en icônes seules.
 - Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
 - Disposition adaptée à la taille de la fenêtre.
 - Section À propos avec la version et la recherche de mises à jour.
@@ -211,6 +226,8 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | `main.go` | Serveur local, routes de l'API et lancement |
 | `window_windows.go` | Fenêtre native WebView2 et instance unique |
 | `shots.go` | Liste et affichage des captures d'écran |
+| `favs.go` | Ouverture des favoris |
+| `veille.go`, `veille_test.go` | Requêtes vers les services publics de veille |
 | `rss.go`, `rss_test.go` | Récupération et lecture des flux, et leurs tests |
 | `autostart_windows.go` | Lancement avec Windows et sélecteur de dossier |
 | `installer/vesper.nsi` | Script de l'installateur |
