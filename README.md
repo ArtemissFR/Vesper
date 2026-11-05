@@ -50,6 +50,13 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Tâches avec échéance, retards mis en évidence et envoi d'une tâche terminée vers le Journal.
 - Notes enregistrées pendant la frappe, avec recherche.
 
+### Captures
+
+- Galerie des captures d'écran classées par jour, avec filtre par nom.
+- Lecteur avec navigation au clavier, taille réelle et copie de l'image.
+- Dossier Images\Captures d'écran de Windows par défaut, ou dossier au choix.
+- Lecture seule : les images restent dans leur dossier et ne sont pas chiffrées.
+
 ### Statistiques et compte rendu
 
 - Temps total, nombre de tâches, durée moyenne et tâches en cours sur la période choisie.
@@ -195,6 +202,7 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | --- | --- |
 | `main.go` | Serveur local, routes de l'API et lancement |
 | `window_windows.go` | Fenêtre native WebView2 et instance unique |
+| `shots.go` | Liste et affichage des captures d'écran |
 | `autostart_windows.go` | Lancement avec Windows et sélecteur de dossier |
 | `installer/vesper.nsi` | Script de l'installateur |
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |

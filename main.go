@@ -207,7 +207,7 @@ func main() {
 		}
 		w.Header().Set("Cache-Control", "no-store")
 		w.Header().Set("Content-Type", "text/html; charset=utf-8")
-		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src data:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
+		w.Header().Set("Content-Security-Policy", "default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; connect-src 'self' https://generativelanguage.googleapis.com https://api.github.com; img-src 'self' data: blob:; base-uri 'none'; form-action 'none'; frame-ancestors 'none'")
 		w.Write(html)
 	})
 	mux.HandleFunc("/api/ping", func(w http.ResponseWriter, r *http.Request) {
@@ -340,6 +340,7 @@ func main() {
 		w.Header().Set("Content-Type", "application/json")
 		json.NewEncoder(w).Encode(map[string]bool{"available": autostartAvailable, "enabled": autostartEnabled()})
 	})
+	registerShots(mux, inSession)
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)

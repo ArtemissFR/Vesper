@@ -206,6 +206,25 @@ html[data-pal=pink] #toast{background:rgba(255,245,250,.94)}
 .abt th{color:var(--muted);font-weight:400;width:34%;padding-right:12px}
 #upNotesT{white-space:pre-wrap;overflow-wrap:anywhere;margin:6px 0 0;font:inherit;font-size:.9rem}
 #upErr:empty,#upMsg:empty{display:none}
+.shday{font-family:var(--head);font-weight:600;font-size:1rem;margin:14px 0 8px}
+.shday:first-child{margin-top:0}
+.shgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.shot{display:block;padding:0;border:0;background:var(--panel);border-radius:var(--r-m);overflow:hidden;cursor:pointer;text-align:left;color:inherit}
+.shot:hover{outline:2px solid var(--accent)}
+.shot img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;background:var(--panel2)}
+.shot span{display:block;padding:6px 9px;font-size:.84rem;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#shDlg{width:96vw;max-width:96vw;height:94vh;max-height:94vh;padding:10px;overflow:hidden}
+#shDlg[open]{display:flex;flex-direction:column;gap:8px}
+.shtop{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shname{flex:1;min-width:220px;overflow:hidden}
+.shname b{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-weight:600}
+.shname small{color:var(--muted)}
+.shview{flex:1;min-height:0;display:flex;align-items:center;gap:6px}
+.shscroll{flex:1;min-width:0;height:100%;overflow:auto;display:flex}
+.shscroll img{margin:auto;max-width:100%;max-height:100%;object-fit:contain;display:block}
+.shscroll.full img{max-width:none;max-height:none}
+.shnav{flex:none;width:42px;height:80px;border:0;border-radius:var(--r-m);background:var(--panel2);font-size:1.6rem;cursor:pointer}
+.shnav:disabled{opacity:.3;cursor:default}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -399,6 +418,7 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="work" aria-selected="false">Suivi de travail</button>
     <button role="tab" data-tab="todo" aria-selected="false">À faire<span class="count" id="cTodo"></span></button>
     <button role="tab" data-tab="notes" aria-selected="false">Notes<span class="count" id="cNotes"></span></button>
+    <button role="tab" data-tab="shots" aria-selected="false">Captures<span class="count" id="cShots"></span></button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
   <button class="searchbtn" id="qBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher <kbd>Ctrl+K</kbd></button>
@@ -552,7 +572,18 @@ dialog h3{margin:16px 0 6px}
     <div class="nedit empty" id="nNone">Sélectionnez une note ou créez-en une.</div>
   </div>
 </main>
+<main id="v-shots" hidden>
+  <div class="statbar">
+    <input type="search" id="shQ" placeholder="Filtrer par nom" aria-label="Filtrer les captures" style="width:220px;background:var(--panel)">
+    <span class="since" id="shCount"></span>
+    <button class="btn" id="shFolder" hidden style="margin-left:auto;background:var(--panel)">Ouvrir le dossier</button>
+    <button class="btn" id="shRefresh" style="background:var(--panel)">Actualiser</button>
+  </div>
+  <div id="shList"></div>
+  <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="shMore" hidden>Afficher plus</button></div>
+</main>
 <main id="v-stats" hidden>
+
   <div class="statbar">
     <select id="sPer" aria-label="Période"><option value="week">Semaine affichée</option><option value="month">Ce mois-ci</option><option value="prev">Mois dernier</option><option value="3m">3 derniers mois</option><option value="year">Cette année</option><option value="all">Toute la période</option></select>
     <button class="btn" id="sRep">Compte rendu</button>
@@ -575,6 +606,7 @@ dialog h3{margin:16px 0 6px}
       <button data-s="sDisp">Affichage et onglets</button>
       <button data-s="sLists">Listes</button>
       <button data-s="sWork">Horaires de base</button>
+      <button data-s="sShots">Captures d'écran</button>
       <button data-s="sSave">Sauvegarde</button>
       <button data-s="setSec">Sécurité</button>
       <button data-s="sGem">Gemini</button>
@@ -598,7 +630,7 @@ dialog h3{margin:16px 0 6px}
         <h3>Onglets affichés</h3>
         <div class="tabchk" id="setTabs"></div>
         <p class="hint">Le Journal reste toujours affiché. Un onglet désactivé garde ses données, mais il disparaît aussi de la recherche et du compte rendu.</p>
-        <label class="f setf" style="margin-top:12px">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="stats">Statistiques</option></select></label>
+        <label class="f setf" style="margin-top:12px">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="stats">Statistiques</option></select></label>
         <label class="check" id="setAutoWrap" hidden><input type="checkbox" id="setAuto">Lancer Vesper à l'ouverture de ma session Windows</label>
         <p class="lockerr" id="setAutoErr" role="alert"></p>
       </section>
@@ -622,6 +654,12 @@ dialog h3{margin:16px 0 6px}
         <div class="row" style="margin-top:8px"><button class="btn" id="schedCopy">Copier le lundi sur la semaine</button></div>
         <p class="lockerr" id="schedErr" role="alert"></p>
         <label class="f setf">Tolérance avant de compter des heures sup<select id="setTol"><option value="0">Aucune</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
+      </section>
+      <section class="card" id="sShots">
+        <h2>Captures d'écran</h2>
+        <p>Laissez vide pour utiliser le dossier Images\Captures d'écran de Windows.</p>
+        <div class="row nowrap"><input type="text" id="shDir" spellcheck="false" aria-label="Dossier des captures"><button class="btn" id="shPick" hidden>Parcourir</button></div>
+        <p class="hint" id="shDirNow" style="margin-top:8px"></p>
       </section>
       <section class="card" id="sSave">
         <h2>Sauvegarde</h2>
@@ -775,6 +813,22 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
       <button class="btn primary">Pointer le départ</button>
     </div>
   </form>
+</dialog>
+
+<dialog id="shDlg" aria-label="Lecteur de capture">
+  <div class="shtop">
+    <div class="shname"><b id="shName"></b><small id="shInfo"></small></div>
+    <button class="btn" id="shZoom">Taille réelle</button>
+    <button class="btn" id="shCopy">Copier l'image</button>
+    <button class="btn" id="shOpen" hidden>Ouvrir dans Windows</button>
+    <button class="btn" id="shShow" hidden>Afficher dans le dossier</button>
+    <button class="btn" id="shClose">Fermer</button>
+  </div>
+  <div class="shview" id="shView">
+    <button class="shnav" id="shPrev" aria-label="Capture précédente">‹</button>
+    <div class="shscroll" id="shScroll"><img id="shImg" alt=""></div>
+    <button class="shnav" id="shNext" aria-label="Capture suivante">›</button>
+  </div>
 </dialog>
 
 <dialog id="otDlg">
@@ -1721,15 +1775,61 @@ $('upBtn').onclick=async()=>{const b=$('upBtn'),m=$('upMsg'),e=$('upErr'),tok=(s
   finally{b.disabled=false;b.textContent='Rechercher des mises à jour'}};
 $('upOpen').onclick=async()=>{if(!upUrl)return;try{const r=await api('/api/open',{method:'POST',body:JSON.stringify({url:upUrl})});if(!r.ok)throw 0}catch(e){$('upErr').textContent='La page n\'a pas pu être ouverte : '+upUrl}};
 
+/* Lecteur de captures : lecture seule, les images restent dans leur dossier */
+const SH_PAGE=60;
+const sh={list:[],shown:SH_PAGE,cur:-1,canOpen:false,dir:'',url:n=>`/api/shot?t=${DESK.token}&s=${session}&n=${encodeURIComponent(n)}`};
+const sizeTxt=b=>b>=1048576?`${(b/1048576).toFixed(1).replace('.',',')} Mo`:`${Math.max(1,Math.round(b/1024))} Ko`;
+async function loadShots(){
+  try{const r=await api('/api/shots',{method:'POST',body:JSON.stringify({dir:prefs().shotDir})});if(!r.ok)throw 0;const j=await r.json();
+    const same=j.dir===sh.dir&&j.shots.length===sh.list.length&&(j.shots[0]||{}).time===(sh.list[0]||{}).time;
+    sh.list=j.shots;sh.dir=j.dir;sh.canOpen=j.canOpen;sh.missing=j.missing;$('shFolder').hidden=!j.canOpen||!j.shots.length;$('shOpen').hidden=$('shShow').hidden=!j.canOpen;$('shPick').hidden=!j.canOpen;
+    $('shDirNow').textContent=`Dossier utilisé : ${j.dir}${j.missing?' (introuvable)':''}`;
+    $('cShots').textContent=j.shots.length||'';if(!same||!$('shList').children.length)renderShots()}
+  catch(e){$('shList').innerHTML='<div class="empty">Les captures n\'ont pas pu être chargées.</div>'}}
+const shFiltered=()=>{const q=fold($('shQ').value.trim());return q?sh.list.filter(x=>fold(x.name).includes(q)):sh.list};
+function renderShots(){const list=shFiltered(),show=list.slice(0,sh.shown);
+  $('shCount').textContent=sh.dir?`${plural(list.length,'capture')} dans ${sh.dir}`:'';
+  $('shMore').hidden=list.length<=sh.shown;
+  if(!list.length){$('shList').innerHTML=`<div class="empty">${sh.missing?'Ce dossier est introuvable. Choisissez-en un dans Paramètres, section Captures d\'écran.':$('shQ').value?'Aucune capture ne correspond à ce filtre.':'Aucune capture dans ce dossier.'}</div>`;return}
+  let html='',day='';
+  for(const x of show){const d=new Date(x.time),k=toISO(d);
+    if(k!==day){if(day)html+='</div>';day=k;const lab=fmtD(k,{weekday:'long',day:'numeric',month:'long',year:'numeric'});html+=`<h3 class="shday">${esc(lab[0].toUpperCase()+lab.slice(1))}</h3><div class="shgrid">`}
+    html+=`<button class="shot" data-n="${esc(x.name)}" title="${esc(x.name)}"><img loading="lazy" decoding="async" src="${esc(sh.url(x.name))}" alt="${esc(x.name)}"><span>${esc(d.toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}, ${esc(x.name)}</span></button>`}
+  $('shList').innerHTML=html+'</div>'}
+function shShow(i){const list=shFiltered();if(i<0||i>=list.length)return;sh.cur=i;const x=list[i],im=$('shImg');
+  $('shName').textContent=x.name;$('shInfo').textContent=`${i+1} sur ${list.length}, ${new Date(x.time).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}, ${sizeTxt(x.size)}`;
+  im.onload=()=>{$('shInfo').textContent+=`, ${im.naturalWidth} × ${im.naturalHeight}`;im.onload=null};im.alt=x.name;im.src=sh.url(x.name);
+  $('shPrev').disabled=i===0;$('shNext').disabled=i===list.length-1;$('shScroll').scrollTo(0,0);lastUse=Date.now()}
+const shZoom=on=>{$('shScroll').classList.toggle('full',on);$('shZoom').textContent=on?'Ajuster à la fenêtre':'Taille réelle'};
+$('shList').addEventListener('click',ev=>{const b=ev.target.closest('.shot');if(!b)return;shZoom(false);$('shDlg').showModal();shShow(shFiltered().findIndex(x=>x.name===b.dataset.n))});
+$('shQ').addEventListener('input',()=>{sh.shown=SH_PAGE;renderShots()});
+$('shMore').onclick=()=>{sh.shown+=SH_PAGE;renderShots()};
+$('shFolder').onclick=()=>{if(sh.list[0])api('/api/shotopen',{method:'POST',body:JSON.stringify({name:sh.list[0].name,folder:true})}).catch(()=>{})};
+$('shRefresh').onclick=()=>{sh.list=[];$('shList').innerHTML='';loadShots()};
+$('shClose').onclick=()=>$('shDlg').close();
+$('shDlg').addEventListener('close',()=>{$('shImg').src=''});
+$('shPrev').onclick=()=>shShow(sh.cur-1);$('shNext').onclick=()=>shShow(sh.cur+1);
+$('shZoom').onclick=()=>shZoom(!$('shScroll').classList.contains('full'));
+$('shDlg').addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft'){ev.preventDefault();shShow(sh.cur-1)}if(ev.key==='ArrowRight'){ev.preventDefault();shShow(sh.cur+1)}});
+const shCurName=()=>shFiltered()[sh.cur].name;
+$('shOpen').onclick=()=>api('/api/shotopen',{method:'POST',body:JSON.stringify({name:shCurName()})}).catch(()=>{});
+$('shShow').onclick=()=>api('/api/shotopen',{method:'POST',body:JSON.stringify({name:shCurName(),folder:true})}).catch(()=>{});
+$('shCopy').onclick=async()=>{const b=$('shCopy');try{const im=$('shImg'),c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);
+    const blob=await new Promise(r=>c.toBlob(r,'image/png'));await navigator.clipboard.write([new ClipboardItem({'image/png':blob})]);b.textContent='Image copiée';setTimeout(()=>b.textContent='Copier l\'image',1500)}
+  catch(e){toast('L\'image n\'a pas pu être copiée')}};
+function renderShotCfg(){if(document.activeElement!==$('shDir'))$('shDir').value=prefs().shotDir}
+$('shDir').addEventListener('change',ev=>{setPref('shotDir',ev.target.value.trim());sh.list=[];loadShots()});
+$('shPick').onclick=async()=>{try{const r=await bkCall({pick:true});if(r.path){$('shDir').value=r.path;setPref('shotDir',r.path);sh.list=[];loadShots()}}catch(e){}};
+
 /* Thème */
 const ACCENTS={bleu:['Bleu','#4A6CF0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#D13C7E','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#C75C12','#FFA866'],ambre:['Ambre','#A87400','#F2C14E'],vert:['Vert','#0E8A63','#5FD3A2'],sarcelle:['Sarcelle','#0B8493','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
 const THEMES={system:['Système','','#6B7280','#E5E7EB'],dark:['Nuit','dark','#12161F','#242C3F'],dusk:['Crépuscule','dark','#1A1426','#322648'],ocean:['Océan','dark','#0C1A24','#1A3445'],forest:['Forêt','dark','#111A15','#22332A'],graphite:['Graphite','dark','#161719','#2D3034'],light:['Clair','light','#EEF1F7','#FFFFFF'],sand:['Sable','light','#F3EDE2','#FFFBF4'],mist:['Brume','light','#E8EFEE','#FAFDFC']};
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['stats','Statistiques']];
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['stats','Statistiques']];
 const tabOn=t=>!prefs().offTabs.includes(t);
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const STYLES={retro:['Rétro','dark','#050A06','#102014','#33D65C','#7DFF9B'],cyber:['Cyberpunk','dark','#0B0714','#211A3E','#FF2A9D','#00F0FF'],steam:['Steampunk','dark','#17100A','#36261A','#C8963E','#E7C17A'],pink:['Pink glass','light','#F6AFD3','#FFF0F7','#D6337E','#B01E66']};
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:[],...state.settings});
+const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:[],shotDir:'',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const sty=STYLES[p.theme],th=sty||THEMES[p.theme]||THEMES.dark,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th[1];
@@ -1742,14 +1842,14 @@ function renderSettings(){const p=prefs();
   $('setTheme').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${t[0]}</span></button>`).join('');
   $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
-  renderAbout();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
+  renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
   $('setStyle').innerHTML=Object.entries(STYLES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${t[4]}"></b></i><span>${t[0]}</span></button>`).join('');
   $('setAccWrap').hidden=!!STYLES[p.theme];$('setAccNote').hidden=!STYLES[p.theme];
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
-function openSettings(sec){$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
+function openSettings(sec){loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
   if(sec)$(sec).scrollIntoView({block:'start'});else scrollTo(0,0)}
 $('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)$(b.dataset.s).scrollIntoView({block:'start',behavior:'smooth'})});
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
@@ -1783,7 +1883,7 @@ sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='journal'){renderStrip();renderTable()}
@@ -1792,6 +1892,7 @@ function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='stats')renderStats()
   if(ui.tab==='checks')renderChecks()
   if(ui.tab==='work')renderWork()
+  if(ui.tab==='shots')loadShots()
   if(ui.tab==='settings'){renderSettings();renderAi()}}
 $('saveBtn').onclick=()=>openSettings('sSave');
 $('expJson').onclick=()=>download(`vesper-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');

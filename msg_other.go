@@ -5,6 +5,7 @@ package main
 import (
 	"fmt"
 	"os"
+	"path/filepath"
 )
 
 func fatal(msg string) {
@@ -27,3 +28,12 @@ func refreshAutostart() {}
 func pickFolder() string { return "" }
 
 func openExternal(string) {}
+
+const canOpenFiles = false
+
+func openShot(string, bool) {}
+
+func defaultShotDir() string {
+	h, _ := os.UserHomeDir()
+	return filepath.Join(h, "Pictures", "Screenshots")
+}

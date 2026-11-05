@@ -10,6 +10,7 @@ import (
 
 	webview2 "github.com/jchv/go-webview2"
 	"github.com/jchv/go-webview2/pkg/edge"
+	"golang.org/x/sys/windows"
 )
 
 const iconResource = 2
@@ -62,3 +63,25 @@ func focusExisting() bool {
 }
 
 func openExternal(u string) { exec.Command("rundll32", "url.dll,FileProtocolHandler", u).Start() }
+
+const canOpenFiles = true
+
+// openShot ouvre l'image, ou la sélectionne dans l'Explorateur.
+func openShot(p string, folder bool) {
+	if folder {
+		cmd := exec.Command("explorer.exe")
+		cmd.SysProcAttr = &syscall.SysProcAttr{CmdLine: `explorer.exe /select,"` + p + `"`}
+		cmd.Start()
+		return
+	}
+	exec.Command("rundll32", "url.dll,FileProtocolHandler", p).Start()
+}
+
+// defaultShotDir suit le dossier réel de Windows, y compris s'il est redirigé vers OneDrive.
+func defaultShotDir() string {
+	if p, err := windows.KnownFolderPath(windows.FOLDERID_Screenshots, 0); err == nil && p != "" {
+		return p
+	}
+	h, _ := os.UserHomeDir()
+	return filepath.Join(h, "Pictures", "Screenshots")
+}
