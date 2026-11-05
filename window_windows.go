@@ -1,16 +1,20 @@
 package main
 
 import (
+	"net/http"
+	"net/url"
 	"os"
 	"os/exec"
 	"path/filepath"
 	"runtime"
+	"strings"
 	"syscall"
 	"unsafe"
 
 	webview2 "github.com/jchv/go-webview2"
 	"github.com/jchv/go-webview2/pkg/edge"
 	"golang.org/x/sys/windows"
+	"golang.org/x/sys/windows/registry"
 )
 
 const iconResource = 2
@@ -42,7 +46,7 @@ func runNative(dir string) (ok bool) {
 	}
 	defer w.Destroy()
 	w.SetSize(900, 620, webview2.HintMin)
-	w.Navigate(url)
+	w.Navigate(appURL)
 	w.Run()
 	return true
 }
@@ -84,4 +88,36 @@ func defaultShotDir() string {
 	}
 	h, _ := os.UserHomeDir()
 	return filepath.Join(h, "Pictures", "Screenshots")
+}
+
+// feedProxy suit le proxy défini dans Windows. Les scripts PAC ne sont pas gérés.
+func feedProxy(r *http.Request) (*url.URL, error) {
+	if u, err := http.ProxyFromEnvironment(r); u != nil || err != nil {
+		return u, err
+	}
+	k, err := registry.OpenKey(registry.CURRENT_USER, `Software\Microsoft\Windows\CurrentVersion\Internet Settings`, registry.QUERY_VALUE)
+	if err != nil {
+		return nil, nil
+	}
+	defer k.Close()
+	on, _, err := k.GetIntegerValue("ProxyEnable")
+	if err != nil || on == 0 {
+		return nil, nil
+	}
+	srv, _, err := k.GetStringValue("ProxyServer")
+	if err != nil || srv == "" {
+		return nil, nil
+	}
+	for _, p := range strings.Split(srv, ";") { // forme « http=hote:port;https=hote:port »
+		if i := strings.IndexByte(p, '='); i >= 0 {
+			if p[:i] == r.URL.Scheme {
+				srv = p[i+1:]
+				break
+			}
+		}
+	}
+	if !strings.Contains(srv, "://") {
+		srv = "http://" + srv
+	}
+	return url.Parse(srv)
 }

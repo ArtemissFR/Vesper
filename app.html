@@ -48,7 +48,7 @@ nav .count{font-size:.8rem;margin-left:6px;opacity:.8}
 .searchbtn:hover{color:var(--ink)}
 .searchbtn svg{width:15px;height:15px}
 kbd{font:inherit;font-size:.78rem;background:var(--panel2);border-radius:6px;padding:0 6px}
-.entry.centry{grid-template-columns:128px 120px minmax(150px,1fr) 100px 108px minmax(200px,1.7fr) auto}
+.entry.centry{grid-template-columns:9.4rem 8rem minmax(150px,1fr) 7rem 7.6rem minmax(200px,1.7fr) auto}
 .cdetail{display:block;width:100%;min-width:320px;field-sizing:content;resize:none;background:none;border:1px solid transparent;padding:3px 6px;font-size:.92rem;line-height:1.35}
 .cdetail:hover{border-color:var(--line)}
 .pill{display:inline-block;padding:1px 11px;border-radius:var(--r-p);font-size:.9rem;font-weight:600;white-space:nowrap}
@@ -73,7 +73,7 @@ html.locked .wrap{display:none}
 .warnbox{background:color-mix(in srgb,var(--danger) 13%,transparent);border-radius:var(--r-m);padding:9px 12px;font-size:.92rem}
 .check{align-items:flex-start}.check input{margin-top:4px}
 #pwForm{display:flex;flex-direction:column;gap:8px;margin-top:10px}
-.entry.isbuild{grid-template-columns:128px 120px 118px minmax(130px,1.2fr) 104px 134px 86px minmax(120px,1.3fr) auto}
+.entry.isbuild{grid-template-columns:9.4rem 8rem 8rem minmax(130px,1.2fr) 7.4rem 9rem 6rem minmax(120px,1.3fr) auto}
 .avc{color:var(--muted);font-size:.86rem;margin-left:6px}
 #gPrev{min-height:240px;resize:vertical;font-size:.86rem;margin:6px 0 8px;display:block;white-space:pre;overflow:auto}
 #aiText{min-height:200px;resize:vertical;font-size:.88rem}
@@ -103,36 +103,43 @@ html.lisible tr.rs-doing>td:first-child{box-shadow:inset 4px 0 0 var(--warn)}
 html.lisible tr.rs-crit>td:first-child{box-shadow:inset 4px 0 0 var(--danger)}
 html.lisible select.st.encours{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
 html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
-:root[data-pal=dusk]{--bg:#1A1426;--panel:#251C36;--panel2:#322648;--ink:#F0EAF7;--muted:#AFA0C2;--line:#44345E}
-:root[data-pal=ocean]{--bg:#0C1A24;--panel:#122634;--panel2:#1A3445;--ink:#E4F0F6;--muted:#92ADBC;--line:#284658}
-:root[data-pal=forest]{--bg:#111A15;--panel:#18251E;--panel2:#22332A;--ink:#E5F0E9;--muted:#9BB0A3;--line:#30463A}
-:root[data-pal=graphite]{--bg:#161719;--panel:#212326;--panel2:#2D3034;--ink:#ECEDEF;--muted:#A3A7AD;--line:#3B3F44}
-:root[data-pal=sand]{--bg:#F3EDE2;--panel:#FFFBF4;--panel2:#EBE2D3;--ink:#2A2419;--muted:#6B6150;--line:#DDD2BF}
-:root[data-pal=mist]{--bg:#E8EFEE;--panel:#FAFDFC;--panel2:#DCE7E5;--ink:#172725;--muted:#536664;--line:#CADAD7}
 .iconbtn[aria-pressed=true]{color:var(--onacc);background:var(--accent)}
 .setpage{display:grid;grid-template-columns:230px minmax(0,900px);gap:16px;align-items:start}
 .setnav{position:sticky;top:12px;display:flex;flex-direction:column;gap:2px;background:var(--panel);border-radius:var(--r-l);padding:6px}
 .setnav button{justify-content:flex-start;text-align:left;border-radius:var(--r-m);padding:8px 12px;font-family:var(--body);font-size:.95rem;color:var(--ink)}
 .setnav button:hover{background:var(--panel2)}
+.setnav button[aria-current=true]{background:var(--accent);color:var(--onacc);font-weight:600}
+.setnav h4{font-family:var(--head);font-weight:600;font-size:.8rem;color:var(--muted);margin:12px 12px 3px}
+.setnav h4:first-child{margin-top:6px}
 .setbody{min-width:0}
-.setbody .card{padding:18px 20px;scroll-margin-top:12px}
-.setbody h2{font-family:var(--head);font-weight:600;font-size:1.15rem;margin:0 0 10px}
-.setbody h3{margin:16px 0 6px}
+.setbody .card{display:none;padding:22px 26px;margin:0}
+.setbody .card.on{display:block}
+.setbody h2{font-family:var(--head);font-weight:600;font-size:1.4rem;margin:0 0 4px}
+.setbody .lead{font-size:.98rem;margin:0 0 6px}
+.setbody .card h3{margin:20px 0 10px;padding-top:16px;border-top:1px solid var(--line);font-size:1.02rem}
+.optrow{padding:12px 0;border-top:1px solid var(--line)}
+.lead+.optrow{margin-top:14px}
+.optrow:last-child{border-bottom:1px solid var(--line)}
+.optrow .check{margin:0;align-items:flex-start}
+.optrow b{display:block;font-weight:600}
+.optrow small{color:var(--muted);font-size:.9rem}
 .setbody p{margin:0 0 10px;color:var(--muted)}
-.setbody .check{margin-bottom:10px}
-.setbody .setf{max-width:340px;margin-bottom:10px}
+.setbody .tabchk .check{margin-bottom:6px}
+.setbody .setf{max-width:360px;margin-bottom:10px}
 .setbody #aiText{min-height:220px}
 .row.nowrap{flex-wrap:nowrap;align-items:center}
-.listgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin-bottom:10px}
-.listgrid textarea{min-height:140px;resize:vertical}
+.listgrid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:10px}
+.listgrid textarea{min-height:130px;resize:vertical}
 .setbody .hint{font-size:.9rem;margin:0}
 #setAutoErr:empty,#bkErr:empty,#schedErr:empty{display:none}
-.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(120px,1fr));gap:8px}
+.themes{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:10px}
 .thm{display:flex;flex-direction:column;gap:6px;background:none;border:2px solid var(--line);border-radius:12px;padding:6px;cursor:pointer;text-align:left}
 .thm[aria-pressed=true]{border-color:var(--accent)}
-.thm i{display:flex;height:42px;border-radius:8px;overflow:hidden;align-items:flex-end;gap:4px;padding:6px}
-.thm i b{display:block;height:100%;flex:1;border-radius:4px}
-.thm span{font-size:.9rem;padding:0 2px}
+.thm i{display:flex;height:58px;border-radius:8px;overflow:hidden;align-items:stretch;gap:5px;padding:8px;font-style:normal}
+.thm em{font-style:normal;font-size:1.45rem;line-height:42px;width:46px;font-weight:600}
+.thm small{color:var(--muted);font-size:.82rem;padding:0 2px;line-height:1.3}
+.thm i b{display:block;flex:1;border-radius:4px}
+.thm span{font-size:.95rem;font-weight:600;padding:0 2px}
 .punch{display:flex;align-items:center;gap:20px;flex-wrap:wrap;background:var(--panel);border-radius:var(--r-l);padding:14px 18px;margin-bottom:12px}
 .punch .clock{font-family:var(--head);font-weight:600;font-size:2rem;font-variant-numeric:tabular-nums}
 .punch .pst{color:var(--muted);flex:1;min-width:220px}
@@ -142,7 +149,7 @@ html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--
 .punch .btn:disabled{opacity:.4;cursor:not-allowed}
 .wwarn{display:flex;gap:12px;align-items:center;background:color-mix(in srgb,var(--danger) 13%,transparent);border-radius:var(--r-m);padding:8px 12px;margin-bottom:12px}
 .wwarn .btn{margin-left:auto;white-space:nowrap}
-.entry.wentry{grid-template-columns:140px 110px 110px auto}
+.entry.wentry{grid-template-columns:9.6rem 8rem 8rem auto}
 .wseg{display:inline-block;padding:1px 9px;border-radius:var(--r-p);background:var(--panel2);font-size:.9rem;margin:1px 4px 1px 0;white-space:nowrap;font-variant-numeric:tabular-nums}
 .wseg.open{color:var(--ok);font-weight:600}
 .wseg.bad{color:var(--danger);font-weight:600}
@@ -163,6 +170,62 @@ input[type=time]{background:var(--panel2);border:1px solid transparent;border-ra
 .sched thead th{color:var(--muted);font-size:.86rem}
 .sched input[type=time]{width:100%;max-width:130px}
 .tabchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px;margin-bottom:8px}
+/* Famille Thèmes : chacun a sa matière, sa police et sa forme */
+:root[data-pal=dusk]{--bg:#141238;--panel:rgba(21,18,58,.72);--panel2:rgba(62,48,112,.72);--ink:#F7ECE0;--muted:#CFC0D6;--line:rgba(240,162,92,.28);--run:#8FC7FF;--run-m:#4690DC;--build:#F7B267;--build-m:#C07F34;--doing:#E0B3FF;--warn:#FFC27A;--ok:#8FE3B5;--danger:#FF9D8C;--onacc:#1A1230;--r-l:18px;--r-m:12px;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid rgba(240,162,92,.22);--p-shadow:0 10px 30px rgba(8,6,30,.4);--p-filter:blur(14px)}
+:root[data-pal=ocean]{--bg:#06202C;--panel:rgba(8,44,58,.76);--panel2:rgba(14,72,88,.78);--ink:#E6FAF8;--muted:#A8D3D3;--line:rgba(94,234,212,.2);--run:#7DD3FC;--run-m:#2A97D4;--build:#FDE68A;--build-m:#A98C1F;--doing:#C4B5FD;--warn:#FCD34D;--ok:#6EE7B7;--danger:#FDA4AF;--onacc:#04241F;--r-l:24px;--r-m:16px;--r-p:999px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid rgba(94,234,212,.16);--p-shadow:0 12px 34px rgba(0,18,28,.45);--p-filter:blur(10px)}
+:root[data-pal=forest]{--bg:#10180F;--panel:#182416;--panel2:#233420;--ink:#EEF3E2;--muted:#B5C4A5;--line:#3A5234;--run:#A7D97C;--run-m:#2C98B8;--build:#E8C266;--build-m:#B3852A;--doing:#D6B3F0;--warn:#EDBE5C;--ok:#A7D97C;--danger:#F2A18B;--onacc:#10200B;--r-l:14px;--r-m:9px;--body:Cambria,Georgia,serif;--head:Cambria,Georgia,serif;--p-border:1px solid #2E4429;--p-shadow:inset 0 1px 0 rgba(180,220,140,.08)}
+:root[data-pal=graphite]{--bg:#141618;--panel:#1C1F22;--panel2:#272B2F;--ink:#ECEEF0;--muted:#AEB4BA;--line:#3E444A;--run:#7CC4F2;--run-m:#3E93C9;--build:#FFA45C;--build-m:#CC7327;--doing:#C7B2F5;--warn:#FFB454;--ok:#7DDBA3;--danger:#FF978A;--onacc:#141618;--r-l:4px;--r-m:3px;--r-p:3px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid #33383D}
+:root[data-pal=sand]{--bg:#F1EADB;--panel:#FBF7EC;--panel2:#EDE5D2;--ink:#1F2A44;--muted:#4F5870;--line:#CFC6AF;--run:#1F4E8C;--run-m:#2B6CB5;--build:#9A4A16;--build-m:#C2692B;--doing:#6B3FA0;--warn:#8F5200;--ok:#1E6B47;--danger:#B3261E;--onacc:#FBF7EC;--r-l:3px;--r-m:3px;--r-p:3px;--body:Georgia,"Palatino Linotype",serif;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #D9D0BA;--p-shadow:3px 3px 0 rgba(31,42,68,.1)}
+:root[data-pal=mist]{--bg:#EDF2F0;--panel:#FAFCFB;--panel2:#E5ECE9;--ink:#1D2B28;--muted:#4C5E5A;--line:#D3DEDA;--run:#17697A;--run-m:#0B8CAB;--build:#8A5A12;--build-m:#B57E22;--doing:#5F4AA8;--warn:#8A5200;--ok:#1B7053;--danger:#B23A3A;--onacc:#FFFFFF;--r-l:12px;--r-m:10px;--p-border:1px solid #DDE6E3;--p-shadow:0 1px 2px rgba(30,50,45,.05)}
+/* Famille Lisibilité : contrastes renforcés */
+:root[data-pal=contrast]{--bg:#000;--panel:#0C0C0C;--panel2:#1E1E1E;--ink:#FFF;--muted:#E6E6E6;--line:#9A9A9A;--run:#7FDBFF;--run-m:#2F9FD6;--build:#FFCB5C;--build-m:#BC8008;--doing:#E6C3FF;--warn:#FFCB5C;--ok:#86FFAE;--danger:#FFAFA3;--onacc:#000;--r-l:6px;--r-m:4px;--r-p:4px;--p-border:2px solid #9A9A9A}
+:root[data-pal=clear]{--bg:#FFF;--panel:#FFF;--panel2:#EEF1F4;--ink:#000;--muted:#333;--line:#6B7280;--run:#00507D;--run-m:#0072B2;--build:#8A3B00;--build-m:#C75000;--doing:#5B2A86;--warn:#7A4100;--ok:#00563F;--danger:#A10016;--onacc:#FFF;--r-l:8px;--r-m:6px;--r-p:6px;--body:Verdana,"Segoe UI",sans-serif;--head:Verdana,"Segoe UI",sans-serif;--p-border:1px solid #6B7280}
+:root[data-pal=sepia]{--bg:#F3EAD6;--panel:#FBF5E6;--panel2:#EEE3CB;--ink:#241C10;--muted:#4E4230;--line:#BFB08F;--run:#1D5468;--run-m:#1380A6;--build:#8A3F12;--build-m:#BC5F22;--doing:#5E3A82;--warn:#7D4A00;--ok:#2A5E2E;--danger:#9C2A1C;--onacc:#FFF8E8;--r-l:10px;--r-m:8px;--r-p:8px;--body:Georgia,"Palatino Linotype",serif;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #D6C9A9}
+:root[data-pal=soft]{--bg:#1B1712;--panel:#241F18;--panel2:#312A21;--ink:#F2E8D8;--muted:#D2C5AF;--line:#51463A;--run:#9FCFC0;--run-m:#2D9C84;--build:#EDBC70;--build-m:#AD8030;--doing:#D9BCE3;--warn:#EDBC70;--ok:#B3D69A;--danger:#F2A58F;--onacc:#1B1712;--r-l:14px;--r-m:10px;--p-border:1px solid #3B3228}
+html[data-pal=contrast],html[data-pal=clear],html[data-pal=soft]{font-size:clamp(16px,.45vw + 8px,19px)}
+html[data-pal=sepia]{font-size:clamp(17px,.45vw + 9px,20px)}
+html[data-pal=sepia] body,html[data-pal=clear] body,html[data-pal=soft] body{line-height:1.6}
+html[data-pal=clear] body{letter-spacing:.01em}
+html[data-pal=contrast] header,html[data-pal=clear] header,html[data-pal=sepia] header{gap:10px}
+html[data-pal=contrast] nav button,html[data-pal=clear] nav button,html[data-pal=sepia] nav button{padding:6px 11px}
+html[data-pal=contrast] .searchbtn kbd,html[data-pal=clear] .searchbtn kbd,html[data-pal=sepia] .searchbtn kbd{display:none}
+html[data-pal=contrast] :focus-visible,html[data-pal=clear] :focus-visible{outline-width:3px;outline-offset:2px}
+html[data-pal=contrast] input[type],html[data-pal=contrast] select,html[data-pal=contrast] textarea,html[data-pal=clear] input[type],html[data-pal=clear] select,html[data-pal=clear] textarea{border:1px solid var(--line)}
+html[data-pal=contrast] .btn,html[data-pal=clear] .btn{border:1px solid var(--line)}
+html[data-pal=contrast] .btn.link,html[data-pal=clear] .btn.link{text-decoration:underline;border:0;color:var(--ink)}
+html[data-pal=contrast] .check input,html[data-pal=clear] .check input{width:18px;height:18px}
+/* Cadres communs des thèmes */
+html[data-pal] .card,html[data-pal] .tile,html[data-pal] .entry,html[data-pal] .tablewrap,html[data-pal] .punch,html[data-pal] .day,html[data-pal] .tlist,html[data-pal] .nlist,html[data-pal] .nedit,html[data-pal] .addtodo,html[data-pal] .setnav,html[data-pal] .lockcard,html[data-pal] dialog{border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none)}
+html[data-pal] .day.sel{border-color:var(--accent)}
+html[data-pal] .editrow .entry{border:0;box-shadow:none;backdrop-filter:none}
+html[data-pal] header nav,html[data-pal] #saveBtn,html[data-pal] .searchbtn,html[data-pal] .iconbtn{border:var(--p-border,0)}
+.editrow .entry{backdrop-filter:none}
+/* Crépuscule : le ciel de Vesper */
+html[data-pal=dusk] body{background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 26%,#FFE9B8,transparent),radial-gradient(1px 1px at 88% 30%,#fff,transparent),linear-gradient(#11183C,#2C2A6E 50%,#6E3F86 82%,#C97A5A);background-attachment:fixed;min-height:100vh}
+html[data-pal=dusk]{background:#2C2A6E}
+html[data-pal=dusk] dialog{background:#1D1A4A}
+html[data-pal=dusk] h1,html[data-pal=dusk] .clock{color:#FFE3B5}
+/* Océan : profondeur et houle */
+html[data-pal=ocean] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath fill='%2313A89E' fill-opacity='.14' d='M0 90c240 70 480-60 720 0s480 70 720 0v130H0z'/%3E%3Cpath fill='%2313A89E' fill-opacity='.14' d='M0 150c240-60 480 60 720 0s480-50 720 0v70H0z'/%3E%3C/svg%3E") bottom/100% 220px no-repeat fixed,linear-gradient(#0A3546,#06202C 60%,#04151E) fixed;min-height:100vh}
+html[data-pal=ocean]{background:#06202C}
+html[data-pal=ocean] dialog{background:#0B2F3D}
+/* Forêt : mousse et sous-bois */
+html[data-pal=forest] body{background:radial-gradient(ellipse at 20% 0,#22371C,transparent 55%),radial-gradient(ellipse at 90% 100%,#1C2E1B,transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh}
+html[data-pal=forest]{background:var(--bg)}
+html[data-pal=forest] .tile b,html[data-pal=forest] h1,html[data-pal=forest] .setbody h2{color:#CFE8AE}
+/* Graphite : établi technique */
+html[data-pal=graphite] body{background:radial-gradient(circle,#2A2E32 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
+html[data-pal=graphite] td.dure,html[data-pal=graphite] td.wnum,html[data-pal=graphite] .tile b,html[data-pal=graphite] .clock,html[data-pal=graphite] .wseg{font-family:"Cascadia Mono",Consolas,monospace}
+html[data-pal=graphite] h1{letter-spacing:.04em}
+html[data-pal=graphite] .tile{border-left:3px solid var(--accent)}
+/* Sable : carnet de notes */
+html[data-pal=sand] body{background:repeating-linear-gradient(transparent 0 31px,rgba(31,78,140,.09) 31px 32px),var(--bg)}
+html[data-pal=sand] h1,html[data-pal=sand] .setbody h2,html[data-pal=sand] .tile b{font-style:italic}
+html[data-pal=sand] thead th{border-bottom:2px solid var(--ink)}
+/* Brume : épure nordique */
+html[data-pal=mist] h1,html[data-pal=mist] .setbody h2,html[data-pal=mist] .weekhead h2{font-weight:500}
+html[data-pal=mist] .tile b{font-weight:400}
+html[data-pal=mist] th,html[data-pal=mist] td{padding-top:11px;padding-bottom:11px}
 :root[data-pal=retro]{--bg:#050A06;--panel:#0A140C;--panel2:#102014;--ink:#7DFF9B;--muted:#55B774;--line:#1F5A33;--run:#7DFF9B;--run-m:#1F9E96;--build:#FFB000;--build-m:#B88200;--doing:#B8FF5C;--warn:#FFB000;--ok:#7DFF9B;--danger:#FF6A55;--onacc:#04140A;--r-p:0;--r-l:0;--r-m:0;--body:"Cascadia Mono","Consolas","Lucida Console",monospace;--head:"Cascadia Mono","Consolas","Lucida Console",monospace}
 :root[data-pal=cyber]{--bg:#0B0714;--panel:#15102A;--panel2:#211A3E;--ink:#EAF6FF;--muted:#A79DD4;--line:#3D2F78;--run:#00F0FF;--run-m:#0098B5;--build:#FCEE0A;--build-m:#A08F00;--doing:#FF6FE0;--warn:#FCEE0A;--ok:#39FF9C;--danger:#FF5C80;--onacc:#0B0714;--r-p:0;--r-l:2px;--r-m:0;--head:"Bahnschrift","Segoe UI",sans-serif}
 :root[data-pal=steam]{--bg:#17100A;--panel:#261A10;--panel2:#36261A;--ink:#F1E2C4;--muted:#BFA883;--line:#6B4E2A;--run:#8FD0C0;--run-m:#2E9A86;--build:#E0A040;--build-m:#B27A26;--doing:#E7B75F;--warn:#E8A33D;--ok:#9CCB7C;--danger:#EC7A5E;--onacc:#1C1207;--r-p:6px;--r-l:6px;--r-m:4px;--body:"Palatino Linotype","Book Antiqua",Georgia,serif;--head:"Georgia","Palatino Linotype",serif}
@@ -225,6 +288,30 @@ html[data-pal=pink] #toast{background:rgba(255,245,250,.94)}
 .shscroll.full img{max-width:none;max-height:none}
 .shnav{flex:none;width:42px;height:80px;border:0;border-radius:var(--r-m);background:var(--panel2);font-size:1.6rem;cursor:pointer}
 .shnav:disabled{opacity:.3;cursor:default}
+.rss{display:grid;grid-template-columns:minmax(210px,17%) minmax(300px,30%) 1fr;gap:12px;height:calc(100vh - 11.5rem);min-height:420px}
+.rlist,.ritems,.rread{background:var(--panel);border-radius:var(--r-l);overflow:auto;min-height:0;min-width:0}
+.rlist{padding:6px}
+.rlist .rf{display:flex;align-items:center;gap:6px;border-radius:var(--r-m);padding:2px 4px 2px 8px;cursor:pointer}
+.rlist .rf:hover{background:var(--panel2)}
+.rlist .rf.on{background:var(--accent);color:var(--onacc)}
+.rlist .rf.on .since,.rlist .rf.on .btn{color:var(--onacc)}
+.rf button.rn{flex:1;min-width:0;background:none;border:0;padding:6px 0;text-align:left;cursor:pointer;color:inherit;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.rf .bad{color:var(--danger);font-weight:600}
+.ritems{display:flex;flex-direction:column}
+.rtools{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:8px;border-bottom:1px solid var(--line)}
+.rtools input{flex:1;min-width:120px}.rtools select{width:auto}
+.rarts{flex:1;overflow:auto;min-height:0}
+.rart{display:block;width:100%;text-align:left;background:none;border:0;border-bottom:1px solid var(--line);padding:9px 12px;cursor:pointer;color:inherit}
+.rart:hover{background:var(--hover)}
+.rart.on{background:var(--panel2);box-shadow:inset 3px 0 0 var(--accent)}
+.rart b{display:block;font-weight:600;overflow-wrap:anywhere}
+.rart.read b{font-weight:400;color:var(--muted)}
+.rart small{color:var(--muted)}
+.rread{padding:20px 24px}
+.rread h2{font-family:var(--head);font-weight:600;font-size:1.3rem;margin:0 0 6px;overflow-wrap:anywhere}
+.rread .meta{color:var(--muted);font-size:.9rem;margin:0 0 14px}
+.rread .body{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.6;max-width:72ch;margin:0 0 16px}
+#rErr:empty{display:none}
 .statbar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
 .statbar select{width:auto;background:var(--panel)}
 .statbar .btn{margin-left:auto;background:var(--panel)}
@@ -301,7 +388,7 @@ label.f>*{color:var(--ink);font-size:1rem}
 .bar i{display:block;height:100%;border-radius:var(--r-p)}
 .bar .r{background:var(--run-m)}.bar .b{background:var(--build-m)}
 
-.entry{display:grid;grid-template-columns:128px 120px 118px minmax(150px,1.3fr) 104px 134px minmax(150px,1.5fr) auto;gap:8px;align-items:end;background:var(--panel);border-radius:var(--r-l);padding:12px 14px 14px;margin-bottom:14px}
+.entry{display:grid;grid-template-columns:9.4rem 8rem 8rem minmax(150px,1.3fr) 7.4rem 9rem minmax(150px,1.5fr) auto;gap:8px;align-items:end;background:var(--panel);border-radius:var(--r-l);padding:12px 14px 14px;margin-bottom:14px}
 .entry.editing{box-shadow:0 0 0 2px var(--accent)}
 .seg{display:flex;background:var(--panel2);border-radius:var(--r-m);padding:3px;gap:3px}
 .seg label{flex:1;text-align:center;cursor:pointer;padding:4px 0;margin:0;border-radius:8px}
@@ -368,7 +455,10 @@ dialog h2{font-family:var(--head);font-size:1.15rem;margin:0 0 8px}
 dialog p{margin:0 0 12px;color:var(--muted);overflow-wrap:anywhere}
 dialog h3{margin:16px 0 6px}
 .row{display:flex;gap:8px;flex-wrap:wrap}
+@media (max-width:1560px){header{gap:10px}nav button{padding:6px 12px}.searchbtn kbd{display:none}}
+@media (max-width:1320px){header nav button{padding:6px 9px;font-size:.95rem}.searchbtn span{display:none}.searchbtn{padding:9px 11px}h1{font-size:1.2rem}#saveBtn{padding:6px 10px}}
 @media (max-width:1060px){
+  .rss{grid-template-columns:200px 1fr;height:auto}.rread{grid-column:1/-1;min-height:260px}
   .entry{grid-template-columns:repeat(4,1fr)}
   .entry .wide{grid-column:span 2}
   .entry.centry,.entry.isbuild{grid-template-columns:repeat(4,1fr)}
@@ -380,8 +470,11 @@ dialog h3{margin:16px 0 6px}
   .entry,.entry.centry,.entry.isbuild{grid-template-columns:1fr 1fr}
   .strip{grid-template-columns:repeat(4,1fr)}
   .notes{grid-template-columns:1fr;height:auto}
+  .rss{grid-template-columns:1fr;height:auto}
+  .rlist,.rarts{max-height:40vh}
   .setpage{grid-template-columns:1fr}
   .setnav{position:static}
+  .listgrid{grid-template-columns:1fr 1fr}
   .nlist{max-height:40vh}
   .tiles{grid-template-columns:1fr 1fr}
   .two{grid-template-columns:1fr}
@@ -419,9 +512,10 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="todo" aria-selected="false">À faire<span class="count" id="cTodo"></span></button>
     <button role="tab" data-tab="notes" aria-selected="false">Notes<span class="count" id="cNotes"></span></button>
     <button role="tab" data-tab="shots" aria-selected="false">Captures<span class="count" id="cShots"></span></button>
+    <button role="tab" data-tab="rss" aria-selected="false">Flux RSS<span class="count" id="cRss"></span></button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
-  <button class="searchbtn" id="qBtn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg>Rechercher <kbd>Ctrl+K</kbd></button>
+  <button class="searchbtn" id="qBtn" title="Rechercher (Ctrl+K)" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Rechercher</span> <kbd>Ctrl+K</kbd></button>
   <button id="saveBtn" title="Gérer la sauvegarde"></button>
   <button id="lockBtn" class="iconbtn" title="Verrouiller (Ctrl+L)" aria-label="Verrouiller" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="3"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg></button>
   <button id="setBtn" class="iconbtn" title="Paramètres" aria-label="Paramètres"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-2.9 1.2v.2a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-2.9-1.2l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0-1.2-2.9H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.2-2.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3h.1a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 2.9 1.2l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8v.1a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg></button>
@@ -582,6 +676,28 @@ dialog h3{margin:16px 0 6px}
   <div id="shList"></div>
   <div class="row" style="justify-content:center;margin-top:12px"><button class="btn" id="shMore" hidden>Afficher plus</button></div>
 </main>
+<main id="v-rss" hidden>
+  <form class="statbar" id="rForm" autocomplete="off">
+    <input type="text" id="rUrl" placeholder="Adresse du flux, https://…" aria-label="Adresse du flux" style="flex:1;min-width:240px;background:var(--panel)">
+    <button class="btn primary" style="margin-left:0">Ajouter le flux</button>
+    <button class="btn" type="button" id="rRefresh">Actualiser</button>
+    <button class="btn" type="button" id="rOpml">Importer un fichier OPML</button>
+    <input type="file" id="rOpmlF" accept=".opml,.xml,text/xml" hidden>
+  </form>
+  <p class="lockerr" id="rErr" role="alert"></p>
+  <div class="rss">
+    <div class="rlist" id="rFeeds"></div>
+    <div class="ritems">
+      <div class="rtools">
+        <input type="search" id="rQ" placeholder="Filtrer les articles" aria-label="Filtrer les articles">
+        <select id="rShow" aria-label="Articles affichés"><option value="all">Tous</option><option value="unread">Non lus</option></select>
+        <button class="btn link" id="rAllRead">Tout marquer comme lu</button>
+      </div>
+      <div class="rarts" id="rItems"></div>
+    </div>
+    <article class="rread" id="rRead"></article>
+  </div>
+</main>
 <main id="v-stats" hidden>
 
   <div class="statbar">
@@ -602,68 +718,92 @@ dialog h3{margin:16px 0 6px}
 <main id="v-settings" hidden>
   <div class="setpage">
     <nav class="setnav" aria-label="Sections des paramètres" id="setNav">
+      <h4>Personnalisation</h4>
       <button data-s="sApp">Apparence</button>
-      <button data-s="sDisp">Affichage et onglets</button>
+      <button data-s="sDisp">Affichage</button>
+      <button data-s="sTabs">Onglets et démarrage</button>
+      <h4>Organisation</h4>
       <button data-s="sLists">Listes</button>
       <button data-s="sWork">Horaires de base</button>
       <button data-s="sShots">Captures d'écran</button>
+      <h4>Données et sécurité</h4>
       <button data-s="sSave">Sauvegarde</button>
       <button data-s="setSec">Sécurité</button>
+      <h4>Services</h4>
       <button data-s="sGem">Gemini</button>
       <button data-s="sAbout">À propos</button>
     </nav>
     <div class="setbody" id="setBody">
       <section class="card" id="sApp">
         <h2>Apparence</h2>
-        <h3>Thème</h3>
+        <p class="lead">Choisissez une présentation. Chacune a ses couleurs, sa police et ses formes.</p>
+        <h3>Essentiels</h3>
         <div class="themes" id="setTheme"></div>
+        <h3>Lisibilité</h3>
+        <div class="themes" id="setRead"></div>
         <h3>Styles</h3>
         <div class="themes" id="setStyle"></div>
         <div id="setAccWrap"><h3>Couleur d'accent</h3>
         <div class="swatches" id="setAccent"></div></div>
-        <p class="hint" id="setAccNote" hidden>Ce style a ses propres couleurs. Choisissez un thème pour utiliser une couleur d'accent.</p>
+        <p class="hint" id="setAccNote" hidden>Cette présentation a ses propres couleurs. La couleur d'accent se choisit avec Système, Nuit ou Clair.</p>
       </section>
       <section class="card" id="sDisp">
-        <h2>Affichage et onglets</h2>
-        <label class="check"><input type="checkbox" id="setLis">Lisibilité + : colorer les lignes selon leur statut dans le Journal et le Check up</label>
-        <label class="check"><input type="checkbox" id="setWeek">Semaine de travail : masquer le samedi et le dimanche sans activité</label>
+        <h2>Affichage</h2>
+        <p class="lead">Réglez ce que le Journal et le Check up montrent à l'écran.</p>
+        <div class="optrow"><label class="check"><input type="checkbox" id="setLis"><span><b>Lisibilité +</b><small>Colore les lignes selon leur statut dans le Journal et le Check up.</small></span></label></div>
+        <div class="optrow"><label class="check"><input type="checkbox" id="setWeek"><span><b>Semaine de travail</b><small>Masque le samedi et le dimanche quand ils sont sans activité.</small></span></label></div>
+      </section>
+      <section class="card" id="sTabs">
+        <h2>Onglets et démarrage</h2>
+        <p class="lead">Gardez uniquement les onglets utiles et choisissez comment Vesper s'ouvre.</p>
         <h3>Onglets affichés</h3>
         <div class="tabchk" id="setTabs"></div>
         <p class="hint">Le Journal reste toujours affiché. Un onglet désactivé garde ses données, mais il disparaît aussi de la recherche et du compte rendu.</p>
-        <label class="f setf" style="margin-top:12px">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="stats">Statistiques</option></select></label>
-        <label class="check" id="setAutoWrap" hidden><input type="checkbox" id="setAuto">Lancer Vesper à l'ouverture de ma session Windows</label>
+        <h3>Démarrage</h3>
+        <label class="f setf">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="rss">Flux RSS</option><option value="stats">Statistiques</option></select></label>
+        <div class="optrow" id="setAutoWrap" hidden><label class="check"><input type="checkbox" id="setAuto"><span><b>Lancer Vesper avec Windows</b><small>Vesper s'ouvre verrouillé à l'ouverture de votre session.</small></span></label></div>
         <p class="lockerr" id="setAutoErr" role="alert"></p>
       </section>
       <section class="card" id="sLists">
-        <h2>Listes personnalisables</h2>
-        <p>Une valeur par ligne. Les lignes déjà saisies gardent leur valeur si vous la retirez d'une liste.</p>
+        <h2>Listes</h2>
+        <p class="lead">Une valeur par ligne. Une ligne déjà saisie garde sa valeur si vous la retirez d'une liste.</p>
+        <h3>Journal</h3>
         <div class="listgrid">
-          <label class="f">Catégories du Journal<textarea data-l="cats" spellcheck="false"></textarea></label>
-          <label class="f">Statuts du Journal<textarea data-l="stats" spellcheck="false"></textarea></label>
-          <label class="f">Statuts du Check up<textarea data-l="cstats" spellcheck="false"></textarea></label>
+          <label class="f">Catégories<textarea data-l="cats" spellcheck="false"></textarea></label>
+          <label class="f">Statuts<textarea data-l="stats" spellcheck="false"></textarea></label>
+        </div>
+        <h3>Check up</h3>
+        <div class="listgrid">
+          <label class="f">Statuts<textarea data-l="cstats" spellcheck="false"></textarea></label>
           <label class="f">Outils de supervision<textarea data-l="tools" spellcheck="false"></textarea></label>
           <label class="f">Services surveillés<textarea data-l="svcs" spellcheck="false"></textarea></label>
+        </div>
+        <h3>Suivi de travail</h3>
+        <div class="listgrid">
           <label class="f">Raisons des heures sup<textarea data-l="reasons" spellcheck="false"></textarea></label>
         </div>
         <p class="hint">« En cours » reste toujours disponible, car il identifie les tâches ouvertes. Dans le Check up, Critical s'affiche en rouge et Warning en orange.</p>
       </section>
       <section class="card" id="sWork">
         <h2>Horaires de base</h2>
-        <p>Laissez une ligne vide pour un jour non travaillé. Le temps pointé au-delà de cet horaire compte en heures supplémentaires.</p>
+        <p class="lead">Le temps pointé au-delà de ces horaires compte en heures supplémentaires. Laissez une ligne vide pour un jour non travaillé.</p>
+        <h3>Horaires de la semaine</h3>
         <table class="sched"><thead><tr><th>Jour</th><th>Début</th><th>Fin</th><th>Début</th><th>Fin</th><th>Total</th></tr></thead><tbody id="schedB"></tbody></table>
         <div class="row" style="margin-top:8px"><button class="btn" id="schedCopy">Copier le lundi sur la semaine</button></div>
         <p class="lockerr" id="schedErr" role="alert"></p>
+        <h3>Calcul</h3>
         <label class="f setf">Tolérance avant de compter des heures sup<select id="setTol"><option value="0">Aucune</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
       </section>
       <section class="card" id="sShots">
         <h2>Captures d'écran</h2>
-        <p>Laissez vide pour utiliser le dossier Images\Captures d'écran de Windows.</p>
+        <p class="lead">Choisissez le dossier affiché par l'onglet Captures. Laissez vide pour utiliser Images\Captures d'écran.</p>
+        <h3>Dossier</h3>
         <div class="row nowrap"><input type="text" id="shDir" spellcheck="false" aria-label="Dossier des captures"><button class="btn" id="shPick" hidden>Parcourir</button></div>
         <p class="hint" id="shDirNow" style="margin-top:8px"></p>
       </section>
       <section class="card" id="sSave">
         <h2>Sauvegarde</h2>
-        <p id="dlgState"></p>
+        <p class="lead" id="dlgState"></p>
         <h3>Dossier de sauvegarde</h3>
         <p>Une copie chiffrée du coffre y est déposée toutes les 5 minutes en cas de changement, puis au verrouillage et à la fermeture. Une copie par jour est gardée 30 jours.</p>
         <div class="row nowrap"><input type="text" id="bkDir" placeholder="Exemple : H:\\Sauvegardes\\Vesper" spellcheck="false" aria-label="Dossier de sauvegarde"><button class="btn" id="bkPick" hidden>Parcourir</button></div>
@@ -680,8 +820,11 @@ dialog h3{margin:16px 0 6px}
       </section>
       <section class="card" id="setSec">
         <h2>Sécurité</h2>
+        <p class="lead">Protégez l'accès à votre coffre chiffré.</p>
+        <h3>Verrouillage</h3>
         <label class="f setf">Verrouillage automatique après inactivité<select id="setLock"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="0">Jamais</option></select></label>
-        <div class="row" style="margin-top:10px"><button class="btn" id="pwBtn" type="button">Changer le mot de passe</button></div>
+        <h3>Mot de passe maître</h3>
+        <div class="row"><button class="btn" id="pwBtn" type="button">Changer le mot de passe</button></div>
         <form id="pwForm" hidden autocomplete="off">
           <label class="f">Mot de passe actuel<input type="password" id="pwCur" required autocomplete="current-password"></label>
           <label class="f">Nouveau mot de passe<input type="password" id="pwNew" required autocomplete="new-password"></label>
@@ -692,6 +835,8 @@ dialog h3{margin:16px 0 6px}
       </section>
       <section class="card" id="sGem">
         <h2>Gemini</h2>
+        <p class="lead">Configurez la génération du compte rendu. Rien n'est envoyé sans votre clic.</p>
+        <h3>Connexion</h3>
         <label class="f">Clé API, conservée dans le coffre chiffré<input type="password" id="aiKey" autocomplete="off" spellcheck="false"></label>
         <label class="f" style="margin-top:8px">Modèle<input type="text" id="aiModel" list="aiModels" spellcheck="false"><datalist id="aiModels"></datalist></label>
         <div class="row" style="margin-top:8px"><button class="btn" id="aiTest">Tester la clé</button></div>
@@ -710,6 +855,8 @@ dialog h3{margin:16px 0 6px}
       </section>
       <section class="card" id="sAbout">
         <h2>À propos de Vesper</h2>
+        <p class="lead">Version installée et recherche de mises à jour.</p>
+        <h3>Informations</h3>
         <table class="gdt abt"><tbody id="abT"></tbody></table>
         <h3>Mises à jour</h3>
         <div class="row"><button class="btn primary" id="upBtn">Rechercher des mises à jour</button><button class="btn" id="upOpen" hidden>Ouvrir la page de téléchargement</button></div>
@@ -880,7 +1027,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,entries:[],checks:[],work:[],otReasons:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,entries:[],checks:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -912,6 +1059,7 @@ function commit(){
 function counts(){
   const o=state.todos.filter(t=>!t.done).length;
   const cd=state.checks.reduce((m,c)=>c.date>m?c.date:m,'');$('cChecks').textContent=state.checks.filter(c=>c.date===cd).length||'';
+  $('cRss').textContent=rssUnread()||'';
   $('cTodo').textContent=o||'';$('cNotes').textContent=state.notes.length||'';
 }
 let toastT;
@@ -1821,37 +1969,104 @@ function renderShotCfg(){if(document.activeElement!==$('shDir'))$('shDir').value
 $('shDir').addEventListener('change',ev=>{setPref('shotDir',ev.target.value.trim());sh.list=[];loadShots()});
 $('shPick').onclick=async()=>{try{const r=await bkCall({pick:true});if(r.path){$('shDir').value=r.path;setPref('shotDir',r.path);sh.list=[];loadShots()}}catch(e){}};
 
+/* Flux RSS : le contenu reçu est affiché uniquement comme du texte */
+const rss={cur:'',art:'',busy:false};
+const RSS_SUGGEST=[['CERT-FR, alertes','https://www.cert.ssi.gouv.fr/alerte/feed/'],['CERT-FR, avis','https://www.cert.ssi.gouv.fr/avis/feed/']];
+const rssAll=()=>state.feeds.flatMap(f=>(state.feedItems[f.id]||[]).map(i=>({...i,fid:f.id,src:f.title})));
+const rKey=i=>`${i.fid}|${i.id}`;
+const rssUnread=()=>rssAll().filter(i=>!state.feedRead[rKey(i)]).length;
+const rRows=()=>{const q=fold($('rQ').value.trim()),u=$('rShow').value==='unread';
+  return rssAll().filter(i=>(!rss.cur||i.fid===rss.cur)&&(!u||!state.feedRead[rKey(i)])&&(!q||fold(`${i.title} ${i.text}`).includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))};
+const rDate=d=>d?new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Date inconnue';
+async function feedFetch(f){const r=await api('/api/feed',{method:'POST',body:JSON.stringify({url:f.url})});const t=await r.text();if(!r.ok)throw new Error(t.trim());
+  const j=JSON.parse(t);if(j.title&&(!f.title||f.title===f.url))f.title=j.title;state.feedItems[f.id]=j.items;f.err='';f.at=Date.now();
+  const keep={};for(const i of j.items)if(state.feedRead[`${f.id}|${i.id}`])keep[i.id]=1;for(const k of Object.keys(state.feedRead))if(k.startsWith(f.id+'|')&&!keep[k.slice(f.id.length+1)])delete state.feedRead[k]}
+async function rssRefresh(list){if(rss.busy)return;rss.busy=true;$('rRefresh').textContent='Actualisation';$('rErr').textContent='';
+  const q=[...list];await Promise.all([...Array(Math.min(4,q.length))].map(async()=>{while(q.length){const f=q.shift();try{await feedFetch(f)}catch(e){f.err=e.message}}}));
+  rss.busy=false;$('rRefresh').textContent='Actualiser';commit();renderRss()}
+function renderRss(auto){
+  $('rFeeds').innerHTML=`<div class="rf${rss.cur?'':' on'}" data-f=""><button class="rn">Tous les flux</button><span class="since">${rssUnread()||''}</span></div>`+state.feeds.map(f=>{const n=(state.feedItems[f.id]||[]).filter(i=>!state.feedRead[`${f.id}|${i.id}`]).length;
+    return `<div class="rf${rss.cur===f.id?' on':''}" data-f="${esc(f.id)}" title="${esc(f.err||f.url)}"><button class="rn">${esc(f.title||f.url)}</button>${f.err?'<span class="bad" title="Erreur">!</span>':`<span class="since">${n||''}</span>`}<button class="btn link del" data-a="rdel" aria-label="Retirer ce flux">Retirer</button></div>`}).join('');
+  const rows=rRows();
+  $('rItems').innerHTML=rows.map(i=>`<button class="rart${state.feedRead[rKey(i)]?' read':''}${rKey(i)===rss.art?' on':''}" data-k="${esc(rKey(i))}"><b>${esc(i.title)}</b><small>${esc(i.src||'')}, ${esc(rDate(i.date))}</small></button>`).join('')
+    ||`<div class="empty">${state.feeds.length?'Aucun article à afficher.':'Ajoutez un flux pour commencer.'}</div>`;
+  const a=rssAll().find(i=>rKey(i)===rss.art),box=$('rRead');
+  if(a){box.innerHTML=`<h2>${esc(a.title)}</h2><p class="meta">${esc(a.src||'')}, ${esc(rDate(a.date))}</p><p class="body">${esc(a.text||'Pas de résumé dans ce flux.')}</p>${a.link&&DESK?'<button class="btn primary" id="rOpen">Ouvrir l\'article</button>':''}`;
+    const o=$('rOpen');if(o)o.onclick=()=>api('/api/feedopen',{method:'POST',body:JSON.stringify({url:a.link})}).catch(()=>{})}
+  else if(!state.feeds.length)box.innerHTML=`<h2>Lecteur de flux</h2><p class="meta">Collez l'adresse d'un flux RSS ou Atom, ou essayez une suggestion :</p>${RSS_SUGGEST.map(([n,u])=>`<button class="btn" data-sug="${esc(u)}" style="margin:0 6px 6px 0">${esc(n)}</button>`).join('')}`;
+  else box.innerHTML='<div class="empty">Sélectionnez un article.</div>';
+  if(auto){const old=state.feeds.filter(f=>!f.at||Date.now()-f.at>18e5);if(old.length)rssRefresh(old)}
+}
+async function rssAdd(u){u=u.trim();const e=$('rErr');e.textContent='';if(!u)return;
+  if(state.feeds.some(f=>f.url===u)){e.textContent='Ce flux est déjà dans la liste.';return}
+  const f={id:uid(),url:u,title:'',at:0};
+  try{await feedFetch(f);state.feeds.push(f);commit();$('rUrl').value='';rss.cur=f.id;renderRss();toast('Flux ajouté')}
+  catch(x){e.textContent=`Le flux n'a pas pu être ajouté : ${x.message}.`}}
+$('rForm').addEventListener('submit',ev=>{ev.preventDefault();rssAdd($('rUrl').value)});
+$('rRefresh').onclick=()=>rssRefresh(state.feeds);
+$('rQ').addEventListener('input',()=>renderRss());$('rShow').addEventListener('input',()=>renderRss());
+$('rRead').addEventListener('click',ev=>{const u=ev.target.dataset.sug;if(u)rssAdd(u)});
+$('rFeeds').addEventListener('click',ev=>{const row=ev.target.closest('.rf');if(!row)return;const id=row.dataset.f;
+  if(ev.target.dataset.a==='rdel'){undoable('Flux retiré',()=>{state.feeds=state.feeds.filter(f=>f.id!==id);delete state.feedItems[id];if(rss.cur===id)rss.cur=''});return}
+  rss.cur=id;rss.art='';renderRss()});
+$('rItems').addEventListener('click',ev=>{const b=ev.target.closest('.rart');if(!b)return;rss.art=b.dataset.k;state.feedRead[rss.art]=1;commit();counts();renderRss();lastUse=Date.now()});
+$('rAllRead').onclick=()=>{for(const i of rRows())state.feedRead[rKey(i)]=1;commit();counts();renderRss()};
+$('rOpml').onclick=()=>$('rOpmlF').click();
+$('rOpmlF').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;$('rErr').textContent='';
+  const doc=new DOMParser().parseFromString(await f.text(),'text/xml'),out=[...doc.querySelectorAll('outline[xmlUrl],outline[xmlurl]')].map(o=>({url:(o.getAttribute('xmlUrl')||o.getAttribute('xmlurl')||'').trim(),title:(o.getAttribute('title')||o.getAttribute('text')||'').trim()})).filter(x=>/^https?:\/\//i.test(x.url));
+  const add=out.filter(x=>!state.feeds.some(y=>y.url===x.url));if(!add.length){$('rErr').textContent='Aucun nouveau flux dans ce fichier.';return}
+  const list=add.map(x=>({id:uid(),url:x.url,title:x.title,at:0}));state.feeds.push(...list);commit();renderRss();toast(`${list.length} flux ${list.length>1?'importés':'importé'}`);rssRefresh(list)};
+
 /* Thème */
-const ACCENTS={bleu:['Bleu','#4A6CF0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#D13C7E','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#C75C12','#FFA866'],ambre:['Ambre','#A87400','#F2C14E'],vert:['Vert','#0E8A63','#5FD3A2'],sarcelle:['Sarcelle','#0B8493','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
-const THEMES={system:['Système','','#6B7280','#E5E7EB'],dark:['Nuit','dark','#12161F','#242C3F'],dusk:['Crépuscule','dark','#1A1426','#322648'],ocean:['Océan','dark','#0C1A24','#1A3445'],forest:['Forêt','dark','#111A15','#22332A'],graphite:['Graphite','dark','#161719','#2D3034'],light:['Clair','light','#EEF1F7','#FFFFFF'],sand:['Sable','light','#F3EDE2','#FFFBF4'],mist:['Brume','light','#E8EFEE','#FAFDFC']};
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['stats','Statistiques']];
+const ACCENTS={bleu:['Bleu','#3F5FE0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#C22F6F','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#B4500F','#FFA866'],ambre:['Ambre','#8F6200','#F2C14E'],vert:['Vert','#0C7F5B','#5FD3A2'],sarcelle:['Sarcelle','#0A7886','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
+const T=(n,g,m,bg,pa,ink,acc,acc2,font,d)=>({n,g,m,bg,pa,ink,acc,acc2,font,d});
+const SANS='"Segoe UI",sans-serif',SERIF='Georgia,serif',MONO='Consolas,monospace';
+const THEMES={
+ system:T('Système','base','','#6B7280','#E5E7EB','#111','','',SANS,'Suit le réglage de Windows'),
+ dark:T('Nuit','base','dark','#12161F','#242C3F','#E8ECF4','','',SANS,'Sombre et sobre'),
+ light:T('Clair','base','light','#EEF1F7','#FFFFFF','#1A2233','','',SANS,'Lumineux et sobre'),
+ contrast:T('Contraste élevé','read','dark','#000000','#1E1E1E','#FFFFFF','#FFD400','#FFD400',SANS,'Noir et blanc, cadres nets'),
+ clear:T('Clarté','read','light','#FFFFFF','#EEF1F4','#000000','#0B5CAD','#0B5CAD','Verdana,sans-serif','Texte grand, couleurs adaptées au daltonisme'),
+ sepia:T('Confort de lecture','read','light','#F3EAD6','#FBF5E6','#241C10','#6E4312','#6E4312',SERIF,'Papier chaud, grand texte aéré'),
+ soft:T('Nuit douce','read','dark','#1B1712','#312A21','#F2E8D8','#D9A25F','#E8BE85',SANS,'Sombre et chaud, moins de lumière bleue'),
+ dusk:T('Crépuscule','style','dark','#2C2A6E','#6E3F86','#F7ECE0','#F0A25C','#FFC98F',SERIF,'Le ciel de Vesper, étoiles et verre'),
+ ocean:T('Océan','style','dark','#0A3546','#0E4858','#E6FAF8','#2DD4BF','#7EEFE0',SANS,'Grand large et houle'),
+ forest:T('Forêt','style','dark','#10180F','#233420','#EEF3E2','#8BC34A','#B6E07E','Cambria,serif','Mousse et sous-bois'),
+ graphite:T('Graphite','style','dark','#141618','#272B2F','#ECEEF0','#FF7A1A','#FFA45C',MONO,'Établi technique, chiffres à chasse fixe'),
+ sand:T('Sable','style','light','#F1EADB','#FBF7EC','#1F2A44','#24457A','#24457A',SERIF,'Carnet ligné à l\'encre bleue'),
+ mist:T('Brume','style','light','#EDF2F0','#FAFCFB','#1D2B28','#2F6B63','#2F6B63',SANS,'Épure nordique, très aérée'),
+ retro:T('Rétro','style','dark','#050A06','#102014','#7DFF9B','#33D65C','#7DFF9B',MONO,'Terminal à phosphore vert'),
+ cyber:T('Cyberpunk','style','dark','#0B0714','#211A3E','#EAF6FF','#FF2A9D','#00F0FF',SANS,'Néons et coins coupés'),
+ steam:T('Steampunk','style','dark','#17100A','#36261A','#F1E2C4','#C8963E','#E7C17A','"Palatino Linotype",serif','Laiton, cuir et rivets'),
+ pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose')};
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['rss','Flux RSS'],['stats','Statistiques']];
 const tabOn=t=>!prefs().offTabs.includes(t);
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
-const STYLES={retro:['Rétro','dark','#050A06','#102014','#33D65C','#7DFF9B'],cyber:['Cyberpunk','dark','#0B0714','#211A3E','#FF2A9D','#00F0FF'],steam:['Steampunk','dark','#17100A','#36261A','#C8963E','#E7C17A'],pink:['Pink glass','light','#F6AFD3','#FFF0F7','#D6337E','#B01E66']};
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
 const prefs=()=>({theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:[],shotDir:'',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
-  const sty=STYLES[p.theme],th=sty||THEMES[p.theme]||THEMES.dark,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th[1];
-  if(sty||['dusk','ocean','forest','graphite','sand','mist'].includes(p.theme))r.dataset.pal=p.theme;else delete r.dataset.pal;
+  const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
+  if(sty)r.dataset.pal=p.theme;else delete r.dataset.pal;
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.hidden=b.dataset.tab!=='journal'&&!tabOn(b.dataset.tab));
-  r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?sty[4]:a[1],a2=sty?sty[5]:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
+  r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?th.acc:a[1],a2=sty?th.acc2:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
 }
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
 function renderSettings(){const p=prefs();
-  $('setTheme').innerHTML=Object.entries(THEMES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${t[0]}</span></button>`).join('');
+  const card=([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t.bg};color:${t.ink};font-family:${esc(t.font)}"><em>Aa</em><b style="background:${t.pa}"></b><b style="background:${t.acc||(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${esc(t.n)}</span><small>${esc(t.d)}</small></button>`;
+  for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(card).join('');
   $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
   renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
-  $('setStyle').innerHTML=Object.entries(STYLES).map(([k,t])=>`<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t[2]}"><b style="background:${t[3]}"></b><b style="background:${t[4]}"></b></i><span>${t[0]}</span></button>`).join('');
-  $('setAccWrap').hidden=!!STYLES[p.theme];$('setAccNote').hidden=!STYLES[p.theme];
+  const fixed=!!(THEMES[p.theme]||{}).acc;$('setAccWrap').hidden=fixed;$('setAccNote').hidden=!fixed;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
 function openSettings(sec){loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
-  if(sec)$(sec).scrollIntoView({block:'start'});else scrollTo(0,0)}
-$('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)$(b.dataset.s).scrollIntoView({block:'start',behavior:'smooth'})});
+  setShow(sec||ui.setSec||'sApp')}
+function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').forEach(c=>c.classList.toggle('on',c.id===id));document.querySelectorAll('#setNav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===id));scrollTo(0,0)}
+$('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setShow(b.dataset.s)});
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
 $('setTabs').addEventListener('input',ev=>{const k=ev.target.dataset.k,off=prefs().offTabs.filter(x=>x!==k);if(!ev.target.checked)off.push(k);setPref('offTabs',off)});
 $('setStart').addEventListener('input',ev=>setPref('startTab',ev.target.value));
@@ -1877,13 +2092,13 @@ $('setBtn').onclick=()=>openSettings();
 $('setLis').addEventListener('input',ev=>setPref('lisibilite',ev.target.checked));
 $('setLock').addEventListener('input',ev=>setPref('autoLock',+ev.target.value));
 $('pwBtn').onclick=()=>{$('pwForm').hidden=false;$('pwErr').textContent='';$('pwCur').focus()};
-for(const i of['setTheme','setStyle'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
+for(const i of['setTheme','setRead','setStyle'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
 $('setAccent').addEventListener('click',ev=>{const b=ev.target.closest('.swatch');if(b)setPref('accent',b.dataset.k)});
 sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','rss','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='journal'){renderStrip();renderTable()}
@@ -1893,6 +2108,7 @@ function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='checks')renderChecks()
   if(ui.tab==='work')renderWork()
   if(ui.tab==='shots')loadShots()
+  if(ui.tab==='rss')renderRss(true)
   if(ui.tab==='settings'){renderSettings();renderAi()}}
 $('saveBtn').onclick=()=>openSettings('sSave');
 $('expJson').onclick=()=>download(`vesper-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');

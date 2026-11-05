@@ -57,6 +57,13 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - Dossier Images\Captures d'écran de Windows par défaut, ou dossier au choix.
 - Lecture seule : les images restent dans leur dossier et ne sont pas chiffrées.
 
+### Flux RSS
+
+- Lecture des flux RSS et Atom, avec non-lus, filtre et import OPML.
+- Actualisation à l'ouverture de l'onglet si la dernière date de plus de 30 minutes, ou à la demande.
+- Affichage en texte seul : scripts et images sont retirés.
+- Proxy manuel de Windows pris en charge, sans les scripts PAC.
+
 ### Statistiques et compte rendu
 
 - Temps total, nombre de tâches, durée moyenne et tâches en cours sur la période choisie.
@@ -67,8 +74,9 @@ Vesper existe en version installable et en version portable, sans droits adminis
 ### Interface
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
-- Page Paramètres regroupant tous les réglages.
-- Neuf thèmes, dix couleurs d'accent et quatre styles complets : Rétro, Cyberpunk, Steampunk et Pink glass.
+- Page Paramètres organisée par sections.
+- Dix-sept présentations : trois essentielles, quatre axées sur la lisibilité et dix styles à personnalité propre.
+- Dix couleurs d'accent pour Système, Nuit et Clair.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
 - Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
@@ -203,6 +211,7 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | `main.go` | Serveur local, routes de l'API et lancement |
 | `window_windows.go` | Fenêtre native WebView2 et instance unique |
 | `shots.go` | Liste et affichage des captures d'écran |
+| `rss.go`, `rss_test.go` | Récupération et lecture des flux, et leurs tests |
 | `autostart_windows.go` | Lancement avec Windows et sélecteur de dossier |
 | `installer/vesper.nsi` | Script de l'installateur |
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |

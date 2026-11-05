@@ -4,6 +4,8 @@ package main
 
 import (
 	"fmt"
+	"net/http"
+	"net/url"
 	"os"
 	"path/filepath"
 )
@@ -37,3 +39,5 @@ func defaultShotDir() string {
 	h, _ := os.UserHomeDir()
 	return filepath.Join(h, "Pictures", "Screenshots")
 }
+
+func feedProxy(r *http.Request) (*url.URL, error) { return http.ProxyFromEnvironment(r) }

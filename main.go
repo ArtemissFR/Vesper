@@ -28,7 +28,7 @@ var page []byte
 const (
 	port      = "47613"
 	addr      = "127.0.0.1:" + port
-	url       = "http://" + addr + "/"
+	appURL    = "http://" + addr + "/"
 	signature = "vesper"
 )
 
@@ -85,7 +85,7 @@ func openWindow(dir string) {
 	}
 	for _, p := range browserPaths() {
 		if _, err := os.Stat(p); err == nil {
-			cmd := exec.Command(p, "--app="+url, "--user-data-dir="+profile, "--lang=fr-FR",
+			cmd := exec.Command(p, "--app="+appURL, "--user-data-dir="+profile, "--lang=fr-FR",
 				"--no-first-run", "--no-default-browser-check", "--disable-save-password-bubble", "--window-size=1280,860")
 			if cmd.Start() == nil {
 				go cmd.Wait()
@@ -94,13 +94,13 @@ func openWindow(dir string) {
 		}
 	}
 	if runtime.GOOS == "windows" {
-		exec.Command("rundll32", "url.dll,FileProtocolHandler", url).Start()
+		exec.Command("rundll32", "url.dll,FileProtocolHandler", appURL).Start()
 	}
 }
 
 func alreadyRunning() bool {
 	c := http.Client{Timeout: 800 * time.Millisecond}
-	r, err := c.Get(url + "health")
+	r, err := c.Get(appURL + "health")
 	if err != nil {
 		return false
 	}
@@ -341,6 +341,7 @@ func main() {
 		json.NewEncoder(w).Encode(map[string]bool{"available": autostartAvailable, "enabled": autostartEnabled()})
 	})
 	registerShots(mux, inSession)
+	registerFeeds(mux, inSession)
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)
