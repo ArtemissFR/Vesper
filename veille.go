@@ -40,6 +40,11 @@ func veilleURL(kind, arg string, now time.Time) (string, error) {
 			"pubStartDate": {now.AddDate(0, 0, -30).UTC().Format("2006-01-02T15:04:05.000Z")},
 			"pubEndDate":   {now.UTC().Format("2006-01-02T15:04:05.000Z")}}
 		return "https://services.nvd.nist.gov/rest/json/cves/2.0?" + q.Encode(), nil
+	case "cveid":
+		if !reCVE.MatchString(arg) {
+			return "", errors.New("identifiant CVE invalide")
+		}
+		return "https://services.nvd.nist.gov/rest/json/cves/2.0?cveId=" + arg, nil
 	case "school":
 		if !zones[arg] {
 			return "", errors.New("zone inconnue")

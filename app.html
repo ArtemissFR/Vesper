@@ -157,6 +157,64 @@ td.wnum{white-space:nowrap;font-variant-numeric:tabular-nums}
 td.wsup{font-weight:600;color:var(--warn);white-space:nowrap}
 tr.wtoday>td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
 td.wday{white-space:nowrap;font-weight:600}
+.connbox{background:var(--panel);border-radius:var(--r-m);padding:10px 14px;margin:0 0 12px;border:var(--p-border,0)}
+.cnhead{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.cnhead b{font-family:var(--head);font-weight:600}
+.cnhead .btn:first-of-type{margin-left:auto}
+.cnlist{max-height:230px;overflow:auto;margin-top:6px}
+.cnrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--panel2)}
+.cnrow>div{flex:1;min-width:0;overflow-wrap:anywhere}
+.cnrow small{display:block;color:var(--muted)}
+.cnrow .btn{flex:none}
+.cntag{flex:none;font-size:.78rem;font-weight:600;padding:2px 8px;border-radius:var(--r-p);background:var(--panel2)}
+.cnform{margin-bottom:6px}
+.cnform .row{margin-top:8px}
+.cnform .wzgrid{margin-top:8px}
+.cnfp{overflow-wrap:anywhere;font-size:.86rem}
+.cnwarn{color:var(--accent2);font-size:.9rem}
+.entry.xentry{grid-template-columns:13rem minmax(180px,1.4fr) 10rem auto}
+.xinfo{margin:-6px 0 10px;white-space:normal}
+.xcard .since,.xsend .since,.cnform .since{white-space:normal}
+.xlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
+.xlayout:has(#xHist[hidden]){grid-template-columns:minmax(0,1fr)}
+.xcard,.xhist{background:var(--panel);border-radius:var(--r-l);padding:16px 18px;border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);min-width:0}
+.xhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.xhead h2{margin:0 6px 0 0;font-family:var(--head);font-weight:600;font-size:1.35rem}
+.xtitle{font-size:1.08rem;font-weight:600;margin:8px 0 2px;overflow-wrap:anywhere}
+.xver{display:inline-block;padding:1px 10px;border-radius:var(--r-p);font-size:.84rem;font-weight:600;background:var(--panel2)}
+.xver.yes{color:var(--danger);background:color-mix(in srgb,var(--danger) 18%,transparent)}
+.xver.no{color:var(--ok);background:color-mix(in srgb,var(--ok) 18%,transparent)}
+.xver.unk{color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent)}
+.sev.MEDIUM{color:var(--warn)}
+.xkev{margin:10px 0 0;padding:8px 12px;border-radius:var(--r-m);color:var(--danger);font-weight:600;background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.xwarn{margin:10px 0 4px;color:var(--muted);font-size:.9rem;font-style:italic}
+.xgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:4px 22px;margin-top:6px}
+.xsec{min-width:0}
+.xsec h4{margin:12px 0 3px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.xsec p{margin:0;line-height:1.5;overflow-wrap:anywhere;white-space:pre-line}
+.xsec ul{margin:0;padding-left:1.2em;line-height:1.5}
+.xrefs{display:flex;flex-direction:column;align-items:flex-start;gap:2px}
+.xrefs .btn.link{padding:1px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
+.xact{margin-top:16px;gap:8px}
+.xsend{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.xsend h3{margin:0 0 6px;font-family:var(--head);font-weight:600}
+.xsend .f{margin-top:8px}
+.xsend textarea{min-height:90px;resize:vertical}
+.xsend #xsD{min-height:200px}
+.xdet{margin-top:14px;color:var(--muted)}
+.xdet summary{cursor:pointer}
+.xdet table{margin:8px 0;border-collapse:collapse;min-width:0;width:auto}
+.xdet td{overflow-wrap:anywhere}
+.xdet th{text-align:left;font-weight:500;padding:2px 14px 2px 0}
+.xdet textarea{min-height:140px}
+.xhist h3{margin:0 0 6px;font-family:var(--head);font-weight:600;font-size:1rem}
+.xrow{display:block;width:100%;text-align:left;background:none;border:0;border-top:1px solid var(--line);padding:8px 4px;cursor:pointer;color:inherit;font:inherit;border-radius:6px}
+.xrow:hover{background:var(--hover)}
+.xrow.sel{background:var(--panel2)}
+.xrow small{display:block;color:var(--muted);overflow-wrap:anywhere}
+.dddest .wzgrid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1100px){.xlayout{grid-template-columns:minmax(0,1fr)}.entry.xentry{grid-template-columns:1fr 1fr}.entry.xentry .actions{grid-column:1/-1}}
+@media (max-width:640px){.entry.xentry,.dddest .wzgrid{grid-template-columns:minmax(0,1fr)}}
 .wgstat{justify-content:space-between;margin-bottom:6px;min-height:30px}
 .wgrid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
 .wdow{font-size:.8rem;color:var(--muted);text-align:center;padding:2px 0}
@@ -628,6 +686,7 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="favs" aria-selected="false">Favoris</button>
     <button role="tab" data-tab="rss" aria-selected="false">Flux RSS<span class="count" id="cRss"></span></button>
     <button role="tab" data-tab="watch" aria-selected="false">Veille<span class="count" id="cWatch"></span></button>
+    <button role="tab" data-tab="cve" aria-selected="false">Analyse CVE</button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
   <button class="searchbtn" id="qBtn" title="Rechercher (Ctrl+K)" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Rechercher</span> <kbd>Ctrl+K</kbd></button>
@@ -681,6 +740,7 @@ dialog h3{margin:16px 0 6px}
     <button class="btn right" id="repBtn">Compte rendu</button>
     <button class="btn" id="csvBtn">Exporter la liste (CSV)</button>
   </div>
+  <section class="connbox" id="itPanel" hidden></section>
   <div class="tablewrap"><table>
     <thead><tr><th>Flux</th><th>Catégorie</th><th>Nom / référence</th><th>Statut</th><th>Durée</th><th>Commentaire</th><th class="act"><span hidden>Actions</span></th></tr></thead>
     <tbody id="eBody"></tbody>
@@ -715,6 +775,7 @@ dialog h3{margin:16px 0 6px}
     <button class="btn right" id="cImpBtn">Coller depuis Excel</button>
     <button class="btn" id="cCsv">Exporter la liste (CSV)</button>
   </div>
+  <section class="connbox" id="cnPanel" hidden></section>
   <div class="tablewrap"><table>
     <thead><tr><th>Outil</th><th>Serveur</th><th>Service</th><th>Statut</th><th>Détail</th><th>Depuis</th><th class="act"><span hidden>Actions</span></th></tr></thead>
     <tbody id="cBody"></tbody>
@@ -837,6 +898,18 @@ dialog h3{margin:16px 0 6px}
   </div>
   <div id="vBody"></div>
 </main>
+<main id="v-cve" hidden>
+  <form class="entry xentry" id="xForm" autocomplete="off">
+    <label class="f">Identifiant CVE<input type="text" id="xId" required spellcheck="false" placeholder="CVE-2024-3400"></label>
+    <label class="f">Outil<input type="text" id="xTool" list="dxTool" required spellcheck="false" placeholder="PAN-OS, OpenSSL, Exchange…"></label>
+    <label class="f">Version installée<input type="text" id="xVer" spellcheck="false" placeholder="10.2.9"></label>
+    <div class="actions"><button class="btn primary" id="xGo">Analyser</button></div>
+    <datalist id="dxTool"></datalist>
+  </form>
+  <p class="hint since xinfo">Transmis à Gemini : l'identifiant, l'outil et la version, avec la fiche publique de la NVD. Rien n'est envoyé à DefectDojo sans votre clic.</p>
+  <p class="lockerr" id="xErr" role="alert"></p>
+  <div class="xlayout"><div id="xOut"></div><section class="xhist" id="xHist" hidden></section></div>
+</main>
 <main id="v-stats" hidden>
 
   <div class="statbar">
@@ -871,6 +944,7 @@ dialog h3{margin:16px 0 6px}
       <h4>Services</h4>
       <button data-s="sGem">Gemini</button>
       <button data-s="sGcal">Google Agenda</button>
+      <button data-s="sConn">Connexions</button>
       <button data-s="sWatch">Veille</button>
       <button data-s="sAbout">À propos</button>
     </nav>
@@ -985,7 +1059,7 @@ dialog h3{margin:16px 0 6px}
       </section>
       <section class="card" id="sGem">
         <h2>Gemini</h2>
-        <p class="lead">Configurez la génération du compte rendu. Rien n'est envoyé sans votre clic.</p>
+        <p class="lead">Configurez la génération du compte rendu et l'analyse des CVE. Rien n'est envoyé sans votre clic.</p>
         <h3>Connexion</h3>
         <label class="f">Clé API, conservée dans le coffre chiffré<input type="password" id="aiKey" autocomplete="off" spellcheck="false"></label>
         <label class="f" style="margin-top:8px">Modèle<input type="text" id="aiModel" list="aiModels" spellcheck="false"><datalist id="aiModels"></datalist></label>
@@ -1022,6 +1096,12 @@ dialog h3{margin:16px 0 6px}
           <li>Dans <b>Clients</b>, créez un client de type <b>Application de bureau</b>, puis copiez l'ID et le code secret ci-dessus.</li>
           <li>Cliquez sur <b>Connecter</b>. Google signale une application non vérifiée : c'est votre propre projet. Choisissez <b>Paramètres avancés</b>, puis l'accès au projet.</li>
         </ol>
+      </section>
+      <section class="card" id="sConn">
+        <h2>Connexions</h2>
+        <p class="lead">Facultatif. Centreon et iTop sont lus sans jamais être modifiés. DefectDojo ne reçoit un finding que lorsque vous cliquez sur Envoyer.</p>
+        <p class="hint" id="cnLocal"></p>
+        <div id="sConnBody"></div>
       </section>
       <section class="card" id="sWatch">
         <h2>Veille</h2>
@@ -1233,7 +1313,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,entries:[],checks:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -1381,7 +1461,7 @@ $('lForm').addEventListener('submit',async ev=>{ev.preventDefault();
   finally{b.disabled=false;b.textContent=label}
 });
 async function lockNow(){
-  gcReset();
+  gcReset();cnWipe();
   if(!session)return;clearTimeout(wTimer);if(dirty)await deskWrite();
   try{await api('/api/lock',{method:'POST'})}catch(e){}
   session='';location.reload();
@@ -1754,7 +1834,7 @@ function sinceMap(){ /* première date de la série de contrôles consécutifs d
     Object.assign(run,nr);prev=now}
   return out;
 }
-function renderChecks(){
+function renderChecks(){cnPanel('centreon');
   const head=fmtD(ui.chk,{weekday:'long',day:'numeric',month:'long',year:'numeric'});
   $('cTitle').textContent=head[0].toUpperCase()+head.slice(1);
   const day=state.checks.filter(c=>c.date===ui.chk),since=sinceMap(),nw=day.filter(c=>since[c.id]===c.date&&prevDate(ui.chk)).length;
@@ -1875,7 +1955,8 @@ $('pwForm').addEventListener('submit',async ev=>{ev.preventDefault();const e=$('
   catch(x){e.textContent='Le mot de passe n\'a pas pu être modifié.'}
   finally{b.disabled=false}});
 
-/* Gemini : uniquement les tâches du Journal, jamais le Check up, les notes ni les tâches À faire */
+/* Gemini : les tâches du Journal pour le compte rendu, et l'analyse CVE (identifiant, outil, version et fiche NVD).
+   Jamais le Check up, les notes ni les tâches À faire. */
 const GEM='https://generativelanguage.googleapis.com/v1beta';
 const ai=()=>{const a={model:'gemini-3.8-flash',mask:true,comments:false,terms:[],templates:[],tplId:'',...(state.settings||{}).ai};
   if(!a.templates.length)a.templates=[{id:'copil',name:'Slide COPIL Infra',text:$('tplDefault').textContent.trim()}];
@@ -2326,6 +2407,224 @@ $('vBody').addEventListener('click',ev=>{const u=ev.target.closest('[data-u]'),s
 $('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
 $('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
 
+/* Centreon et iTop : lecture seule, accès dans le coffre, résultats en mémoire */
+const CN_LBL={centreon:'Centreon',itop:'iTop',dojo:'DefectDojo'};
+const CN_LOCAL='Les accès restent chiffrés dans le coffre de ce poste. Vesper contacte directement vos serveurs, sans proxy ni service externe, et les résultats ne sont pas enregistrés.';
+const CN_ST={new:'Nouveau',assigned:'Affecté',pending:'En attente',waiting_for_approval:'À approuver',approved:'Approuvé',escalated_tto:'Escaladé',escalated_ttr:'Escaladé',redispatched:'Réaffecté',resolved:'Résolu',closed:'Clos',rejected:'Rejeté'};
+const cnNew=()=>({items:null,at:0,busy:false,err:'',seq:0,plain:false});
+const CN={centreon:cnNew(),itop:cnNew(),dojo:cnNew()};
+const cnCfg=k=>((state.secrets||{}).conn||{})[k]||{};
+const cnOn=k=>!!(cnCfg(k).url&&cnCfg(k).secret);
+const cnCall=(k,c,x={})=>api('/api/conn',{method:'POST',body:JSON.stringify({op:k,url:c.url,login:c.login||'',secret:c.secret,pin:c.pin||'',warn:!!c.warn,acked:!!c.acked,oql:c.oql||'',...x})});
+const cnBad=v=>v.url&&!/^https?:\/\/[^\s/]/i.test(v.url)?'l\'adresse doit commencer par https://':v.url&&!v.secret?'indiquez le mot de passe ou le jeton':'';
+function cnWipe(){for(const k in CN)CN[k]={...cnNew(),seq:CN[k].seq+1};$('xOut').innerHTML=$('xHist').innerHTML=$('xErr').textContent='';ui.xSend=ui.xDraft=null;$('sConnBody').innerHTML='';$('wzBody').innerHTML='';document.documentElement.classList.remove('wizard');$('cnPanel').hidden=$('itPanel').hidden=true}
+function cnSave(k,v){const c={...((state.secrets||{}).conn||{})};if(v.url)c[k]=v;else delete c[k];state.secrets={...state.secrets,conn:c};CN[k]={...cnNew(),seq:CN[k].seq+1};commit()}
+function cnForm(k){if(k==='dojo')return ddForm();const c=cnCfg(k),it=k==='itop';return `<div class="cnform" data-conn="${k}"><h3>${CN_LBL[k]}</h3>
+  <label class="f">Adresse${it?' de iTop':' de Centreon'}<input type="text" inputmode="url" data-f="url" spellcheck="false" autocomplete="off" placeholder="${it?'https://itop.exemple.local':'https://centreon.exemple.local/centreon'}" value="${esc(c.url||'')}"></label>
+  <div class="wzgrid"><label class="f">Identifiant, vide avec un jeton<input type="text" data-f="login" spellcheck="false" autocomplete="off" value="${esc(c.login||'')}"></label><label class="f">Mot de passe ou jeton<input type="password" data-f="secret" autocomplete="new-password" value="${esc(c.secret||'')}"></label></div>
+  ${it?`<label class="f" style="margin-top:8px">Agent à afficher, vide pour tous les tickets<input type="text" data-f="agent" spellcheck="false" autocomplete="off" value="${esc(c.agent||'')}"></label>
+  <label class="f" style="margin-top:8px">Requête OQL, facultative<input type="text" data-f="oql" spellcheck="false" autocomplete="off" placeholder="SELECT UserRequest WHERE status NOT IN ('resolved','closed','rejected')" value="${esc(c.oql||'')}"></label>`
+  :`<label class="check" style="margin-top:8px"><input type="checkbox" data-f="warn"${c.warn?' checked':''}>Inclure Warning et Unknown</label><label class="check"><input type="checkbox" data-f="acked"${c.acked?' checked':''}>Inclure les alertes acquittées ou en maintenance</label>`}
+  <p class="hint since" style="margin:8px 0 0">${it?'Le compte doit avoir le profil REST Services User.':'Un compte dédié avec un accès en lecture suffit.'}</p>
+  <div class="row"><button class="btn" type="button" data-cn="test">Tester et enregistrer</button>${c.url?'<button class="btn link del" type="button" data-cn="del">Retirer la connexion</button>':''}</div>
+  <p class="okmsg" data-m role="status"></p><div data-c></div></div>`}
+function cnRead(b){const k=b.dataset.conn,o=cnCfg(k),g=f=>{const e=b.querySelector(`[data-f=${f}]`);return !e?undefined:e.type==='checkbox'?e.checked:e.value.trim()},url=g('url').replace(/\/+$/,'');
+  const same=o.url===url;return {url,login:g('login')||'',secret:g('secret'),pin:b.dataset.pin||(same?o.pin:'')||'',warn:g('warn'),acked:g('acked'),agent:g('agent'),oql:g('oql'),...(k==='dojo'&&same&&o.test?{test:o.test,testLabel:o.testLabel}:{})}}
+const cnMine=(k,items,c)=>{if(k!=='itop'||!c.agent)return items;const a=c.agent.toLowerCase();return items.filter(t=>(t.agent||'').toLowerCase().includes(a))};
+async function cnTest(b,v){const k=b.dataset.conn,m=b.querySelector('[data-m]'),box=b.querySelector('[data-c]'),e=cnBad(v);box.innerHTML='';$('wzErr').textContent='';
+  if(!v.url){m.textContent='Saisissez d\'abord l\'adresse.';return}if(e){m.textContent=e[0].toUpperCase()+e.slice(1)+'.';return}
+  cnSave(k,v);m.textContent='Connexion en cours.';
+  try{const r=await cnCall(k,v),j=await r.json();
+    if(r.ok){const n=cnMine(k,j.items,v).length;m.textContent=`Connexion réussie : ${k==='dojo'?plural(n,'produit'):k==='itop'?plural(n,'ticket'):plural(n,'alerte')}.`;if(k==='dojo')ddShow(b,j.items);
+      if(j.plain)box.innerHTML='<p class="cnwarn">Adresse en http : le mot de passe circule sans chiffrement sur le réseau. Préférez https.</p>';return}
+    m.textContent='Échec : '+(j.error||'erreur inconnue')+'.';
+    if(j.fingerprint)box.innerHTML=`<p class="cnfp">Empreinte SHA-256 du certificat : <b>${esc(j.fingerprint)}</b></p><p class="hint">Comparez-la à celle de votre serveur. Si elles correspondent, Vesper n'acceptera plus que ce certificat.</p><div class="row"><button class="btn" type="button" data-cn="trust" data-fp="${esc(j.fingerprint)}">Faire confiance à ce certificat</button></div>`}
+  catch(x){m.textContent='Vesper n\'a pas pu joindre son service local.'}}
+document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cn]');if(!c)return;const b=c.closest('[data-conn]'),k=b.dataset.conn;
+  if(c.dataset.cn==='test'){delete b.dataset.pin;cnTest(b,cnRead(b))}
+  if(c.dataset.cn==='trust'){b.dataset.pin=c.dataset.fp;cnTest(b,cnRead(b))}
+  if(c.dataset.cn==='del'){cnSave(k,{url:''});const n=document.createElement('div');n.innerHTML=cnForm(k);b.replaceWith(n.firstElementChild);toast(`Connexion ${CN_LBL[k]} retirée`)}});
+function cnFormsDraw(){$('cnLocal').textContent=CN_LOCAL;$('sConnBody').innerHTML=cnForm('centreon')+cnForm('itop')+cnForm('dojo')}
+async function cnLoad(k,force){if(!cnOn(k))return;const n=CN[k];if(n.busy||(!force&&Date.now()-n.at<3e5))return;
+  const seq=++n.seq;n.busy=true;n.err='';cnDraw(k);let items=null,err='';
+  try{const r=await cnCall(k,cnCfg(k)),j=await r.json();if(r.ok)items=j.items;else err=j.fingerprint?'certificat à valider dans les Paramètres':j.error}catch(e){err='service local injoignable'}
+  const c=CN[k];if(seq!==c.seq)return;c.busy=false;c.at=Date.now();c.err=err;if(items)c.items=items;cnDraw(k)}
+function cnPanel(k){if(!session)return;cnDraw(k);cnLoad(k)}
+const cnStat=s=>({CRITICAL:'Critical',DOWN:'Critical',WARNING:'Warning',UNKNOWN:'Unknown',UNREACHABLE:'Unknown'}[s]||'Unknown');
+const cnSeen=a=>state.checks.some(c=>c.date===ui.chk&&c.hote===a.host&&c.service===a.service);
+const itSeen=t=>state.entries.some(e=>t.ref&&(e.nom||'').includes(t.ref));
+function cnDraw(k){const p=$(k==='itop'?'itPanel':'cnPanel');if(!cnOn(k)){p.hidden=true;p.innerHTML='';return}p.hidden=false;
+  const n=CN[k],it=k==='itop',all=n.items?cnMine(k,n.items,cnCfg(k)):[],open=it?all:all.filter(a=>!cnSeen(a));
+  const st=n.busy?'Lecture en cours':n.err?'Erreur : '+n.err:n.items?(it?plural(all.length,'ticket'):`${plural(open.length,'alerte')} à reporter`):'';
+  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}</b><span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
+   ${open.length?`<div class="cnlist">${open.map((x,i)=>it?`<div class="cnrow"><span class="cntag">${esc(CN_ST[x.status]||x.status)}</span><div><b>${esc(x.ref)}</b> ${esc(x.title)}<small>${esc([x.org,x.caller,x.agent].filter(Boolean).join(', '))}</small></div><button class="btn link" data-cp="open" data-i="${i}">Ouvrir</button>${itSeen(x)?'<span class="since">Au journal</span>':`<button class="btn" data-cp="add" data-i="${i}">Préparer</button>`}</div>`
+     :`<div class="cnrow"><span class="cntag">${esc(cnStat(x.status))}</span><div><b>${esc(x.host)}</b> ${esc(x.service)}<small>${esc(x.info)}</small></div><button class="btn" data-cp="rep" data-i="${i}">Reporter</button></div>`).join('')}</div>`:''}`}
+const cnAdd=a=>state.checks.push({id:uid(),created:Date.now(),date:ui.chk,source:'Centreon',hote:a.host,service:a.service,statut:cnStat(a.status),message:a.info});
+$('cnPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,open=(CN.centreon.items||[]).filter(x=>!cnSeen(x));
+  if(a==='load')cnLoad('centreon',true);
+  if(a==='rep'){const x=open[+b.dataset.i];if(x)undoable('Alerte reportée',()=>cnAdd(x))}
+  if(a==='all')undoable(`${plural(open.length,'alerte')} reportées`,()=>open.forEach(cnAdd))});
+$('itPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,t=cnMine('itop',CN.itop.items||[],cnCfg('itop'))[+b.dataset.i];
+  if(a==='load')return cnLoad('itop',true);if(!t)return;
+  if(a==='open')favOpen({target:t.link,name:t.ref});
+  if(a==='add'){resetForm();const pick=(id,l,v)=>{if(l.includes(v))$(id).value=v};pick('eCat',L('cats'),t.class==='Incident'?'Incident':'Demande');pick('eStat',L('stats'),'En cours');$('eNom').value=`${t.ref} - ${t.title}`;$('eDur').focus();$('eForm').scrollIntoView({block:'center'});toast('Complétez la durée puis ajoutez la tâche')}});
+/* DefectDojo : choix du test de destination */
+function ddForm(){const c=cnCfg('dojo');return `<div class="cnform" data-conn="dojo"><h3>DefectDojo</h3>
+  <label class="f">Adresse de DefectDojo<input type="text" inputmode="url" data-f="url" spellcheck="false" autocomplete="off" placeholder="https://defectdojo.exemple.local" value="${esc(c.url||'')}"></label>
+  <label class="f" style="margin-top:8px">Clé API v2<input type="password" data-f="secret" autocomplete="new-password" value="${esc(c.secret||'')}"></label>
+  <p class="hint since" style="margin:8px 0 0">Dans DefectDojo : menu utilisateur, API v2 Key. Le compte doit pouvoir créer des findings dans le produit choisi.</p>
+  <div class="row"><button class="btn" type="button" data-cn="test">Tester et enregistrer</button>${c.url?'<button class="btn link del" type="button" data-cn="del">Retirer la connexion</button>':''}</div>
+  <p class="okmsg" data-m role="status"></p><div data-c></div>
+  <div class="dddest"${c.url?'':' hidden'}><h3>Destination des findings</h3><p class="since" data-dd="cur" style="margin:0 0 6px">${c.testLabel?'Test actuel : '+esc(c.testLabel):'Aucun test choisi.'}</p>
+   <div class="wzgrid"><label class="f">Produit<select data-dd="products" disabled></select></label><label class="f">Engagement<select data-dd="engagements" disabled></select></label><label class="f">Test<select data-dd="tests" disabled></select></label></div>
+   <div class="row"><button class="btn" type="button" data-cn="ddload">Charger les produits</button></div></div></div>`}
+function ddFill(b,kind,items){const s=b.querySelector(`[data-dd=${kind}]`);s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}">${esc(x.name)}</option>`).join('');s.disabled=!items.length}
+function ddShow(b,items){b.querySelector('.dddest').hidden=false;ddFill(b,'products',items);for(const k of['engagements','tests']){const s=b.querySelector(`[data-dd=${k}]`);s.innerHTML='';s.disabled=true}}
+async function ddList(b,kind,parent){const m=b.querySelector('[data-m]');
+  try{const r=await cnCall('dojo',cnCfg('dojo'),{kind,parent:+parent||0}),j=await r.json();if(!r.ok)throw new Error(j.error);if(kind==='products')ddShow(b,j.items);else ddFill(b,kind,j.items);m.textContent=''}
+  catch(e){m.textContent='Échec : '+(e.message||'DefectDojo injoignable')+'.'}}
+document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cn=ddload]');if(!c)return;const b=c.closest('[data-conn]');if(!cnOn('dojo')){b.querySelector('[data-m]').textContent='Testez et enregistrez d\'abord la connexion.';return}ddList(b,'products')});
+document.addEventListener('change',ev=>{const s=ev.target.closest('[data-dd]');if(!s)return;const b=s.closest('[data-conn]'),k=s.dataset.dd,txt=x=>{const e=b.querySelector(`[data-dd=${x}]`);return e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
+  if(k==='products'){const t=b.querySelector('[data-dd=tests]');t.innerHTML='';t.disabled=true;if(s.value)ddList(b,'engagements',s.value)}
+  if(k==='engagements'&&s.value)ddList(b,'tests',s.value);
+  if(k==='tests'&&s.value){const label=`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`;state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:+s.value,testLabel:label}}};commit();b.querySelector('[data-dd=cur]').textContent='Test actuel : '+label;toast('Destination enregistrée')}});
+
+/* Analyse CVE : fiche publique de la NVD et Gemini, puis envoi facultatif vers DefectDojo */
+const XV={busy:false,step:'',err:'',raw:''};
+const reCve=/^CVE-\d{4}-\d{4,7}$/;
+const SEV_DD={CRITICAL:'Critical',HIGH:'High',MEDIUM:'Medium',LOW:'Low',NONE:'Info'};
+const SEV_FR={CRITICAL:'Critique',HIGH:'Élevée',MEDIUM:'Moyenne',LOW:'Faible',NONE:'Aucune',INFO:'Information'};
+const DD_SEVS=[['Critical','Critique'],['High','Élevée'],['Medium','Moyenne'],['Low','Faible'],['Info','Information']];
+const fDay=d=>{const t=new Date(d);return isNaN(t)?'':t.toLocaleDateString('fr-FR')};
+function nvdParse(j){const v=(j.vulnerabilities||[])[0];if(!v||!v.cve)return null;const c=v.cve,m=c.metrics||{};
+  const pick=l=>(l||[]).find(x=>x.type==='Primary')||(l||[])[0],mm=pick(m.cvssMetricV31)||pick(m.cvssMetricV30)||pick(m.cvssMetricV40)||pick(m.cvssMetricV2),d=mm&&mm.cvssData||{};
+  const cpe=[];for(const cf of c.configurations||[])for(const n of cf.nodes||[])for(const x of n.cpeMatch||[]){if(!x.vulnerable||cpe.length>=40)continue;const p=String(x.criteria||'').split(':'),
+    r=[p[3],p[4],p[5]&&p[5]!=='*'&&p[5]!=='-'?p[5]:''].filter(Boolean).join(' '),b=[x.versionStartIncluding&&'à partir de '+x.versionStartIncluding,x.versionStartExcluding&&'après '+x.versionStartExcluding,x.versionEndIncluding&&'jusqu\'à '+x.versionEndIncluding+' inclus',x.versionEndExcluding&&'avant '+x.versionEndExcluding].filter(Boolean).join(', ');
+    cpe.push(r+(b?' ('+b+')':''))}
+  return{desc:((c.descriptions||[]).find(x=>x.lang==='en')||{}).value||'',score:d.baseScore??null,sev:String(d.baseSeverity||(mm&&mm.baseSeverity)||'').toUpperCase(),vector:d.vectorString||'',cvssv:d.version||'',
+    cwe:[...new Set((c.weaknesses||[]).flatMap(w=>(w.description||[]).map(x=>x.value)).filter(x=>/^CWE-\d+$/.test(x)))],
+    refs:[...new Set((c.references||[]).map(r=>r.url).filter(u=>/^https?:\/\//i.test(u||'')))].slice(0,20),pub:c.published||'',mod:c.lastModified||'',status:c.vulnStatus||'',
+    kev:c.cisaExploitAdd?{add:c.cisaExploitAdd,due:c.cisaActionDue||'',act:c.cisaRequiredAction||''}:null,cpe}}
+const X_SYS=`Tu es analyste en sécurité informatique dans une équipe d'administration système et réseau. On te donne un identifiant CVE, l'outil concerné, la version installée et, si elle est disponible, la fiche officielle de la NVD.
+Réponds en français, uniquement avec l'objet JSON demandé.
+Appuie-toi d'abord sur la fiche NVD fournie. N'invente ni version, ni score, ni référence, ni exploit. Si une information est inconnue, écris « Non déterminé ».
+Pour savoir si la version installée est concernée, compare-la aux plages de versions vulnérables. Réponds « Indéterminé » si les données ne permettent pas de trancher, ou si la CVE ne vise pas l'outil indiqué.
+Reste concis et concret : chaque champ tient en une à quatre phrases.`;
+const X_FIELDS={titre:'titre court de la vulnérabilité',resume:'description en 3 à 5 phrases',severite:'Critical, High, Medium, Low ou Info',type:'type de faille',cwe:'CWE principale, par exemple CWE-79',versions_affectees:'plages de versions concernées',version_installee_concernee:'Oui, Non ou Indéterminé',justification_version:'pourquoi la version installée est concernée ou non',conditions:'conditions d\'exploitation : accès réseau, authentification, interaction',exploitation:'exploitation connue ou exploit public',impact:'conséquences pour le système',correctif:'version corrigée ou mise à jour à appliquer',contournement:'mesures temporaires si le correctif ne peut pas être appliqué',recommandations:'actions concrètes, de 2 à 5',confiance:'Élevée, Moyenne ou Faible',limites:'ce qui reste à vérifier'};
+const X_SCHEMA={type:'OBJECT',properties:Object.fromEntries(Object.entries(X_FIELDS).map(([k,d])=>[k,k==='recommandations'?{type:'ARRAY',items:{type:'STRING'},description:d}:
+  {type:'STRING',description:d,...(k==='severite'?{enum:['Critical','High','Medium','Low','Info']}:k==='version_installee_concernee'?{enum:['Oui','Non','Indéterminé']}:k==='confiance'?{enum:['Élevée','Moyenne','Faible']}:{})}])),required:Object.keys(X_FIELDS)};
+function xPrompt(id,tool,ver,n){const l=[`CVE : ${id}`,`Outil : ${tool}`,`Version installée : ${ver||'non précisée'}`,''];
+  if(!n)l.push('Fiche NVD : indisponible.');
+  else{l.push('Fiche NVD :',`- Statut : ${n.status}, publiée le ${fDay(n.pub)}, modifiée le ${fDay(n.mod)}`,`- Description : ${n.desc}`);
+    if(n.score!=null)l.push(`- CVSS ${n.cvssv} : ${n.score} ${n.sev}, vecteur ${n.vector}`);if(n.cwe.length)l.push(`- Faiblesses : ${n.cwe.join(', ')}`);
+    if(n.cpe.length)l.push('- Configurations vulnérables :',...n.cpe.map(x=>'  - '+x));
+    if(n.kev)l.push(`- Catalogue CISA KEV : exploitation active, ajoutée le ${n.kev.add}${n.kev.act?', action requise : '+n.kev.act:''}`);
+    if(n.refs.length)l.push('- Références :',...n.refs.map(x=>'  - '+x))}
+  return l.join('\n')}
+const xStr=(v,n=1500)=>String(v??'').trim().slice(0,n);
+function xClean(r){const o={};for(const k of Object.keys(X_FIELDS))o[k]=k==='recommandations'?(Array.isArray(r[k])?r[k]:[]).map(x=>xStr(x,400)).filter(Boolean).slice(0,8):xStr(r[k]);return o}
+async function xRun(ev){if(ev)ev.preventDefault();if(XV.busy)return;
+  const id=$('xId').value.trim().toUpperCase().replace(/\s+/g,''),tool=$('xTool').value.trim().slice(0,120),ver=$('xVer').value.trim().slice(0,60);XV.raw='';
+  if(!reCve.test(id)){XV.err='Saisissez un identifiant de la forme CVE-2024-12345.';return renderCve()}
+  if(!tool){XV.err='Indiquez l\'outil concerné.';return renderCve()}
+  if(!gemKey()){XV.err='nokey';return renderCve()}
+  $('xId').value=id;XV.busy=true;XV.err='';XV.step='Lecture de la fiche NVD';renderCve();lastUse=Date.now();
+  let nvd=null,nvdErr='';
+  try{const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind:'cveid',arg:id})}),t=await r.text();if(!r.ok)throw new Error(t.trim());nvd=nvdParse(JSON.parse(t));if(!nvd)nvdErr='CVE absente de la NVD'}
+  catch(e){nvdErr=e.message||'NVD injoignable'}
+  if(!session){XV.busy=false;return}
+  XV.step='Analyse par Gemini';renderCve();
+  const model=ai().model,sent=xPrompt(id,tool,ver,nvd),t0=performance.now(),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),18e4);
+  try{const r=await fetch(`${GEM}/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':gemKey()},
+      body:JSON.stringify({systemInstruction:{parts:[{text:X_SYS}]},contents:[{role:'user',parts:[{text:sent}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',responseSchema:X_SCHEMA}})});
+    if(!r.ok){XV.err=await gemError(r);XV.raw=gemRaw;return}
+    const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+    let res;try{res=JSON.parse(out.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));if(!res||typeof res!=='object')throw 0}
+    catch(e){XV.err='La réponse de Gemini est illisible'+(c&&c.finishReason==='MAX_TOKENS'?' car elle a été tronquée':'')+'. Réessayez.';XV.raw=out||JSON.stringify(j,null,1);return}
+    if(!session)return;
+    const a={id:uid(),at:Date.now(),cve:id,tool,ver,nvd,nvdErr,ai:xClean(res),meta:{model,version:j.modelVersion||'',ms:Math.round(performance.now()-t0),u:j.usageMetadata||{},sent},dd:null};
+    state.cves=[a,...(state.cves||[]).filter(x=>x.dd||!(x.cve===id&&x.tool===tool&&x.ver===ver))].slice(0,60);ui.xSel=a.id;ui.xSend=null;commit();toast('Analyse terminée')}
+  catch(x){XV.err=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET}
+  finally{clearTimeout(to);XV.busy=false;XV.step='';lastUse=Date.now();if(session&&ui.tab==='cve')renderCve()}}
+$('xForm').addEventListener('submit',xRun);
+const nd=v=>v&&!/^non déterminé\.?$/i.test(v.trim())?v:'';
+const xCur=()=>(state.cves||[]).find(x=>x.id===ui.xSel);
+function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'';
+  const desc=[`**${a.cve}** : ${g.titre}`,'',nd(g.resume),'',`**Outil** : ${a.tool}${ver}`,nd(g.versions_affectees)&&`**Versions affectées** : ${g.versions_affectees}`,
+    a.ver&&`**Version installée concernée** : ${g.version_installee_concernee}${nd(g.justification_version)?' : '+g.justification_version:''}`,nd(g.type)&&`**Type de faille** : ${g.type}`,
+    nd(g.conditions)&&`**Conditions d'exploitation** : ${g.conditions}`,nd(g.exploitation)&&`**Exploitation connue** : ${g.exploitation}`,
+    n&&n.kev&&`**CISA KEV** : exploitation active, ajoutée au catalogue le ${fDay(n.kev.add)}`,n&&n.score!=null&&`**CVSS ${n.cvssv}** : ${n.score} (${n.vector})`,'',
+    `_Analyse rédigée par Gemini (${a.meta.model}) via Vesper le ${fDay(a.at)}${n?', à partir de la fiche NVD':''}. À vérifier._`].filter(x=>typeof x==='string').join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  const mit=[nd(g.correctif),nd(g.contournement)&&'Contournement : '+g.contournement,g.recommandations.length&&'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n')].filter(Boolean).join('\n\n');
+  return{title:`${a.cve} - ${a.tool}${ver} : ${g.titre}`.slice(0,500),sev:n&&SEV_DD[n.sev]||(DD_SEVS.some(([k])=>k===g.severite)?g.severite:'Medium'),desc,mit,impact:nd(g.impact),
+    refs:[`https://nvd.nist.gov/vuln/detail/${a.cve}`,...(n?n.refs:[])].join('\n'),cvss:n&&n.vector||'',cwe:+((((n&&n.cwe[0])||g.cwe||'').match(/\d+/))||[0])[0],active:true,verified:false}}
+function xText(a){const g=a.ai,n=a.nvd;return[`${a.cve} : ${g.titre}`,`${a.tool}${a.ver?' '+a.ver:''}, version installée concernée : ${g.version_installee_concernee}`,n&&n.score!=null?`CVSS ${n.cvssv} : ${n.score} ${n.sev}`:'',n&&n.kev?'Exploitée activement selon la CISA (KEV)':'','',
+  ...[['Résumé',g.resume],['Versions affectées',g.versions_affectees],['Version installée',g.justification_version],['Conditions d\'exploitation',g.conditions],['Exploitation connue',g.exploitation],['Impact',g.impact],['Correctif',g.correctif],['Contournement',g.contournement]].filter(([,v])=>nd(v)).map(([k,v])=>`${k} : ${v}`),
+  g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',`Analyse rédigée par Gemini, à vérifier. https://nvd.nist.gov/vuln/detail/${a.cve}`].filter((x,i,l)=>x||l[i-1]).join('\n').trim()}
+function xSendForm(){const d=ui.xDraft,c=cnCfg('dojo');return `<form class="xsend" id="xSendF" autocomplete="off"><h3>Envoi vers DefectDojo</h3>
+  <div class="row" style="gap:6px"><span class="since" style="overflow-wrap:anywhere;min-width:0">Destination : ${c.testLabel?esc(c.testLabel):'aucun test choisi'}</span><button class="btn link" type="button" data-x="ddcfg">${c.test?'Changer':'Choisir'}</button></div>
+  <div class="wzgrid"><label class="f">Titre<input type="text" data-d="title" maxlength="500" value="${esc(d.title)}"></label><label class="f">Gravité<select data-d="sev">${DD_SEVS.map(([k,l])=>`<option value="${k}"${k===d.sev?' selected':''}>${l}</option>`).join('')}</select></label></div>
+  <label class="f">Description<textarea id="xsD" data-d="desc">${esc(d.desc)}</textarea></label>
+  <div class="wzgrid"><label class="f">Correctif et recommandations<textarea data-d="mit">${esc(d.mit)}</textarea></label><label class="f">Impact<textarea data-d="impact">${esc(d.impact)}</textarea></label></div>
+  <label class="f">Références, une par ligne<textarea data-d="refs" spellcheck="false">${esc(d.refs)}</textarea></label>
+  <div class="row" style="margin-top:8px"><label class="check"><input type="checkbox" data-d="active"${d.active?' checked':''}>Actif</label><label class="check"><input type="checkbox" data-d="verified"${d.verified?' checked':''}>Vérifié</label></div>
+  <p class="hint since" style="margin:6px 0 0">Seront aussi transmis : la CVE, l'outil et sa version${d.cvss?', le vecteur CVSS':''}${d.cwe?', la CWE-'+d.cwe:''}.</p>
+  <p class="lockerr" id="xsErr" role="alert"></p><div id="xsDup"></div>
+  <div class="row" style="margin-top:8px"><button class="btn primary" id="xsGo">Envoyer vers DefectDojo</button><button class="btn" type="button" data-x="cancel">Annuler</button></div></form>`}
+function xCard(a){const n=a.nvd,g=a.ai,sv=n&&n.sev||String(g.severite||'').toUpperCase(),sev=SEV_DD[sv]?sv:'';
+  const vc={Oui:['yes','concernée'],Non:['no','non concernée']}[g.version_installee_concernee]||['unk','à vérifier'];
+  const sec=(t,v)=>nd(v)?`<div class="xsec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
+  const cwe=n&&n.cwe.length?n.cwe.join(', '):nd(g.cwe),u=g.meta,m=a.meta,tk=m.u||{};
+  const dd=a.dd?`<span class="vok">Envoyée dans DefectDojo, finding n° ${esc(a.dd.id)}</span><button class="btn" data-x="ddopen">Ouvrir le finding</button>`
+    :cnOn('dojo')?(ui.xSend===a.id?'':'<button class="btn primary" data-x="prep">Préparer l\'envoi vers DefectDojo</button>'):'<button class="btn" data-x="ddcfg">Connecter DefectDojo</button>';
+  return `<article class="xcard"><div class="xhead"><h2>${esc(a.cve)}</h2>${sev?`<span class="sev ${sev}">${esc((n&&n.score!=null?n.score+' ':'')+SEV_FR[sev])}</span>`:''}${a.ver?`<span class="xver ${vc[0]}">Version ${esc(a.ver)} ${vc[1]}</span>`:''}</div>
+   <p class="xtitle">${esc(g.titre)}</p>
+   <p class="since" style="margin:0">${esc(a.tool+(a.ver?' '+a.ver:''))}, analysée le ${esc(new Date(a.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}${n?esc(`, NVD : ${n.status}${n.pub?', publiée le '+fDay(n.pub):''}`):''}</p>
+   ${n&&n.kev?`<p class="xkev">Exploitée activement selon la CISA (catalogue KEV), ajoutée le ${esc(fDay(n.kev.add))}${n.kev.due?', correction attendue avant le '+esc(fDay(n.kev.due)):''}.</p>`:''}
+   <p class="xwarn">${n?'Analyse rédigée par Gemini à partir de la fiche NVD. Vérifiez les versions et le correctif auprès de l\'éditeur.':`Fiche NVD indisponible (${esc(a.nvdErr||'erreur inconnue')}) : l'analyse repose uniquement sur Gemini et doit être vérifiée.`}</p>
+   <div class="xgrid">${sec('Résumé',g.resume)}${sec('Type de faille',[nd(g.type),cwe].filter(Boolean).join(', '))}${sec('Versions affectées',g.versions_affectees)}${a.ver?sec('Version installée',g.justification_version):''}${sec('Conditions d\'exploitation',g.conditions)}${sec('Exploitation connue',g.exploitation)}${sec('Impact',g.impact)}${sec('Correctif',g.correctif)}${sec('Contournement',g.contournement)}
+    ${g.recommandations.length?`<div class="xsec"><h4>Recommandations</h4><ul>${g.recommandations.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
+    ${n&&n.desc?`<div class="xsec"><h4>Fiche officielle NVD</h4><p lang="en">${esc(n.desc)}</p>${n.vector?`<p class="since">CVSS ${esc(n.cvssv)} : ${esc(n.vector)}</p>`:''}</div>`:''}
+    ${sec('Fiabilité de l\'analyse',[g.confiance&&'Confiance '+g.confiance.toLowerCase(),nd(g.limites)].filter(Boolean).join('. '))}
+    ${n&&n.refs.length?`<div class="xsec"><h4>Références</h4><div class="xrefs">${n.refs.map((r,i)=>`<button class="btn link" data-x="ref" data-i="${i}" title="${esc(r)}">${esc(r.replace(/^https?:\/\//,''))}</button>`).join('')}</div></div>`:''}</div>
+   <div class="row xact">${dd}<button class="btn" data-x="copy">Copier</button><button class="btn" data-x="nvd">Ouvrir sur la NVD</button><button class="btn link del" data-x="del">Supprimer</button></div>
+   ${ui.xSend===a.id?xSendForm():''}
+   <details class="xdet"><summary>Détails de la génération</summary><table>${[['Modèle demandé',m.model],['Modèle utilisé',m.version||'Non indiqué'],['Durée',(m.ms/1000).toFixed(1).replace('.',',')+' s'],['Jetons en entrée',num(tk.promptTokenCount)],['Jetons en sortie',num(tk.candidatesTokenCount)],['Jetons au total',num(tk.totalTokenCount)]].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>
+    <label class="f">Texte envoyé à Gemini<textarea readonly spellcheck="false">${esc(m.sent)}</textarea></label></details></article>`}
+function renderCve(){if(!session)return;const b=$('xGo');b.disabled=XV.busy;b.textContent=XV.busy?XV.step:'Analyser';
+  $('dxTool').innerHTML=[...new Set((state.cves||[]).map(a=>a.tool))].map(t=>`<option value="${esc(t)}"></option>`).join('');
+  $('xErr').innerHTML=XV.err==='nokey'?'Ajoutez d\'abord votre clé API Gemini. <button class="btn link" type="button" data-x="gem">Configurer Gemini</button>':esc(XV.err)+(XV.err&&XV.raw?`<details class="xdet"><summary>Réponse brute</summary><textarea readonly>${esc(XV.raw)}</textarea></details>`:'');
+  const l=state.cves||[];if(!xCur()&&!XV.busy)ui.xSel=l[0]&&l[0].id;const a=xCur();
+  $('xOut').innerHTML=a?xCard(a):XV.busy?'':'<div class="xcard"><p class="since" style="margin:0">Saisissez une CVE, l\'outil et sa version pour obtenir une fiche d\'analyse.</p></div>';
+  $('xHist').hidden=!l.length;$('xHist').innerHTML=`<h3>Analyses précédentes</h3>${l.map(x=>`<button class="xrow${x.id===ui.xSel?' sel':''}" data-x="hist" data-id="${x.id}" aria-pressed="${x.id===ui.xSel}"><b>${esc(x.cve)}</b> ${esc(x.tool+(x.ver?' '+x.ver:''))}<small>${esc([new Date(x.at).toLocaleDateString('fr-FR'),x.nvd&&x.nvd.score!=null?'CVSS '+x.nvd.score:'',x.ver?'version '+({Oui:'concernée',Non:'non concernée'}[x.ai.version_installee_concernee]||'à vérifier'):'',x.dd?'envoyée, n° '+x.dd.id:''].filter(Boolean).join(', '))}</small></button>`).join('')}`}
+$('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,a=xCur();
+  if(k==='gem')return openSettings('sGem');if(k==='ddcfg')return openSettings('sConn');
+  if(k==='hist'){ui.xSel=b.dataset.id;ui.xSend=null;const x=xCur();if(x){$('xId').value=x.cve;$('xTool').value=x.tool;$('xVer').value=x.ver}XV.err='';renderCve();return}
+  if(!a)return;
+  if(k==='ref')favOpen({target:a.nvd.refs[+b.dataset.i]});
+  if(k==='nvd')favOpen({target:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(a.cve)});
+  if(k==='ddopen')favOpen({target:a.dd.link});
+  if(k==='dupopen')favOpen({target:b.dataset.u});
+  if(k==='copy')try{await navigator.clipboard.writeText(xText(a));toast('Analyse copiée')}catch(e){toast('La copie a échoué')}
+  if(k==='del')undoable('Analyse supprimée',()=>{state.cves=state.cves.filter(x=>x.id!==a.id);ui.xSel=null;ui.xSend=null});
+  if(k==='prep'){ui.xSend=a.id;ui.xDraft=xDraft(a);ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
+  if(k==='cancel'){ui.xSend=null;ui.xDraft=null;renderCve()}
+  if(k==='force'){ui.xForce=true;xSubmit()}});
+$('v-cve').addEventListener('input',ev=>{const e=ev.target.closest('[data-d]');if(e&&ui.xDraft)ui.xDraft[e.dataset.d]=e.type==='checkbox'?e.checked:e.value});
+$('v-cve').addEventListener('submit',ev=>{if(ev.target.id==='xSendF'){ev.preventDefault();xSubmit()}});
+async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr'),b=$('xsGo');if(!a||!d||!e)return;e.textContent='';
+  if(!c.test){e.textContent='Choisissez d\'abord un test de destination dans Paramètres, Connexions.';return}
+  if(!d.title.trim()||!d.desc.trim()){e.textContent='Le titre et la description sont obligatoires.';return}
+  b.disabled=true;lastUse=Date.now();
+  try{if(!ui.xForce){b.textContent='Recherche de doublons';const r=await cnCall('dojo',c,{kind:'check',test:c.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);
+      if(j.items.length){$('xsDup').innerHTML=`<p class="cnwarn">Cette CVE figure déjà dans ce test : ${j.items.map(x=>'finding n° '+x.id+(x.active?'':', inactif')).join(' ; ')}.</p><div class="row"><button class="btn" type="button" data-x="dupopen" data-u="${esc(j.items[0].link)}">Ouvrir le finding existant</button><button class="btn" type="button" data-x="force">Envoyer quand même</button></div>`;return}}
+    b.textContent='Envoi en cours';
+    const r=await cnCall('dojo',c,{kind:'send',test:c.test,cve:a.cve,finding:{title:d.title,severity:d.sev,description:d.desc,mitigation:d.mit,impact:d.impact,references:d.refs,component:a.tool,componentVersion:a.ver,cvss:d.cvss,cwe:d.cwe,active:!!d.active,verified:!!d.verified}}),j=await r.json();
+    if(!r.ok)throw new Error(j.error);
+    a.dd={id:j.id,link:j.link,at:Date.now(),dest:c.testLabel||''};ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();toast(`Finding n° ${j.id} créé dans DefectDojo`)}
+  catch(x){e.textContent='Échec : '+(x.message||'DefectDojo injoignable')+'.'}
+  finally{if(document.contains(b)){b.disabled=false;b.textContent='Envoyer vers DefectDojo'}lastUse=Date.now()}}
+
 /* Calendrier du Suivi de travail et Google Agenda */
 const GC={key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false,seq:0};
 const gc=()=>(state.secrets||{}).gcal||{};
@@ -2396,6 +2695,7 @@ const TAB_INFO={journal:['Journal','Vos tâches du jour : flux Run ou Build, cat
  favs:['Favoris','Vos sites et applications à ouvrir en un clic, avec icônes.'],
  rss:['Flux RSS','Un lecteur de flux pour suivre vos sites, avec Korben déjà ajouté.'],
  watch:['Veille','Alertes CERT-FR, bulletins Microsoft, vulnérabilités, mises à jour et état des services.'],
+ cve:['Analyse CVE','Fiche d\'une CVE pour un outil et sa version, rédigée par Gemini à partir de la NVD, avec envoi facultatif vers DefectDojo.'],
  stats:['Statistiques','Temps par période, répartition Run et Build, catégories et sujets récurrents.']};
 const WZ={i:0,steps:[]};
 const wzTxt=(id,l)=>`<textarea id="${id}" spellcheck="false">${esc(l.join('\n'))}</textarea>`;
@@ -2406,7 +2706,10 @@ const WZS={
   save:()=>setPref('userName',$('wzName').value.trim())},
  tabs:{t:'Choisissez vos onglets',l:'Activez ce qui vous sert. Tout reste modifiable plus tard dans les Paramètres.',
   draw:()=>`<div class="wztabs">${Object.entries(TAB_INFO).map(([k,[n,d]])=>`<label class="wztab"><input type="checkbox" data-t="${k}"${k==='journal'||tabOn(k)?' checked':''}${k==='journal'?' disabled':''}><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>`,
-  save:()=>{const off=[...document.querySelectorAll('#wzBody [data-t]')].filter(c=>!c.checked).map(c=>c.dataset.t);setPref('offTabs',off);wzBuild()}},
+  save:()=>{const m={};for(const c of document.querySelectorAll('#wzBody [data-t]'))if(c.dataset.t!=='journal')m[c.dataset.t]=c.checked;setTabsOn(m);wzBuild()}},
+ conn:{t:'Connexions',l:'Facultatif, laissez vide si vous n\'en avez pas besoin. '+CN_LOCAL,
+  draw:()=>(tabOn('checks')?cnForm('centreon'):'')+cnForm('itop')+(tabOn('cve')?cnForm('dojo')+`<div class="cnform"><h3>Gemini</h3><label class="f">Clé API Gemini, pour l'analyse des CVE<input type="password" id="wzGem" autocomplete="off" spellcheck="false" value="${esc(gemKey())}"></label><p class="hint since" style="margin:8px 0 0">Elle se crée sur Google AI Studio et sert aussi au compte rendu du Journal.</p></div>`:''),
+  save:()=>{if($('wzGem')){state.secrets={...state.secrets,geminiKey:$('wzGem').value.trim()};commit()}for(const b of document.querySelectorAll('#wzBody [data-conn]')){const v=cnRead(b),e=cnBad(v);if(e)return CN_LBL[b.dataset.conn]+' : '+e;cnSave(b.dataset.conn,v)}}},
  journal:{t:'Journal',l:'Adaptez les listes proposées à la saisie.',
   draw:()=>`<div class="wzgrid"><label class="f">Catégories, une par ligne${wzTxt('wzCats',L('cats'))}</label><label class="f">Statuts, un par ligne${wzTxt('wzStats',L('stats'))}</label></div><label class="check" style="margin-top:12px"><input type="checkbox" id="wzLis"${prefs().lisibilite?' checked':''}>Colorer les lignes selon leur statut (Lisibilité +)</label>`,
   save:()=>{setList('cats',wzLines('wzCats'));setList('stats',wzLines('wzStats'));setPref('lisibilite',$('wzLis').checked)}},
@@ -2430,11 +2733,11 @@ const WZS={
  look:{t:'Apparence et démarrage',l:'Choisissez une présentation. Elle s\'applique tout de suite.',
   draw:()=>{const on=['journal',...OPT_TABS.filter(([k])=>tabOn(k)).map(([k])=>k)];return `<div class="themes" id="wzThemes">${['dark','light','contrast','sepia','dusk','ocean'].map(k=>themeCard([k,THEMES[k]])).join('')}</div><p class="hint since" style="margin:8px 0 0">Les autres présentations sont dans les Paramètres.</p><div class="wzgrid" style="margin-top:12px"><label class="f">Onglet à l'ouverture<select id="wzStart">${on.map(k=>`<option value="${k}"${k===prefs().startTab?' selected':''}>${esc(TAB_INFO[k][0])}</option>`).join('')}</select></label><label class="f">Présentation des onglets<select id="wzStyle">${[['text','Noms'],['both','Icônes et noms'],['icons','Icônes seules']].map(([v,n])=>`<option value="${v}"${v===prefs().tabStyle?' selected':''}>${n}</option>`).join('')}</select></label></div>`},
   save:()=>{setPref('startTab',$('wzStart').value);setPref('tabStyle',$('wzStyle').value)}}};
-function wzBuild(){const on=Object.keys(WZS).filter(k=>k==='who'||k==='tabs'||k==='look'||k==='journal'||tabOn(k));WZ.steps=on}
+function wzBuild(){const on=Object.keys(WZS).filter(k=>k==='who'||k==='tabs'||k==='conn'||k==='look'||k==='journal'||tabOn(k));WZ.steps=on}
 function wzShow(){const k=WZ.steps[WZ.i],s=WZS[k],n=WZ.steps.length;$('wzStep').textContent=`Étape ${WZ.i+1} sur ${n}`;$('wzBar').style.width=`${(WZ.i+1)/n*100}%`;$('wzTitle').textContent=s.t;$('wzLead').textContent=s.l;$('wzBody').innerHTML=s.draw();$('wzErr').textContent='';if(k==='who')$('wzName').focus();
   $('wzBack').style.visibility=WZ.i?'visible':'hidden';$('wzNext').textContent=WZ.i===n-1?'Terminer':'Suivant';scrollTo(0,0)}
 function wzStart(){WZ.i=0;wzBuild();document.documentElement.classList.add('wizard');wzShow()}
-function wzEnd(){state.onboarded=1;commit();document.documentElement.classList.remove('wizard');renderSelects();setTab(prefs().startTab);$('cRss').textContent=rssUnread()||'';greet()}
+function wzEnd(){$('wzBody').innerHTML='';state.onboarded=1;commit();document.documentElement.classList.remove('wizard');renderSelects();setTab(prefs().startTab);$('cRss').textContent=rssUnread()||'';greet()}
 $('wzNext').onclick=()=>{const err=WZS[WZ.steps[WZ.i]].save();if(err){$('wzErr').textContent=err;return}if(WZ.i>=WZ.steps.length-1)wzEnd();else{WZ.i++;wzShow()}};
 $('wzBody').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.id==='wzName'){ev.preventDefault();$('wzNext').click()}});
 $('wzBack').onclick=()=>{if(WZ.i>0){WZ.i--;wzShow()}};
@@ -2464,8 +2767,10 @@ const THEMES={
  cyber:T('Cyberpunk','style','dark','#0B0714','#211A3E','#EAF6FF','#FF2A9D','#00F0FF',SANS,'Néons et coins coupés'),
  steam:T('Steampunk','style','dark','#17100A','#36261A','#F1E2C4','#C8963E','#E7C17A','"Palatino Linotype",serif','Laiton, cuir et rivets'),
  pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose')};
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['stats','Statistiques']];
-const tabOn=t=>!prefs().offTabs.includes(t);
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['stats','Statistiques']];
+const OPTIN=['cve'];
+const tabOn=t=>OPTIN.includes(t)?prefs().onTabs.includes(t):!prefs().offTabs.includes(t);
+function setTabsOn(m){const p=prefs();let off=p.offTabs,on=p.onTabs;for(const[k,v]of Object.entries(m)){if(OPTIN.includes(k))on=v?[...new Set([...on,k])]:on.filter(x=>x!==k);else off=v?off.filter(x=>x!==k):[...new Set([...off,k])]}state.settings={...p,offTabs:off,onTabs:on};commit();render()}
 /* Jours fériés français : calculés localement, sans service externe */
 function easter(y){const a=y%19,b=y%4,c=y%7,k=Math.floor(y/100),p=Math.floor((13+8*k)/25),q=Math.floor(k/4),M=(15-p+k-q)%30,N=(4+k-q)%7,d=(19*a+M)%30,e=(2*b+4*c+6*d+N)%7;
   let day=22+d+e,m=3;if(day>31){day-=31;m=4}if(d===29&&e===6&&m===4)day=19;if(d===28&&e===6&&(11*M+11)%30<19&&m===4)day=18;return `${y}-${pad(m)}-${pad(day)}`}
@@ -2482,6 +2787,7 @@ const TAB_ICONS={journal:'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0
  favs:'M12 3.5l2.6 5.4l5.9.8l-4.3 4.1l1 5.9l-5.2-2.8l-5.2 2.8l1-5.9L3.5 9.7l5.9-.8z',
  rss:'M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14M6 18h.01',
  watch:'M12 3l8 3v6c0 4.5-3.2 7.5-8 9c-4.8-1.5-8-4.5-8-9V6zM9 12l2 2l4-4',
+ cve:'M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15zM21 21l-5.2-5.2M10.5 7v4.5M10.5 14.5h.01',
  stats:'M4 20V10M10 20V4M16 20v-7M21 20H3'};
 document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=b.firstChild,n=t.textContent.trim();
   const l=document.createElement('span');l.className='tl';l.textContent=n;b.replaceChild(l,t);
@@ -2489,7 +2795,7 @@ document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=
   b.title=n;b.setAttribute('aria-label',n)});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({userName:'',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
+const prefs=()=>({userName:'',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
@@ -2510,12 +2816,12 @@ function renderSettings(){const p=prefs();
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
-function openSettings(sec){loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
+function openSettings(sec){cnFormsDraw();loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
   setShow(sec||ui.setSec||'sApp')}
 function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').forEach(c=>c.classList.toggle('on',c.id===id));document.querySelectorAll('#setNav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===id));scrollTo(0,0)}
 $('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setShow(b.dataset.s)});
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
-$('setTabs').addEventListener('input',ev=>{const k=ev.target.dataset.k,off=prefs().offTabs.filter(x=>x!==k);if(!ev.target.checked)off.push(k);setPref('offTabs',off)});
+$('setTabs').addEventListener('input',ev=>setTabsOn({[ev.target.dataset.k]:ev.target.checked}));
 $('setTabStyle').addEventListener('input',ev=>setPref('tabStyle',ev.target.value));
 $('setStart').addEventListener('input',ev=>setPref('startTab',ev.target.value));
 document.querySelectorAll('[data-l]').forEach(t=>t.addEventListener('change',()=>{setList(t.dataset.l,t.value.split('\n'));t.value=L(t.dataset.l).join('\n')}));
@@ -2546,10 +2852,10 @@ sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';if(ui.tab==='watch'&&t!=='watch'&&VW.sec==='bull')vMarkSeen();ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','cve','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
-  if(ui.tab==='journal'){renderStrip();renderTable()}
+  if(ui.tab==='journal'){renderStrip();renderTable();cnPanel('itop')}
   if(ui.tab==='todo')renderTodo();
   if(ui.tab==='notes')openNote(state.notes.some(n=>n.id===ui.noteId)?ui.noteId:null)
   if(ui.tab==='stats')renderStats()
@@ -2559,6 +2865,7 @@ function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='rss')renderRss(true)
   if(ui.tab==='favs')renderFavs()
   if(ui.tab==='watch')renderWatch(true)
+  if(ui.tab==='cve')renderCve()
   if(ui.tab==='settings'){renderSettings();renderAi()}}
 $('saveBtn').onclick=()=>openSettings('sSave');
 $('expJson').onclick=()=>download(`vesper-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');

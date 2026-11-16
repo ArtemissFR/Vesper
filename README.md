@@ -13,6 +13,8 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - [Sécurité](#sécurité)
 - [Compte rendu avec Gemini](#compte-rendu-avec-gemini)
 - [Calendrier et Google Agenda](#calendrier-et-google-agenda)
+- [Centreon et iTop](#centreon-et-itop)
+- [Analyse CVE et DefectDojo](#analyse-cve-et-defectdojo)
 - [Compiler depuis les sources](#compiler-depuis-les-sources)
 - [Architecture](#architecture)
 - [Limites connues](#limites-connues)
@@ -196,6 +198,28 @@ L'onglet **Suivi de travail** propose une vue **Calendrier** : un mois complet a
 La connexion à Google Agenda est facultative et se fait en lecture seule, avec la portée `calendar.readonly`. Elle se configure dans **Paramètres**, **Google Agenda**, avec un projet Google Cloud personnel : API Google Calendar activée, application publiée et client de type *Application de bureau*. En mode Test, Google coupe l'accès au bout de 7 jours.
 
 L'ID client, le code secret et le jeton restent dans le coffre chiffré et ne figurent pas dans les exports. Les évènements restent en mémoire, sont effacés au verrouillage et ne sont jamais transmis à Gemini.
+
+## Centreon et iTop
+
+Ces connexions sont facultatives. Elles se configurent dans l'assistant de première ouverture, ou dans **Paramètres**, **Centreon et iTop**.
+
+- **Centreon** (API REST v2) : les alertes critiques non traitées s'affichent au-dessus du Check up et se reportent en un clic.
+- **iTop** (API REST/JSON) : les tickets ouverts s'affichent dans le Journal. **Préparer** remplit le formulaire, à compléter puis valider. Le compte doit avoir le profil *REST Services User*.
+
+Vesper ne fait que lire : il ne modifie jamais les alertes ni les tickets. Les accès restent dans le coffre chiffré et ne figurent pas dans les exports. Les requêtes partent directement du poste vers l'adresse saisie, sans proxy ni redirection, et les résultats ne sont gardés qu'en mémoire. Seul ce que vous reportez est enregistré dans le coffre. Une tâche ajoutée au Journal peut figurer dans un compte rendu Gemini si vous en générez un : l'envoi reste soumis à votre relecture et aux termes masqués.
+
+Un certificat que le poste ne reconnaît pas est refusé tant que vous n'avez pas validé son empreinte SHA-256.
+
+## Analyse CVE et DefectDojo
+
+L'onglet **Analyse CVE** est désactivé par défaut. Il s'active dans l'assistant ou dans **Paramètres**, **Onglets et démarrage**.
+
+1. Saisissez l'identifiant CVE, l'outil et la version installée.
+2. Vesper lit la fiche publique de la NVD (description, CVSS, CWE, versions vulnérables, catalogue CISA KEV, références).
+3. Gemini rédige une fiche en français à partir de ces données : résumé, versions affectées, version installée concernée ou non, conditions d'exploitation, impact, correctif, contournement et recommandations. Le score CVSS et la CWE affichés sont ceux de la NVD.
+4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
+
+Seuls l'identifiant, l'outil, la version et la fiche NVD publique sont transmis à Gemini. La connexion DefectDojo (adresse, clé API v2 et test de destination) se configure dans **Paramètres**, **Connexions**. Elle suit les mêmes règles que Centreon et iTop : accès dans le coffre, connexion directe sans proxy ni redirection, validation de l'empreinte d'un certificat non reconnu. Les analyses sont conservées dans le coffre, 60 au maximum.
 
 ## Mises à jour
 

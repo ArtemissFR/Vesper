@@ -345,6 +345,7 @@ func main() {
 	registerFavs(mux, inSession)
 	registerVeille(mux, inSession)
 	registerGcal(mux, inSession)
+	registerConn(mux, inSession)
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)
