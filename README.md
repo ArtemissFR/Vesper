@@ -12,6 +12,8 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - [Fichiers créés](#fichiers-créés)
 - [Sécurité](#sécurité)
 - [Compte rendu avec Gemini](#compte-rendu-avec-gemini)
+- [Journal des erreurs](#journal-des-erreurs)
+- [Modules en bêta](#modules-en-bêta)
 - [Calendrier et Google Agenda](#calendrier-et-google-agenda)
 - [Centreon et iTop](#centreon-et-itop)
 - [Analyse CVE et DefectDojo](#analyse-cve-et-defectdojo)
@@ -191,6 +193,24 @@ Après chaque génération, **Détails de la génération** affiche le modèle, 
 
 Avant de l'utiliser, vérifiez que la politique de sécurité de votre entreprise autorise cet envoi. L'accès réseau à `generativelanguage.googleapis.com` est nécessaire.
 
+## Journal des erreurs
+
+**Paramètres**, **Journal des erreurs** liste les échecs de connexion et de service : Centreon, iTop, DefectDojo, Google Agenda, Gemini, Veille, flux RSS et recherche de mises à jour. Chaque ligne donne la date, le module, l'opération, le nom du serveur et le message.
+
+Le fichier `vesper-errors.log` est enregistré à côté du coffre, en clair, et limité à environ 500 Ko. Il ne contient ni identifiant, ni mot de passe, ni clé, ni contenu du coffre : les formes de clés connues sont masquées par sécurité. **Copier le journal** permet de le joindre à un signalement.
+
+## Modules en bêta
+
+Ces modules portent la mention **Bêta** dans l'application : ils n'ont été testés qu'avec des serveurs simulés, pas encore sur de vrais serveurs.
+
+- Analyse CVE (fiche NVD et Gemini)
+- Google Agenda
+- Centreon
+- iTop
+- DefectDojo
+
+La liste figure aussi dans **Paramètres**, **À propos**.
+
 ## Calendrier et Google Agenda
 
 L'onglet **Suivi de travail** propose une vue **Calendrier** : un mois complet avec les pointages, les jours fériés et les vacances scolaires. Un clic sur un jour affiche son détail.
@@ -217,6 +237,8 @@ L'onglet **Analyse CVE** est désactivé par défaut. Il s'active dans l'assista
 1. Saisissez l'identifiant CVE, l'outil et la version installée.
 2. Vesper lit la fiche publique de la NVD (description, CVSS, CWE, versions vulnérables, catalogue CISA KEV, références).
 3. Gemini rédige une fiche en français à partir de ces données : résumé, versions affectées, version installée concernée ou non, conditions d'exploitation, impact, correctif, contournement et recommandations. Le score CVSS et la CWE affichés sont ceux de la NVD.
+Depuis l'onglet **Veille**, section Vulnérabilités, le bouton **Analyser** ouvre l'analyse avec la CVE et le produit déjà remplis, et reprend la version de votre dernière analyse de ce produit.
+
 4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
 
 Seuls l'identifiant, l'outil, la version et la fiche NVD publique sont transmis à Gemini. La connexion DefectDojo (adresse, clé API v2 et test de destination) se configure dans **Paramètres**, **Connexions**. Elle suit les mêmes règles que Centreon et iTop : accès dans le coffre, connexion directe sans proxy ni redirection, validation de l'empreinte d'un certificat non reconnu. Les analyses sont conservées dans le coffre, 60 au maximum.

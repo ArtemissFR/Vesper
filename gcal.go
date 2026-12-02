@@ -85,6 +85,7 @@ func gStart(id, secret string) (string, error) {
 		if gCur == f {
 			if f.status == "wait" {
 				f.status, f.err = "error", "délai de connexion dépassé"
+				logErr("google", "connexion", "accounts.google.com", f.err)
 			}
 			f.refresh = ""
 		}
@@ -121,6 +122,7 @@ func (f *gFlow) callback(w http.ResponseWriter, r *http.Request) {
 		refresh = tok.Refresh
 	}
 	if fail != "" {
+		logErr("google", "connexion", "accounts.google.com", fail)
 		status, msg, refresh = "error", "La connexion a échoué. Revenez à Vesper.", ""
 	}
 	gMu.Lock()
@@ -329,6 +331,9 @@ func registerGcal(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			res = map[string]bool{"ok": true}
 		default:
 			err = errors.New("opération inconnue")
+		}
+		if err != nil {
+			logErr("google", c.Op, "googleapis.com", err)
 		}
 		if err == errGReauth {
 			w.WriteHeader(409)

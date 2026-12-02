@@ -92,6 +92,7 @@ func registerVeille(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			}
 			res, err := fetchFeed(r.Context(), src)
 			if err != nil {
+				logErr("veille", "bulletin "+c.Arg, hostOf(src), err)
 				http.Error(w, err.Error(), 502)
 				return
 			}
@@ -113,16 +114,19 @@ func registerVeille(mux *http.ServeMux, inSession func(*http.Request) bool) {
 		req.Header.Set("Accept", "application/json")
 		resp, err := feedClient.Do(req)
 		if err != nil {
+			logErr("veille", c.Kind+" "+c.Arg, hostOf(u), err)
 			http.Error(w, "le service est injoignable depuis ce poste", 502)
 			return
 		}
 		defer resp.Body.Close()
 		if resp.StatusCode != http.StatusOK {
+			logErr("veille", c.Kind+" "+c.Arg, hostOf(u), fmt.Sprintf("code HTTP %d", resp.StatusCode))
 			http.Error(w, fmt.Sprintf("le service a répondu avec le code %d", resp.StatusCode), 502)
 			return
 		}
 		data, err := io.ReadAll(io.LimitReader(resp.Body, feedMaxBody*2))
 		if err != nil || !json.Valid(data) {
+			logErr("veille", c.Kind+" "+c.Arg, hostOf(u), "réponse illisible")
 			http.Error(w, "réponse illisible", 502)
 			return
 		}

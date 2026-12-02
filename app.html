@@ -420,6 +420,21 @@ html.tabs-icons header nav button{position:relative;padding:8px 11px}
 html.tabs-icons nav .tico{width:19px;height:19px}
 html.tabs-icons nav .count{margin:0;position:absolute;top:-1px;right:0;font-size:.68rem;font-weight:700;background:var(--panel2);color:var(--ink);border-radius:var(--r-p);padding:0 4px;line-height:1.35}
 html.tabs-icons nav .count:empty{display:none}
+.beta{display:inline-block;font-family:var(--font);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;padding:0 6px;margin-left:6px;border-radius:var(--r-p);color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent);vertical-align:middle;white-space:nowrap}
+header nav .beta{margin-left:0}
+html.tabs-icons nav .beta{position:absolute;bottom:-3px;right:-2px;font-size:.52rem;padding:0 3px;letter-spacing:0;background:var(--panel2)}
+.betanote{margin:0 0 12px;padding:8px 12px;border-radius:var(--r-m);background:color-mix(in srgb,var(--warn) 12%,transparent);font-size:.9rem;white-space:normal}
+.lgwrap{overflow:auto;max-height:520px;margin-top:10px;border-radius:var(--r-m)}
+.lgt{min-width:0;width:100%;font-size:.88rem}
+.lgt th,.lgt td{text-align:left;vertical-align:top;padding:6px 8px;border-bottom:1px solid var(--line)}
+.lgt th{position:sticky;top:0;background:var(--panel2);font-weight:600}
+.lgt td:first-child{white-space:nowrap;color:var(--muted)}
+.lgt td:last-child{overflow-wrap:anywhere;min-width:220px}
+.lgt td:nth-child(2){white-space:nowrap;font-weight:600}
+.vcvew{display:flex;align-items:center;gap:6px;border-top:1px solid var(--line)}
+.vcvew .vcve{border-top:0;flex:1;min-width:0}
+.vcvew .vana{flex:none;padding:4px 10px;font-size:.86rem}
+.betalist{margin:0;padding-left:1.2em;line-height:1.6}
 html.tabs-icons nav button[aria-selected=true] .count{background:var(--bg)}
 .vtabs{padding:3px;gap:3px}
 .vtabs button{background:none;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted)}
@@ -906,6 +921,7 @@ dialog h3{margin:16px 0 6px}
     <div class="actions"><button class="btn primary" id="xGo">Analyser</button></div>
     <datalist id="dxTool"></datalist>
   </form>
+  <p class="betanote"></p>
   <p class="hint since xinfo">Transmis à Gemini : l'identifiant, l'outil et la version, avec la fiche publique de la NVD. Rien n'est envoyé à DefectDojo sans votre clic.</p>
   <p class="lockerr" id="xErr" role="alert"></p>
   <div class="xlayout"><div id="xOut"></div><section class="xhist" id="xHist" hidden></section></div>
@@ -941,10 +957,11 @@ dialog h3{margin:16px 0 6px}
       <h4>Données et sécurité</h4>
       <button data-s="sSave">Sauvegarde</button>
       <button data-s="setSec">Sécurité</button>
+      <button data-s="sLog">Journal des erreurs<span class="count" id="cLog"></span></button>
       <h4>Services</h4>
       <button data-s="sGem">Gemini</button>
-      <button data-s="sGcal">Google Agenda</button>
-      <button data-s="sConn">Connexions</button>
+      <button data-s="sGcal">Google Agenda <span class="beta">Bêta</span></button>
+      <button data-s="sConn">Connexions <span class="beta">Bêta</span></button>
       <button data-s="sWatch">Veille</button>
       <button data-s="sAbout">À propos</button>
     </nav>
@@ -1078,7 +1095,8 @@ dialog h3{margin:16px 0 6px}
         <label class="f" style="margin-top:8px">Consignes données à Gemini<textarea id="aiText" spellcheck="false"></textarea></label>
       </section>
       <section class="card" id="sGcal">
-        <h2>Google Agenda</h2>
+        <h2>Google Agenda <span class="beta">Bêta</span></h2>
+        <p class="betanote"></p>
         <p class="lead">Facultatif. Affiche vos évènements dans le Suivi de travail, en vue Calendrier. L'accès est en lecture seule : Vesper ne peut ni créer ni modifier un évènement.</p>
         <h3>État</h3>
         <p id="gcState" role="status"></p>
@@ -1098,7 +1116,8 @@ dialog h3{margin:16px 0 6px}
         </ol>
       </section>
       <section class="card" id="sConn">
-        <h2>Connexions</h2>
+        <h2>Connexions <span class="beta">Bêta</span></h2>
+        <p class="betanote"></p>
         <p class="lead">Facultatif. Centreon et iTop sont lus sans jamais être modifiés. DefectDojo ne reçoit un finding que lorsque vous cliquez sur Envoyer.</p>
         <p class="hint" id="cnLocal"></p>
         <div id="sConnBody"></div>
@@ -1115,11 +1134,22 @@ dialog h3{margin:16px 0 6px}
         <label class="f">Identifiants endoflife.date<textarea data-l="weol" spellcheck="false" class="wl"></textarea></label>
         <label class="f" style="margin-top:10px">Dépôts GitHub, au format propriétaire/projet<textarea data-l="wrepo" spellcheck="false" class="wl"></textarea></label>
       </section>
+      <section class="card" id="sLog">
+        <h2>Journal des erreurs</h2>
+        <p class="lead">Les échecs de connexion et de service, pour comprendre un problème ou me le signaler.</p>
+        <p class="hint" id="lgWhere"></p>
+        <div class="row"><button class="btn" id="lgLoad" type="button">Actualiser</button><button class="btn" id="lgCopy" type="button">Copier le journal</button><button class="btn" id="lgOpen" type="button">Afficher le fichier</button><button class="btn link del" id="lgClear" type="button">Effacer</button></div>
+        <p class="okmsg" id="lgMsg" role="status"></p>
+        <div class="lgwrap"><table class="lgt"><thead><tr><th>Date</th><th>Module</th><th>Opération</th><th>Serveur</th><th>Message</th></tr></thead><tbody id="lgBody"></tbody></table></div>
+      </section>
       <section class="card" id="sAbout">
         <h2>À propos de Vesper</h2>
         <p class="lead">Version installée et recherche de mises à jour.</p>
         <h3>Informations</h3>
         <table class="gdt abt"><tbody id="abT"></tbody></table>
+        <h3>Modules en bêta</h3>
+        <p class="hint" style="margin:0 0 6px">Ils fonctionnent, mais n'ont pas encore été validés sur de vrais serveurs. Vérifiez leurs résultats et signalez tout problème.</p>
+        <ul class="betalist" id="abBeta"></ul>
         <h3>Mises à jour</h3>
         <div class="row"><button class="btn primary" id="upBtn">Rechercher des mises à jour</button><button class="btn" id="upOpen" hidden>Ouvrir la page de téléchargement</button></div>
         <p class="okmsg" id="upMsg" role="status"></p>
@@ -2006,7 +2036,9 @@ $('gCom').addEventListener('input',ev=>{setAi({comments:ev.target.checked});gemP
 $('gMask').addEventListener('input',ev=>{setAi({mask:ev.target.checked});gemPreview()});
 $('gTpl').addEventListener('input',ev=>setAi({tplId:ev.target.value}));
 let gemRaw='';
-const gemError=async r=>{let m='';gemRaw='';try{gemRaw=await r.text();m=JSON.parse(gemRaw).error.message}catch(e){}
+const logClient=(module,action,msg)=>{try{api('/api/errlog',{method:'POST',body:JSON.stringify({op:'add',module,action,msg:String(msg||'').slice(0,600)})}).catch(()=>{})}catch(e){}};
+const gemError=async(r,op)=>{const m=await gemErrorMsg(r);logClient('gemini',op||'requête',`HTTP ${r.status}, ${m}`);return m};
+const gemErrorMsg=async r=>{let m='';gemRaw='';try{gemRaw=await r.text();m=JSON.parse(gemRaw).error.message}catch(e){}
   if(r.status===400&&/api key/i.test(m)||r.status===401||r.status===403)return 'Clé API refusée par Google. Vérifiez-la dans Configurer.';
   if(r.status===404)return 'Ce modèle n\'est pas disponible. Choisissez-en un autre dans Configurer.';
   if(r.status===429)return 'Quota Gemini atteint. Réessayez plus tard ou vérifiez votre offre.';
@@ -2037,14 +2069,14 @@ $('gSend').onclick=async()=>{
   try{const r=await fetch(`${GEM}/models/${encodeURIComponent(ai().model)}:generateContent`,{method:'POST',signal:ctl.signal,
       headers:{'Content-Type':'application/json','x-goog-api-key':k},
       body:JSON.stringify({systemInstruction:{parts:[{text:tp.text}]},contents:[{role:'user',parts:[{text:gemPayload.text}]}],generationConfig:{temperature:0.2}})});
-    if(!r.ok){const m=await gemError(r);gemShowErr(m,`Code HTTP ${r.status}\nModèle : ${model}${gemRaw?'\n\n'+gemRaw:''}`);return}
+    if(!r.ok){const m=await gemError(r,'compte rendu');gemShowErr(m,`Code HTTP ${r.status}\nModèle : ${model}${gemRaw?'\n\n'+gemRaw:''}`);return}
     const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).map(p=>p.text||'').join('').trim();
     if(!out){gemShowErr('Gemini n\'a renvoyé aucun texte'+(j.promptFeedback&&j.promptFeedback.blockReason?` (blocage : ${j.promptFeedback.blockReason})`:'')+'.',JSON.stringify(j,null,1));return}
     const ms=performance.now()-t0,dd=gemData($('gCom').checked);
     $('rTxt').value=unmask(out,gemPayload.map)+(c.finishReason==='MAX_TOKENS'?'\n\n[Réponse tronquée par Gemini]':'');$('rPlain').hidden=false;
     gemDetails({at:Date.now(),model,version:j.modelVersion,id:j.responseId,tpl:tp.name,tplText:tp.text,ms,finish:c.finishReason,lines:dd.n,tickets:dd.tickets,com:$('gCom').checked,mask:$('gMask').checked,map:gemPayload.map,u:j.usageMetadata||{},sent:gemPayload.text,raw:out});
     $('gemDlg').close();toast('Compte rendu généré')}
-  catch(x){gemShowErr(x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET,String(x.message||x))}
+  catch(x){const m=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET;logClient('gemini','compte rendu',m);gemShowErr(m,String(x.message||x))}
   finally{clearTimeout(to);clearInterval(timer);b.disabled=false;b.textContent='Envoyer à Gemini';lastUse=Date.now()}
 };
 $('rPlain').onclick=async()=>{const t=$('rTxt').value.replace(/\*\*/g,'').replace(/^(\s*)\*\s+/gm,'$1• ');
@@ -2066,11 +2098,11 @@ $('aiTplDel').onclick=()=>{const a=ai();if(a.templates.length<2)return;setAi({te
 $('aiTest').onclick=async()=>{const k=gemKey(),m=$('aiMsg'),b=$('aiTest');if(!k){m.textContent='Saisissez d\'abord votre clé.';return}
   b.disabled=true;m.textContent='Test en cours';
   try{const r=await fetch(`${GEM}/models?pageSize=200`,{headers:{'x-goog-api-key':k}});
-    if(!r.ok){m.textContent=await gemError(r);return}
+    if(!r.ok){m.textContent=await gemError(r,'test de la clé');return}
     const list=((await r.json()).models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')).map(x=>x.name.replace(/^models\//,''));
     $('aiModels').innerHTML=list.map(x=>`<option value="${esc(x)}"></option>`).join('');
     m.textContent=`Clé valide, ${plural(list.length,'modèle')} ${list.length>1?'disponibles':'disponible'}${list.includes(ai().model)?'':'. Le modèle choisi n\'en fait pas partie'}.`}
-  catch(x){m.textContent=NET}finally{b.disabled=false}};
+  catch(x){m.textContent=NET;logClient('gemini','test de la clé',NET)}finally{b.disabled=false}};
 
 /* Suivi de travail */
 ui.wk={mode:'week',at:today()};ui.wkEdit=null;
@@ -2214,7 +2246,7 @@ $('upBtn').onclick=async()=>{const b=$('upBtn'),m=$('upMsg'),e=$('upErr'),tok=(s
       if(j.body){$('upNotesT').textContent=j.body;$('upNotes').hidden=false}}
     else m.textContent=`Vesper est à jour : version ${DESK.version}.`}
   catch(x){e.textContent='GitHub est injoignable depuis ce poste. Vérifiez le réseau et le proxy.'}
-  finally{b.disabled=false;b.textContent='Rechercher des mises à jour'}};
+  finally{b.disabled=false;b.textContent='Rechercher des mises à jour';if(e.textContent)logClient('github','mise à jour',e.textContent)}};
 $('upOpen').onclick=async()=>{if(!upUrl)return;try{const r=await api('/api/open',{method:'POST',body:JSON.stringify({url:upUrl})});if(!r.ok)throw 0}catch(e){$('upErr').textContent='La page n\'a pas pu être ouverte : '+upUrl}};
 
 /* Lecteur de captures : lecture seule, les images restent dans leur dossier */
@@ -2384,7 +2416,7 @@ function workCal(){const t=today(),y=+t.slice(0,4),end=addDays(t,365),z=prefs().
   <section class="vcard"><h3>Vacances scolaires, ${esc(z)}</h3>${c&&c.length?c.slice(0,6).map(v=>`<div class="vrow"><span>${esc(v.n)}</span><span class="since">${esc(fD(v.s))} au ${esc(fD(v.e))}</span></div>`).join(''):`<p class="vmore">${e?esc('Calendrier indisponible : '+e):c?'Aucune période à venir trouvée.':'Chargement.'}</p>`}</section>`}
 const bullNew=()=>BULL.flatMap(([k])=>(vGet('bulletin',k)||{d:[]}).d).filter(i=>i.at&&new Date(i.at).getTime()>((state.vSeen||{}).bullAt||0));
 function vBull(){const since=VW.seen??((state.vSeen||{}).bullAt||0);return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k);return `<section class="vcard"><h3>${esc(n)}</h3>${c?c.d.map(i=>`<button class="vcve" data-u="${esc(i.u||'')}"><b>${esc(i.t)}</b>${i.at&&new Date(i.at).getTime()>since?' <span class="vok">Nouveau</span>':''}<small>${esc(fD(i.at))}${i.x?', '+esc(i.x.slice(0,170))+(i.x.length>170?'…':''):''}</small></button>`).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vCve(){return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?c.d.map(v=>`<button class="vcve" data-u="https://nvd.nist.gov/vuln/detail/${esc(encodeURIComponent(v.id))}"><span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span><b>${esc(v.id)}</b> <small>${esc(fD(v.at))}, ${esc(v.txt.slice(0,190))}${v.txt.length>190?'…':''}</small></button>`).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
+function vCve(){return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?c.d.map(v=>`<div class="vcvew"><button class="vcve" data-u="https://nvd.nist.gov/vuln/detail/${esc(encodeURIComponent(v.id))}"><span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span><b>${esc(v.id)}</b> <small>${esc(fD(v.at))}, ${esc(v.txt.slice(0,190))}${v.txt.length>190?'…':''}</small></button>${tabOn('cve')?`<button class="btn vana" type="button" data-ana="${esc(v.id)}" data-tool="${esc(a)}" title="Analyser ${esc(v.id)} pour ${esc(a)}">Analyser</button>`:''}</div>`).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
 function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']};
   return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${d.inc.map(i=>`<button class="vcve" data-u="${esc(i.u)}"><b>${esc(i.n)}</b><small>${esc(i.s)}</small></button>`).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
 function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{const c=vGet('eol',a),e=vErr('eol',a);
@@ -2402,7 +2434,7 @@ function renderWatch(auto){document.querySelectorAll('#vTabs button').forEach(b=
 $('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){if(VW.sec==='bull'&&b.dataset.v!=='bull')vMarkSeen();VW.sec=b.dataset.v;renderWatch(true)}});
 $('vRefresh').onclick=()=>vLoad(true);
 $('vCfg').onclick=()=>openSettings('sWatch');
-$('vBody').addEventListener('click',ev=>{const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);
+$('vBody').addEventListener('click',ev=>{const an=ev.target.closest('[data-ana]');if(an)return xFrom(an.dataset.ana,an.dataset.tool);const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);
   if(s){const a=s.dataset.seen,c=vGet('release',a);state.vSeen=state.vSeen||{};state.vSeen[a]=c.d.t;commit();renderWatch()}});
 $('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
 $('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
@@ -2419,7 +2451,7 @@ const cnCall=(k,c,x={})=>api('/api/conn',{method:'POST',body:JSON.stringify({op:
 const cnBad=v=>v.url&&!/^https?:\/\/[^\s/]/i.test(v.url)?'l\'adresse doit commencer par https://':v.url&&!v.secret?'indiquez le mot de passe ou le jeton':'';
 function cnWipe(){for(const k in CN)CN[k]={...cnNew(),seq:CN[k].seq+1};$('xOut').innerHTML=$('xHist').innerHTML=$('xErr').textContent='';ui.xSend=ui.xDraft=null;$('sConnBody').innerHTML='';$('wzBody').innerHTML='';document.documentElement.classList.remove('wizard');$('cnPanel').hidden=$('itPanel').hidden=true}
 function cnSave(k,v){const c={...((state.secrets||{}).conn||{})};if(v.url)c[k]=v;else delete c[k];state.secrets={...state.secrets,conn:c};CN[k]={...cnNew(),seq:CN[k].seq+1};commit()}
-function cnForm(k){if(k==='dojo')return ddForm();const c=cnCfg(k),it=k==='itop';return `<div class="cnform" data-conn="${k}"><h3>${CN_LBL[k]}</h3>
+function cnForm(k){if(k==='dojo')return ddForm();const c=cnCfg(k),it=k==='itop';return `<div class="cnform" data-conn="${k}"><h3>${CN_LBL[k]}${betaTag(k)}</h3>
   <label class="f">Adresse${it?' de iTop':' de Centreon'}<input type="text" inputmode="url" data-f="url" spellcheck="false" autocomplete="off" placeholder="${it?'https://itop.exemple.local':'https://centreon.exemple.local/centreon'}" value="${esc(c.url||'')}"></label>
   <div class="wzgrid"><label class="f">Identifiant, vide avec un jeton<input type="text" data-f="login" spellcheck="false" autocomplete="off" value="${esc(c.login||'')}"></label><label class="f">Mot de passe ou jeton<input type="password" data-f="secret" autocomplete="new-password" value="${esc(c.secret||'')}"></label></div>
   ${it?`<label class="f" style="margin-top:8px">Agent à afficher, vide pour tous les tickets<input type="text" data-f="agent" spellcheck="false" autocomplete="off" value="${esc(c.agent||'')}"></label>
@@ -2456,7 +2488,7 @@ const itSeen=t=>state.entries.some(e=>t.ref&&(e.nom||'').includes(t.ref));
 function cnDraw(k){const p=$(k==='itop'?'itPanel':'cnPanel');if(!cnOn(k)){p.hidden=true;p.innerHTML='';return}p.hidden=false;
   const n=CN[k],it=k==='itop',all=n.items?cnMine(k,n.items,cnCfg(k)):[],open=it?all:all.filter(a=>!cnSeen(a));
   const st=n.busy?'Lecture en cours':n.err?'Erreur : '+n.err:n.items?(it?plural(all.length,'ticket'):`${plural(open.length,'alerte')} à reporter`):'';
-  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}</b><span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
+  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}${betaTag(k)}</b><span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
    ${open.length?`<div class="cnlist">${open.map((x,i)=>it?`<div class="cnrow"><span class="cntag">${esc(CN_ST[x.status]||x.status)}</span><div><b>${esc(x.ref)}</b> ${esc(x.title)}<small>${esc([x.org,x.caller,x.agent].filter(Boolean).join(', '))}</small></div><button class="btn link" data-cp="open" data-i="${i}">Ouvrir</button>${itSeen(x)?'<span class="since">Au journal</span>':`<button class="btn" data-cp="add" data-i="${i}">Préparer</button>`}</div>`
      :`<div class="cnrow"><span class="cntag">${esc(cnStat(x.status))}</span><div><b>${esc(x.host)}</b> ${esc(x.service)}<small>${esc(x.info)}</small></div><button class="btn" data-cp="rep" data-i="${i}">Reporter</button></div>`).join('')}</div>`:''}`}
 const cnAdd=a=>state.checks.push({id:uid(),created:Date.now(),date:ui.chk,source:'Centreon',hote:a.host,service:a.service,statut:cnStat(a.status),message:a.info});
@@ -2469,7 +2501,7 @@ $('itPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]'
   if(a==='open')favOpen({target:t.link,name:t.ref});
   if(a==='add'){resetForm();const pick=(id,l,v)=>{if(l.includes(v))$(id).value=v};pick('eCat',L('cats'),t.class==='Incident'?'Incident':'Demande');pick('eStat',L('stats'),'En cours');$('eNom').value=`${t.ref} - ${t.title}`;$('eDur').focus();$('eForm').scrollIntoView({block:'center'});toast('Complétez la durée puis ajoutez la tâche')}});
 /* DefectDojo : choix du test de destination */
-function ddForm(){const c=cnCfg('dojo');return `<div class="cnform" data-conn="dojo"><h3>DefectDojo</h3>
+function ddForm(){const c=cnCfg('dojo');return `<div class="cnform" data-conn="dojo"><h3>DefectDojo${betaTag('dojo')}</h3>
   <label class="f">Adresse de DefectDojo<input type="text" inputmode="url" data-f="url" spellcheck="false" autocomplete="off" placeholder="https://defectdojo.exemple.local" value="${esc(c.url||'')}"></label>
   <label class="f" style="margin-top:8px">Clé API v2<input type="password" data-f="secret" autocomplete="new-password" value="${esc(c.secret||'')}"></label>
   <p class="hint since" style="margin:8px 0 0">Dans DefectDojo : menu utilisateur, API v2 Key. Le compte doit pouvoir créer des findings dans le produit choisi.</p>
@@ -2537,16 +2569,20 @@ async function xRun(ev){if(ev)ev.preventDefault();if(XV.busy)return;
   const model=ai().model,sent=xPrompt(id,tool,ver,nvd),t0=performance.now(),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),18e4);
   try{const r=await fetch(`${GEM}/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':gemKey()},
       body:JSON.stringify({systemInstruction:{parts:[{text:X_SYS}]},contents:[{role:'user',parts:[{text:sent}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',responseSchema:X_SCHEMA}})});
-    if(!r.ok){XV.err=await gemError(r);XV.raw=gemRaw;return}
+    if(!r.ok){XV.err=await gemError(r,'analyse '+id);XV.raw=gemRaw;return}
     const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
     let res;try{res=JSON.parse(out.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));if(!res||typeof res!=='object')throw 0}
-    catch(e){XV.err='La réponse de Gemini est illisible'+(c&&c.finishReason==='MAX_TOKENS'?' car elle a été tronquée':'')+'. Réessayez.';XV.raw=out||JSON.stringify(j,null,1);return}
+    catch(e){XV.err='La réponse de Gemini est illisible'+(c&&c.finishReason==='MAX_TOKENS'?' car elle a été tronquée':'')+'. Réessayez.';XV.raw=out||JSON.stringify(j,null,1);logClient('cve','analyse '+id,XV.err);return}
     if(!session)return;
     const a={id:uid(),at:Date.now(),cve:id,tool,ver,nvd,nvdErr,ai:xClean(res),meta:{model,version:j.modelVersion||'',ms:Math.round(performance.now()-t0),u:j.usageMetadata||{},sent},dd:null};
     state.cves=[a,...(state.cves||[]).filter(x=>x.dd||!(x.cve===id&&x.tool===tool&&x.ver===ver))].slice(0,60);ui.xSel=a.id;ui.xSend=null;commit();toast('Analyse terminée')}
-  catch(x){XV.err=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET}
+  catch(x){XV.err=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET;logClient('gemini','analyse '+id,XV.err)}
   finally{clearTimeout(to);XV.busy=false;XV.step='';lastUse=Date.now();if(session&&ui.tab==='cve')renderCve()}}
 $('xForm').addEventListener('submit',xRun);
+/* Depuis la Veille : CVE et produit pré-remplis, la version reprise de la dernière analyse de ce produit */
+function xFrom(id,tool){setTab('cve');const p=(state.cves||[]).find(x=>x.tool.toLowerCase()===tool.toLowerCase()&&x.ver);
+  $('xId').value=id;$('xTool').value=p?p.tool:tool;$('xVer').value=p?p.ver:'';XV.err='';renderCve();
+  if(p){$('xGo').focus();toast(`Version ${p.ver} reprise de votre dernière analyse. Cliquez sur Analyser.`)}else{$('xVer').focus();toast('Indiquez la version installée, puis cliquez sur Analyser.')}}
 const nd=v=>v&&!/^non déterminé\.?$/i.test(v.trim())?v:'';
 const xCur=()=>(state.cves||[]).find(x=>x.id===ui.xSel);
 function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'';
@@ -2680,6 +2716,25 @@ $('gcGo').onclick=async()=>{const id=$('gcId').value.trim(),secret=$('gcSec').va
     stop('Délai de connexion dépassé.')}catch(x){stop('Vesper n\'a pas pu joindre son service local.')}};
 $('gcOut').onclick=async()=>{const g=gc();gcPost({op:'revoke',refresh:g.refresh}).catch(()=>{});state.secrets={...state.secrets,gcal:{id:g.id,secret:g.secret}};commit();gcReset();renderGcal();toast('Google Agenda déconnecté')};
 $('gcConsole').onclick=()=>favOpen({target:'https://console.cloud.google.com/'});
+/* Journal des erreurs */
+let LG=[];
+const lgDate=v=>{const m=/^(\d{4})-(\d\d)-(\d\d) (\d\d:\d\d)/.exec(v);return m?`${m[3]}/${m[2]}/${m[1]} ${m[4]}`:v};
+const lgMod={centreon:'Centreon',itop:'iTop',dojo:'DefectDojo',google:'Google Agenda',gemini:'Gemini',cve:'Analyse CVE',veille:'Veille',rss:'Flux RSS',github:'GitHub'};
+async function loadErrLog(){try{const r=await api('/api/errlog'),j=await r.json();if(!r.ok)throw 0;LG=j.items;
+    $('lgWhere').textContent=`Fichier : ${j.path}. Il reste sur ce poste, en clair, et ne contient ni identifiant, ni mot de passe, ni clé : seulement la date, le module, l'opération, le nom du serveur et le message d'erreur. ${j.total>200?'Les 200 dernières erreurs sont affichées.':''}`;
+    $('lgOpen').hidden=!j.canOpen;
+    $('lgBody').innerHTML=LG.map(e=>`<tr><td>${esc(lgDate(e.At))}</td><td>${esc(lgMod[e.Module]||e.Module)}</td><td>${esc(lgOp(e.Op))}</td><td>${esc(e.Target)}</td><td>${esc(e.Msg)}</td></tr>`).join('')||'<tr><td colspan="5" class="since">Aucune erreur enregistrée.</td></tr>';
+    const seen=(state.settings||{}).logSeen||'',n=LG.filter(e=>e.At>seen).length;$('cLog').textContent=n?String(n):''}
+  catch(e){$('lgMsg').textContent='Le journal n\'a pas pu être lu.'}}
+function lgSeen(){if(LG[0]&&prefs().logSeen!==LG[0].At)setPref('logSeen',LG[0].At);$('cLog').textContent=''}
+const LG_OP={cveid:'fiche NVD',cve:'vulnérabilités',eol:'fin de vie',repo:'versions',status:'état des services',school:'vacances scolaires',events:'évènements',start:'connexion',revoke:'déconnexion',check:'recherche de doublons',send:'envoi du finding',products:'produits',engagements:'engagements',tests:'tests'};
+const lgOp=o=>{const[k,...r]=String(o).split(' ');return [LG_OP[k]||k,...r].join(' ')};
+const lgText=()=>LG.slice().reverse().map(e=>[e.At,e.Module,e.Op,e.Target,e.Msg].join(' | ')).join('\n');
+$('lgLoad').onclick=async()=>{await loadErrLog();lgSeen();$('lgMsg').textContent='Journal actualisé.'};
+$('lgCopy').onclick=async()=>{if(!LG.length){$('lgMsg').textContent='Le journal est vide.';return}try{await navigator.clipboard.writeText(`Vesper ${DESK?DESK.version:''}, journal des erreurs\n`+lgText());$('lgMsg').textContent='Journal copié : vous pouvez le coller dans un message.'}catch(e){$('lgMsg').textContent='La copie a échoué.'}};
+$('lgOpen').onclick=()=>api('/api/errlog',{method:'POST',body:JSON.stringify({op:'open'})}).catch(()=>{});
+$('lgClear').onclick=async()=>{const b=$('lgClear');if(b.dataset.c!=='1'){b.dataset.c='1';b.textContent='Confirmer l\'effacement';setTimeout(()=>{b.dataset.c='';b.textContent='Effacer'},4000);return}
+  b.dataset.c='';b.textContent='Effacer';await api('/api/errlog',{method:'POST',body:JSON.stringify({op:'clear'})}).catch(()=>{});await loadErrLog();$('lgMsg').textContent='Journal effacé.'};
 /* Message d'accueil, une fois par lancement */
 let greeted=false;
 function greet(){if(greeted)return;greeted=true;const h=new Date().getHours(),n=prefs().userName,e=$('hello');
@@ -2705,7 +2760,7 @@ const WZS={
   draw:()=>`<label class="f setf">Votre prénom ou nom<input type="text" id="wzName" maxlength="40" autocomplete="off" spellcheck="false" value="${esc(prefs().userName)}"></label>`,
   save:()=>setPref('userName',$('wzName').value.trim())},
  tabs:{t:'Choisissez vos onglets',l:'Activez ce qui vous sert. Tout reste modifiable plus tard dans les Paramètres.',
-  draw:()=>`<div class="wztabs">${Object.entries(TAB_INFO).map(([k,[n,d]])=>`<label class="wztab"><input type="checkbox" data-t="${k}"${k==='journal'||tabOn(k)?' checked':''}${k==='journal'?' disabled':''}><span><b>${esc(n)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>`,
+  draw:()=>`<div class="wztabs">${Object.entries(TAB_INFO).map(([k,[n,d]])=>`<label class="wztab"><input type="checkbox" data-t="${k}"${k==='journal'||tabOn(k)?' checked':''}${k==='journal'?' disabled':''}><span><b>${esc(n)}${betaTag(k)}</b><small>${esc(d)}</small></span></label>`).join('')}</div>`,
   save:()=>{const m={};for(const c of document.querySelectorAll('#wzBody [data-t]'))if(c.dataset.t!=='journal')m[c.dataset.t]=c.checked;setTabsOn(m);wzBuild()}},
  conn:{t:'Connexions',l:'Facultatif, laissez vide si vous n\'en avez pas besoin. '+CN_LOCAL,
   draw:()=>(tabOn('checks')?cnForm('centreon'):'')+cnForm('itop')+(tabOn('cve')?cnForm('dojo')+`<div class="cnform"><h3>Gemini</h3><label class="f">Clé API Gemini, pour l'analyse des CVE<input type="password" id="wzGem" autocomplete="off" spellcheck="false" value="${esc(gemKey())}"></label><p class="hint since" style="margin:8px 0 0">Elle se crée sur Google AI Studio et sert aussi au compte rendu du Journal.</p></div>`:''),
@@ -2793,6 +2848,12 @@ document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=
   const l=document.createElement('span');l.className='tl';l.textContent=n;b.replaceChild(l,t);
   b.insertAdjacentHTML('afterbegin',`<svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[k]}"/></svg>`);
   b.title=n;b.setAttribute('aria-label',n)});
+const BETA={cve:'Analyse CVE (fiche NVD et Gemini)',gcal:'Google Agenda',centreon:'Centreon',itop:'iTop',dojo:'DefectDojo'};
+const BETA_TXT='Module en bêta : il n\'a été testé qu\'avec des serveurs simulés. Vérifiez ses résultats avant de vous y fier, et signalez tout problème.';
+const betaTag=k=>k in BETA?'<span class="beta">Bêta</span>':'';
+document.querySelectorAll('.betanote').forEach(e=>e.textContent=BETA_TXT);
+$('abBeta').innerHTML=Object.values(BETA).map(n=>`<li>${esc(n)}</li>`).join('');
+document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab in BETA){b.querySelector('.tl').insertAdjacentHTML('afterend',betaTag(b.dataset.tab));b.title+=' (bêta)';b.setAttribute('aria-label',b.title)}});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
 const prefs=()=>({userName:'',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
@@ -2808,7 +2869,7 @@ function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();re
 const themeCard=([k,t])=>{const p=prefs();return `<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t.bg};color:${t.ink};font-family:${esc(t.font)}"><em>Aa</em><b style="background:${t.pa}"></b><b style="background:${t.acc||(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${esc(t.n)}</span><small>${esc(t.d)}</small></button>`};
 function renderSettings(){const p=prefs();
   for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(themeCard).join('');
-  $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}</label>`).join('');
+  $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}${betaTag(k)}</label>`).join('');
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
   $('setName').value=p.userName;renderGcal();$('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
@@ -2816,9 +2877,9 @@ function renderSettings(){const p=prefs();
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
-function openSettings(sec){cnFormsDraw();loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
+function openSettings(sec){cnFormsDraw();loadErrLog();loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
   setShow(sec||ui.setSec||'sApp')}
-function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').forEach(c=>c.classList.toggle('on',c.id===id));document.querySelectorAll('#setNav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===id));scrollTo(0,0)}
+function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').forEach(c=>c.classList.toggle('on',c.id===id));document.querySelectorAll('#setNav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===id));scrollTo(0,0);if(id==='sLog')loadErrLog().then(lgSeen)}
 $('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setShow(b.dataset.s)});
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
 $('setTabs').addEventListener('input',ev=>setTabsOn({[ev.target.dataset.k]:ev.target.checked}));

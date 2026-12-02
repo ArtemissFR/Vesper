@@ -121,6 +121,7 @@ func main() {
 	if err != nil {
 		fatal("Vesper ne peut pas enregistrer ses données : " + err.Error())
 	}
+	initErrLog(dir)
 	if alreadyRunning() {
 		if !focusExisting() {
 			openWindow(dir)
@@ -346,6 +347,7 @@ func main() {
 	registerVeille(mux, inSession)
 	registerGcal(mux, inSession)
 	registerConn(mux, inSession)
+	registerErrLog(mux, inSession)
 	mux.HandleFunc("/api/open", func(w http.ResponseWriter, r *http.Request) {
 		if !inSession(r) {
 			http.Error(w, "refusé", 401)

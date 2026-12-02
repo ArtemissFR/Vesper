@@ -343,6 +343,11 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 		w.Header().Set("Content-Type", "application/json")
 		w.Header().Set("Cache-Control", "no-store")
 		if err != nil {
+			op := c.Kind
+			if op == "" {
+				op = "lecture"
+			}
+			logErr(c.Op, op, hostOf(c.URL), err)
 			o := map[string]string{"error": err.Error()}
 			var ce *connErr
 			if errors.As(err, &ce) {

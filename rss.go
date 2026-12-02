@@ -266,6 +266,7 @@ func registerFeeds(mux *http.ServeMux, inSession func(*http.Request) bool) {
 		}
 		res, err := fetchFeed(r.Context(), c.URL)
 		if err != nil {
+			logErr("rss", "flux", hostOf(c.URL), err)
 			http.Error(w, err.Error(), 502)
 			return
 		}
