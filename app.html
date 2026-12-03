@@ -112,6 +112,33 @@ html.lisible .pill.Warning{color:var(--warn);background:color-mix(in srgb,var(--
 .setnav h4{font-family:var(--head);font-weight:600;font-size:.8rem;color:var(--muted);margin:12px 12px 3px}
 .setnav h4:first-child{margin-top:6px}
 .setbody{min-width:0}
+.setsearch{position:relative;padding:4px 4px 2px}
+.setsearch input{width:100%}
+.setres{position:absolute;left:4px;right:4px;top:calc(100% + 2px);z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:var(--r-m);box-shadow:0 10px 28px rgba(0,0,0,.28);padding:4px;max-height:360px;overflow:auto}
+.setres button{display:block;width:100%;text-align:left;padding:7px 10px;border-radius:var(--r-m);font-size:.92rem;color:var(--ink)}
+.setres button small{display:block;color:var(--muted);font-size:.78rem}
+.setres button:hover,.setres button.act{background:var(--panel2)}
+.setres p{margin:6px 10px;color:var(--muted);font-size:.9rem}
+.setnav button{display:flex;align-items:center;gap:6px;width:100%}
+.setnav .sdot{width:8px;height:8px;border-radius:50%;margin-left:auto;flex:none;background:transparent}
+.setnav .sdot.ok{background:var(--ok)}
+.setnav .sdot.warn{background:var(--warn)}
+.setnav button[aria-current=true] .sdot{outline:2px solid var(--onacc)}
+.homegrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px;margin-top:12px}
+.hcard{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:12px 14px;color:var(--ink);font:inherit;cursor:pointer;min-width:0}
+.hcard:hover{border-color:var(--accent)}
+.hcard b{font-weight:600;display:flex;align-items:center;gap:6px}
+.hcard span{color:var(--muted);font-size:.9rem;overflow-wrap:anywhere}
+.hcard em{font-style:normal;font-size:.78rem;font-weight:600;padding:0 8px;border-radius:var(--r-p);margin-top:4px}
+.hcard em.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.hcard em.warn{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.hcard em.opt{color:var(--muted);background:color-mix(in srgb,var(--muted) 14%,transparent)}
+.secreset{margin-top:22px;padding-top:12px;border-top:1px solid var(--line)}
+.savedchip{display:inline-block;margin-left:10px;vertical-align:middle;font-family:var(--body);font-size:.78rem;font-weight:600;color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent);padding:1px 9px;border-radius:var(--r-p);animation:chip 1.8s ease both}
+@keyframes chip{0%{opacity:0}10%,75%{opacity:1}100%{opacity:0}}
+.sethl{animation:sethl 2s ease}
+@keyframes sethl{0%,40%{box-shadow:0 0 0 3px var(--accent);border-radius:var(--r-m)}100%{box-shadow:0 0 0 3px transparent}}
+@media (prefers-reduced-motion:reduce){.savedchip,.sethl{animation:none}}
 .setbody .card{display:none;padding:22px 26px;margin:0}
 .setbody .card.on{display:block}
 .setbody h2{font-family:var(--head);font-weight:600;font-size:1.4rem;margin:0 0 4px}
@@ -261,18 +288,18 @@ input[type=time]{background:var(--panel2);border:1px solid transparent;border-ra
 :root[data-pal=clear]{--bg:#FFF;--panel:#FFF;--panel2:#EEF1F4;--ink:#000;--muted:#333;--line:#6B7280;--run:#00507D;--run-m:#0072B2;--build:#8A3B00;--build-m:#C75000;--doing:#5B2A86;--warn:#7A4100;--ok:#00563F;--danger:#A10016;--onacc:#FFF;--r-l:8px;--r-m:6px;--r-p:6px;--body:Verdana,"Segoe UI",sans-serif;--head:Verdana,"Segoe UI",sans-serif;--p-border:1px solid #6B7280}
 :root[data-pal=sepia]{--bg:#F3EAD6;--panel:#FBF5E6;--panel2:#EEE3CB;--ink:#241C10;--muted:#4E4230;--line:#BFB08F;--run:#1D5468;--run-m:#1380A6;--build:#8A3F12;--build-m:#BC5F22;--doing:#5E3A82;--warn:#7D4A00;--ok:#2A5E2E;--danger:#9C2A1C;--onacc:#FFF8E8;--r-l:10px;--r-m:8px;--r-p:8px;--body:Georgia,"Palatino Linotype",serif;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #D6C9A9}
 :root[data-pal=soft]{--bg:#1B1712;--panel:#241F18;--panel2:#312A21;--ink:#F2E8D8;--muted:#D2C5AF;--line:#51463A;--run:#9FCFC0;--run-m:#2D9C84;--build:#EDBC70;--build-m:#AD8030;--doing:#D9BCE3;--warn:#EDBC70;--ok:#B3D69A;--danger:#F2A58F;--onacc:#1B1712;--r-l:14px;--r-m:10px;--p-border:1px solid #3B3228}
-html[data-pal=contrast],html[data-pal=clear],html[data-pal=soft]{font-size:clamp(16px,.45vw + 8px,19px)}
+html[data-pal=contrast],html[data-pal=clear],html[data-pal=soft],html[data-pal=hcl]{font-size:clamp(16px,.45vw + 8px,19px)}
 html[data-pal=sepia]{font-size:clamp(17px,.45vw + 9px,20px)}
 html[data-pal=sepia] body,html[data-pal=clear] body,html[data-pal=soft] body{line-height:1.6}
 html[data-pal=clear] body{letter-spacing:.01em}
-html[data-pal=contrast] header,html[data-pal=clear] header,html[data-pal=sepia] header{gap:10px}
-html[data-pal=contrast] nav button,html[data-pal=clear] nav button,html[data-pal=sepia] nav button{padding:6px 11px}
-html[data-pal=contrast] .searchbtn kbd,html[data-pal=clear] .searchbtn kbd,html[data-pal=sepia] .searchbtn kbd{display:none}
-html[data-pal=contrast] :focus-visible,html[data-pal=clear] :focus-visible{outline-width:3px;outline-offset:2px}
-html[data-pal=contrast] input[type],html[data-pal=contrast] select,html[data-pal=contrast] textarea,html[data-pal=clear] input[type],html[data-pal=clear] select,html[data-pal=clear] textarea{border:1px solid var(--line)}
-html[data-pal=contrast] .btn,html[data-pal=clear] .btn{border:1px solid var(--line)}
-html[data-pal=contrast] .btn.link,html[data-pal=clear] .btn.link{text-decoration:underline;border:0;color:var(--ink)}
-html[data-pal=contrast] .check input,html[data-pal=clear] .check input{width:18px;height:18px}
+html[data-pal=contrast] header,html[data-pal=clear] header,html[data-pal=sepia] header,html[data-pal=hcl] header{gap:10px}
+html[data-pal=contrast] nav button,html[data-pal=clear] nav button,html[data-pal=sepia] nav button,html[data-pal=hcl] nav button{padding:6px 11px}
+html[data-pal=contrast] .searchbtn kbd,html[data-pal=clear] .searchbtn kbd,html[data-pal=sepia] .searchbtn kbd,html[data-pal=hcl] .searchbtn kbd{display:none}
+html[data-pal=contrast] :focus-visible,html[data-pal=clear] :focus-visible,html[data-pal=hcl] :focus-visible{outline-width:3px;outline-offset:2px}
+html[data-pal=contrast] input[type],html[data-pal=contrast] select,html[data-pal=contrast] textarea,html[data-pal=clear] input[type],html[data-pal=clear] select,html[data-pal=clear] textarea,html[data-pal=hcl] input[type],html[data-pal=hcl] select,html[data-pal=hcl] textarea{border:1px solid var(--line)}
+html[data-pal=contrast] .btn,html[data-pal=clear] .btn,html[data-pal=hcl] .btn{border:1px solid var(--line)}
+html[data-pal=contrast] .btn.link,html[data-pal=clear] .btn.link,html[data-pal=hcl] .btn.link{text-decoration:underline;border:0;color:var(--ink)}
+html[data-pal=contrast] .check input,html[data-pal=clear] .check input,html[data-pal=hcl] .check input{width:18px;height:18px}
 /* Cadres communs des thèmes */
 html[data-pal] .card,html[data-pal] .tile,html[data-pal] .entry,html[data-pal] .tablewrap,html[data-pal] .punch,html[data-pal] .day,html[data-pal] .tlist,html[data-pal] .nlist,html[data-pal] .nedit,html[data-pal] .addtodo,html[data-pal] .setnav,html[data-pal] .lockcard,html[data-pal] dialog{border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none)}
 html[data-pal] .day.sel{border-color:var(--accent)}
@@ -309,6 +336,34 @@ html[data-pal=mist] th,html[data-pal=mist] td{padding-top:11px;padding-bottom:11
 :root[data-pal=cyber]{--bg:#0B0714;--panel:#15102A;--panel2:#211A3E;--ink:#EAF6FF;--muted:#A79DD4;--line:#3D2F78;--run:#00F0FF;--run-m:#0098B5;--build:#FCEE0A;--build-m:#A08F00;--doing:#FF6FE0;--warn:#FCEE0A;--ok:#39FF9C;--danger:#FF5C80;--onacc:#0B0714;--r-p:0;--r-l:2px;--r-m:0;--head:"Bahnschrift","Segoe UI",sans-serif}
 :root[data-pal=steam]{--bg:#17100A;--panel:#261A10;--panel2:#36261A;--ink:#F1E2C4;--muted:#BFA883;--line:#6B4E2A;--run:#8FD0C0;--run-m:#2E9A86;--build:#E0A040;--build-m:#B27A26;--doing:#E7B75F;--warn:#E8A33D;--ok:#9CCB7C;--danger:#EC7A5E;--onacc:#1C1207;--r-p:6px;--r-l:6px;--r-m:4px;--body:"Palatino Linotype","Book Antiqua",Georgia,serif;--head:"Georgia","Palatino Linotype",serif}
 :root[data-pal=pink]{--bg:#FBD9EA;--panel:rgba(255,255,255,.48);--panel2:rgba(255,255,255,.58);--ink:#4A1E3A;--muted:#7E4468;--line:rgba(170,80,130,.25);--run:#A0267C;--run-m:#C2318F;--build:#5E36B0;--build-m:#7C4FD4;--doing:#7A2FB0;--warn:#A85300;--ok:#0E7C58;--danger:#C22B4E;--hover:rgba(255,255,255,.2);--r-l:22px;--r-m:14px}
+/* Nouvelles variantes */
+:root[data-pal=aurora]{--bg:#0A1020;--panel:rgba(17,26,46,.82);--panel2:rgba(26,37,64,.86);--ink:#E8F1FF;--muted:#A9B8D6;--line:rgba(94,240,194,.2);--run:#7FD8FF;--run-m:#2F8FCB;--build:#F5B971;--build-m:#C27F2C;--doing:#D3B0FF;--warn:#FFC76B;--ok:#6FF0B0;--danger:#FF9AA8;--onacc:#04121A;--r-l:18px;--r-m:12px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid rgba(183,148,255,.18);--p-shadow:0 12px 34px rgba(2,6,20,.5);--p-filter:blur(10px)}
+:root[data-pal=lavender]{--bg:#F1EEFA;--panel:#FFFFFF;--panel2:#E9E4F7;--ink:#2A2340;--muted:#5C5378;--line:#D9D2EE;--run:#3A55B8;--run-m:#4F6BD6;--build:#9A4E12;--build-m:#C46A26;--doing:#7B3FB8;--warn:#8A5200;--ok:#1E6B4C;--danger:#B3262E;--onacc:#FFFFFF;--hover:#F3EFFC;--r-l:22px;--r-m:14px;--r-p:999px;--p-border:1px solid #E2DBF3;--p-shadow:0 6px 20px rgba(80,60,150,.08)}
+:root[data-pal=coffee]{--bg:#1A120D;--panel:#241913;--panel2:#33241B;--ink:#F3E6D6;--muted:#CDB8A0;--line:#4A372A;--run:#9CCFE0;--run-m:#3C93AE;--build:#E9B872;--build-m:#B07D33;--doing:#E0B8D8;--warn:#E9B872;--ok:#A9D49A;--danger:#F0A08C;--onacc:#1A120D;--r-l:16px;--r-m:10px;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #3E2D22;--p-shadow:0 8px 24px rgba(0,0,0,.35)}
+:root[data-pal=washi]{--bg:#F5F1E8;--panel:#FFFDF8;--panel2:#EFE8DA;--ink:#1B1B1B;--muted:#555048;--line:#D8CFBE;--run:#1E4E79;--run-m:#2A6CA6;--build:#8C3A14;--build-m:#B8521F;--doing:#5B3A86;--warn:#7A4A00;--ok:#2D5F2E;--danger:#B22A1E;--onacc:#FFFFFF;--r-l:2px;--r-m:2px;--r-p:2px;--body:"Yu Gothic UI","Segoe UI",sans-serif;--head:"Yu Mincho","MS Mincho",Georgia,serif;--p-border:1px solid #DDD3C0}
+:root[data-pal=blueprint]{--bg:#0D3B66;--panel:#0F4577;--panel2:#155089;--ink:#F2F7FF;--muted:#C3D7EE;--line:rgba(255,255,255,.26);--run:#9FE1FF;--run-m:#49B6E6;--build:#FFD37A;--build-m:#D9A23A;--doing:#E2C6FF;--warn:#FFD37A;--ok:#9FF0C0;--danger:#FFB8B0;--onacc:#0D3B66;--hover:rgba(255,255,255,.07);--r-l:2px;--r-m:2px;--r-p:2px;--head:"Cascadia Mono","Consolas",monospace;--p-border:1px solid rgba(255,255,255,.4)}
+:root[data-pal=solar]{--bg:#002B36;--panel:#073642;--panel2:#0B4552;--ink:#EEE8D5;--muted:#A9B7B7;--line:#24525C;--run:#7DBDEE;--run-m:#268BD2;--build:#E0A93B;--build-m:#B58900;--doing:#C8A2E8;--warn:#E8BA4A;--ok:#AFC63F;--danger:#F7928E;--onacc:#002B36;--r-l:8px;--r-m:6px;--p-border:1px solid #1C4A55}
+:root[data-pal=hcl]{--bg:#FFF;--panel:#FFF;--panel2:#F0F0F0;--ink:#000;--muted:#1F1F1F;--line:#000;--run:#003C8F;--run-m:#0050C8;--build:#7A2E00;--build-m:#B04400;--doing:#4B1F7A;--warn:#6B3A00;--ok:#00502E;--danger:#9E0012;--onacc:#FFF;--r-l:6px;--r-m:4px;--r-p:4px;--p-border:2px solid #000}
+:root[data-pal=dim]{--bg:#22252B;--panel:#2A2E35;--panel2:#343942;--ink:#E4E6EA;--muted:#B8BDC6;--line:#474D57;--run:#8EC5F5;--run-m:#4A90C8;--build:#E8B979;--build-m:#B98238;--doing:#CDB6F2;--warn:#E8B979;--ok:#9BD3AE;--danger:#EFA39A;--onacc:#1E2126;--r-l:14px;--r-m:10px;--p-border:1px solid #3A3F48}
+html[data-pal=aurora] body{background:radial-gradient(60% 45% at 15% -5%,rgba(94,240,194,.22),transparent 70%),radial-gradient(55% 40% at 85% 0%,rgba(183,148,255,.22),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(47,143,203,.12),transparent 70%),#0A1020;background-attachment:fixed}
+html[data-pal=aurora]{background:#0A1020}
+html[data-pal=aurora] dialog{background:#141E34}
+html[data-pal=aurora] h1,html[data-pal=aurora] .clock{background:linear-gradient(90deg,#5EF0C2,#B794FF);-webkit-background-clip:text;background-clip:text;color:transparent}
+html[data-pal=lavender] body{background:radial-gradient(70% 50% at 100% 0%,#E4DAFB,transparent 70%),#F1EEFA;background-attachment:fixed}
+html[data-pal=lavender] h1,html[data-pal=lavender] .setbody h2{font-weight:600;letter-spacing:-.01em}
+html[data-pal=coffee] body{background:radial-gradient(90% 50% at 50% -10%,rgba(217,160,102,.14),transparent 70%),#1A120D;background-attachment:fixed}
+html[data-pal=coffee] h1,html[data-pal=coffee] .tile b{color:#EBC59A}
+html[data-pal=washi] body{background:#F5F1E8}
+html[data-pal=washi] h1{border-bottom:2px solid var(--accent);padding-bottom:2px}
+html[data-pal=washi] .setbody h2,html[data-pal=washi] .weekhead h2{font-weight:500;letter-spacing:.02em}
+html[data-pal=washi] thead th{border-bottom:1px solid var(--ink)}
+html[data-pal=blueprint] body{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/120px 120px,#0D3B66}
+html[data-pal=blueprint] h1,html[data-pal=blueprint] h2,html[data-pal=blueprint] h3{text-transform:uppercase;letter-spacing:.06em}
+html[data-pal=blueprint] td.dure,html[data-pal=blueprint] .tile b{font-family:"Cascadia Mono","Consolas",monospace}
+html[data-pal=blueprint] .card,html[data-pal=blueprint] .tile,html[data-pal=blueprint] .entry,html[data-pal=blueprint] .tablewrap{border-style:dashed}
+html[data-pal=solar] td.dure,html[data-pal=solar] .tile b{font-family:"Cascadia Mono","Consolas",monospace}
+html[data-pal=dim]{font-size:clamp(16px,.45vw + 8px,19px)}
+html[data-pal=dim] body{line-height:1.6}
 /* Rétro : terminal à phosphore */
 html[data-pal=retro] *{border-radius:0!important}
 html[data-pal=retro] .card,html[data-pal=retro] .tile,html[data-pal=retro] .entry,html[data-pal=retro] .tablewrap,html[data-pal=retro] .punch,html[data-pal=retro] .day,html[data-pal=retro] .tlist,html[data-pal=retro] .nlist,html[data-pal=retro] .nedit,html[data-pal=retro] .addtodo,html[data-pal=retro] .setnav,html[data-pal=retro] .lockcard,html[data-pal=retro] dialog,html[data-pal=retro] header nav{border:1px solid var(--line)}
@@ -422,7 +477,7 @@ html.tabs-icons nav .count{margin:0;position:absolute;top:-1px;right:0;font-size
 html.tabs-icons nav .count:empty{display:none}
 .beta{display:inline-block;font-family:var(--font);font-size:.66rem;font-weight:700;letter-spacing:.05em;text-transform:uppercase;line-height:1.5;padding:0 6px;margin-left:6px;border-radius:var(--r-p);color:var(--warn);background:color-mix(in srgb,var(--warn) 18%,transparent);vertical-align:middle;white-space:nowrap}
 header nav .beta{margin-left:0}
-html.tabs-icons nav .beta{position:absolute;bottom:-3px;right:-2px;font-size:.52rem;padding:0 3px;letter-spacing:0;background:var(--panel2)}
+html.tabs-icons header nav .beta{position:absolute;bottom:-3px;right:-2px;font-size:.52rem;padding:0 3px;letter-spacing:0;background:var(--panel2)}
 .betanote{margin:0 0 12px;padding:8px 12px;border-radius:var(--r-m);background:color-mix(in srgb,var(--warn) 12%,transparent);font-size:.9rem;white-space:normal}
 .lgwrap{overflow:auto;max-height:520px;margin-top:10px;border-radius:var(--r-m)}
 .lgt{min-width:0;width:100%;font-size:.88rem}
@@ -442,6 +497,33 @@ html.tabs-icons nav button[aria-selected=true] .count{background:var(--bg)}
 .vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .vcard{background:var(--panel);border-radius:var(--r-l);padding:14px 16px;border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);min-width:0}
 .vcard h3{margin:0 0 8px;font-family:var(--head);font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
+.vlegend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:-4px 0 12px;color:var(--muted);font-size:.84rem;white-space:normal}
+.vlegend .btn.link{padding:0 4px;font-size:.84rem}
+.rlegend{padding:5px 12px;border-bottom:1px solid var(--line);font-size:.84rem;color:var(--muted)}
+.rlegend summary{cursor:pointer}
+.rlegend .vlegend{margin:6px 0 2px}
+.vtabs .count{margin-left:6px;font-size:.78rem;font-weight:700;padding:0 7px;border-radius:var(--r-p);background:var(--accent);color:var(--onacc)}
+.vtabs .count:empty{display:none}
+.vtabs button[aria-selected=true] .count{background:var(--onacc);color:var(--accent)}
+.ipill,.npill{display:inline-block;padding:0 7px;border-radius:var(--r-p);font-size:.74rem;font-weight:700;line-height:1.55;vertical-align:1px;white-space:nowrap}
+.ipill.crit{color:var(--danger);background:color-mix(in srgb,var(--danger) 17%,transparent)}
+.ipill.high{color:var(--warn);background:color-mix(in srgb,var(--warn) 17%,transparent)}
+.ipill.mine{color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.npill{color:var(--onacc);background:var(--accent)}
+.vit .vcve{padding-left:10px}
+.vit.imp-crit,.rart.imp-crit{box-shadow:inset 4px 0 0 var(--danger)}
+.vit.imp-high,.rart.imp-high{box-shadow:inset 4px 0 0 var(--warn)}
+.vit.imp-mine,.rart.imp-mine{box-shadow:inset 4px 0 0 var(--accent)}
+.vit.imp-crit .vcve>b,.rart.imp-crit>b{color:var(--danger)}
+.vit:not(.unread) .vcve>b{font-weight:500;color:var(--muted)}
+.vit.unread .vcve>b{font-weight:700}
+.vsrc{display:block;font-size:.76rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em;margin-bottom:1px}
+.vnewcard{margin-bottom:12px}
+.rart.on.imp-crit,.rart.on.imp-high,.rart.on.imp-mine{box-shadow:inset 4px 0 0 var(--accent)}
+.rart.unread b{font-weight:700}
+.rpills{display:flex;gap:4px;flex-wrap:wrap;margin:2px 0}
+.rpills:empty{display:none}
+.rday{position:sticky;top:0;z-index:1;background:var(--panel2);color:var(--muted);font-size:.78rem;font-weight:600;text-transform:uppercase;letter-spacing:.04em;padding:4px 12px}
 .vrow{display:flex;gap:10px;justify-content:space-between;align-items:baseline;padding:6px 0;border-top:1px solid var(--line)}
 .vrow:first-of-type{border-top:0}
 .vrow span:first-child{min-width:0;overflow-wrap:anywhere}
@@ -894,9 +976,10 @@ dialog h3{margin:16px 0 6px}
     <div class="ritems">
       <div class="rtools">
         <input type="search" id="rQ" placeholder="Filtrer les articles" aria-label="Filtrer les articles">
-        <select id="rShow" aria-label="Articles affichés"><option value="all">Tous</option><option value="unread">Non lus</option></select>
+        <select id="rShow" aria-label="Articles affichés"><option value="unread">Non lus</option><option value="imp">Importants</option><option value="all">Tous</option></select>
         <button class="btn link" id="rAllRead">Tout marquer comme lu</button>
       </div>
+      <details class="rlegend"><summary>Légende des couleurs</summary><p class="vlegend" id="rLegend"></p></details>
       <div class="rarts" id="rItems"></div>
     </div>
     <article class="rread" id="rRead"></article>
@@ -905,12 +988,14 @@ dialog h3{margin:16px 0 6px}
 <main id="v-watch" hidden>
   <div class="statbar">
     <div class="seg vtabs" id="vTabs" role="tablist" aria-label="Sections de la veille">
-      <button data-v="bull">Bulletins</button><button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
+      <button data-v="new">Nouveautés<span class="count" id="cVNew"></span></button><button data-v="bull">Bulletins</button><button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
     </div>
     <span class="since" id="vAt"></span>
-    <button class="btn" id="vCfg" style="margin-left:auto;background:var(--panel)">Configurer</button>
+    <button class="btn" id="vAllRead" style="margin-left:auto;background:var(--panel)">Tout marquer comme lu</button>
+    <button class="btn" id="vCfg" style="background:var(--panel)">Configurer</button>
     <button class="btn" id="vRefresh" style="background:var(--panel)">Actualiser</button>
   </div>
+  <p class="vlegend" id="vLegend"></p>
   <div id="vBody"></div>
 </main>
 <main id="v-cve" hidden>
@@ -946,26 +1031,37 @@ dialog h3{margin:16px 0 6px}
 <main id="v-settings" hidden>
   <div class="setpage">
     <nav class="setnav" aria-label="Sections des paramètres" id="setNav">
-      <h4>Personnalisation</h4>
+      <div class="setsearch"><input type="search" id="setQ" placeholder="Rechercher un réglage" aria-label="Rechercher un réglage" autocomplete="off" spellcheck="false"><div class="setres" id="setRes" role="listbox" hidden></div></div>
+      <h4>Général</h4>
+      <button data-s="sHome">Vue d'ensemble</button>
       <button data-s="sApp">Apparence</button>
       <button data-s="sDisp">Affichage</button>
       <button data-s="sTabs">Onglets et démarrage</button>
-      <h4>Organisation</h4>
-      <button data-s="sLists">Listes</button>
-      <button data-s="sWork">Horaires de base</button>
+      <h4>Travail</h4>
+      <button data-s="sLists">Listes de choix</button>
+      <button data-s="sWork">Horaires et calendrier</button>
       <button data-s="sShots">Captures d'écran</button>
       <h4>Données et sécurité</h4>
-      <button data-s="sSave">Sauvegarde</button>
+      <button data-s="sSave">Sauvegarde<i class="sdot" id="dSave"></i></button>
       <button data-s="setSec">Sécurité</button>
-      <button data-s="sLog">Journal des erreurs<span class="count" id="cLog"></span></button>
-      <h4>Services</h4>
-      <button data-s="sGem">Gemini</button>
-      <button data-s="sGcal">Google Agenda <span class="beta">Bêta</span></button>
-      <button data-s="sConn">Connexions <span class="beta">Bêta</span></button>
+      <h4>Services en ligne</h4>
+      <button data-s="sGem">Gemini<i class="sdot" id="dGem"></i></button>
+      <button data-s="sGcal">Google Agenda <span class="beta">Bêta</span><i class="sdot" id="dGcal"></i></button>
+      <button data-s="sConn">Connexions <span class="beta">Bêta</span><i class="sdot" id="dConn"></i></button>
       <button data-s="sWatch">Veille</button>
+      <h4>Aide</h4>
+      <button data-s="sLog">Journal des erreurs<span class="count" id="cLog"></span></button>
       <button data-s="sAbout">À propos</button>
     </nav>
     <div class="setbody" id="setBody">
+      <section class="card" id="sHome">
+        <h2>Paramètres</h2>
+        <p class="lead">Vos changements sont enregistrés automatiquement, sans bouton à cliquer. Choisissez une rubrique ci-dessous, ou cherchez un réglage par son nom en haut à gauche.</p>
+        <div class="homegrid" id="homeGrid"></div>
+        <h3>Tout régler pas à pas</h3>
+        <p>L'assistant reprend les réglages essentiels, étape par étape, avec vos valeurs actuelles.</p>
+        <div class="row"><button class="btn" type="button" data-wz>Relancer l'assistant de configuration</button></div>
+      </section>
       <section class="card" id="sApp">
         <h2>Apparence</h2>
         <p class="lead">Choisissez une présentation. Chacune a ses couleurs, sa police et ses formes.</p>
@@ -978,12 +1074,14 @@ dialog h3{margin:16px 0 6px}
         <div id="setAccWrap"><h3>Couleur d'accent</h3>
         <div class="swatches" id="setAccent"></div></div>
         <p class="hint" id="setAccNote" hidden>Cette présentation a ses propres couleurs. La couleur d'accent se choisit avec Système, Nuit ou Clair.</p>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sApp">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sDisp">
         <h2>Affichage</h2>
         <p class="lead">Réglez ce que le Journal et le Check up montrent à l'écran.</p>
         <div class="optrow"><label class="check"><input type="checkbox" id="setLis"><span><b>Lisibilité +</b><small>Colore les lignes selon leur statut dans le Journal et le Check up.</small></span></label></div>
         <div class="optrow"><label class="check"><input type="checkbox" id="setWeek"><span><b>Semaine de travail</b><small>Masque le samedi et le dimanche quand ils sont sans activité.</small></span></label></div>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sDisp">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sTabs">
         <h2>Onglets et démarrage</h2>
@@ -998,10 +1096,11 @@ dialog h3{margin:16px 0 6px}
         <label class="f setf">Onglet à l'ouverture<select id="setStart"><option value="journal">Journal</option><option value="checks">Check up</option><option value="work">Suivi de travail</option><option value="todo">À faire</option><option value="notes">Notes</option><option value="shots">Captures</option><option value="favs">Favoris</option><option value="rss">Flux RSS</option><option value="watch">Veille</option><option value="stats">Statistiques</option></select></label>
         <div class="optrow" id="setAutoWrap" hidden><label class="check"><input type="checkbox" id="setAuto"><span><b>Lancer Vesper avec Windows</b><small>Vesper s'ouvre verrouillé à l'ouverture de votre session.</small></span></label></div>
         <p class="lockerr" id="setAutoErr" role="alert"></p>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sTabs">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sLists">
-        <h2>Listes</h2>
-        <p class="lead">Une valeur par ligne. Une ligne déjà saisie garde sa valeur si vous la retirez d'une liste.</p>
+        <h2>Listes de choix</h2>
+        <p class="lead">Les choix proposés dans les menus déroulants du Journal, du Check up et du Suivi de travail. Une valeur par ligne, dans l'ordre voulu. Retirer une valeur ne modifie pas les lignes déjà saisies.</p>
         <h3>Journal</h3>
         <div class="listgrid">
           <label class="f">Catégories<textarea data-l="cats" spellcheck="false"></textarea></label>
@@ -1018,9 +1117,10 @@ dialog h3{margin:16px 0 6px}
           <label class="f">Raisons des heures sup<textarea data-l="reasons" spellcheck="false"></textarea></label>
         </div>
         <p class="hint">« En cours » reste toujours disponible, car il identifie les tâches ouvertes. Dans le Check up, Critical s'affiche en rouge et Warning en orange.</p>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sLists">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sWork">
-        <h2>Horaires de base</h2>
+        <h2>Horaires et calendrier</h2>
         <p class="lead">Le temps pointé au-delà de ces horaires compte en heures supplémentaires. Laissez une ligne vide pour un jour non travaillé.</p>
         <h3>Horaires de la semaine</h3>
         <table class="sched"><thead><tr><th>Jour</th><th>Début</th><th>Fin</th><th>Début</th><th>Fin</th><th>Total</th></tr></thead><tbody id="schedB"></tbody></table>
@@ -1033,7 +1133,9 @@ dialog h3{margin:16px 0 6px}
         </div>
         <p class="hint">Un jour férié n'a pas d'horaire de base. Les vacances scolaires sont affichées à titre indicatif.</p>
         <h3>Calcul</h3>
-        <label class="f setf">Tolérance avant de compter des heures sup<select id="setTol"><option value="0">Aucune</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
+        <label class="f setf">Marge avant de compter des heures sup<select id="setTol"><option value="0">Aucune</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option></select></label>
+        <p class="hint">Exemple : avec une marge de 5 minutes, partir à 16 h 04 au lieu de 16 h 00 ne compte pas d'heure sup.</p>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sWork">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sShots">
         <h2>Captures d'écran</h2>
@@ -1063,7 +1165,8 @@ dialog h3{margin:16px 0 6px}
         <h2>Sécurité</h2>
         <p class="lead">Protégez l'accès à votre coffre chiffré.</p>
         <h3>Verrouillage</h3>
-        <label class="f setf">Verrouillage automatique après inactivité<select id="setLock"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="0">Jamais</option></select></label>
+        <label class="f setf">Verrouiller Vesper après une période sans activité<select id="setLock"><option value="5">5 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option><option value="60">1 heure</option><option value="0">Jamais</option></select></label>
+        <p class="hint">Une fois verrouillé, Vesper redemande le mot de passe maître. Vos données restent chiffrées sur le disque.</p>
         <h3>Mot de passe maître</h3>
         <div class="row"><button class="btn" id="pwBtn" type="button">Changer le mot de passe</button></div>
         <form id="pwForm" hidden autocomplete="off">
@@ -1078,11 +1181,12 @@ dialog h3{margin:16px 0 6px}
         <h2>Gemini</h2>
         <p class="lead">Configurez la génération du compte rendu et l'analyse des CVE. Rien n'est envoyé sans votre clic.</p>
         <h3>Connexion</h3>
-        <label class="f">Clé API, conservée dans le coffre chiffré<input type="password" id="aiKey" autocomplete="off" spellcheck="false"></label>
-        <label class="f" style="margin-top:8px">Modèle<input type="text" id="aiModel" list="aiModels" spellcheck="false"><datalist id="aiModels"></datalist></label>
-        <div class="row" style="margin-top:8px"><button class="btn" id="aiTest">Tester la clé</button></div>
+        <label class="f">Clé API Gemini, conservée dans le coffre chiffré<input type="password" id="aiKey" autocomplete="off" spellcheck="false"></label>
+        <label class="f" style="margin-top:8px">Modèle, gardez la valeur proposée en cas de doute<input type="text" id="aiModel" list="aiModels" spellcheck="false"><datalist id="aiModels"></datalist></label>
+        <div class="row" style="margin-top:8px"><button class="btn" id="aiTest">Tester la clé</button><button class="btn link" id="aiGet" type="button">Obtenir une clé sur Google AI Studio</button></div>
         <p class="okmsg" id="aiMsg" role="status"></p>
         <h3>Termes à masquer</h3>
+        <p>Avant l'envoi à Gemini, ces mots sont remplacés par des repères neutres (SERVEUR-1, SERVEUR-2…), puis remis à leur place dans le compte rendu.</p>
         <label class="f">Un terme par ligne : serveurs, clients, sites<textarea id="aiTerms" spellcheck="false"></textarea></label>
         <div class="row" style="margin-top:8px"><button class="btn" id="aiHosts">Ajouter les serveurs du Check up</button></div>
         <h3>Formats de compte rendu</h3>
@@ -1126,13 +1230,17 @@ dialog h3{margin:16px 0 6px}
         <h2>Veille</h2>
         <p class="lead">Réglez les vulnérabilités, mises à jour et services suivis par l'onglet Veille. Une valeur par ligne.</p>
         <h3>Vulnérabilités</h3>
-        <label class="f">Produits surveillés<textarea data-l="wcve" spellcheck="false" class="wl"></textarea></label>
+        <label class="f">Mots-clés à mettre en avant dans la Veille et les flux RSS, un par ligne<textarea data-l="hikeys" spellcheck="false" class="wl" placeholder="Exemple : Fortinet"></textarea></label>
+        <p class="hint">Les produits suivis ci-dessous sont aussi mis en avant automatiquement.</p>
+        <label class="f">Produits dont les nouvelles vulnérabilités sont suivies<textarea data-l="wcve" spellcheck="false" class="wl" placeholder="Exemple : Windows Server"></textarea></label>
         <p class="hint" style="margin-top:6px">Utilisez des noms de produits génériques, sans nom de serveur ni information interne.</p>
         <h3>État des services</h3>
-        <label class="f">Adresses des pages d'état au format Statuspage<textarea data-l="wstatus" spellcheck="false" class="wl"></textarea></label>
+        <label class="f">Pages d'état de vos fournisseurs, au format Statuspage<textarea data-l="wstatus" spellcheck="false" class="wl" placeholder="Exemple : https://www.githubstatus.com"></textarea></label>
         <h3>Mises à jour</h3>
-        <label class="f">Identifiants endoflife.date<textarea data-l="weol" spellcheck="false" class="wl"></textarea></label>
-        <label class="f" style="margin-top:10px">Dépôts GitHub, au format propriétaire/projet<textarea data-l="wrepo" spellcheck="false" class="wl"></textarea></label>
+        <label class="f">Produits suivis pour leur fin de support, avec les noms du site endoflife.date<textarea data-l="weol" spellcheck="false" class="wl" placeholder="Exemple : windows-server"></textarea></label>
+        <div class="row" style="margin-top:4px"><button class="btn link" id="eolGet" type="button">Voir les noms sur endoflife.date</button></div>
+        <label class="f" style="margin-top:10px">Logiciels suivis pour leurs nouvelles versions : dépôts GitHub, au format propriétaire/projet<textarea data-l="wrepo" spellcheck="false" class="wl" placeholder="Exemple : microsoft/terminal"></textarea></label>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sWatch">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sLog">
         <h2>Journal des erreurs</h2>
@@ -1338,12 +1446,26 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
 
 <!--DESK-->
 <script>
+/* Diagnostic du démarrage, en ES5 pour fonctionner même si le script principal échoue. */
+(function(){var E=[],sent=0;window.__boot={done:false,errors:E};
+function show(){if(window.__boot.done||!E.length)return;var p=document.getElementById('lErr');if(!p)return;
+  p.textContent='Vesper n\'a pas démarré correctement : '+E[0]+'. Le détail est enregistré dans le fichier vesper-errors.log, à côté de Vesper.'}
+function rep(m){m=String(m||'erreur inconnue').slice(0,500);if(window.__boot.done&&E.length>=1)return;E.push(m);
+  try{var t=window.DESK&&window.DESK.token;if(t&&sent<6){sent++;fetch('/api/bootlog',{method:'POST',headers:{'X-Token':t,'Content-Type':'application/json'},body:JSON.stringify({msg:m+(sent===1?' | '+navigator.userAgent:'')})}).catch(function(){})}}catch(e){}
+  show()}
+window.__boot.report=rep;
+addEventListener('error',function(e){if(!window.__boot.done)rep((e.message||'erreur')+(e.lineno?' (ligne '+e.lineno+', colonne '+e.colno+')':''))});
+addEventListener('unhandledrejection',function(e){if(!window.__boot.done){var r=e.reason;rep('promesse rejetée : '+((r&&r.message)||String(r)))}});
+addEventListener('DOMContentLoaded',show);
+setTimeout(function(){var b=document.getElementById('lBtn');if(!window.__boot.done&&b&&!b.textContent.replace(/\s/g,''))rep('écran de verrouillage non initialisé après 8 secondes')},8000)})();
+</script>
+<script>
 'use strict';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},vRead:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -1370,7 +1492,7 @@ let localOK=true;
 function commit(){
   state.savedAt=Date.now();
   if(!DESK)try{localStorage.setItem(KEY,JSON.stringify(state));localOK=true}catch(e){localOK=false}
-  scheduleWrite();counts();saveLabel();
+  scheduleWrite();counts();saveLabel();if(ui.tab==='settings')savedChip();
 }
 function counts(){
   const o=state.todos.filter(t=>!t.done).length;
@@ -1455,7 +1577,7 @@ async function deskWrite(){
   writing=false;saveLabel();
   if(again){again=false;deskWrite()}
 }
-function showLock(st){
+function showLock(st){window.__boot.done=true;
   lockMode=st.exists?'unlock':'setup';const setup=lockMode==='setup';
   $('lTitle').textContent=setup?'Créez votre mot de passe maître':'Coffre verrouillé';
   $('lMsg').textContent=setup?(st.legacy?'Vos données existantes vont être chiffrées, puis les fichiers non chiffrés seront supprimés.':'Il protégera toutes les données de Vesper.'):'';
@@ -1497,6 +1619,16 @@ async function lockNow(){
   session='';location.reload();
 }
 async function deskInit(){
+  try{deskSetup()}catch(e){window.__boot.report('préparation : '+e.message)}
+  let st=null;
+  for(let i=0;i<3&&!st;i++){const ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),8000);
+    try{const r=await fetch('/api/status',{signal:ctl.signal,cache:'no-store',headers:{'X-Token':DESK.token}});if(r.ok)st=await r.json();else window.__boot.report('le service local a répondu '+r.status+' à /api/status')}
+    catch(e){window.__boot.report('/api/status : '+(e.name==='AbortError'?'pas de réponse en 8 secondes':e.message))}
+    finally{clearTimeout(to)}
+    if(!st)await new Promise(z=>setTimeout(z,1000))}
+  if(st)showLock(st);else $('lErr').textContent='Le service local de Vesper ne répond pas. Fermez Vesper, vérifiez qu\'aucune autre fenêtre Vesper n\'est ouverte, puis relancez-le. Le détail est dans vesper-errors.log.'
+}
+function deskSetup(){
   $('rGem').hidden=false;$('lockBtn').hidden=false;$('setSec').hidden=false;$('dlgWarn').hidden=false;$('expJson').textContent='Télécharger une copie non chiffrée';
   $('lockBtn').onclick=lockNow;
   addEventListener('contextmenu',ev=>{if(!ev.target.closest('input,textarea'))ev.preventDefault()});
@@ -1510,8 +1642,6 @@ async function deskInit(){
   addEventListener('pagehide',()=>{
     if(session&&dirty)navigator.sendBeacon(`/api/data?t=${DESK.token}&s=${session}`,JSON.stringify(state));
     navigator.sendBeacon('/api/bye?t='+DESK.token)});
-  try{const st=await(await api('/api/status')).json();showLock(st)}
-  catch(e){$('lErr').textContent='Le service local ne répond pas. Fermez puis relancez Vesper.'}
 }
 async function initFile(){
   if(DESK)return deskInit();
@@ -1552,7 +1682,7 @@ function renderStrip(){
   $('wTitle').textContent=`Semaine ${weekNo(ui.week)}, du ${short(ui.week)} au ${short(addDays(ui.week,6))}`;
   $('wSum').innerHTML=N?`<b>${fmtDur(R+B)||'0 min'}</b> sur ${N} ${N>1?'tâches':'tâche'}, <span class="k-run">Run ${fmtDur(R)||'0'}</span>, <span class="k-build">Build ${fmtDur(B)||'0'}</span>`:'Aucune tâche cette semaine';
 }
-const LISTS={cats:['Incident','Demande','Maintenance','Projet','Autre'],stats:['Résolu','Terminé','En cours'],cstats:['Critical','Warning','Unknown'],tools:['Centreon'],svcs:['Disk'],reasons:['Incident','Mise en production','Maintenance','Astreinte','Renfort projet'],wcve:['Windows Server','VMware vCenter','FortiOS'],wstatus:['https://www.githubstatus.com','https://www.cloudflarestatus.com'],weol:['windows-server','ubuntu','debian'],wrepo:['microsoft/PowerShell','git-for-windows/git']};
+const LISTS={hikeys:[],cats:['Incident','Demande','Maintenance','Projet','Autre'],stats:['Résolu','Terminé','En cours'],cstats:['Critical','Warning','Unknown'],tools:['Centreon'],svcs:['Disk'],reasons:['Incident','Mise en production','Maintenance','Astreinte','Renfort projet'],wcve:['Windows Server','VMware vCenter','FortiOS'],wstatus:['https://www.githubstatus.com','https://www.cloudflarestatus.com'],weol:['windows-server','ubuntu','debian'],wrepo:['microsoft/PowerShell','git-for-windows/git']};
 const L=k=>{const v=(state.settings&&state.settings.lists&&state.settings.lists[k])||[];return v.length?v:LISTS[k]};
 function setList(k,v){const seen=new Set(),out=[];for(const x of v){const t=x.trim(),f=t.toLowerCase();if(t&&!seen.has(f)){seen.add(f);out.push(t)}}
   if(k==='stats'&&!seen.has('en cours'))out.push('En cours');
@@ -2225,7 +2355,7 @@ $('schedCopy').onclick=()=>{const s=prefs().schedule;setPref('schedule',[s[0],s[
 $('setTol').addEventListener('input',ev=>setPref('otTol',+ev.target.value));
 
 /* À propos et mises à jour */
-const REPO='ArtemissFR/WorkBoard';
+const REPO='ArtemissFR/Vesper';
 function renderAbout(){if(!DESK)return;const ua=(navigator.userAgent.match(/Edg\/([\d.]+)/)||navigator.userAgent.match(/Chrome\/([\d.]+)/)||[])[1];
   const rows=[['Version',DESK.version],['Type',DESK.mode],['Compilée le',DESK.built?frDate(DESK.built):'Non indiqué'],['Emplacement du coffre',DESK.file],['Moteur d\'affichage',ua||'Non indiqué'],['Go',DESK.go],['Éditeur','ArtemissFR']];
   $('abT').innerHTML=rows.map(([k,v])=>`<tr><th scope="row">${esc(k)}</th><td>${esc(v)}</td></tr>`).join('');
@@ -2295,14 +2425,27 @@ function renderShotCfg(){if(document.activeElement!==$('shDir'))$('shDir').value
 $('shDir').addEventListener('change',ev=>{setPref('shotDir',ev.target.value.trim());sh.list=[];loadShots()});
 $('shPick').onclick=async()=>{try{const r=await bkCall({pick:true});if(r.path){$('shDir').value=r.path;setPref('shotDir',r.path);sh.list=[];loadShots()}}catch(e){}};
 
+/* Importance des titres : couleurs partagées par la Veille et les flux RSS */
+const IMP_CRIT=/(critique|critical|z[ée]ro[- ]?day|0[- ]?day|activement exploit|exploit[ée]e?s? activement|actively exploited|exploited in the wild|ran[cç]ongiciel|ransomware|ex[ée]cution de code [àa] distance|ex[ée]cution de code arbitraire [àa] distance|remote code execution|\brce\b|urgent|compromission)/i;
+const IMP_HIGH=/(vuln[ée]rabilit|faille|vulnerab|\bcve-\d|exploit|correctif|security (update|advisory|patch)|mise [àa] jour de s[ée]curit|[ée]l[ée]vation de privil|privilege escalation|contournement|fuite de donn|data (leak|breach)|panne|outage|incident)/i;
+const IMP_RANK={crit:0,mine:1,high:2};
+const impWords=()=>{const seen=new Set(),o=[];for(const w of[...L('hikeys'),...L('wcve')]){const t=w.trim(),k=fold(t);if(k.length>=3&&!seen.has(k)){seen.add(k);o.push([t,k])}}return o};
+function impOf(text){const t=String(text||'');if(IMP_CRIT.test(t))return{l:'crit',n:'Critique'};const f=fold(t),w=impWords().find(([,k])=>f.includes(k));if(w)return{l:'mine',n:w[0]};if(IMP_HIGH.test(t))return{l:'high',n:'Sécurité'};return null}
+const impPill=i=>i?`<span class="ipill ${i.l}">${esc(i.n)}</span>`:'';
+const NEW_PILL='<span class="npill">Nouveau</span>';
+const LEGEND=`<span class="ipill crit">Critique</span> menace grave ou exploitée <span class="ipill high">Sécurité</span> faille, correctif ou incident <span class="ipill mine">Mot-clé</span> vos produits et mots-clés ${NEW_PILL} pas encore consulté <button class="btn link" type="button" data-hikeys>Choisir mes mots-clés</button>`;
+document.addEventListener('click',ev=>{if(ev.target.closest('[data-hikeys]'))openSettings('sWatch')});
+
 /* Flux RSS : le contenu reçu est affiché uniquement comme du texte */
 const rss={cur:'',art:'',busy:false};
 const RSS_SUGGEST=[['CERT-FR, alertes','https://www.cert.ssi.gouv.fr/alerte/feed/'],['CERT-FR, avis','https://www.cert.ssi.gouv.fr/avis/feed/']];
 const rssAll=()=>state.feeds.flatMap(f=>(state.feedItems[f.id]||[]).map(i=>({...i,fid:f.id,src:f.title})));
 const rKey=i=>`${i.fid}|${i.id}`;
 const rssUnread=()=>rssAll().filter(i=>!state.feedRead[rKey(i)]).length;
-const rRows=()=>{const q=fold($('rQ').value.trim()),u=$('rShow').value==='unread';
-  return rssAll().filter(i=>(!rss.cur||i.fid===rss.cur)&&(!u||!state.feedRead[rKey(i)])&&(!q||fold(`${i.title} ${i.text}`).includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))};
+const rImp=i=>impOf(`${i.title} ${i.text||''}`);
+const rRows=()=>{const q=fold($('rQ').value.trim()),m=$('rShow').value;
+  return rssAll().filter(i=>(!rss.cur||i.fid===rss.cur)&&(m!=='unread'||!state.feedRead[rKey(i)])&&(m!=='imp'||rImp(i))&&(!q||fold(`${i.title} ${i.text}`).includes(q))).sort((a,b)=>(b.date||'').localeCompare(a.date||''))};
+const dayLabel=d=>{const t=new Date(d||'');if(!d||isNaN(t))return'Date inconnue';const k=toISO(t),td=today();if(k===td)return'Aujourd\'hui';if(k===addDays(td,-1))return'Hier';const x=t.toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'});return x[0].toUpperCase()+x.slice(1)};
 const rDate=d=>d?new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):'Date inconnue';
 async function feedFetch(f){const r=await api('/api/feed',{method:'POST',body:JSON.stringify({url:f.url})});const t=await r.text();if(!r.ok)throw new Error(t.trim());
   const j=JSON.parse(t);if(j.title&&(!f.title||f.title===f.url))f.title=j.title;state.feedItems[f.id]=j.items;f.err='';f.at=Date.now();
@@ -2311,14 +2454,19 @@ async function rssRefresh(list){if(rss.busy)return;rss.busy=true;$('rRefresh').t
   const q=[...list];await Promise.all([...Array(Math.min(4,q.length))].map(async()=>{while(q.length){const f=q.shift();try{await feedFetch(f)}catch(e){f.err=e.message}}}));
   rss.busy=false;$('rRefresh').textContent='Actualiser';commit();renderRss()}
 function renderRss(auto){
+  if(auto)$('rShow').value=prefs().rssShow;
   $('rFeeds').innerHTML=`<div class="rf${rss.cur?'':' on'}" data-f=""><button class="rn">Tous les flux</button><span class="since">${rssUnread()||''}</span></div>`+state.feeds.map(f=>{const n=(state.feedItems[f.id]||[]).filter(i=>!state.feedRead[`${f.id}|${i.id}`]).length;
     return `<div class="rf${rss.cur===f.id?' on':''}" data-f="${esc(f.id)}" title="${esc(f.err||f.url)}"><button class="rn">${esc(f.title||f.url)}</button>${f.err?'<span class="bad" title="Erreur">!</span>':`<span class="since">${n||''}</span>`}<button class="btn link del" data-a="rdel" aria-label="Retirer ce flux">Retirer</button></div>`}).join('');
   const rows=rRows();
-  $('rItems').innerHTML=rows.map(i=>`<button class="rart${state.feedRead[rKey(i)]?' read':''}${rKey(i)===rss.art?' on':''}" data-k="${esc(rKey(i))}"><b>${esc(i.title)}</b><small>${esc(i.src||'')}, ${esc(rDate(i.date))}</small></button>`).join('')
-    ||`<div class="empty">${state.feeds.length?'Aucun article à afficher.':'Ajoutez un flux pour commencer.'}</div>`;
+  let lastDay='';
+  $('rItems').innerHTML=rows.map(i=>{const d=dayLabel(i.date),rd=state.feedRead[rKey(i)],im=rImp(i),h=d!==lastDay?`<div class="rday">${esc(d)}</div>`:'';lastDay=d;
+    return h+`<button class="rart${rd?' read':' unread'}${im?' imp-'+im.l:''}${rKey(i)===rss.art?' on':''}" data-k="${esc(rKey(i))}"><b>${esc(i.title)}</b><span class="rpills">${rd?'':NEW_PILL}${impPill(im)}</span><small>${esc(i.src||'')}, ${esc(rDate(i.date))}</small></button>`}).join('')
+    ||`<div class="empty">${!state.feeds.length?'Ajoutez un flux pour commencer.':$('rShow').value==='unread'?'Tout est lu : aucune nouveauté depuis votre dernière visite.':$('rShow').value==='imp'?'Aucun article important à afficher.':'Aucun article à afficher.'}</div>`;
+  $('rLegend').innerHTML=LEGEND;
   const a=rssAll().find(i=>rKey(i)===rss.art),box=$('rRead');
-  if(a){box.innerHTML=`<h2>${esc(a.title)}</h2><p class="meta">${esc(a.src||'')}, ${esc(rDate(a.date))}</p><p class="body">${esc(a.text||'Pas de résumé dans ce flux.')}</p>${a.link&&DESK?'<button class="btn primary" id="rOpen">Ouvrir l\'article</button>':''}`;
-    const o=$('rOpen');if(o)o.onclick=()=>api('/api/feedopen',{method:'POST',body:JSON.stringify({url:a.link})}).catch(()=>{})}
+  if(a){box.innerHTML=`<h2>${esc(a.title)}</h2><p class="meta">${impPill(rImp(a))} ${esc(a.src||'')}, ${esc(rDate(a.date))} <button class="btn link" id="rUnread" type="button">Marquer comme non lu</button></p><p class="body">${esc(a.text||'Pas de résumé dans ce flux.')}</p>${a.link&&DESK?'<button class="btn primary" id="rOpen">Ouvrir l\'article</button>':''}`;
+    const o=$('rOpen');if(o)o.onclick=()=>api('/api/feedopen',{method:'POST',body:JSON.stringify({url:a.link})}).catch(()=>{});
+    $('rUnread').onclick=()=>{delete state.feedRead[rss.art];rss.art='';commit();counts();renderRss()}}
   else if(!state.feeds.length)box.innerHTML=`<h2>Lecteur de flux</h2><p class="meta">Collez l'adresse d'un flux RSS ou Atom, ou essayez une suggestion :</p>${RSS_SUGGEST.map(([n,u])=>`<button class="btn" data-sug="${esc(u)}" style="margin:0 6px 6px 0">${esc(n)}</button>`).join('')}`;
   else box.innerHTML='<div class="empty">Sélectionnez un article.</div>';
   if(auto){const old=state.feeds.filter(f=>!f.at||Date.now()-f.at>18e5);if(old.length)rssRefresh(old)}
@@ -2330,7 +2478,7 @@ async function rssAdd(u){u=u.trim();const e=$('rErr');e.textContent='';if(!u)ret
   catch(x){e.textContent=`Le flux n'a pas pu être ajouté : ${x.message}.`}}
 $('rForm').addEventListener('submit',ev=>{ev.preventDefault();rssAdd($('rUrl').value)});
 $('rRefresh').onclick=()=>rssRefresh(state.feeds);
-$('rQ').addEventListener('input',()=>renderRss());$('rShow').addEventListener('input',()=>renderRss());
+$('rQ').addEventListener('input',()=>renderRss());$('rShow').addEventListener('input',ev=>{setPref('rssShow',ev.target.value);renderRss()});
 $('rRead').addEventListener('click',ev=>{const u=ev.target.dataset.sug;if(u)rssAdd(u)});
 $('rFeeds').addEventListener('click',ev=>{const row=ev.target.closest('.rf');if(!row)return;const id=row.dataset.f;
   if(ev.target.dataset.a==='rdel'){undoable('Flux retiré',()=>{state.feeds=state.feeds.filter(f=>f.id!==id);delete state.feedItems[id];if(rss.cur===id)rss.cur=''});return}
@@ -2380,7 +2528,7 @@ $('fvForm').addEventListener('submit',ev=>{ev.preventDefault();const name=$('fvN
   commit();$('fvDlg').close();renderFavs();toast('Favori enregistré')});
 
 /* Veille : seules des données publiques sont demandées, et affichées comme du texte */
-const VW={sec:'bull',busy:{},err:{},seen:null};
+const VW={sec:'new',busy:{},err:{},seen:null};
 const BULL=[['certfr','Alertes CERT-FR'],['msrc','Bulletins de sécurité Microsoft']];
 const VTTL={bulletin:36e5,school:864e5,eol:864e5,cve:216e5,release:216e5,status:3e5};
 const vKey=(k,a)=>`${k}|${a}`;
@@ -2394,7 +2542,7 @@ const vReduce={school:j=>{const seen={},out=[];for(const r of j.results||[]){if(
 async function vFetch(kind,arg,force){const c=vGet(kind,arg);if(!force&&c&&Date.now()-c.at<VTTL[kind])return;
   const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind,arg})}),t=await r.text();if(!r.ok)throw new Error(t.trim());
   state.vcache=state.vcache||{};state.vcache[vKey(kind,arg)]={at:Date.now(),d:vReduce[kind](JSON.parse(t))}}
-const vArgs=()=>({bull:BULL.map(([k])=>['bulletin',k]),cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
+const vArgs=()=>({new:[...BULL.map(([k])=>['bulletin',k]),...L('wstatus').map(a=>['status',a]),...L('wrepo').map(a=>['release',a]),...L('wcve').map(a=>['cve',a])],bull:BULL.map(([k])=>['bulletin',k]),cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
 const sleep=m=>new Promise(r=>setTimeout(r,m));
 const vBtn=()=>$('vRefresh').textContent=VW.busy[VW.sec]?'Actualisation':'Actualiser';
 /* Chaque section charge de son côté : la pause imposée pour les vulnérabilités ne bloque pas les autres */
@@ -2414,27 +2562,46 @@ function workCal(){const t=today(),y=+t.slice(0,4),end=addDays(t,365),z=prefs().
   const next=[y,y+1].flatMap(a=>Object.entries(feries(a,prefs().ferieZone))).filter(([d])=>d>=t&&d<=end).sort().slice(0,6);
   $('wCal').innerHTML=`<section class="vcard"><h3>Prochains jours fériés</h3>${next.map(([d,n])=>`<div class="vrow"><span>${esc(n)}</span><span class="since">${esc(fmtD(d,{weekday:'short',day:'numeric',month:'short',year:'numeric'}))}</span></div>`).join('')}</section>
   <section class="vcard"><h3>Vacances scolaires, ${esc(z)}</h3>${c&&c.length?c.slice(0,6).map(v=>`<div class="vrow"><span>${esc(v.n)}</span><span class="since">${esc(fD(v.s))} au ${esc(fD(v.e))}</span></div>`).join(''):`<p class="vmore">${e?esc('Calendrier indisponible : '+e):c?'Aucune période à venir trouvée.':'Chargement.'}</p>`}</section>`}
+/* Suivi de lecture de la Veille : un élément est nouveau tant qu'il n'a pas été ouvert, pendant 14 jours */
+const V_DAYS=14;
+const vIsNew=(rk,at,base)=>{if((state.vRead||{})[rk])return false;const t=at?new Date(at).getTime():0;if(t&&Date.now()-t>V_DAYS*864e5)return false;return !(base&&t&&t<=base)};
+function vMark(keys){const now=Date.now(),r={...(state.vRead||{})};for(const k of keys)r[k]=now;for(const[k,t]of Object.entries(r))if(now-t>60*864e5)delete r[k];state.vRead=r;commit()}
+function vItems(sec){const out=[],bullBase=(state.vSeen||{}).bullAt||0;
+  if(sec==='new'||sec==='bull')for(const[k,n]of BULL)for(const i of(vGet('bulletin',k)||{d:[]}).d){const rk='b|'+(i.u||i.t);out.push({rk,u:i.u,t:i.t,at:i.at,src:n,sub:[fD(i.at),i.x&&(i.x.slice(0,170)+(i.x.length>170?'…':''))].filter(Boolean).join(', '),imp:k==='certfr'?{l:'crit',n:'Alerte'}:impOf(`${i.t} ${i.x||''}`),isNew:vIsNew(rk,i.at,bullBase),grp:k})}
+  if(sec==='new'||sec==='cve')for(const a of L('wcve'))for(const v of(vGet('cve',a)||{d:[]}).d){const rk='c|'+v.id;out.push({rk,u:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(v.id),t:v.id,at:v.at,src:'Vulnérabilité, '+a,sub:[fD(v.at),v.txt.slice(0,190)+(v.txt.length>190?'…':'')].filter(Boolean).join(', '),
+    sev:`<span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span>`,imp:v.sv==='CRITICAL'?{l:'crit',n:''}:v.sv==='HIGH'?{l:'high',n:''}:null,isNew:vIsNew(rk,v.at),ana:{id:v.id,tool:a},grp:a})}
+  if(sec==='new'||sec==='maj')for(const a of L('wrepo')){const d=(vGet('release',a)||{}).d;if(!d||!d.t)continue;const rk='r|'+a+'|'+d.t;out.push({rk,u:d.u,t:`${a} ${d.t}`,at:d.at,src:'Nouvelle version',sub:[fD(d.at),d.n&&d.n!==d.t?d.n:''].filter(Boolean).join(', '),imp:impOf(`${d.t} ${d.n}`),isNew:vIsNew(rk,d.at)&&(state.vSeen||{})[a]!==d.t,grp:a})}
+  if(sec==='new'||sec==='status')for(const a of L('wstatus')){const d=(vGet('status',a)||{}).d;if(!d)continue;for(const i of d.inc){const rk='s|'+(i.u||i.n);out.push({rk,u:i.u,t:i.n,at:'',src:'Incident, '+(d.n||a),sub:i.s,imp:/major|critical/.test(d.ind)?{l:'crit',n:'Incident majeur'}:{l:'high',n:'Incident'},isNew:vIsNew(rk,''),grp:a})}}
+  return out}
+const vRank=o=>o.imp?IMP_RANK[o.imp.l]:3;
+function vRow(o,showSrc){return `<div class="vcvew vit${o.imp?' imp-'+o.imp.l:''}${o.isNew?' unread':''}"><button class="vcve" data-u="${esc(o.u||'')}" data-rk="${esc(o.rk)}">${showSrc?`<span class="vsrc">${esc(o.src)}</span>`:''}${o.sev||''}<b>${esc(o.t)}</b>${o.isNew?' '+NEW_PILL:''}${o.imp&&o.imp.n?' '+impPill(o.imp):''}<small>${esc(o.sub||'')}</small></button>${o.ana&&tabOn('cve')?`<button class="btn vana" type="button" data-ana="${esc(o.ana.id)}" data-tool="${esc(o.ana.tool)}" title="Analyser ${esc(o.ana.id)} pour ${esc(o.ana.tool)}">Analyser</button>`:''}</div>`}
+function vNew(){const l=vItems('new').filter(o=>o.isNew).sort((a,b)=>vRank(a)-vRank(b)||String(b.at||'').localeCompare(String(a.at||'')));
+  const busy=VW.busy.new,groups=[['crit','À traiter en priorité'],['mine','Vos produits et mots-clés'],['high','Sécurité'],['','Autres nouveautés']];
+  if(!l.length)return `<section class="vcard"><p class="vmore" style="margin:0">${busy?'Chargement des sources.':'Rien de nouveau : tout a été consulté. Les éléments restent « nouveaux » pendant '+V_DAYS+' jours tant qu\'ils n\'ont pas été ouverts.'}</p></section>`;
+  return groups.map(([g,n])=>{const x=l.filter(o=>(o.imp?o.imp.l:'')===g);return x.length?`<section class="vcard vnewcard"><h3>${esc(n)} <span class="since">${x.length}</span></h3>${x.map(o=>vRow(o,true)).join('')}</section>`:''}).join('')}
 const bullNew=()=>BULL.flatMap(([k])=>(vGet('bulletin',k)||{d:[]}).d).filter(i=>i.at&&new Date(i.at).getTime()>((state.vSeen||{}).bullAt||0));
-function vBull(){const since=VW.seen??((state.vSeen||{}).bullAt||0);return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k);return `<section class="vcard"><h3>${esc(n)}</h3>${c?c.d.map(i=>`<button class="vcve" data-u="${esc(i.u||'')}"><b>${esc(i.t)}</b>${i.at&&new Date(i.at).getTime()>since?' <span class="vok">Nouveau</span>':''}<small>${esc(fD(i.at))}${i.x?', '+esc(i.x.slice(0,170))+(i.x.length>170?'…':''):''}</small></button>`).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vCve(){return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?c.d.map(v=>`<div class="vcvew"><button class="vcve" data-u="https://nvd.nist.gov/vuln/detail/${esc(encodeURIComponent(v.id))}"><span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span><b>${esc(v.id)}</b> <small>${esc(fD(v.at))}, ${esc(v.txt.slice(0,190))}${v.txt.length>190?'…':''}</small></button>${tabOn('cve')?`<button class="btn vana" type="button" data-ana="${esc(v.id)}" data-tool="${esc(a)}" title="Analyser ${esc(v.id)} pour ${esc(a)}">Analyser</button>`:''}</div>`).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
+function vBull(){const it=vItems('bull');return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k),x=it.filter(o=>o.grp===k);return `<section class="vcard"><h3>${esc(n)}</h3>${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vCve(){const it=vItems('cve');return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a),x=it.filter(o=>o.grp===a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
 function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']};
-  return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${d.inc.map(i=>`<button class="vcve" data-u="${esc(i.u)}"><b>${esc(i.n)}</b><small>${esc(i.s)}</small></button>`).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+  return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${vItems('status').filter(o=>o.grp===a).map(o=>vRow(o)).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
 function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{const c=vGet('eol',a),e=vErr('eol',a);
   const row=x=>{const d=typeof x.e==='string'?x.e:'',over=x.e===true||(d&&d<t),soon=d&&!over&&d<addDays(t,180);return `<div class="vrow"><span>${esc(x.c)}${x.lts?' LTS':''}${x.l?` <small class="since">${esc(x.l)}</small>`:''}</span><span class="${over?'vbad':soon?'vwarn':'since'}">${over?esc(d?'Terminé le '+fD(d):'Terminé'):d?esc('Jusqu\'au '+fD(d)):'Sans date'}</span></div>`};
   const list=c?[...c.d].sort((x,y)=>String(y.r).localeCompare(String(x.r))).slice(0,8):[];
   return `<section class="vcard"><h3>${esc(a)}</h3>${list.map(row).join('')}${c&&!list.length?'<p class="vmore">Aucune version trouvée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vRel(){return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),d=c&&c.d,isNew=d&&d.t&&state.vSeen[a]!==d.t;return `<section class="vcard"><h3>${esc(a)}</h3>${d?`<div class="vrow"><span><b>${esc(d.t||'')}</b>${isNew?' <span class="vok">Nouveau</span>':''}</span><span class="since">${esc(fD(d.at))}</span></div><div class="row" style="margin-top:8px">${d.u?`<button class="btn" data-u="${esc(d.u)}">Voir la version</button>`:''}${isNew?`<button class="btn" data-seen="${esc(a)}">Marquer comme vue</button>`:''}</div>`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vBadge(){const n=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length+bullNew().length;$('cWatch').textContent=n||''}
+function vRel(){const it=vItems('maj');return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),o=it.find(x=>x.grp===a);return `<section class="vcard"><h3>${esc(a)}</h3>${o?vRow(o):c?'<p class="vmore">Aucune version publiée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vBadge(){const n=vItems('new').filter(o=>o.isNew).length,down=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length;$('cWatch').textContent=(n+down)||'';const v=$('cVNew');if(v)v.textContent=n||''}
 function vMarkSeen(){if(VW.seen==null)return;if(bullNew().length){state.vSeen={...state.vSeen,bullAt:Date.now()};commit()}VW.seen=null}
 function renderWatch(auto){document.querySelectorAll('#vTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===VW.sec));
   if(VW.sec==='bull'&&VW.seen==null)VW.seen=(state.vSeen||{}).bullAt||0;
-  $('vBody').innerHTML={bull:vBull,cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
+  $('vLegend').innerHTML=LEGEND;
+  $('vBody').innerHTML={new:vNew,bull:vBull,cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
   const ats=vArgs().map(([k,a])=>(vGet(k,a)||{}).at).filter(Boolean);$('vAt').textContent=ats.length?`Mis à jour le ${new Date(Math.min(...ats)).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}`:'';vBadge();
   vBtn();if(auto)vLoad(false)}
-$('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){if(VW.sec==='bull'&&b.dataset.v!=='bull')vMarkSeen();VW.sec=b.dataset.v;renderWatch(true)}});
+$('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){VW.sec=b.dataset.v;renderWatch(true)}});
+$('vAllRead').onclick=()=>{const k=vItems(VW.sec==='maj'?'maj':VW.sec).filter(o=>o.isNew).map(o=>o.rk);if(!k.length)return toast('Rien de nouveau dans cette section');vMark(k);renderWatch();toast(plural(k.length,'élément')+' marqué'+(k.length>1?'s':'')+' comme lu'+(k.length>1?'s':''))};
 $('vRefresh').onclick=()=>vLoad(true);
 $('vCfg').onclick=()=>openSettings('sWatch');
-$('vBody').addEventListener('click',ev=>{const an=ev.target.closest('[data-ana]');if(an)return xFrom(an.dataset.ana,an.dataset.tool);const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);
+$('vBody').addEventListener('click',ev=>{const an=ev.target.closest('[data-ana]');if(an)return xFrom(an.dataset.ana,an.dataset.tool);const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);if(u&&u.dataset.rk&&!(state.vRead||{})[u.dataset.rk]){vMark([u.dataset.rk]);renderWatch()}
   if(s){const a=s.dataset.seen,c=vGet('release',a);state.vSeen=state.vSeen||{};state.vSeen[a]=c.d.t;commit();renderWatch()}});
 $('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
 $('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
@@ -2663,14 +2830,14 @@ async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr')
 
 /* Calendrier du Suivi de travail et Google Agenda */
 const GC={key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false,seq:0};
-const gc=()=>(state.secrets||{}).gcal||{};
-const gcOn=()=>!!gc().refresh;
+const gcCfg=()=>(state.secrets||{}).gcal||{};
+const gcOn=()=>!!gcCfg().refresh;
 const gcReset=()=>{GC.seq++;Object.assign(GC,{key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false})};
 const gridRange=()=>{const r=wkRange();return{from:monday(r.from),to:addDays(monday(r.to),6)}};
 const gcPost=b=>api('/api/gcal',{method:'POST',body:JSON.stringify(b)});
 async function gcLoad(force){if(!gcOn())return;const r=gridRange(),key=r.from+r.to;
   if(!force&&(GC.key===key&&(GC.busy||Date.now()-GC.at<6e5)))return;
-  if(GC.key!==key)GC.ev=[];const seq=++GC.seq,g=gc();GC.key=key;GC.busy=true;GC.err='';gridStat();
+  if(GC.key!==key)GC.ev=[];const seq=++GC.seq,g=gcCfg();GC.key=key;GC.busy=true;GC.err='';gridStat();
   try{const x=await gcPost({op:'events',id:g.id,secret:g.secret,refresh:g.refresh,from:new Date(r.from+'T00:00').toISOString(),to:new Date(addDays(r.to,1)+'T00:00').toISOString()}),j=await x.json();
     if(seq!==GC.seq)return;if(!x.ok)throw new Error(j.error||'Google Agenda est indisponible.');
     GC.ev=j.events||[];GC.acc=j.account||'';GC.partial=!!j.partial;GC.at=Date.now()}
@@ -2703,7 +2870,7 @@ $('wDay').addEventListener('click',ev=>{const b=ev.target.closest('[data-gd]');i
   if(b.dataset.gd==='edit'){ui.wk={mode:'week',at:d};$('wMode').value='week';ui.wkEdit=d;$('dReason').innerHTML=L('reasons').map(r=>`<option value="${esc(r)}"></option>`).join('');renderWork();return}
   const e=(evMap()[d]||[])[+b.dataset.i];if(e&&e.link)favOpen({target:e.link})});
 $('wgAct').onclick=()=>{if(gcOn())gcLoad(true);else{setTab('settings');setShow('sGcal')}};
-function renderGcal(){const g=gc(),a=document.activeElement;if(a!==$('gcId')&&g.id)$('gcId').value=g.id;if(a!==$('gcSec')&&g.secret)$('gcSec').value=g.secret;
+function renderGcal(){const g=gcCfg(),a=document.activeElement;if(a!==$('gcId')&&g.id)$('gcId').value=g.id;if(a!==$('gcSec')&&g.secret)$('gcSec').value=g.secret;
   $('gcOut').hidden=!gcOn();$('gcGo').textContent=gcOn()?'Reconnecter':'Connecter mon compte Google';
   if(!ui.gcWait)$('gcState').textContent=gcOn()?(GC.err?GC.err:`Connecté${GC.acc?' : '+GC.acc:''}.`):'Non connecté. Le calendrier fonctionne aussi sans Google.'}
 $('gcGo').onclick=async()=>{const id=$('gcId').value.trim(),secret=$('gcSec').value.trim(),e=$('gcErr'),b=$('gcGo');e.textContent='';if(!id||!secret){e.textContent='Saisissez d\'abord l\'ID client et le code secret.';return}
@@ -2714,7 +2881,7 @@ $('gcGo').onclick=async()=>{const id=$('gcId').value.trim(),secret=$('gcSec').va
       if(p.status==='ok'){state.secrets={...state.secrets,gcal:{id,secret,refresh:p.refresh}};commit();gcReset();stop();toast('Google Agenda connecté');gcLoad(true);return}
       return stop(p.status==='error'?'Échec : '+p.error+'.':'Connexion interrompue.')}
     stop('Délai de connexion dépassé.')}catch(x){stop('Vesper n\'a pas pu joindre son service local.')}};
-$('gcOut').onclick=async()=>{const g=gc();gcPost({op:'revoke',refresh:g.refresh}).catch(()=>{});state.secrets={...state.secrets,gcal:{id:g.id,secret:g.secret}};commit();gcReset();renderGcal();toast('Google Agenda déconnecté')};
+$('gcOut').onclick=async()=>{const g=gcCfg();gcPost({op:'revoke',refresh:g.refresh}).catch(()=>{});state.secrets={...state.secrets,gcal:{id:g.id,secret:g.secret}};commit();gcReset();renderGcal();toast('Google Agenda déconnecté')};
 $('gcConsole').onclick=()=>favOpen({target:'https://console.cloud.google.com/'});
 /* Journal des erreurs */
 let LG=[];
@@ -2821,7 +2988,15 @@ const THEMES={
  retro:T('Rétro','style','dark','#050A06','#102014','#7DFF9B','#33D65C','#7DFF9B',MONO,'Terminal à phosphore vert'),
  cyber:T('Cyberpunk','style','dark','#0B0714','#211A3E','#EAF6FF','#FF2A9D','#00F0FF',SANS,'Néons et coins coupés'),
  steam:T('Steampunk','style','dark','#17100A','#36261A','#F1E2C4','#C8963E','#E7C17A','"Palatino Linotype",serif','Laiton, cuir et rivets'),
- pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose')};
+ pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose'),
+ aurora:T('Aurore boréale','style','dark','#0A1020','#1A2540','#E8F1FF','#5EF0C2','#B794FF','"Bahnschrift",sans-serif','Lueurs vertes et violettes sur nuit polaire'),
+ lavender:T('Lavande','style','light','#F1EEFA','#FFFFFF','#2A2340','#6D4AD0','#6D4AD0',SANS,'Pastel lilas, formes très arrondies'),
+ coffee:T('Café','style','dark','#1A120D','#33241B','#F3E6D6','#D9A066','#EBC59A',SERIF,'Torréfaction, crème et caramel'),
+ washi:T('Washi','style','light','#F5F1E8','#FFFDF8','#1B1B1B','#B8372A','#A3291D','"Yu Mincho",serif','Papier japonais, encre et vermillon'),
+ blueprint:T('Plan','style','dark','#0D3B66','#155089','#F2F7FF','#FFFFFF','#FFD37A',MONO,'Plan d\'architecte, quadrillage et traits blancs'),
+ solar:T('Solarisé','style','dark','#002B36','#0B4552','#EEE8D5','#D9A91C','#4CC4B9',SANS,'Bleu pétrole et tons chauds, repos des yeux'),
+ hcl:T('Contraste élevé clair','read','light','#FFFFFF','#F0F0F0','#000000','#0035A8','#0035A8',SANS,'Blanc et noir, cadres nets'),
+ dim:T('Pénombre','read','dark','#22252B','#343942','#E4E6EA','#8AB4F8','#A8C7FA',SANS,'Gris doux pour pièce sombre, texte agrandi')};
 const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['stats','Statistiques']];
 const OPTIN=['cve'];
 const tabOn=t=>OPTIN.includes(t)?prefs().onTabs.includes(t):!prefs().offTabs.includes(t);
@@ -2856,7 +3031,7 @@ $('abBeta').innerHTML=Object.values(BETA).map(n=>`<li>${esc(n)}</li>`).join('');
 document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab in BETA){b.querySelector('.tl').insertAdjacentHTML('afterend',betaTag(b.dataset.tab));b.title+=' (bêta)';b.setAttribute('aria-label',b.title)}});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({userName:'',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
+const prefs=()=>({userName:'',rssShow:'unread',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
   const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
@@ -2875,12 +3050,63 @@ function renderSettings(){const p=prefs();
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
   const fixed=!!(THEMES[p.theme]||{}).acc;$('setAccWrap').hidden=fixed;$('setAccNote').hidden=!fixed;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
+  renderHome();
   $('dlgState').textContent=`Coffre chiffré : ${DESK?DESK.file:''}. Une copie chiffrée est conservée chaque jour pendant 30 jours dans le dossier backups.`;
 }
-function openSettings(sec){cnFormsDraw();loadErrLog();loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
-  setShow(sec||ui.setSec||'sApp')}
+function openSettings(sec){SIDX=null;cnFormsDraw();loadErrLog();loadShots();$('pwForm').hidden=true;$('aiMsg').textContent='';$('bkErr').textContent='';setTab('settings');bkRefresh();autoRefresh();
+  setShow(sec||ui.setSec||'sHome')}
 function setShow(id){ui.setSec=id;document.querySelectorAll('#setBody>.card').forEach(c=>c.classList.toggle('on',c.id===id));document.querySelectorAll('#setNav button').forEach(b=>b.setAttribute('aria-current',b.dataset.s===id));scrollTo(0,0);if(id==='sLog')loadErrLog().then(lgSeen)}
-$('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setShow(b.dataset.s)});
+$('setNav').addEventListener('click',ev=>{const b=ev.target.closest('button[data-s]');if(b)setShow(b.dataset.s)});
+/* Paramètres : vue d'ensemble, recherche, confirmation d'enregistrement, valeurs par défaut */
+let chipT=0;
+function savedChip(){clearTimeout(chipT);chipT=setTimeout(()=>{const h=document.querySelector('#setBody>.card.on h2');if(!h||h.closest('#sHome'))return;const o=h.querySelector('.savedchip');if(o)o.remove();h.insertAdjacentHTML('beforeend','<span class="savedchip" role="status">Enregistré</span>');setTimeout(()=>{const c=h.querySelector('.savedchip');if(c)c.remove()},1900)},120)}
+const schedTxt=()=>{const sc=prefs().schedule,days=sc.map((d,i)=>d&&d.length?i:-1).filter(i=>i>=0);if(!days.length)return'Aucun horaire défini';const d0=sc[days[0]],same=days.every(i=>JSON.stringify(sc[i])===JSON.stringify(d0)),ab=['lun','mar','mer','jeu','ven','sam','dim'];
+  const span=days.length>1&&days.every((x,i)=>!i||x===days[i-1]+1)?`${ab[days[0]]}. au ${ab[days[days.length-1]]}.`:days.map(i=>ab[i]+'.').join(', ');
+  return same?`Du ${span}, ${d0.map(([a,b])=>a.replace(':','h')+' à '+b.replace(':','h')).join(' et ')}`:`${days.length} jours travaillés, horaires différents selon le jour`};
+function renderHome(){const p=prefs(),on=OPT_TABS.filter(([k])=>tabOn(k)).length+1,cn=['centreon','itop','dojo'].filter(cnOn).map(k=>CN_LBL[k]),lock=$('setLock').selectedOptions[0];
+  const nLog=+($('cLog').textContent||0);
+  const items=[['sApp','Apparence',(THEMES[p.theme]||THEMES.dark).n,'',''],
+    ['sTabs','Onglets et démarrage',`${on} onglets affichés, ouverture sur ${(TAB_INFO[tabOn(p.startTab)?p.startTab:'journal']||['Journal'])[0]}`,'',''],
+    ['sWork','Horaires et calendrier',schedTxt(),'',''],
+    ['sSave','Sauvegarde',p.backupDir?`Copie de secours dans ${p.backupDir}`:'Copie quotidienne à côté du coffre seulement',p.backupDir?'ok':'warn',p.backupDir?'Dossier de secours actif':'Conseillé : ajoutez un dossier de secours'],
+    ['setSec','Sécurité',`Verrouillage : ${lock?lock.textContent.toLowerCase():''}`,p.autoLock==0?'warn':'',p.autoLock==0?'Verrouillage automatique désactivé':''],
+    ['sGem','Gemini',gemKey()?`Modèle ${ai().model}`:'Sert au compte rendu et à l\'analyse CVE',gemKey()?'ok':'opt',gemKey()?'Clé enregistrée':'Facultatif, non configuré'],
+    ['sGcal','Google Agenda','Évènements dans la vue Calendrier',gcOn()?'ok':'opt',gcOn()?'Connecté':'Facultatif, non connecté'],
+    ['sConn','Connexions','Centreon, iTop et DefectDojo',cn.length?'ok':'opt',cn.length?'Configuré : '+cn.join(', '):'Facultatif, aucune connexion'],
+    ['sWatch','Veille',tabOn('watch')?`${L('wcve').length} produits suivis pour les vulnérabilités`:'L\'onglet Veille est désactivé','',''],
+    ['sLog','Journal des erreurs',nLog?'De nouvelles erreurs sont à consulter':'Aucune nouvelle erreur',nLog?'warn':'',nLog?plural(nLog,'nouvelle erreur'):'']];
+  $('homeGrid').innerHTML=items.map(([id,t,d,c,m])=>`<button class="hcard" type="button" data-go="${id}"><b>${esc(t)}${id==='sGcal'||id==='sConn'?betaTag('gcal'):''}</b><span>${esc(d)}</span>${m?`<em class="${c}">${esc(m)}</em>`:''}</button>`).join('');
+  const dot=(id,c,t)=>{const e=$(id);e.className='sdot '+c;e.title=t};
+  dot('dSave',p.backupDir?'ok':'warn',p.backupDir?'Dossier de secours actif':'Aucun dossier de secours');dot('dGem',gemKey()?'ok':'',gemKey()?'Configuré':'Non configuré');
+  dot('dGcal',gcOn()?'ok':'',gcOn()?'Connecté':'Non connecté');dot('dConn',cn.length?'ok':'',cn.length?'Configuré':'Non configuré')}
+$('homeGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)setShow(b.dataset.go)});
+document.querySelector('#sHome [data-wz]').onclick=wzStart;
+const RESET={sApp:[['theme','accent'],[],'Apparence'],sDisp:[['lisibilite','workWeek'],[],'Affichage'],sTabs:[['offTabs','onTabs','tabStyle','startTab'],[],'Onglets et démarrage'],
+  sLists:[[],['cats','stats','cstats','tools','svcs','reasons'],'Listes de choix'],sWork:[['schedule','schoolZone','ferieZone','otTol'],[],'Horaires et calendrier'],sWatch:[[],['hikeys','wcve','wstatus','weol','wrepo'],'Veille']};
+$('setBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-reset]');if(!b)return;const[keys,lists,n]=RESET[b.dataset.reset];
+  undoable(`${n} : réglages par défaut rétablis`,()=>{const st={...state.settings};keys.forEach(k=>delete st[k]);if(lists.length){st.lists={...(st.lists||{})};lists.forEach(k=>delete st.lists[k])}state.settings=st});applyTheme();renderSettings()});
+$('aiGet').onclick=()=>favOpen({target:'https://aistudio.google.com/apikey'});
+$('eolGet').onclick=()=>favOpen({target:'https://endoflife.date/'});
+/* Recherche dans les paramètres */
+let SIDX=null;
+function setIndex(){SIDX=[];for(const sec of document.querySelectorAll('#setBody>.card')){if(sec.id==='sHome')continue;const st=sec.querySelector('h2').firstChild.textContent.trim();
+  const add=(el,t)=>{t=(t||'').replace(/\s+/g,' ').trim();if(t&&t.length<140)SIDX.push({sec:sec.id,st,el,t,k:fold(t+' '+st),r:el.matches('h2')?3:el.matches('h3')?2:el.matches('button')?1:0})};
+  add(sec.querySelector('h2'),st);sec.querySelectorAll('h3').forEach(h=>add(h,h.textContent));
+  sec.querySelectorAll('label.f').forEach(l=>add(l,[...l.childNodes].filter(n=>n.nodeType===3).map(n=>n.textContent).join(' ')));
+  sec.querySelectorAll('label.check b,.optrow b').forEach(b=>add(b.closest('label')||b,b.textContent));
+  sec.querySelectorAll('button.btn').forEach(b=>add(b,b.textContent))}
+  const EXTRA=[['sApp','Thème, couleurs, police, mode sombre, mode clair'],['setSec','Mot de passe maître, verrouillage'],['sTabs','Nom, prénom, message d\'accueil'],['sSave','Exporter, importer, restaurer, copie'],['sGem','Clé API, compte rendu, IA'],['sConn','Centreon, iTop, DefectDojo, supervision, tickets'],['sWork','Heures supplémentaires, jours fériés, vacances scolaires'],['sAbout','Version, mise à jour, modules en bêta']];
+  for(const[sec,t]of EXTRA){const c=$(sec);SIDX.push({sec,st:c.querySelector('h2').firstChild.textContent.trim(),el:c.querySelector('h2'),t:c.querySelector('h2').firstChild.textContent.trim(),k:fold(t+' '+c.querySelector('h2').textContent),r:3})}}
+let sAct=-1,sHits=[];
+function setSearch(){const q=fold($('setQ').value.trim()),box=$('setRes');if(!q){box.hidden=true;return}if(!SIDX)setIndex();
+  const words=q.split(/\s+/),seen=new Set();sHits=SIDX.filter(x=>words.every(w=>x.k.includes(w))).filter(x=>{const k=x.sec+'|'+x.t;if(seen.has(k))return false;seen.add(k);return true}).sort((a,b)=>a.r-b.r).slice(0,10);sAct=sHits.length?0:-1;
+  box.innerHTML=sHits.length?sHits.map((x,i)=>`<button type="button" role="option" data-i="${i}"${i===sAct?' class="act"':''}>${esc(x.r===3?'Rubrique '+x.st:x.t)}<small>${esc(x.r===3?'Ouvrir la rubrique':x.st)}</small></button>`).join(''):'<p>Aucun réglage trouvé.</p>';box.hidden=false}
+function setGo(i){const x=sHits[i];if(!x)return;$('setRes').hidden=true;$('setQ').value='';setShow(x.sec);setTimeout(()=>{x.el.scrollIntoView({block:'center'});x.el.classList.remove('sethl');void x.el.offsetWidth;x.el.classList.add('sethl');const f=x.el.matches('input,select,textarea,button')?x.el:x.el.querySelector('input,select,textarea');if(f)f.focus({preventScroll:true});else $('setQ').blur()},30)}
+$('setQ').addEventListener('input',setSearch);
+$('setQ').addEventListener('keydown',ev=>{const n=sHits.length;if(ev.key==='ArrowDown'||ev.key==='ArrowUp'){if(!n)return;ev.preventDefault();sAct=(sAct+(ev.key==='ArrowDown'?1:n-1))%n;[...$('setRes').querySelectorAll('button')].forEach((b,i)=>b.classList.toggle('act',i===sAct))}
+  if(ev.key==='Enter'){ev.preventDefault();setGo(sAct)}if(ev.key==='Escape'){$('setQ').value='';$('setRes').hidden=true}});
+$('setRes').addEventListener('mousedown',ev=>{const b=ev.target.closest('[data-i]');if(b){ev.preventDefault();setGo(+b.dataset.i)}});
+$('setQ').addEventListener('blur',()=>setTimeout(()=>{$('setRes').hidden=true},150));
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
 $('setTabs').addEventListener('input',ev=>setTabsOn({[ev.target.dataset.k]:ev.target.checked}));
 $('setTabStyle').addEventListener('input',ev=>setPref('tabStyle',ev.target.value));
@@ -2936,7 +3162,8 @@ $('impFile').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';i
   catch(e){toast('Ce fichier n\'est pas une sauvegarde Vesper')}};
 window.addEventListener('storage',e=>{if(e.key===KEY&&e.newValue){try{state=normalize(JSON.parse(e.newValue));if(document.activeElement!==$('nBody')&&document.activeElement!==$('nTitle'))render()}catch(x){}}});
 
-resetForm();render();initFile();
+try{resetForm();render()}catch(e){window.__boot.report('affichage initial : '+e.message)}
+initFile().catch(e=>window.__boot.report('initialisation : '+e.message));
 </script>
 </body>
 </html>

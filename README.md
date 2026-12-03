@@ -97,7 +97,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
 - Page Paramètres organisée par sections.
-- Dix-sept présentations : trois essentielles, quatre axées sur la lisibilité et dix styles à personnalité propre.
+- Vingt-cinq présentations : trois essentielles, six axées sur la lisibilité (dont Contraste élevé clair et Pénombre) et seize styles à personnalité propre (dont Aurore boréale, Lavande, Café, Washi, Plan et Solarisé).
 - Dix couleurs d'accent pour Système, Nuit et Clair.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
@@ -193,11 +193,28 @@ Après chaque génération, **Détails de la génération** affiche le modèle, 
 
 Avant de l'utiliser, vérifiez que la politique de sécurité de votre entreprise autorise cet envoi. L'accès réseau à `generativelanguage.googleapis.com` est nécessaire.
 
+## Veille et flux RSS : couleurs et nouveautés
+
+- **Couleurs des titres :** rouge pour une menace grave ou exploitée (critique, zero-day, exploitation active, exécution de code à distance, alerte CERT-FR, CVE critique), orange pour la sécurité (faille, correctif, incident, CVE élevée), couleur d'accent pour vos produits suivis et vos mots-clés. Les mots-clés se règlent dans **Paramètres**, **Veille**.
+- **Nouveautés de la Veille :** la première section rassemble tout ce qui n'a pas encore été ouvert (bulletins, vulnérabilités, versions, incidents), classé en « À traiter en priorité », « Vos produits et mots-clés », « Sécurité » et « Autres nouveautés ». Un élément reste nouveau 14 jours tant qu'il n'a pas été ouvert. **Tout marquer comme lu** vide la section affichée.
+- **Flux RSS :** affichage par défaut des articles non lus, regroupés par jour, avec un filtre **Importants** et la possibilité de remettre un article en non lu.
+
 ## Journal des erreurs
 
 **Paramètres**, **Journal des erreurs** liste les échecs de connexion et de service : Centreon, iTop, DefectDojo, Google Agenda, Gemini, Veille, flux RSS et recherche de mises à jour. Chaque ligne donne la date, le module, l'opération, le nom du serveur et le message.
 
 Le fichier `vesper-errors.log` est enregistré à côté du coffre, en clair, et limité à environ 500 Ko. Il ne contient ni identifiant, ni mot de passe, ni clé, ni contenu du coffre : les formes de clés connues sont masquées par sécurité. **Copier le journal** permet de le joindre à un signalement.
+
+Si l'interface ne démarre pas correctement, la cause s'affiche sur l'écran de verrouillage et s'enregistre aussi dans ce fichier, avec la version du moteur d'affichage, sans qu'il soit nécessaire de déverrouiller Vesper.
+
+## Paramètres
+
+Les changements sont enregistrés automatiquement, et la mention « Enregistré » le confirme à côté du titre de la rubrique.
+
+- **Vue d'ensemble :** l'état de chaque rubrique en un coup d'œil (présentation, onglets, horaires, sauvegarde, Gemini, connexions…), avec un rappel quand un réglage est conseillé, comme un dossier de secours.
+- **Recherche :** le champ « Rechercher un réglage » trouve un réglage par son nom, ouvre la bonne rubrique et met le champ en évidence.
+- **Pastilles :** un point vert dans le menu signale les services configurés.
+- **Valeurs par défaut :** chaque rubrique d'usage courant a un bouton pour rétablir ses réglages par défaut, avec la possibilité d'annuler.
 
 ## Modules en bêta
 

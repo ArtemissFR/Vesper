@@ -109,7 +109,7 @@ func alreadyRunning() bool {
 	return string(b) == signature
 }
 
-const appVersion = "1.1.0"
+const appVersion = "1.2.0"
 
 // buildDate est renseignée à la compilation.
 var buildDate = ""
@@ -229,6 +229,19 @@ func main() {
 			return
 		}
 		touch(6 * time.Second)
+		w.WriteHeader(204)
+	})
+	// Erreurs de l'interface au démarrage, avant tout déverrouillage.
+	mux.HandleFunc("/api/bootlog", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) || r.Method != http.MethodPost {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		var c struct{ Msg string }
+		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 4<<10))
+		if json.Unmarshal(b, &c) == nil && c.Msg != "" {
+			logErr("démarrage", "interface", "", c.Msg)
+		}
 		w.WriteHeader(204)
 	})
 	mux.HandleFunc("/api/status", func(w http.ResponseWriter, r *http.Request) {
