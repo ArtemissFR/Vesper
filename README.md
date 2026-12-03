@@ -197,7 +197,12 @@ Avant de l'utiliser, vérifiez que la politique de sécurité de votre entrepris
 
 - **Couleurs des titres :** rouge pour une menace grave ou exploitée (critique, zero-day, exploitation active, exécution de code à distance, alerte CERT-FR, CVE critique), orange pour la sécurité (faille, correctif, incident, CVE élevée), couleur d'accent pour vos produits suivis et vos mots-clés. Les mots-clés se règlent dans **Paramètres**, **Veille**.
 - **Nouveautés de la Veille :** la première section rassemble tout ce qui n'a pas encore été ouvert (bulletins, vulnérabilités, versions, incidents), classé en « À traiter en priorité », « Vos produits et mots-clés », « Sécurité » et « Autres nouveautés ». Un élément reste nouveau 14 jours tant qu'il n'a pas été ouvert. **Tout marquer comme lu** vide la section affichée.
+- **Cartes repliables :** chaque source de la Veille (bulletin, produit, dépôt, service) se replie d'un clic sur son titre, avec le nombre de nouveautés affiché quand elle est repliée ; **Tout replier** et **Tout déplier** agissent sur la section affichée. Vesper retient l'état de chaque carte.
 - **Flux RSS :** affichage par défaut des articles non lus, regroupés par jour, avec un filtre **Importants** et la possibilité de remettre un article en non lu.
+
+## Tâches quotidiennes
+
+Dans le Journal, cochez **Quotidienne** avant d'ajouter une tâche, ou cliquez sur **Rendre quotidienne** dans une ligne existante. La tâche est alors ajoutée automatiquement chaque jour, avec la même catégorie, le même statut et la même durée, à l'ouverture de Vesper ou au changement de jour. Par défaut, elle n'est ajoutée que les jours travaillés de vos horaires de base, hors jours fériés ; le panneau « tâches quotidiennes » au-dessus du tableau permet de choisir « Tous les jours » ou d'arrêter la répétition. Une tâche supprimée du Journal n'est pas recréée le même jour.
 
 ## Journal des erreurs
 
@@ -241,7 +246,7 @@ L'ID client, le code secret et le jeton restent dans le coffre chiffré et ne fi
 Ces connexions sont facultatives. Elles se configurent dans l'assistant de première ouverture, ou dans **Paramètres**, **Centreon et iTop**.
 
 - **Centreon** (API REST v2) : les alertes critiques non traitées s'affichent au-dessus du Check up et se reportent en un clic.
-- **iTop** (API REST/JSON) : les tickets ouverts s'affichent dans le Journal. **Préparer** remplit le formulaire, à compléter puis valider. Le compte doit avoir le profil *REST Services User*.
+- **iTop** (API REST/JSON) : les demandes et les incidents ouverts s'affichent dans le Journal, chacun avec sa propre requête OQL modifiable, et un filtre Tout, Demandes ou Incidents. **Préparer** remplit le formulaire, à compléter puis valider. Le compte doit avoir le profil *REST Services User*.
 
 Vesper ne fait que lire : il ne modifie jamais les alertes ni les tickets. Les accès restent dans le coffre chiffré et ne figurent pas dans les exports. Les requêtes partent directement du poste vers l'adresse saisie, sans proxy ni redirection, et les résultats ne sont gardés qu'en mémoire. Seul ce que vous reportez est enregistré dans le coffre. Une tâche ajoutée au Journal peut figurer dans un compte rendu Gemini si vous en générez un : l'envoi reste soumis à votre relecture et aux termes masqués.
 
@@ -256,7 +261,7 @@ L'onglet **Analyse CVE** est désactivé par défaut. Il s'active dans l'assista
 3. Gemini rédige une fiche en français à partir de ces données : résumé, versions affectées, version installée concernée ou non, conditions d'exploitation, impact, correctif, contournement et recommandations. Le score CVSS et la CWE affichés sont ceux de la NVD.
 Depuis l'onglet **Veille**, section Vulnérabilités, le bouton **Analyser** ouvre l'analyse avec la CVE et le produit déjà remplis, et reprend la version de votre dernière analyse de ce produit.
 
-4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
+4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable, où vous choisissez la destination du finding (produit, engagement et test). La destination enregistrée dans les Paramètres est proposée par défaut, et une case permet de retenir celle choisie. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
 
 Seuls l'identifiant, l'outil, la version et la fiche NVD publique sont transmis à Gemini. La connexion DefectDojo (adresse, clé API v2 et test de destination) se configure dans **Paramètres**, **Connexions**. Elle suit les mêmes règles que Centreon et iTop : accès dans le coffre, connexion directe sans proxy ni redirection, validation de l'empreinte d'un certificat non reconnu. Les analyses sont conservées dans le coffre, 60 au maximum.
 

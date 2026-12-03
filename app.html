@@ -189,6 +189,18 @@ td.wday{white-space:nowrap;font-weight:600}
 .cnhead b{font-family:var(--head);font-weight:600}
 .cnhead .btn:first-of-type{margin-left:auto}
 .cnlist{max-height:230px;overflow:auto;margin-top:6px}
+.itseg{font-size:.86rem}
+.itseg button{padding:3px 10px}
+.cntag.inc{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.dailybox{background:var(--panel);border-radius:var(--r-m);padding:8px 14px;margin:0 0 12px;border:var(--p-border,0)}
+.dailybox summary{cursor:pointer;color:var(--muted);font-size:.92rem}
+.dailyrow{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid var(--line);flex-wrap:wrap}
+.dailyrow:first-child{margin-top:8px}
+.dailyrow .dn{flex:1;min-width:180px}
+.dailyrow .dn small{display:block;color:var(--muted)}
+.dailyrow select{width:auto}
+.recpill{display:inline-block;font-size:.72rem;font-weight:600;padding:0 7px;border-radius:var(--r-p);color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent);vertical-align:1px}
+#eDailyW{margin-right:4px;white-space:nowrap}
 .cnrow{display:flex;gap:10px;align-items:center;padding:6px 0;border-top:1px solid var(--panel2)}
 .cnrow>div{flex:1;min-width:0;overflow-wrap:anywhere}
 .cnrow small{display:block;color:var(--muted)}
@@ -224,6 +236,10 @@ td.wday{white-space:nowrap;font-weight:600}
 .xrefs .btn.link{padding:1px 0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:left}
 .xact{margin-top:16px;gap:8px}
 .xsend{margin-top:16px;padding-top:12px;border-top:1px solid var(--line)}
+.xdest{margin:10px 0 4px;padding:10px 12px;border-radius:var(--r-m);background:var(--panel2)}
+.xdest h4{margin:0 0 2px;font-size:.78rem;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.xdest .xd3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:760px){.xdest .xd3{grid-template-columns:minmax(0,1fr)}}
 .xsend h3{margin:0 0 6px;font-family:var(--head);font-weight:600}
 .xsend .f{margin-top:8px}
 .xsend textarea{min-height:90px;resize:vertical}
@@ -494,7 +510,17 @@ html.tabs-icons nav button[aria-selected=true] .count{background:var(--bg)}
 .vtabs{padding:3px;gap:3px}
 .vtabs button{background:none;border:0;border-radius:8px;padding:6px 12px;cursor:pointer;color:var(--muted)}
 .vtabs button[aria-selected=true]{background:var(--accent);color:var(--onacc);font-weight:600}
-.vgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
+.vfold{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;margin:0;color:inherit;font:inherit;text-align:left;cursor:pointer}
+.vfold .vft{min-width:0;overflow-wrap:anywhere}
+.vfold .chev{flex:none;width:8px;height:8px;border-right:2px solid var(--muted);border-bottom:2px solid var(--muted);transform:rotate(45deg);margin:0 4px 4px 2px;transition:transform .15s}
+.vfold[aria-expanded=false] .chev{transform:rotate(-45deg);margin:0 4px 0 0}
+.vfold .npill,.vfold .vstate{margin-left:auto}
+.vfold .since+.npill,.vfold .since+.vstate{margin-left:auto}
+.vfold .vstate{font-size:.82rem;white-space:nowrap}
+.vfold .vstate+.npill{margin-left:6px}
+.vcard.folded{padding-top:10px;padding-bottom:10px}
+.vcard.folded h3{margin:0}
+.vgrid{align-items:start;display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:12px}
 .vcard{background:var(--panel);border-radius:var(--r-l);padding:14px 16px;border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);min-width:0}
 .vcard h3{margin:0 0 8px;font-family:var(--head);font-size:1.02rem;font-weight:600;overflow-wrap:anywhere}
 .vlegend{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px;margin:-4px 0 12px;color:var(--muted);font-size:.84rem;white-space:normal}
@@ -823,6 +849,7 @@ dialog h3{margin:16px 0 6px}
     <label class="f" id="eAvcWrap" hidden>Avancement %<input type="text" inputmode="numeric" id="eAvc" placeholder="40"></label>
     <label class="f wide">Commentaire<input type="text" id="eCom"></label>
     <div class="actions">
+      <label class="check" id="eDailyW" title="La tâche sera ajoutée automatiquement chaque jour"><input type="checkbox" id="eDaily">Quotidienne</label>
       <button class="btn primary" id="eSubmit">Ajouter</button>
       <button class="btn" type="button" id="eCancel" hidden>Annuler</button>
     </div>
@@ -838,6 +865,7 @@ dialog h3{margin:16px 0 6px}
     <button class="btn" id="csvBtn">Exporter la liste (CSV)</button>
   </div>
   <section class="connbox" id="itPanel" hidden></section>
+  <details class="dailybox" id="dailyBox" hidden><summary id="dailySum"></summary><div id="dailyList"></div></details>
   <div class="tablewrap"><table>
     <thead><tr><th>Flux</th><th>Catégorie</th><th>Nom / référence</th><th>Statut</th><th>Durée</th><th>Commentaire</th><th class="act"><span hidden>Actions</span></th></tr></thead>
     <tbody id="eBody"></tbody>
@@ -991,7 +1019,8 @@ dialog h3{margin:16px 0 6px}
       <button data-v="new">Nouveautés<span class="count" id="cVNew"></span></button><button data-v="bull">Bulletins</button><button data-v="cve">Vulnérabilités</button><button data-v="maj">Mises à jour</button><button data-v="status">État des services</button>
     </div>
     <span class="since" id="vAt"></span>
-    <button class="btn" id="vAllRead" style="margin-left:auto;background:var(--panel)">Tout marquer comme lu</button>
+    <button class="btn" id="vFoldAll" style="margin-left:auto;background:var(--panel)">Tout replier</button>
+    <button class="btn" id="vAllRead" style="background:var(--panel)">Tout marquer comme lu</button>
     <button class="btn" id="vCfg" style="background:var(--panel)">Configurer</button>
     <button class="btn" id="vRefresh" style="background:var(--panel)">Actualiser</button>
   </div>
@@ -1465,7 +1494,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},vRead:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,daily:[],entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},vRead:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -1600,6 +1629,7 @@ async function openVault(){
   renderSelects();resetForm();chkReset();$('cSrc').value=L('tools')[0];$('cSvc').value=L('svcs')[0];
   ui.wk.mode=prefs().wkView;$('wMode').value=ui.wk.mode;setTab(prefs().startTab);
   const d=prefs().backupDir;if(d)bkCall({dir:d}).catch(()=>{});
+  dailyRun();
 }
 $('lForm').addEventListener('submit',async ev=>{ev.preventDefault();
   const pw=$('lPw').value,err=$('lErr'),setup=lockMode==='setup';err.textContent='';
@@ -1725,10 +1755,11 @@ function renderTable(){
       html+=`<tr class="dayrow"><th colspan="7" scope="colgroup">${esc(lab[0].toUpperCase()+lab.slice(1))}${all?`, semaine ${weekNo(cur)}`:''}<span>${fmtDur(tot)}</span></th></tr>`}
     if(e.id===ui.rowJ){html+=editRowJ(e);continue}
     const opts=optsOf(L('stats'),e.statut);
-    html+=`<tr data-id="${esc(e.id)}" class="${e.statut==='En cours'?'rs-doing':'rs-ok'}"><td><span class="tag ${e.flux==='Build'?'Build':'Run'}">${esc(e.flux)}</span></td><td>${esc(e.categorie)}</td><td class="nom">${esc(e.nom)}</td>
+    html+=`<tr data-id="${esc(e.id)}" class="${e.statut==='En cours'?'rs-doing':'rs-ok'}"><td><span class="tag ${e.flux==='Build'?'Build':'Run'}">${esc(e.flux)}</span></td><td>${esc(e.categorie)}</td><td class="nom">${esc(e.nom)}${e.rec&&dailyTpl(e.rec)?' <span class="recpill" title="Tâche quotidienne">Quotidienne</span>':''}</td>
       <td><select class="st${e.statut==='En cours'?' encours':''}" aria-label="Statut">${opts}</select></td>
       <td class="dure">${fmtDur(e.duree)}${e.avancement!=null?`<span class="avc">${esc(e.avancement)} %</span>`:''}</td><td class="com">${esc(e.commentaire)}</td>
-      <td class="act"><button class="btn link" data-a="edit">Modifier</button><button class="btn link" data-a="dup">Dupliquer</button><button class="btn link del" data-a="del">Supprimer</button></td></tr>`}
+      <td class="act"><button class="btn link" data-a="edit">Modifier</button><button class="btn link" data-a="dup">Dupliquer</button><button class="btn link" data-a="daily">${e.rec&&dailyTpl(e.rec)?'Arrêter la répétition':'Rendre quotidienne'}</button><button class="btn link del" data-a="del">Supprimer</button></td></tr>`}
+  renderDaily();
   const fil=$('fQ').value||$('fFlux').value||$('fCat').value||$('fStat').value||ui.day;
   $('eBody').innerHTML=html||`<tr><td colspan="7" class="empty" style="border:0">${fil?'Aucune tâche ne correspond à ces filtres.':'Saisissez votre première tâche dans le formulaire ci-dessus.'}</td></tr>`;
 }
@@ -1736,7 +1767,7 @@ function syncFlux(){const b=document.querySelector('input[name=flux]:checked').v
 document.querySelectorAll('input[name=flux]').forEach(r=>r.addEventListener('change',syncFlux));
 function resetForm(keepDate){
   ui.editId=null;$('eForm').classList.remove('editing');$('eSubmit').textContent='Ajouter';$('eCancel').hidden=true;
-  $('eNom').value='';$('eDur').value='';$('eAvc').value='';$('eCom').value='';$('eStat').selectedIndex=0;
+  $('eNom').value='';$('eDur').value='';$('eAvc').value='';$('eCom').value='';$('eStat').selectedIndex=0;$('eDaily').checked=false;$('eDailyW').hidden=false;
   if(!keepDate)$('eDate').value=ui.day||(today()>=ui.week&&today()<addDays(ui.week,7)?today():ui.week);
 }
 function fillForm(e,edit){
@@ -1744,6 +1775,7 @@ function fillForm(e,edit){
   $('eCat').value=e.categorie;$('eNom').value=e.nom;$('eStat').value=e.statut;$('eCom').value=e.commentaire||'';
   if(e.duree&&e.duree%60===0){$('eDur').value=e.duree/60;$('eUnit').value='h'}else{$('eDur').value=e.duree||'';$('eUnit').value='min'}
   $('eAvc').value=e.avancement??'';syncFlux();
+  $('eDaily').checked=false;$('eDailyW').hidden=!!edit;
   ui.editId=edit?e.id:null;$('eForm').classList.toggle('editing',!!edit);$('eSubmit').textContent=edit?'Enregistrer':'Ajouter';$('eCancel').hidden=!edit;
   $('eForm').scrollIntoView({block:'nearest'});$('eNom').focus();
 }
@@ -1756,7 +1788,7 @@ $('eForm').addEventListener('submit',ev=>{ev.preventDefault();
   const v={avancement,date:$('eDate').value,flux:fluxV,categorie:$('eCat').value,nom:$('eNom').value.trim(),statut:$('eStat').value,duree,commentaire:$('eCom').value.trim()};
   if(!v.nom||!v.date)return;
   if(ui.editId){Object.assign(state.entries.find(e=>e.id===ui.editId),v);toast('Tâche enregistrée')}
-  else{state.entries.push({id:uid(),created:Date.now(),...v});toast('Tâche ajoutée')}
+  else{const e={id:uid(),created:Date.now(),...v};if($('eDaily').checked){const t=dailyFrom(e);e.rec=t.id;toast('Tâche quotidienne créée : elle sera ajoutée automatiquement chaque jour')}else toast('Tâche ajoutée');state.entries.push(e)}
   const wk=monday(v.date);if(wk!==ui.week&&$('fPer').value==='week'){ui.week=wk;ui.day=null}
   commit();resetForm(true);render();$('eNom').focus();
 });
@@ -1767,6 +1799,7 @@ $('eBody').addEventListener('click',ev=>{
   if(a==='save')saveRowJ(ev.target.closest('tr'));
   if(a==='cancel'){ui.rowJ=null;renderTable()}
   if(a==='dup'){resetForm();fillForm({...e,date:today()},false);toast('Vérifiez puis cliquez sur Ajouter')}
+  if(a==='daily'){if(e.rec&&dailyTpl(e.rec)){const t=dailyTpl(e.rec);undoable(`« ${t.nom} » n'est plus quotidienne`,()=>{state.daily=state.daily.filter(x=>x.id!==t.id)})}else{const t=dailyFrom(e);e.rec=t.id;commit();render();toast(`« ${e.nom} » sera ajoutée automatiquement chaque jour`)}}
   if(a==='del')undoable('Tâche supprimée',()=>{state.entries=state.entries.filter(x=>x.id!==id);if(ui.rowJ===id)ui.rowJ=null});
 });
 $('eBody').addEventListener('dblclick',ev=>{const tr=ev.target.closest('tr[data-id]');if(tr&&!tr.classList.contains('editrow')&&!ev.target.closest('select,button'))startRowJ(tr.dataset.id)});
@@ -1783,6 +1816,21 @@ const goWeek=w=>{ui.week=w;ui.day=null;ui.rowJ=null;if(!ui.editId)resetForm();re
 $('prevW').onclick=()=>goWeek(addDays(ui.week,-7));$('nextW').onclick=()=>goWeek(addDays(ui.week,7));
 $('todayW').onclick=()=>{goWeek(monday(today()));$('fPer').value='week';render()};
 ['fQ','fFlux','fCat','fStat','fPer'].forEach(i=>$(i).addEventListener('input',renderTable));
+
+/* Tâches quotidiennes : un modèle par tâche, ajouté une fois par jour à l'ouverture de Vesper */
+const dailyTpl=id=>(state.daily||[]).find(t=>t.id===id);
+function dailyFrom(e){const t={id:uid(),flux:e.flux,categorie:e.categorie,nom:e.nom,statut:e.statut,duree:e.duree,commentaire:e.commentaire||'',avancement:e.avancement??null,days:'work',last:e.date>today()?today():e.date};state.daily=[...(state.daily||[]),t];return t}
+const isWorkDay=d=>{const sc=prefs().schedule[(parse(d).getDay()+6)%7];return !!(sc&&sc.length)&&!ferieOf(d)};
+function dailyRun(){if(!session||!state||!(state.daily||[]).length)return;const d=today();let n=0;
+  for(const t of state.daily){if(t.last>=d)continue;t.last=d;if(t.days==='work'&&!isWorkDay(d))continue;if(state.entries.some(e=>e.rec===t.id&&e.date===d))continue;
+    state.entries.push({id:uid(),created:Date.now(),date:d,flux:t.flux,categorie:t.categorie,nom:t.nom,statut:t.statut,duree:t.duree,commentaire:t.commentaire,avancement:t.avancement,rec:t.id});n++}
+  commit();if(n){if(ui.tab==='journal')render();toast(n>1?`${n} tâches quotidiennes ajoutées pour aujourd'hui`:'1 tâche quotidienne ajoutée pour aujourd\'hui')}}
+setInterval(dailyRun,6e4);
+function renderDaily(){const l=state.daily||[],box=$('dailyBox');box.hidden=!l.length;if(!l.length)return;
+  $('dailySum').textContent=`${plural(l.length,'tâche quotidienne')}, ajoutée${l.length>1?'s':''} automatiquement chaque jour`;
+  $('dailyList').innerHTML=l.map(t=>`<div class="dailyrow" data-id="${esc(t.id)}"><span class="tag ${t.flux==='Build'?'Build':'Run'}">${esc(t.flux)}</span><span class="dn"><b>${esc(t.nom)}</b><small>${esc([t.categorie,t.statut,t.duree?fmtDur(t.duree):''].filter(Boolean).join(', '))}</small></span><select aria-label="Jours" data-a="days"><option value="work"${t.days==='work'?' selected':''}>Jours travaillés, hors fériés</option><option value="all"${t.days==='all'?' selected':''}>Tous les jours</option></select><button class="btn link del" data-a="stop">Arrêter</button></div>`).join('')+'<p class="hint since" style="margin:8px 0 0">Les jours travaillés sont ceux de vos horaires de base. Une tâche supprimée du journal n\'est pas recréée le même jour.</p>'}
+$('dailyList').addEventListener('click',ev=>{const b=ev.target.closest('[data-a=stop]');if(!b)return;const id=b.closest('[data-id]').dataset.id,t=dailyTpl(id);undoable(`« ${t.nom} » n'est plus quotidienne`,()=>{state.daily=state.daily.filter(x=>x.id!==id)})});
+$('dailyList').addEventListener('change',ev=>{const s=ev.target.closest('[data-a=days]');if(!s)return;dailyTpl(s.closest('[data-id]').dataset.id).days=s.value;commit()});
 
 const safe=s=>{s=String(s??'');if(/^[=+\-@\t\r]/.test(s))s="'"+s;return /[;"\n\r]/.test(s)?`"${s.replace(/"/g,'""')}"`:s};
 function download(name,text,type){const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type}));a.download=name;a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)}
@@ -2574,40 +2622,56 @@ function vItems(sec){const out=[],bullBase=(state.vSeen||{}).bullAt||0;
   if(sec==='new'||sec==='status')for(const a of L('wstatus')){const d=(vGet('status',a)||{}).d;if(!d)continue;for(const i of d.inc){const rk='s|'+(i.u||i.n);out.push({rk,u:i.u,t:i.n,at:'',src:'Incident, '+(d.n||a),sub:i.s,imp:/major|critical/.test(d.ind)?{l:'crit',n:'Incident majeur'}:{l:'high',n:'Incident'},isNew:vIsNew(rk,''),grp:a})}}
   return out}
 const vRank=o=>o.imp?IMP_RANK[o.imp.l]:3;
+/* Cartes repliables : l'état est retenu pour chaque source */
+const vFolded=k=>!!(prefs().vFold||{})[k];
+function vCard(k,title,body,o={}){const f=vFolded(k),n=o.n||0;
+  return `<section class="vcard${o.cls?' '+o.cls:''}${f?' folded':''}"><h3><button type="button" class="vfold" data-fold="${esc(k)}" aria-expanded="${!f}" title="${f?'Déplier':'Replier'}"><span class="chev" aria-hidden="true"></span><span class="vft">${esc(title)}</span>${o.count!=null?`<span class="since">${o.count}</span>`:''}${o.state||''}${f&&n?`<span class="npill">${n} nouveau${n>1?'x':''}</span>`:''}</button></h3>${f?'':body}</section>`}
 function vRow(o,showSrc){return `<div class="vcvew vit${o.imp?' imp-'+o.imp.l:''}${o.isNew?' unread':''}"><button class="vcve" data-u="${esc(o.u||'')}" data-rk="${esc(o.rk)}">${showSrc?`<span class="vsrc">${esc(o.src)}</span>`:''}${o.sev||''}<b>${esc(o.t)}</b>${o.isNew?' '+NEW_PILL:''}${o.imp&&o.imp.n?' '+impPill(o.imp):''}<small>${esc(o.sub||'')}</small></button>${o.ana&&tabOn('cve')?`<button class="btn vana" type="button" data-ana="${esc(o.ana.id)}" data-tool="${esc(o.ana.tool)}" title="Analyser ${esc(o.ana.id)} pour ${esc(o.ana.tool)}">Analyser</button>`:''}</div>`}
 function vNew(){const l=vItems('new').filter(o=>o.isNew).sort((a,b)=>vRank(a)-vRank(b)||String(b.at||'').localeCompare(String(a.at||'')));
   const busy=VW.busy.new,groups=[['crit','À traiter en priorité'],['mine','Vos produits et mots-clés'],['high','Sécurité'],['','Autres nouveautés']];
   if(!l.length)return `<section class="vcard"><p class="vmore" style="margin:0">${busy?'Chargement des sources.':'Rien de nouveau : tout a été consulté. Les éléments restent « nouveaux » pendant '+V_DAYS+' jours tant qu\'ils n\'ont pas été ouverts.'}</p></section>`;
-  return groups.map(([g,n])=>{const x=l.filter(o=>(o.imp?o.imp.l:'')===g);return x.length?`<section class="vcard vnewcard"><h3>${esc(n)} <span class="since">${x.length}</span></h3>${x.map(o=>vRow(o,true)).join('')}</section>`:''}).join('')}
+  return groups.map(([g,n])=>{const x=l.filter(o=>(o.imp?o.imp.l:'')===g);return x.length?vCard('new|'+g,n,x.map(o=>vRow(o,true)).join(''),{cls:'vnewcard',count:x.length,n:x.length}):''}).join('')}
 const bullNew=()=>BULL.flatMap(([k])=>(vGet('bulletin',k)||{d:[]}).d).filter(i=>i.at&&new Date(i.at).getTime()>((state.vSeen||{}).bullAt||0));
-function vBull(){const it=vItems('bull');return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k),x=it.filter(o=>o.grp===k);return `<section class="vcard"><h3>${esc(n)}</h3>${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vCve(){const it=vItems('cve');return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a),x=it.filter(o=>o.grp===a);return `<section class="vcard"><h3>${esc(a)}</h3>${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}</section>`}).join('')}</div>`}
-function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']};
-  return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']);return `<section class="vcard"><h3>${esc(d&&d.n||a)}</h3>${d?`<div class="vrow"><span class="${l[0]}">${esc(l[1])}</span></div>${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${vItems('status').filter(o=>o.grp===a).map(o=>vRow(o)).join('')}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+function vBull(){const it=vItems('bull');return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k),x=it.filter(o=>o.grp===k);return vCard('bull|'+k,n,`${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`,{n:x.filter(o=>o.isNew).length})}).join('')}</div>`}
+function vCve(){const it=vItems('cve');return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a),x=it.filter(o=>o.grp===a);return vCard('cve|'+a,a,`${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}`,{n:x.filter(o=>o.isNew).length,count:c?x.length:null})}).join('')}</div>`}
+function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']},it=vItems('status');
+  return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']),x=it.filter(o=>o.grp===a);return vCard('status|'+a,d&&d.n||a,`${d?`${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${x.map(o=>vRow(o)).join('')}${!d.bad.length&&!x.length?'<p class="vmore">Aucun incident en cours.</p>':''}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`,{n:x.filter(o=>o.isNew).length,state:l?`<span class="vstate ${l[0]}">${esc(l[1])}</span>`:''})}).join('')}</div>`}
 function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{const c=vGet('eol',a),e=vErr('eol',a);
   const row=x=>{const d=typeof x.e==='string'?x.e:'',over=x.e===true||(d&&d<t),soon=d&&!over&&d<addDays(t,180);return `<div class="vrow"><span>${esc(x.c)}${x.lts?' LTS':''}${x.l?` <small class="since">${esc(x.l)}</small>`:''}</span><span class="${over?'vbad':soon?'vwarn':'since'}">${over?esc(d?'Terminé le '+fD(d):'Terminé'):d?esc('Jusqu\'au '+fD(d)):'Sans date'}</span></div>`};
   const list=c?[...c.d].sort((x,y)=>String(y.r).localeCompare(String(x.r))).slice(0,8):[];
-  return `<section class="vcard"><h3>${esc(a)}</h3>${list.map(row).join('')}${c&&!list.length?'<p class="vmore">Aucune version trouvée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
-function vRel(){const it=vItems('maj');return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),o=it.find(x=>x.grp===a);return `<section class="vcard"><h3>${esc(a)}</h3>${o?vRow(o):c?'<p class="vmore">Aucune version publiée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}</section>`}).join('')}</div>`}
+  return vCard('eol|'+a,a,`${list.map(row).join('')}${c&&!list.length?'<p class="vmore">Aucune version trouvée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`)}).join('')}</div>`}
+function vRel(){const it=vItems('maj');return `<div class="vgrid">${L('wrepo').map(a=>{const c=vGet('release',a),e=vErr('release',a),o=it.find(x=>x.grp===a);return vCard('rel|'+a,a,`${o?vRow(o):c?'<p class="vmore">Aucune version publiée.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`,{n:o&&o.isNew?1:0})}).join('')}</div>`}
 function vBadge(){const n=vItems('new').filter(o=>o.isNew).length,down=L('wstatus').filter(a=>{const c=vGet('status',a);return c&&c.d.ind&&c.d.ind!=='none'}).length;$('cWatch').textContent=(n+down)||'';const v=$('cVNew');if(v)v.textContent=n||''}
 function vMarkSeen(){if(VW.seen==null)return;if(bullNew().length){state.vSeen={...state.vSeen,bullAt:Date.now()};commit()}VW.seen=null}
 function renderWatch(auto){document.querySelectorAll('#vTabs button').forEach(b=>b.setAttribute('aria-selected',b.dataset.v===VW.sec));
   if(VW.sec==='bull'&&VW.seen==null)VW.seen=(state.vSeen||{}).bullAt||0;
   $('vLegend').innerHTML=LEGEND;
+  requestAnimationFrame(vFoldBtn);
   $('vBody').innerHTML={new:vNew,bull:vBull,cve:vCve,status:vStatus,maj:()=>`<h3 class="shday">Versions des logiciels</h3>${vRel()}<h3 class="shday">Fin de vie des produits</h3>${vEol()}`}[VW.sec]();
   const ats=vArgs().map(([k,a])=>(vGet(k,a)||{}).at).filter(Boolean);$('vAt').textContent=ats.length?`Mis à jour le ${new Date(Math.min(...ats)).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}`:'';vBadge();
   vBtn();if(auto)vLoad(false)}
 $('vTabs').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b){VW.sec=b.dataset.v;renderWatch(true)}});
+function vFoldBtn(){const b=[...document.querySelectorAll('#vBody [data-fold]')];$('vFoldAll').hidden=!b.length;$('vFoldAll').textContent=b.some(x=>x.getAttribute('aria-expanded')==='true')?'Tout replier':'Tout déplier'}
+function vFoldSet(keys,v){const m={...(prefs().vFold||{})};for(const k of keys){if(v)m[k]=1;else delete m[k]}setPref('vFold',m);renderWatch()}
+$('vFoldAll').onclick=()=>{const b=[...document.querySelectorAll('#vBody [data-fold]')];vFoldSet(b.map(x=>x.dataset.fold),b.some(x=>x.getAttribute('aria-expanded')==='true'))};
 $('vAllRead').onclick=()=>{const k=vItems(VW.sec==='maj'?'maj':VW.sec).filter(o=>o.isNew).map(o=>o.rk);if(!k.length)return toast('Rien de nouveau dans cette section');vMark(k);renderWatch();toast(plural(k.length,'élément')+' marqué'+(k.length>1?'s':'')+' comme lu'+(k.length>1?'s':''))};
 $('vRefresh').onclick=()=>vLoad(true);
 $('vCfg').onclick=()=>openSettings('sWatch');
-$('vBody').addEventListener('click',ev=>{const an=ev.target.closest('[data-ana]');if(an)return xFrom(an.dataset.ana,an.dataset.tool);const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);if(u&&u.dataset.rk&&!(state.vRead||{})[u.dataset.rk]){vMark([u.dataset.rk]);renderWatch()}
+$('vBody').addEventListener('click',ev=>{const fo=ev.target.closest('[data-fold]');if(fo)return vFoldSet([fo.dataset.fold],!vFolded(fo.dataset.fold));const an=ev.target.closest('[data-ana]');if(an)return xFrom(an.dataset.ana,an.dataset.tool);const u=ev.target.closest('[data-u]'),s=ev.target.closest('[data-seen]');if(u&&u.dataset.u)vOpen(u.dataset.u);if(u&&u.dataset.rk&&!(state.vRead||{})[u.dataset.rk]){vMark([u.dataset.rk]);renderWatch()}
   if(s){const a=s.dataset.seen,c=vGet('release',a);state.vSeen=state.vSeen||{};state.vSeen[a]=c.d.t;commit();renderWatch()}});
 $('setZone').addEventListener('input',ev=>{setPref('schoolZone',ev.target.value);schoolLoad()});
 $('setFer').addEventListener('input',ev=>{setPref('ferieZone',ev.target.value)});
 
 /* Centreon et iTop : lecture seule, accès dans le coffre, résultats en mémoire */
 const CN_LBL={centreon:'Centreon',itop:'iTop',dojo:'DefectDojo'};
+const IT_REQ="SELECT UserRequest WHERE status NOT IN ('resolved','closed','rejected')",IT_INC="SELECT Incident WHERE status NOT IN ('resolved','closed')";
+/* iTop : une requête pour les demandes, une pour les incidents, résultats réunis */
+async function cnFetch(k,c){if(k!=='itop'){const r=await cnCall(k,c),j=await r.json();return r.ok?{items:j.items,plain:j.plain}:{err:j.error||'erreur inconnue',fingerprint:j.fingerprint}}
+  const parts=[['req',c.wreq!==false,(c.oqlReq??c.oql)||IT_REQ],['inc',c.winc!==false,c.oqlInc||IT_INC]].filter(p=>p[1]);if(!parts.length)return{err:'aucune requête activée'};
+  const out={items:[],plain:false,errs:[]};
+  for(const[kind,,oql]of parts){const r=await cnCall('itop',c,{oql}),j=await r.json();if(j.fingerprint)return{err:j.error,fingerprint:j.fingerprint};
+    if(r.ok){out.items.push(...j.items.map(t=>({...t,kind})));out.plain=out.plain||j.plain}else out.errs.push((kind==='inc'?'incidents : ':'demandes : ')+(j.error||'erreur inconnue'))}
+  if(out.errs.length===parts.length)return{err:out.errs.join(' ; ')};out.err=out.errs.join(' ; ');return out}
 const CN_LOCAL='Les accès restent chiffrés dans le coffre de ce poste. Vesper contacte directement vos serveurs, sans proxy ni service externe, et les résultats ne sont pas enregistrés.';
 const CN_ST={new:'Nouveau',assigned:'Affecté',pending:'En attente',waiting_for_approval:'À approuver',approved:'Approuvé',escalated_tto:'Escaladé',escalated_ttr:'Escaladé',redispatched:'Réaffecté',resolved:'Résolu',closed:'Clos',rejected:'Rejeté'};
 const cnNew=()=>({items:null,at:0,busy:false,err:'',seq:0,plain:false});
@@ -2616,27 +2680,30 @@ const cnCfg=k=>((state.secrets||{}).conn||{})[k]||{};
 const cnOn=k=>!!(cnCfg(k).url&&cnCfg(k).secret);
 const cnCall=(k,c,x={})=>api('/api/conn',{method:'POST',body:JSON.stringify({op:k,url:c.url,login:c.login||'',secret:c.secret,pin:c.pin||'',warn:!!c.warn,acked:!!c.acked,oql:c.oql||'',...x})});
 const cnBad=v=>v.url&&!/^https?:\/\/[^\s/]/i.test(v.url)?'l\'adresse doit commencer par https://':v.url&&!v.secret?'indiquez le mot de passe ou le jeton':'';
-function cnWipe(){for(const k in CN)CN[k]={...cnNew(),seq:CN[k].seq+1};$('xOut').innerHTML=$('xHist').innerHTML=$('xErr').textContent='';ui.xSend=ui.xDraft=null;$('sConnBody').innerHTML='';$('wzBody').innerHTML='';document.documentElement.classList.remove('wizard');$('cnPanel').hidden=$('itPanel').hidden=true}
-function cnSave(k,v){const c={...((state.secrets||{}).conn||{})};if(v.url)c[k]=v;else delete c[k];state.secrets={...state.secrets,conn:c};CN[k]={...cnNew(),seq:CN[k].seq+1};commit()}
+function cnWipe(){XL.products=null;XL.engagements={};XL.tests={};for(const k in CN)CN[k]={...cnNew(),seq:CN[k].seq+1};$('xOut').innerHTML=$('xHist').innerHTML=$('xErr').textContent='';ui.xSend=ui.xDraft=null;ui.itKind='all';$('sConnBody').innerHTML='';$('wzBody').innerHTML='';document.documentElement.classList.remove('wizard');$('cnPanel').hidden=$('itPanel').hidden=true}
+function cnSave(k,v){if(k==='dojo'){XL.products=null;XL.engagements={};XL.tests={}}const c={...((state.secrets||{}).conn||{})};if(v.url)c[k]=v;else delete c[k];state.secrets={...state.secrets,conn:c};CN[k]={...cnNew(),seq:CN[k].seq+1};commit()}
 function cnForm(k){if(k==='dojo')return ddForm();const c=cnCfg(k),it=k==='itop';return `<div class="cnform" data-conn="${k}"><h3>${CN_LBL[k]}${betaTag(k)}</h3>
   <label class="f">Adresse${it?' de iTop':' de Centreon'}<input type="text" inputmode="url" data-f="url" spellcheck="false" autocomplete="off" placeholder="${it?'https://itop.exemple.local':'https://centreon.exemple.local/centreon'}" value="${esc(c.url||'')}"></label>
   <div class="wzgrid"><label class="f">Identifiant, vide avec un jeton<input type="text" data-f="login" spellcheck="false" autocomplete="off" value="${esc(c.login||'')}"></label><label class="f">Mot de passe ou jeton<input type="password" data-f="secret" autocomplete="new-password" value="${esc(c.secret||'')}"></label></div>
   ${it?`<label class="f" style="margin-top:8px">Agent à afficher, vide pour tous les tickets<input type="text" data-f="agent" spellcheck="false" autocomplete="off" value="${esc(c.agent||'')}"></label>
-  <label class="f" style="margin-top:8px">Requête OQL, facultative<input type="text" data-f="oql" spellcheck="false" autocomplete="off" placeholder="SELECT UserRequest WHERE status NOT IN ('resolved','closed','rejected')" value="${esc(c.oql||'')}"></label>`
+  <label class="check" style="margin-top:10px"><input type="checkbox" data-f="wreq"${c.wreq===false?'':' checked'}>Afficher les demandes</label>
+  <label class="f">Requête OQL des demandes, laissez vide pour la valeur proposée<input type="text" data-f="oqlReq" spellcheck="false" autocomplete="off" placeholder="${esc(IT_REQ)}" value="${esc(c.oqlReq??c.oql??'')}"></label>
+  <label class="check" style="margin-top:10px"><input type="checkbox" data-f="winc"${c.winc===false?'':' checked'}>Afficher les incidents</label>
+  <label class="f">Requête OQL des incidents, laissez vide pour la valeur proposée<input type="text" data-f="oqlInc" spellcheck="false" autocomplete="off" placeholder="${esc(IT_INC)}" value="${esc(c.oqlInc||'')}"></label>`
   :`<label class="check" style="margin-top:8px"><input type="checkbox" data-f="warn"${c.warn?' checked':''}>Inclure Warning et Unknown</label><label class="check"><input type="checkbox" data-f="acked"${c.acked?' checked':''}>Inclure les alertes acquittées ou en maintenance</label>`}
   <p class="hint since" style="margin:8px 0 0">${it?'Le compte doit avoir le profil REST Services User.':'Un compte dédié avec un accès en lecture suffit.'}</p>
   <div class="row"><button class="btn" type="button" data-cn="test">Tester et enregistrer</button>${c.url?'<button class="btn link del" type="button" data-cn="del">Retirer la connexion</button>':''}</div>
   <p class="okmsg" data-m role="status"></p><div data-c></div></div>`}
 function cnRead(b){const k=b.dataset.conn,o=cnCfg(k),g=f=>{const e=b.querySelector(`[data-f=${f}]`);return !e?undefined:e.type==='checkbox'?e.checked:e.value.trim()},url=g('url').replace(/\/+$/,'');
-  const same=o.url===url;return {url,login:g('login')||'',secret:g('secret'),pin:b.dataset.pin||(same?o.pin:'')||'',warn:g('warn'),acked:g('acked'),agent:g('agent'),oql:g('oql'),...(k==='dojo'&&same&&o.test?{test:o.test,testLabel:o.testLabel}:{})}}
+  const same=o.url===url;return {url,wreq:g('wreq'),winc:g('winc'),oqlReq:g('oqlReq'),oqlInc:g('oqlInc'),login:g('login')||'',secret:g('secret'),pin:b.dataset.pin||(same?o.pin:'')||'',warn:g('warn'),acked:g('acked'),agent:g('agent'),oql:g('oql'),...(k==='dojo'&&same&&o.test?{test:o.test,testLabel:o.testLabel,prod:o.prod,eng:o.eng}:{})}}
 const cnMine=(k,items,c)=>{if(k!=='itop'||!c.agent)return items;const a=c.agent.toLowerCase();return items.filter(t=>(t.agent||'').toLowerCase().includes(a))};
 async function cnTest(b,v){const k=b.dataset.conn,m=b.querySelector('[data-m]'),box=b.querySelector('[data-c]'),e=cnBad(v);box.innerHTML='';$('wzErr').textContent='';
   if(!v.url){m.textContent='Saisissez d\'abord l\'adresse.';return}if(e){m.textContent=e[0].toUpperCase()+e.slice(1)+'.';return}
   cnSave(k,v);m.textContent='Connexion en cours.';
-  try{const r=await cnCall(k,v),j=await r.json();
-    if(r.ok){const n=cnMine(k,j.items,v).length;m.textContent=`Connexion réussie : ${k==='dojo'?plural(n,'produit'):k==='itop'?plural(n,'ticket'):plural(n,'alerte')}.`;if(k==='dojo')ddShow(b,j.items);
+  try{const j=await cnFetch(k,v);
+    if(j.items){const l=cnMine(k,j.items,v),n=l.length;m.textContent=`Connexion réussie : ${k==='dojo'?plural(n,'produit'):k==='itop'?`${plural(l.filter(t=>t.kind==='req').length,'demande')} et ${plural(l.filter(t=>t.kind==='inc').length,'incident')}`:plural(n,'alerte')}.${j.err?' Attention, '+j.err+'.':''}`;if(k==='dojo'){XL.products=null;ddShow(b,j.items)}
       if(j.plain)box.innerHTML='<p class="cnwarn">Adresse en http : le mot de passe circule sans chiffrement sur le réseau. Préférez https.</p>';return}
-    m.textContent='Échec : '+(j.error||'erreur inconnue')+'.';
+    m.textContent='Échec : '+(j.err||'erreur inconnue')+'.';
     if(j.fingerprint)box.innerHTML=`<p class="cnfp">Empreinte SHA-256 du certificat : <b>${esc(j.fingerprint)}</b></p><p class="hint">Comparez-la à celle de votre serveur. Si elles correspondent, Vesper n'acceptera plus que ce certificat.</p><div class="row"><button class="btn" type="button" data-cn="trust" data-fp="${esc(j.fingerprint)}">Faire confiance à ce certificat</button></div>`}
   catch(x){m.textContent='Vesper n\'a pas pu joindre son service local.'}}
 document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cn]');if(!c)return;const b=c.closest('[data-conn]'),k=b.dataset.conn;
@@ -2646,25 +2713,26 @@ document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cn]');if
 function cnFormsDraw(){$('cnLocal').textContent=CN_LOCAL;$('sConnBody').innerHTML=cnForm('centreon')+cnForm('itop')+cnForm('dojo')}
 async function cnLoad(k,force){if(!cnOn(k))return;const n=CN[k];if(n.busy||(!force&&Date.now()-n.at<3e5))return;
   const seq=++n.seq;n.busy=true;n.err='';cnDraw(k);let items=null,err='';
-  try{const r=await cnCall(k,cnCfg(k)),j=await r.json();if(r.ok)items=j.items;else err=j.fingerprint?'certificat à valider dans les Paramètres':j.error}catch(e){err='service local injoignable'}
+  try{const j=await cnFetch(k,cnCfg(k));if(j.items){items=j.items;err=j.err||''}else err=j.fingerprint?'certificat à valider dans les Paramètres':j.err}catch(e){err='service local injoignable'}
   const c=CN[k];if(seq!==c.seq)return;c.busy=false;c.at=Date.now();c.err=err;if(items)c.items=items;cnDraw(k)}
 function cnPanel(k){if(!session)return;cnDraw(k);cnLoad(k)}
 const cnStat=s=>({CRITICAL:'Critical',DOWN:'Critical',WARNING:'Warning',UNKNOWN:'Unknown',UNREACHABLE:'Unknown'}[s]||'Unknown');
 const cnSeen=a=>state.checks.some(c=>c.date===ui.chk&&c.hote===a.host&&c.service===a.service);
 const itSeen=t=>state.entries.some(e=>t.ref&&(e.nom||'').includes(t.ref));
 function cnDraw(k){const p=$(k==='itop'?'itPanel':'cnPanel');if(!cnOn(k)){p.hidden=true;p.innerHTML='';return}p.hidden=false;
-  const n=CN[k],it=k==='itop',all=n.items?cnMine(k,n.items,cnCfg(k)):[],open=it?all:all.filter(a=>!cnSeen(a));
-  const st=n.busy?'Lecture en cours':n.err?'Erreur : '+n.err:n.items?(it?plural(all.length,'ticket'):`${plural(open.length,'alerte')} à reporter`):'';
-  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}${betaTag(k)}</b><span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
-   ${open.length?`<div class="cnlist">${open.map((x,i)=>it?`<div class="cnrow"><span class="cntag">${esc(CN_ST[x.status]||x.status)}</span><div><b>${esc(x.ref)}</b> ${esc(x.title)}<small>${esc([x.org,x.caller,x.agent].filter(Boolean).join(', '))}</small></div><button class="btn link" data-cp="open" data-i="${i}">Ouvrir</button>${itSeen(x)?'<span class="since">Au journal</span>':`<button class="btn" data-cp="add" data-i="${i}">Préparer</button>`}</div>`
+  const n=CN[k],it=k==='itop',all=n.items?cnMine(k,n.items,cnCfg(k)):[],nReq=all.filter(t=>t.kind==='req').length,nInc=all.filter(t=>t.kind==='inc').length,kf=ui.itKind||'all',open=it?all.filter(t=>kf==='all'||t.kind===kf):all.filter(a=>!cnSeen(a));
+  const st=n.busy?'Lecture en cours':n.err&&!n.items?'Erreur : '+n.err:n.items?(it?(n.err?'Attention, '+n.err:''):`${plural(open.length,'alerte')} à reporter`+(n.err?', '+n.err:'')):'';
+  const seg=it&&n.items?`<div class="seg itseg" role="radiogroup" aria-label="Tickets affichés">${[['all','Tout',all.length],['req','Demandes',nReq],['inc','Incidents',nInc]].map(([v,l,c])=>`<button type="button" data-cp="kind" data-k="${v}" aria-pressed="${kf===v}">${l} <span class="since">${c}</span></button>`).join('')}</div>`:'';
+  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}${betaTag(k)}</b>${seg}<span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
+   ${open.length?`<div class="cnlist">${open.map((x,i)=>it?`<div class="cnrow" data-t="${esc(x.class+'|'+x.id)}"><span class="cntag${x.kind==='inc'?' inc':''}">${x.kind==='inc'?'Incident':'Demande'}, ${esc(CN_ST[x.status]||x.status)}</span><div><b>${esc(x.ref)}</b> ${esc(x.title)}<small>${esc([x.org,x.caller,x.agent].filter(Boolean).join(', '))}</small></div><button class="btn link" data-cp="open" data-i="${i}">Ouvrir</button>${itSeen(x)?'<span class="since">Au journal</span>':`<button class="btn" data-cp="add" data-i="${i}">Préparer</button>`}</div>`
      :`<div class="cnrow"><span class="cntag">${esc(cnStat(x.status))}</span><div><b>${esc(x.host)}</b> ${esc(x.service)}<small>${esc(x.info)}</small></div><button class="btn" data-cp="rep" data-i="${i}">Reporter</button></div>`).join('')}</div>`:''}`}
 const cnAdd=a=>state.checks.push({id:uid(),created:Date.now(),date:ui.chk,source:'Centreon',hote:a.host,service:a.service,statut:cnStat(a.status),message:a.info});
 $('cnPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,open=(CN.centreon.items||[]).filter(x=>!cnSeen(x));
   if(a==='load')cnLoad('centreon',true);
   if(a==='rep'){const x=open[+b.dataset.i];if(x)undoable('Alerte reportée',()=>cnAdd(x))}
   if(a==='all')undoable(`${plural(open.length,'alerte')} reportées`,()=>open.forEach(cnAdd))});
-$('itPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,t=cnMine('itop',CN.itop.items||[],cnCfg('itop'))[+b.dataset.i];
-  if(a==='load')return cnLoad('itop',true);if(!t)return;
+$('itPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,row=b.closest('[data-t]'),t=row&&(CN.itop.items||[]).find(x=>x.class+'|'+x.id===row.dataset.t);
+  if(a==='load')return cnLoad('itop',true);if(a==='kind'){ui.itKind=b.dataset.k;return cnDraw('itop')}if(!t)return;
   if(a==='open')favOpen({target:t.link,name:t.ref});
   if(a==='add'){resetForm();const pick=(id,l,v)=>{if(l.includes(v))$(id).value=v};pick('eCat',L('cats'),t.class==='Incident'?'Incident':'Demande');pick('eStat',L('stats'),'En cours');$('eNom').value=`${t.ref} - ${t.title}`;$('eDur').focus();$('eForm').scrollIntoView({block:'center'});toast('Complétez la durée puis ajoutez la tâche')}});
 /* DefectDojo : choix du test de destination */
@@ -2686,7 +2754,7 @@ document.addEventListener('click',ev=>{const c=ev.target.closest('[data-cn=ddloa
 document.addEventListener('change',ev=>{const s=ev.target.closest('[data-dd]');if(!s)return;const b=s.closest('[data-conn]'),k=s.dataset.dd,txt=x=>{const e=b.querySelector(`[data-dd=${x}]`);return e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
   if(k==='products'){const t=b.querySelector('[data-dd=tests]');t.innerHTML='';t.disabled=true;if(s.value)ddList(b,'engagements',s.value)}
   if(k==='engagements'&&s.value)ddList(b,'tests',s.value);
-  if(k==='tests'&&s.value){const label=`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`;state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:+s.value,testLabel:label}}};commit();b.querySelector('[data-dd=cur]').textContent='Test actuel : '+label;toast('Destination enregistrée')}});
+  if(k==='tests'&&s.value){const label=`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`;state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:+s.value,testLabel:label,prod:b.querySelector('[data-dd=products]').value,eng:b.querySelector('[data-dd=engagements]').value}}};commit();b.querySelector('[data-dd=cur]').textContent='Test actuel : '+label;toast('Destination enregistrée')}});
 
 /* Analyse CVE : fiche publique de la NVD et Gemini, puis envoi facultatif vers DefectDojo */
 const XV={busy:false,step:'',err:'',raw:''};
@@ -2765,7 +2833,10 @@ function xText(a){const g=a.ai,n=a.nvd;return[`${a.cve} : ${g.titre}`,`${a.tool}
   ...[['Résumé',g.resume],['Versions affectées',g.versions_affectees],['Version installée',g.justification_version],['Conditions d\'exploitation',g.conditions],['Exploitation connue',g.exploitation],['Impact',g.impact],['Correctif',g.correctif],['Contournement',g.contournement]].filter(([,v])=>nd(v)).map(([k,v])=>`${k} : ${v}`),
   g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',`Analyse rédigée par Gemini, à vérifier. https://nvd.nist.gov/vuln/detail/${a.cve}`].filter((x,i,l)=>x||l[i-1]).join('\n').trim()}
 function xSendForm(){const d=ui.xDraft,c=cnCfg('dojo');return `<form class="xsend" id="xSendF" autocomplete="off"><h3>Envoi vers DefectDojo</h3>
-  <div class="row" style="gap:6px"><span class="since" style="overflow-wrap:anywhere;min-width:0">Destination : ${c.testLabel?esc(c.testLabel):'aucun test choisi'}</span><button class="btn link" type="button" data-x="ddcfg">${c.test?'Changer':'Choisir'}</button></div>
+  <div class="xdest"><h4>Destination du finding</h4>
+   <div class="wzgrid xd3"><label class="f">Produit<select data-xd="products" disabled><option>Chargement…</option></select></label><label class="f">Engagement<select data-xd="engagements" disabled></select></label><label class="f">Test<select data-xd="tests" disabled></select></label></div>
+   <p class="since" data-xd="cur" style="margin:6px 0 0;overflow-wrap:anywhere">${d.dest.test?'Destination : '+esc(d.dest.label):'Choisissez le produit, l\'engagement puis le test.'}</p>
+   <label class="check"><input type="checkbox" data-xd="def"${d.dest.def?' checked':''}>Proposer cette destination par défaut aux prochains envois</label></div>
   <div class="wzgrid"><label class="f">Titre<input type="text" data-d="title" maxlength="500" value="${esc(d.title)}"></label><label class="f">Gravité<select data-d="sev">${DD_SEVS.map(([k,l])=>`<option value="${k}"${k===d.sev?' selected':''}>${l}</option>`).join('')}</select></label></div>
   <label class="f">Description<textarea id="xsD" data-d="desc">${esc(d.desc)}</textarea></label>
   <div class="wzgrid"><label class="f">Correctif et recommandations<textarea data-d="mit">${esc(d.mit)}</textarea></label><label class="f">Impact<textarea data-d="impact">${esc(d.impact)}</textarea></label></div>
@@ -2799,7 +2870,8 @@ function renderCve(){if(!session)return;const b=$('xGo');b.disabled=XV.busy;b.te
   $('xErr').innerHTML=XV.err==='nokey'?'Ajoutez d\'abord votre clé API Gemini. <button class="btn link" type="button" data-x="gem">Configurer Gemini</button>':esc(XV.err)+(XV.err&&XV.raw?`<details class="xdet"><summary>Réponse brute</summary><textarea readonly>${esc(XV.raw)}</textarea></details>`:'');
   const l=state.cves||[];if(!xCur()&&!XV.busy)ui.xSel=l[0]&&l[0].id;const a=xCur();
   $('xOut').innerHTML=a?xCard(a):XV.busy?'':'<div class="xcard"><p class="since" style="margin:0">Saisissez une CVE, l\'outil et sa version pour obtenir une fiche d\'analyse.</p></div>';
-  $('xHist').hidden=!l.length;$('xHist').innerHTML=`<h3>Analyses précédentes</h3>${l.map(x=>`<button class="xrow${x.id===ui.xSel?' sel':''}" data-x="hist" data-id="${x.id}" aria-pressed="${x.id===ui.xSel}"><b>${esc(x.cve)}</b> ${esc(x.tool+(x.ver?' '+x.ver:''))}<small>${esc([new Date(x.at).toLocaleDateString('fr-FR'),x.nvd&&x.nvd.score!=null?'CVSS '+x.nvd.score:'',x.ver?'version '+({Oui:'concernée',Non:'non concernée'}[x.ai.version_installee_concernee]||'à vérifier'):'',x.dd?'envoyée, n° '+x.dd.id:''].filter(Boolean).join(', '))}</small></button>`).join('')}`}
+  $('xHist').hidden=!l.length;$('xHist').innerHTML=`<h3>Analyses précédentes</h3>${l.map(x=>`<button class="xrow${x.id===ui.xSel?' sel':''}" data-x="hist" data-id="${x.id}" aria-pressed="${x.id===ui.xSel}"><b>${esc(x.cve)}</b> ${esc(x.tool+(x.ver?' '+x.ver:''))}<small>${esc([new Date(x.at).toLocaleDateString('fr-FR'),x.nvd&&x.nvd.score!=null?'CVSS '+x.nvd.score:'',x.ver?'version '+({Oui:'concernée',Non:'non concernée'}[x.ai.version_installee_concernee]||'à vérifier'):'',x.dd?'envoyée, n° '+x.dd.id:''].filter(Boolean).join(', '))}</small></button>`).join('')}`;
+  if(ui.xSend&&$('xSendF'))xdInit()}
 $('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,a=xCur();
   if(k==='gem')return openSettings('sGem');if(k==='ddcfg')return openSettings('sConn');
   if(k==='hist'){ui.xSel=b.dataset.id;ui.xSend=null;const x=xCur();if(x){$('xId').value=x.cve;$('xTool').value=x.tool;$('xVer').value=x.ver}XV.err='';renderCve();return}
@@ -2810,21 +2882,40 @@ $('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-
   if(k==='dupopen')favOpen({target:b.dataset.u});
   if(k==='copy')try{await navigator.clipboard.writeText(xText(a));toast('Analyse copiée')}catch(e){toast('La copie a échoué')}
   if(k==='del')undoable('Analyse supprimée',()=>{state.cves=state.cves.filter(x=>x.id!==a.id);ui.xSel=null;ui.xSend=null});
-  if(k==='prep'){ui.xSend=a.id;ui.xDraft=xDraft(a);ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
+  if(k==='prep'){const c=cnCfg('dojo');ui.xSend=a.id;ui.xDraft={...xDraft(a),dest:{test:c.test||0,label:c.testLabel||'',prod:c.prod||'',eng:c.eng||'',def:false}};ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
   if(k==='cancel'){ui.xSend=null;ui.xDraft=null;renderCve()}
   if(k==='force'){ui.xForce=true;xSubmit()}});
+/* Destination DefectDojo choisie au moment de l'envoi, listes gardées en mémoire */
+const XL={products:null,engagements:{},tests:{}};
+async function xdLoad(kind,parent){const have=kind==='products'?XL.products:XL[kind][parent];if(have)return have;
+  const r=await cnCall('dojo',cnCfg('dojo'),{kind,parent:+parent||0}),j=await r.json();if(!r.ok)throw new Error(j.error||'DefectDojo injoignable');
+  if(kind==='products')XL.products=j.items;else XL[kind][parent]=j.items;return j.items}
+function xdFill(kind,items,sel){const s=document.querySelector(`#xSendF [data-xd=${kind}]`);if(!s)return;s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}"${String(x.id)===String(sel)?' selected':''}>${esc(x.name)}</option>`).join('');s.disabled=!items.length}
+function xdClear(kind){const s=document.querySelector(`#xSendF [data-xd=${kind}]`);if(s){s.innerHTML='';s.disabled=true}}
+async function xdInit(){const d=ui.xDraft&&ui.xDraft.dest,m=document.querySelector('#xSendF [data-xd=cur]');if(!d)return;
+  try{xdFill('products',await xdLoad('products'),d.prod);if(d.prod){xdFill('engagements',await xdLoad('engagements',d.prod),d.eng);if(d.eng)xdFill('tests',await xdLoad('tests',d.eng),d.test)}}
+  catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.'}}
+$('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data-xd]');if(!s||!ui.xDraft)return;const d=ui.xDraft.dest,k=s.dataset.xd,m=document.querySelector('#xSendF [data-xd=cur]'),txt=x=>{const e=document.querySelector(`#xSendF [data-xd=${x}]`);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
+  if(k==='def'){d.def=s.checked;return}
+  const er=$('xsErr');if(er)er.textContent='';
+  try{if(k==='products'){d.prod=s.value;d.eng='';d.test=0;d.label='';xdClear('engagements');xdClear('tests');if(s.value)xdFill('engagements',await xdLoad('engagements',s.value),'')}
+    if(k==='engagements'){d.eng=s.value;d.test=0;d.label='';xdClear('tests');if(s.value)xdFill('tests',await xdLoad('tests',s.value),'')}
+    if(k==='tests'){d.test=+s.value||0;d.label=d.test?`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`:''}}
+  catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.';return}
+  if(m)m.textContent=d.test?'Destination : '+d.label:'Choisissez le produit, l\'engagement puis le test.'});
 $('v-cve').addEventListener('input',ev=>{const e=ev.target.closest('[data-d]');if(e&&ui.xDraft)ui.xDraft[e.dataset.d]=e.type==='checkbox'?e.checked:e.value});
 $('v-cve').addEventListener('submit',ev=>{if(ev.target.id==='xSendF'){ev.preventDefault();xSubmit()}});
-async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr'),b=$('xsGo');if(!a||!d||!e)return;e.textContent='';
-  if(!c.test){e.textContent='Choisissez d\'abord un test de destination dans Paramètres, Connexions.';return}
+async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr'),b=$('xsGo');if(!a||!d||!e)return;e.textContent='';const dest=d.dest;
+  if(!dest.test){e.textContent='Choisissez d\'abord la destination : produit, engagement puis test.';return}
   if(!d.title.trim()||!d.desc.trim()){e.textContent='Le titre et la description sont obligatoires.';return}
   b.disabled=true;lastUse=Date.now();
-  try{if(!ui.xForce){b.textContent='Recherche de doublons';const r=await cnCall('dojo',c,{kind:'check',test:c.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);
+  try{if(!ui.xForce){b.textContent='Recherche de doublons';const r=await cnCall('dojo',c,{kind:'check',test:dest.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);
       if(j.items.length){$('xsDup').innerHTML=`<p class="cnwarn">Cette CVE figure déjà dans ce test : ${j.items.map(x=>'finding n° '+x.id+(x.active?'':', inactif')).join(' ; ')}.</p><div class="row"><button class="btn" type="button" data-x="dupopen" data-u="${esc(j.items[0].link)}">Ouvrir le finding existant</button><button class="btn" type="button" data-x="force">Envoyer quand même</button></div>`;return}}
     b.textContent='Envoi en cours';
-    const r=await cnCall('dojo',c,{kind:'send',test:c.test,cve:a.cve,finding:{title:d.title,severity:d.sev,description:d.desc,mitigation:d.mit,impact:d.impact,references:d.refs,component:a.tool,componentVersion:a.ver,cvss:d.cvss,cwe:d.cwe,active:!!d.active,verified:!!d.verified}}),j=await r.json();
+    const r=await cnCall('dojo',c,{kind:'send',test:dest.test,cve:a.cve,finding:{title:d.title,severity:d.sev,description:d.desc,mitigation:d.mit,impact:d.impact,references:d.refs,component:a.tool,componentVersion:a.ver,cvss:d.cvss,cwe:d.cwe,active:!!d.active,verified:!!d.verified}}),j=await r.json();
     if(!r.ok)throw new Error(j.error);
-    a.dd={id:j.id,link:j.link,at:Date.now(),dest:c.testLabel||''};ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();toast(`Finding n° ${j.id} créé dans DefectDojo`)}
+    a.dd={id:j.id,link:j.link,at:Date.now(),dest:dest.label||''};
+    if(dest.def)state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:dest.test,testLabel:dest.label,prod:dest.prod,eng:dest.eng}}};ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();toast(`Finding n° ${j.id} créé dans DefectDojo`)}
   catch(x){e.textContent='Échec : '+(x.message||'DefectDojo injoignable')+'.'}
   finally{if(document.contains(b)){b.disabled=false;b.textContent='Envoyer vers DefectDojo'}lastUse=Date.now()}}
 
