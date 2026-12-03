@@ -97,10 +97,11 @@ Vesper existe en version installable et en version portable, sans droits adminis
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
 - Page Paramètres organisée par sections.
-- Vingt-cinq présentations : trois essentielles, six axées sur la lisibilité (dont Contraste élevé clair et Pénombre) et seize styles à personnalité propre (dont Aurore boréale, Lavande, Café, Washi, Plan et Solarisé).
+- Sept thèmes de couleurs : Classique, Clair, Sombre, Dracula, Christmas, Easter et St Patrick. Classique, Clair et Sombre acceptent la couleur d'accent de votre choix. Un ancien thème est remplacé automatiquement par Classique ou Clair.
 - Dix couleurs d'accent pour Système, Nuit et Clair.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
+- Ordre des onglets libre : faites glisser un onglet dans la barre du haut, ou utilisez les flèches dans **Paramètres**, **Onglets et démarrage**. Le Journal peut aussi être déplacé.
 - Barre d'onglets en noms, en icônes et noms, ou en icônes seules.
 - Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
 - Disposition adaptée à la taille de la fenêtre.
@@ -200,6 +201,15 @@ Avant de l'utiliser, vérifiez que la politique de sécurité de votre entrepris
 - **Cartes repliables :** chaque source de la Veille (bulletin, produit, dépôt, service) se replie d'un clic sur son titre, avec le nombre de nouveautés affiché quand elle est repliée ; **Tout replier** et **Tout déplier** agissent sur la section affichée. Vesper retient l'état de chaque carte.
 - **Flux RSS :** affichage par défaut des articles non lus, regroupés par jour, avec un filtre **Importants** et la possibilité de remettre un article en non lu.
 
+## Inventaire
+
+L'onglet **Inventaire** (désactivé par défaut, à activer dans **Paramètres**, **Onglets et démarrage**) liste vos logiciels, systèmes et équipements : produit, version, éditeur, type et emplacement. Il est réutilisé ailleurs :
+
+- **Veille :** les produits cochés « Suivre dans la Veille » s'ajoutent aux vulnérabilités suivies et aux mots-clés mis en avant.
+- **Analyse CVE :** le champ Outil propose les produits de l'inventaire et reprend leur version ; le bouton **Analyser une CVE** d'une ligne ouvre l'analyse pré-remplie, et le bouton Analyser de la Veille reprend la version de l'inventaire.
+- **Import depuis iTop (facultatif) :** le bouton **Importer depuis iTop** lit, sans rien modifier, les logiciels installés (catalogue Software et leurs instances), les systèmes des serveurs, machines virtuelles et postes (OSVersion), et les versions des équipements réseau (IOSVersion), regroupés par produit et version avec les machines concernées. Un aperçu indique pour chaque élément s'il est nouveau, déjà présent ou dans une autre version, et vous choisissez ce qui est importé. Une option met à jour automatiquement les versions et emplacements des éléments importés à chaque ouverture de l'inventaire. Le compte iTop doit pouvoir lire ces classes ; une classe absente ou interdite est simplement ignorée.
+- Chaque ligne indique le nombre d'analyses CVE faites pour ce produit, dont celles qui concernent la version installée. L'inventaire s'exporte en CSV.
+
 ## Tâches quotidiennes
 
 Dans le Journal, cochez **Quotidienne** avant d'ajouter une tâche, ou cliquez sur **Rendre quotidienne** dans une ligne existante. La tâche est alors ajoutée automatiquement chaque jour, avec la même catégorie, le même statut et la même durée, à l'ouverture de Vesper ou au changement de jour. Par défaut, elle n'est ajoutée que les jours travaillés de vos horaires de base, hors jours fériés ; le panneau « tâches quotidiennes » au-dessus du tableau permet de choisir « Tous les jours » ou d'arrêter la répétition. Une tâche supprimée du Journal n'est pas recréée le même jour.
@@ -216,7 +226,7 @@ Si l'interface ne démarre pas correctement, la cause s'affiche sur l'écran de 
 
 Les changements sont enregistrés automatiquement, et la mention « Enregistré » le confirme à côté du titre de la rubrique.
 
-- **Vue d'ensemble :** l'état de chaque rubrique en un coup d'œil (présentation, onglets, horaires, sauvegarde, Gemini, connexions…), avec un rappel quand un réglage est conseillé, comme un dossier de secours.
+- **Vue d'ensemble :** l'état de chaque rubrique en un coup d'œil (thème, onglets, horaires, sauvegarde, Gemini, connexions…), avec un rappel quand un réglage est conseillé, comme un dossier de secours.
 - **Recherche :** le champ « Rechercher un réglage » trouve un réglage par son nom, ouvre la bonne rubrique et met le champ en évidence.
 - **Pastilles :** un point vert dans le menu signale les services configurés.
 - **Valeurs par défaut :** chaque rubrique d'usage courant a un bouton pour rétablir ses réglages par défaut, avec la possibilité d'annuler.
@@ -225,7 +235,7 @@ Les changements sont enregistrés automatiquement, et la mention « Enregistré 
 
 Ces modules portent la mention **Bêta** dans l'application : ils n'ont été testés qu'avec des serveurs simulés, pas encore sur de vrais serveurs.
 
-- Analyse CVE (fiche NVD et Gemini)
+- Analyse CVE (fiche NVD et Gemini), analyse en lot et suivi DefectDojo
 - Google Agenda
 - Centreon
 - iTop
@@ -245,7 +255,7 @@ L'ID client, le code secret et le jeton restent dans le coffre chiffré et ne fi
 
 Ces connexions sont facultatives. Elles se configurent dans l'assistant de première ouverture, ou dans **Paramètres**, **Centreon et iTop**.
 
-- **Centreon** (API REST v2) : les alertes critiques non traitées s'affichent au-dessus du Check up et se reportent en un clic.
+- **Centreon** (API REST v2) : les alertes critiques non traitées s'affichent au-dessus du Check up et se reportent en un clic. **Historique 30 jours** montre, par service ou par serveur, le nombre de jours en alerte et une frise des 30 derniers jours, à partir des alertes relevées par Vesper à chaque lecture et des lignes du Check up.
 - **iTop** (API REST/JSON) : les demandes et les incidents ouverts s'affichent dans le Journal, chacun avec sa propre requête OQL modifiable, et un filtre Tout, Demandes ou Incidents. **Préparer** remplit le formulaire, à compléter puis valider. Le compte doit avoir le profil *REST Services User*.
 
 Vesper ne fait que lire : il ne modifie jamais les alertes ni les tickets. Les accès restent dans le coffre chiffré et ne figurent pas dans les exports. Les requêtes partent directement du poste vers l'adresse saisie, sans proxy ni redirection, et les résultats ne sont gardés qu'en mémoire. Seul ce que vous reportez est enregistré dans le coffre. Une tâche ajoutée au Journal peut figurer dans un compte rendu Gemini si vous en générez un : l'envoi reste soumis à votre relecture et aux termes masqués.
@@ -263,11 +273,15 @@ Depuis l'onglet **Veille**, section Vulnérabilités, le bouton **Analyser** ouv
 
 4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable, où vous choisissez la destination du finding (produit, engagement et test). La destination enregistrée dans les Paramètres est proposée par défaut, et une case permet de retenir celle choisie. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
 
+**Analyse en lot :** collez un bulletin, un e-mail ou une liste ; Vesper repère jusqu'à 25 identifiants CVE et les analyse un par un (environ 10 secondes chacun, à cause de la limite de la NVD). Sans outil indiqué, il cherche dans l'inventaire le produit cité par chaque fiche NVD et reprend sa version. Le résultat est un tableau trié par pertinence (version concernée, puis score CVSS), avec un envoi groupé vers DefectDojo de la sélection, qui ignore les CVE déjà présentes dans le test.
+
+**Suivi DefectDojo :** la vue **Suivi DefectDojo** relit l'état des findings envoyés depuis Vesper (actif, vérifié, corrigé, risque accepté, faux positif, hors périmètre, doublon, introuvable), avec un résumé et un lien vers chaque finding.
+
 Seuls l'identifiant, l'outil, la version et la fiche NVD publique sont transmis à Gemini. La connexion DefectDojo (adresse, clé API v2 et test de destination) se configure dans **Paramètres**, **Connexions**. Elle suit les mêmes règles que Centreon et iTop : accès dans le coffre, connexion directe sans proxy ni redirection, validation de l'empreinte d'un certificat non reconnu. Les analyses sont conservées dans le coffre, 60 au maximum.
 
 ## Mises à jour
 
-**Paramètres**, **À propos**, **Rechercher des mises à jour** compare la version de l'application (`appVersion` dans `main.go`) à la dernière *Release* GitHub. L'étiquette doit suivre la forme `v1.2.0`. Vesper ne contacte GitHub que lors du clic et n'installe rien automatiquement. Pour un dépôt privé, un jeton GitHub en lecture seule est nécessaire. Il est conservé dans le coffre.
+**Paramètres**, **À propos**, **Rechercher des mises à jour** compare la version de l'application (`appVersion` dans `main.go`) à la dernière *Release* GitHub. L'étiquette doit suivre la forme `v1.3.0`. Vesper ne contacte GitHub que lors du clic et n'installe rien automatiquement. Pour un dépôt privé, un jeton GitHub en lecture seule est nécessaire. Il est conservé dans le coffre.
 
 ## Compiler depuis les sources
 

@@ -33,6 +33,7 @@ type connReq struct {
 	Parent, Test int
 	CVE          string
 	Finding      *ddFinding
+	IDs          []int
 }
 
 // connErr porte l'empreinte d'un certificat non reconnu.
@@ -335,6 +336,8 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			res, err = centreonAlerts(c)
 		case "itop":
 			res, err = itopTickets(c)
+		case "itopinv":
+			res, err = itopInventory(c)
 		case "dojo":
 			res, err = dojo(c)
 		default:

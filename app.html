@@ -212,6 +212,53 @@ td.wday{white-space:nowrap;font-weight:600}
 .cnfp{overflow-wrap:anywhere;font-size:.86rem}
 .cnwarn{color:var(--accent2);font-size:.9rem}
 .entry.xentry{grid-template-columns:13rem minmax(180px,1.4fr) 10rem auto}
+.xviews{margin:0 0 12px;width:max-content;max-width:100%}
+.seg>button{background:transparent;border:0;color:var(--muted);border-radius:var(--r-m);cursor:pointer;font:inherit;padding:5px 12px;line-height:1.4}
+.seg>button:hover{color:var(--ink)}
+.seg>button[aria-pressed=true]{background:var(--accent);color:var(--onacc)}
+.seg>button[aria-pressed=true] .since{color:inherit;opacity:.85}
+#v-inv .tools select{width:auto}
+.iimp{margin:0 0 12px}
+.iimp .tablewrap{max-height:420px;margin-top:8px}
+.iimp td,.iimp th{vertical-align:top}
+.istat{font-size:.82rem;font-weight:600;white-space:nowrap}
+.istat.new{color:var(--accent)}
+.istat.upd{color:var(--warn)}
+.istat.same{color:var(--muted)}
+.srcpill{display:inline-block;margin-left:6px;font-size:.7rem;font-weight:700;padding:0 6px;border-radius:var(--r-p);color:var(--muted);background:var(--panel2);vertical-align:1px}
+#v-inv .tools{align-items:center;flex-wrap:wrap;gap:8px}
+.xviews button{padding:6px 14px}
+.xh3{margin:0 0 4px;font-family:var(--head);font-weight:600}
+#lText{width:100%;min-height:110px;resize:vertical}
+.lprog{height:6px;border-radius:var(--r-p);background:var(--panel2);overflow:hidden;margin-top:10px}
+.lprog i{display:block;height:100%;width:0;background:var(--accent);transition:width .3s}
+.ltab td,.ltab th,.ddtab td,.ddtab th{vertical-align:top}
+.ltab td.lt{min-width:220px}
+.ltab .lchk{width:28px}
+.lhead,.ddhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin:14px 0 8px}
+.lhead h3,.ddhead h3{margin:0;font-family:var(--head);font-weight:600}
+.lsend{margin:0 0 10px}
+.ddsum{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 10px}
+.ddsum span{background:var(--panel);border-radius:var(--r-m);padding:6px 12px;font-size:.9rem}
+.ddsum b{font-weight:700;margin-right:4px}
+.dds{display:inline-block;padding:0 8px;border-radius:var(--r-p);font-size:.8rem;font-weight:600;white-space:nowrap;background:var(--panel2)}
+.dds.act{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.dds.crit{color:var(--danger);background:color-mix(in srgb,var(--danger) 16%,transparent)}
+.dds.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 16%,transparent)}
+.dds.off{color:var(--muted)}
+.entry.ientry{grid-template-columns:minmax(160px,1.2fr) 8rem minmax(120px,1fr) 11rem minmax(160px,1.3fr) auto}
+.itable td.inom b{font-weight:600}
+.itable .ipill{margin-left:4px}
+.cnhist{margin-top:10px;border-top:1px solid var(--line);padding-top:8px}
+.cnhist table{width:100%;min-width:0;font-size:.9rem}
+.cnhist th,.cnhist td{text-align:left;padding:5px 8px;border-bottom:1px solid var(--line);vertical-align:middle}
+.hstrip{display:flex;gap:2px}
+.hstrip i{display:block;width:7px;height:16px;border-radius:2px;background:var(--panel2)}
+.hstrip i.c{background:var(--danger)}
+.hstrip i.w{background:var(--warn)}
+.hstrip i.u{background:var(--muted)}
+@media (max-width:1100px){.entry.ientry{grid-template-columns:1fr 1fr}.entry.ientry .actions,.entry.ientry .wide{grid-column:1/-1}}
+@media (max-width:640px){.entry.ientry{grid-template-columns:minmax(0,1fr)}.hstrip i{width:4px}}
 .xinfo{margin:-6px 0 10px;white-space:normal}
 .xcard .since,.xsend .since,.cnform .since{white-space:normal}
 .xlayout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:14px;align-items:start}
@@ -291,129 +338,44 @@ input[type=time]{background:var(--panel2);border:1px solid transparent;border-ra
 .sched th,.sched td{border:0;padding:3px 6px 3px 0;text-align:left;font-weight:400}
 .sched thead th{color:var(--muted);font-size:.86rem}
 .sched input[type=time]{width:100%;max-width:130px}
+.tabord{list-style:none;margin:0 0 8px;padding:0;display:grid;gap:4px;max-width:560px}
+.tabord li{display:flex;align-items:center;gap:8px;background:var(--panel2);border-radius:var(--r-m);padding:5px 8px 5px 6px;border:1px solid transparent}
+.tabord li.off{opacity:.62}
+.tabord li.drag{opacity:.4}
+.tabord li.over{border-color:var(--accent)}
+.tabord .grip{cursor:grab;color:var(--muted);padding:0 4px;user-select:none;font-size:1.05rem;line-height:1}
+.tabord .check{flex:1;min-width:0}
+.tabord .fixed{flex:1;min-width:0}
+.tabord .fixed small{color:var(--muted);margin-left:6px}
+.tabord .mv{background:none;border:0;border-radius:6px;width:28px;height:28px;cursor:pointer;color:var(--muted);font-size:1rem}
+.tabord .mv:hover:not(:disabled){color:var(--ink);background:var(--hover)}
+.tabord .mv:disabled{opacity:.3;cursor:default}
+nav[role=tablist] button.drag{opacity:.4}
+nav[role=tablist] button.over{box-shadow:inset 2px 0 0 var(--accent)}
+nav[role=tablist] button.over.after{box-shadow:inset -2px 0 0 var(--accent)}
 .tabchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px;margin-bottom:8px}
-/* Famille Thèmes : chacun a sa matière, sa police et sa forme */
-:root[data-pal=dusk]{--bg:#141238;--panel:rgba(21,18,58,.72);--panel2:rgba(62,48,112,.72);--ink:#F7ECE0;--muted:#CFC0D6;--line:rgba(240,162,92,.28);--run:#8FC7FF;--run-m:#4690DC;--build:#F7B267;--build-m:#C07F34;--doing:#E0B3FF;--warn:#FFC27A;--ok:#8FE3B5;--danger:#FF9D8C;--onacc:#1A1230;--r-l:18px;--r-m:12px;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid rgba(240,162,92,.22);--p-shadow:0 10px 30px rgba(8,6,30,.4);--p-filter:blur(14px)}
-:root[data-pal=ocean]{--bg:#06202C;--panel:rgba(8,44,58,.76);--panel2:rgba(14,72,88,.78);--ink:#E6FAF8;--muted:#A8D3D3;--line:rgba(94,234,212,.2);--run:#7DD3FC;--run-m:#2A97D4;--build:#FDE68A;--build-m:#A98C1F;--doing:#C4B5FD;--warn:#FCD34D;--ok:#6EE7B7;--danger:#FDA4AF;--onacc:#04241F;--r-l:24px;--r-m:16px;--r-p:999px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid rgba(94,234,212,.16);--p-shadow:0 12px 34px rgba(0,18,28,.45);--p-filter:blur(10px)}
-:root[data-pal=forest]{--bg:#10180F;--panel:#182416;--panel2:#233420;--ink:#EEF3E2;--muted:#B5C4A5;--line:#3A5234;--run:#A7D97C;--run-m:#2C98B8;--build:#E8C266;--build-m:#B3852A;--doing:#D6B3F0;--warn:#EDBE5C;--ok:#A7D97C;--danger:#F2A18B;--onacc:#10200B;--r-l:14px;--r-m:9px;--body:Cambria,Georgia,serif;--head:Cambria,Georgia,serif;--p-border:1px solid #2E4429;--p-shadow:inset 0 1px 0 rgba(180,220,140,.08)}
-:root[data-pal=graphite]{--bg:#141618;--panel:#1C1F22;--panel2:#272B2F;--ink:#ECEEF0;--muted:#AEB4BA;--line:#3E444A;--run:#7CC4F2;--run-m:#3E93C9;--build:#FFA45C;--build-m:#CC7327;--doing:#C7B2F5;--warn:#FFB454;--ok:#7DDBA3;--danger:#FF978A;--onacc:#141618;--r-l:4px;--r-m:3px;--r-p:3px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid #33383D}
-:root[data-pal=sand]{--bg:#F1EADB;--panel:#FBF7EC;--panel2:#EDE5D2;--ink:#1F2A44;--muted:#4F5870;--line:#CFC6AF;--run:#1F4E8C;--run-m:#2B6CB5;--build:#9A4A16;--build-m:#C2692B;--doing:#6B3FA0;--warn:#8F5200;--ok:#1E6B47;--danger:#B3261E;--onacc:#FBF7EC;--r-l:3px;--r-m:3px;--r-p:3px;--body:Georgia,"Palatino Linotype",serif;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #D9D0BA;--p-shadow:3px 3px 0 rgba(31,42,68,.1)}
-:root[data-pal=mist]{--bg:#EDF2F0;--panel:#FAFCFB;--panel2:#E5ECE9;--ink:#1D2B28;--muted:#4C5E5A;--line:#D3DEDA;--run:#17697A;--run-m:#0B8CAB;--build:#8A5A12;--build-m:#B57E22;--doing:#5F4AA8;--warn:#8A5200;--ok:#1B7053;--danger:#B23A3A;--onacc:#FFFFFF;--r-l:12px;--r-m:10px;--p-border:1px solid #DDE6E3;--p-shadow:0 1px 2px rgba(30,50,45,.05)}
-/* Famille Lisibilité : contrastes renforcés */
-:root[data-pal=contrast]{--bg:#000;--panel:#0C0C0C;--panel2:#1E1E1E;--ink:#FFF;--muted:#E6E6E6;--line:#9A9A9A;--run:#7FDBFF;--run-m:#2F9FD6;--build:#FFCB5C;--build-m:#BC8008;--doing:#E6C3FF;--warn:#FFCB5C;--ok:#86FFAE;--danger:#FFAFA3;--onacc:#000;--r-l:6px;--r-m:4px;--r-p:4px;--p-border:2px solid #9A9A9A}
-:root[data-pal=clear]{--bg:#FFF;--panel:#FFF;--panel2:#EEF1F4;--ink:#000;--muted:#333;--line:#6B7280;--run:#00507D;--run-m:#0072B2;--build:#8A3B00;--build-m:#C75000;--doing:#5B2A86;--warn:#7A4100;--ok:#00563F;--danger:#A10016;--onacc:#FFF;--r-l:8px;--r-m:6px;--r-p:6px;--body:Verdana,"Segoe UI",sans-serif;--head:Verdana,"Segoe UI",sans-serif;--p-border:1px solid #6B7280}
-:root[data-pal=sepia]{--bg:#F3EAD6;--panel:#FBF5E6;--panel2:#EEE3CB;--ink:#241C10;--muted:#4E4230;--line:#BFB08F;--run:#1D5468;--run-m:#1380A6;--build:#8A3F12;--build-m:#BC5F22;--doing:#5E3A82;--warn:#7D4A00;--ok:#2A5E2E;--danger:#9C2A1C;--onacc:#FFF8E8;--r-l:10px;--r-m:8px;--r-p:8px;--body:Georgia,"Palatino Linotype",serif;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #D6C9A9}
-:root[data-pal=soft]{--bg:#1B1712;--panel:#241F18;--panel2:#312A21;--ink:#F2E8D8;--muted:#D2C5AF;--line:#51463A;--run:#9FCFC0;--run-m:#2D9C84;--build:#EDBC70;--build-m:#AD8030;--doing:#D9BCE3;--warn:#EDBC70;--ok:#B3D69A;--danger:#F2A58F;--onacc:#1B1712;--r-l:14px;--r-m:10px;--p-border:1px solid #3B3228}
-html[data-pal=contrast],html[data-pal=clear],html[data-pal=soft],html[data-pal=hcl]{font-size:clamp(16px,.45vw + 8px,19px)}
-html[data-pal=sepia]{font-size:clamp(17px,.45vw + 9px,20px)}
-html[data-pal=sepia] body,html[data-pal=clear] body,html[data-pal=soft] body{line-height:1.6}
-html[data-pal=clear] body{letter-spacing:.01em}
-html[data-pal=contrast] header,html[data-pal=clear] header,html[data-pal=sepia] header,html[data-pal=hcl] header{gap:10px}
-html[data-pal=contrast] nav button,html[data-pal=clear] nav button,html[data-pal=sepia] nav button,html[data-pal=hcl] nav button{padding:6px 11px}
-html[data-pal=contrast] .searchbtn kbd,html[data-pal=clear] .searchbtn kbd,html[data-pal=sepia] .searchbtn kbd,html[data-pal=hcl] .searchbtn kbd{display:none}
-html[data-pal=contrast] :focus-visible,html[data-pal=clear] :focus-visible,html[data-pal=hcl] :focus-visible{outline-width:3px;outline-offset:2px}
-html[data-pal=contrast] input[type],html[data-pal=contrast] select,html[data-pal=contrast] textarea,html[data-pal=clear] input[type],html[data-pal=clear] select,html[data-pal=clear] textarea,html[data-pal=hcl] input[type],html[data-pal=hcl] select,html[data-pal=hcl] textarea{border:1px solid var(--line)}
-html[data-pal=contrast] .btn,html[data-pal=clear] .btn,html[data-pal=hcl] .btn{border:1px solid var(--line)}
-html[data-pal=contrast] .btn.link,html[data-pal=clear] .btn.link,html[data-pal=hcl] .btn.link{text-decoration:underline;border:0;color:var(--ink)}
-html[data-pal=contrast] .check input,html[data-pal=clear] .check input,html[data-pal=hcl] .check input{width:18px;height:18px}
+/* Thèmes de couleurs */
+:root[data-pal=sombre]{--bg:#0E0F11;--panel:#17191C;--panel2:#212428;--ink:#ECEDEF;--muted:#A3A8B0;--line:#2E3238;--run:#7CC0F0;--run-m:#3B8FC6;--build:#F0B45A;--build-m:#BD8124;--doing:#C3A8F5;--warn:#F5B450;--ok:#6FD3A0;--danger:#FF8F84;--hover:rgba(255,255,255,.03);--p-border:1px solid #24272C}
+:root[data-pal=dracula]{--bg:#282A36;--panel:#2F3241;--panel2:#44475A;--ink:#F8F8F2;--muted:#B6BAD6;--line:#4D5168;--run:#8BE9FD;--run-m:#3FB7D2;--build:#FFB86C;--build-m:#D08A3C;--doing:#BD93F9;--warn:#F1FA8C;--ok:#50FA7B;--danger:#FF5555;--onacc:#282A36;--hover:rgba(255,255,255,.03);--p-border:1px solid #3B3E51}
+:root[data-pal=noel]{--bg:#0D2318;--panel:#123122;--panel2:#1A4230;--ink:#F7F1E3;--muted:#C2CDB8;--line:#2A5A40;--run:#9AD4F0;--run-m:#3E9CC6;--build:#F2C14E;--build-m:#C0912A;--doing:#F2A7C3;--warn:#F2C14E;--ok:#8FD99B;--danger:#FF7A7A;--onacc:#FFFFFF;--head:Georgia,"Palatino Linotype",serif;--r-l:14px;--p-border:1px solid rgba(242,193,78,.22);--p-shadow:0 8px 24px rgba(0,0,0,.28)}
+:root[data-pal=paques]{--bg:#FFF8EC;--panel:#FFFFFF;--panel2:#F4EEFB;--ink:#3B2E4A;--muted:#6B5D7C;--line:#E7DCEF;--run:#2F6FA8;--run-m:#5A9AD6;--build:#9A5A0E;--build-m:#D08A2E;--doing:#8E4CC2;--warn:#8F5600;--ok:#2E7D4F;--danger:#B4304A;--onacc:#FFFFFF;--hover:#FBF5FF;--r-l:22px;--r-m:14px;--p-border:1px solid #EFE4F4;--p-shadow:0 6px 18px rgba(142,92,199,.08)}
+:root[data-pal=stpatrick]{--bg:#EDF6EE;--panel:#FFFFFF;--panel2:#E2F0E4;--ink:#12341F;--muted:#4A6553;--line:#CFE3D3;--run:#1D5F8C;--run-m:#2C82BF;--build:#8F6200;--build-m:#C99A1E;--doing:#5E3E9E;--warn:#8A5A00;--ok:#187A42;--danger:#B3261E;--onacc:#FFFFFF;--hover:#F3FAF4;--p-border:1px solid #D3E7D7;--p-shadow:0 4px 14px rgba(24,122,66,.07)}
+html[data-pal=dracula] h1,html[data-pal=dracula] .clock{color:#FF79C6}
+html[data-pal=dracula] .tile b{color:#BD93F9}
+html[data-pal=noel] body{background:radial-gradient(1.6px 1.6px at 10% 12%,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 30% 40%,rgba(255,255,255,.4),transparent),radial-gradient(1.8px 1.8px at 55% 8%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 75% 32%,rgba(255,255,255,.4),transparent),radial-gradient(1.6px 1.6px at 90% 15%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 20% 75%,rgba(255,255,255,.35),transparent),radial-gradient(1.6px 1.6px at 65% 70%,rgba(255,255,255,.4),transparent),radial-gradient(1.2px 1.2px at 85% 88%,rgba(255,255,255,.35),transparent),radial-gradient(90% 50% at 50% -10%,rgba(215,38,61,.18),transparent 70%),var(--bg);background-size:340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,100% 100%,auto;background-attachment:fixed}
+html[data-pal=noel] h1,html[data-pal=noel] .clock,html[data-pal=noel] .tile b{color:#F2C14E}
+html[data-pal=noel] header nav{box-shadow:inset 0 -2px 0 #D7263D}
+html[data-pal=paques] body{background:radial-gradient(60% 40% at 0% 0%,#FDE2EC,transparent 70%),radial-gradient(55% 40% at 100% 0%,#DCEFFB,transparent 70%),radial-gradient(60% 45% at 100% 100%,#E3F6E1,transparent 70%),radial-gradient(55% 40% at 0% 100%,#FFF2C7,transparent 70%),var(--bg);background-attachment:fixed}
+html[data-pal=paques] h1,html[data-pal=paques] .setbody h2{color:#8E5CC7}
+html[data-pal=stpatrick] body{background:radial-gradient(70% 45% at 100% 0%,#D3EBD8,transparent 70%),var(--bg);background-attachment:fixed}
+html[data-pal=stpatrick] h1{border-bottom:2px solid #C99A1E;padding-bottom:2px}
+html[data-pal=stpatrick] .tile b{color:#187A42}
 /* Cadres communs des thèmes */
 html[data-pal] .card,html[data-pal] .tile,html[data-pal] .entry,html[data-pal] .tablewrap,html[data-pal] .punch,html[data-pal] .day,html[data-pal] .tlist,html[data-pal] .nlist,html[data-pal] .nedit,html[data-pal] .addtodo,html[data-pal] .setnav,html[data-pal] .lockcard,html[data-pal] dialog{border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none)}
 html[data-pal] .day.sel{border-color:var(--accent)}
 html[data-pal] .editrow .entry{border:0;box-shadow:none;backdrop-filter:none}
 html[data-pal] header nav,html[data-pal] #saveBtn,html[data-pal] .searchbtn,html[data-pal] .iconbtn{border:var(--p-border,0)}
 .editrow .entry{backdrop-filter:none}
-/* Crépuscule : le ciel de Vesper */
-html[data-pal=dusk] body{background:radial-gradient(1px 1px at 12% 18%,#fff,transparent),radial-gradient(1px 1px at 72% 9%,#fff,transparent),radial-gradient(1.5px 1.5px at 38% 26%,#FFE9B8,transparent),radial-gradient(1px 1px at 88% 30%,#fff,transparent),linear-gradient(#11183C,#2C2A6E 50%,#6E3F86 82%,#C97A5A);background-attachment:fixed;min-height:100vh}
-html[data-pal=dusk]{background:#2C2A6E}
-html[data-pal=dusk] dialog{background:#1D1A4A}
-html[data-pal=dusk] h1,html[data-pal=dusk] .clock{color:#FFE3B5}
-/* Océan : profondeur et houle */
-html[data-pal=ocean] body{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 220' preserveAspectRatio='none'%3E%3Cpath fill='%2313A89E' fill-opacity='.14' d='M0 90c240 70 480-60 720 0s480 70 720 0v130H0z'/%3E%3Cpath fill='%2313A89E' fill-opacity='.14' d='M0 150c240-60 480 60 720 0s480-50 720 0v70H0z'/%3E%3C/svg%3E") bottom/100% 220px no-repeat fixed,linear-gradient(#0A3546,#06202C 60%,#04151E) fixed;min-height:100vh}
-html[data-pal=ocean]{background:#06202C}
-html[data-pal=ocean] dialog{background:#0B2F3D}
-/* Forêt : mousse et sous-bois */
-html[data-pal=forest] body{background:radial-gradient(ellipse at 20% 0,#22371C,transparent 55%),radial-gradient(ellipse at 90% 100%,#1C2E1B,transparent 50%),var(--bg);background-attachment:fixed;min-height:100vh}
-html[data-pal=forest]{background:var(--bg)}
-html[data-pal=forest] .tile b,html[data-pal=forest] h1,html[data-pal=forest] .setbody h2{color:#CFE8AE}
-/* Graphite : établi technique */
-html[data-pal=graphite] body{background:radial-gradient(circle,#2A2E32 1px,transparent 1.2px) 0 0/22px 22px,var(--bg)}
-html[data-pal=graphite] td.dure,html[data-pal=graphite] td.wnum,html[data-pal=graphite] .tile b,html[data-pal=graphite] .clock,html[data-pal=graphite] .wseg{font-family:"Cascadia Mono",Consolas,monospace}
-html[data-pal=graphite] h1{letter-spacing:.04em}
-html[data-pal=graphite] .tile{border-left:3px solid var(--accent)}
-/* Sable : carnet de notes */
-html[data-pal=sand] body{background:repeating-linear-gradient(transparent 0 31px,rgba(31,78,140,.09) 31px 32px),var(--bg)}
-html[data-pal=sand] h1,html[data-pal=sand] .setbody h2,html[data-pal=sand] .tile b{font-style:italic}
-html[data-pal=sand] thead th{border-bottom:2px solid var(--ink)}
-/* Brume : épure nordique */
-html[data-pal=mist] h1,html[data-pal=mist] .setbody h2,html[data-pal=mist] .weekhead h2{font-weight:500}
-html[data-pal=mist] .tile b{font-weight:400}
-html[data-pal=mist] th,html[data-pal=mist] td{padding-top:11px;padding-bottom:11px}
-:root[data-pal=retro]{--bg:#050A06;--panel:#0A140C;--panel2:#102014;--ink:#7DFF9B;--muted:#55B774;--line:#1F5A33;--run:#7DFF9B;--run-m:#1F9E96;--build:#FFB000;--build-m:#B88200;--doing:#B8FF5C;--warn:#FFB000;--ok:#7DFF9B;--danger:#FF6A55;--onacc:#04140A;--r-p:0;--r-l:0;--r-m:0;--body:"Cascadia Mono","Consolas","Lucida Console",monospace;--head:"Cascadia Mono","Consolas","Lucida Console",monospace}
-:root[data-pal=cyber]{--bg:#0B0714;--panel:#15102A;--panel2:#211A3E;--ink:#EAF6FF;--muted:#A79DD4;--line:#3D2F78;--run:#00F0FF;--run-m:#0098B5;--build:#FCEE0A;--build-m:#A08F00;--doing:#FF6FE0;--warn:#FCEE0A;--ok:#39FF9C;--danger:#FF5C80;--onacc:#0B0714;--r-p:0;--r-l:2px;--r-m:0;--head:"Bahnschrift","Segoe UI",sans-serif}
-:root[data-pal=steam]{--bg:#17100A;--panel:#261A10;--panel2:#36261A;--ink:#F1E2C4;--muted:#BFA883;--line:#6B4E2A;--run:#8FD0C0;--run-m:#2E9A86;--build:#E0A040;--build-m:#B27A26;--doing:#E7B75F;--warn:#E8A33D;--ok:#9CCB7C;--danger:#EC7A5E;--onacc:#1C1207;--r-p:6px;--r-l:6px;--r-m:4px;--body:"Palatino Linotype","Book Antiqua",Georgia,serif;--head:"Georgia","Palatino Linotype",serif}
-:root[data-pal=pink]{--bg:#FBD9EA;--panel:rgba(255,255,255,.48);--panel2:rgba(255,255,255,.58);--ink:#4A1E3A;--muted:#7E4468;--line:rgba(170,80,130,.25);--run:#A0267C;--run-m:#C2318F;--build:#5E36B0;--build-m:#7C4FD4;--doing:#7A2FB0;--warn:#A85300;--ok:#0E7C58;--danger:#C22B4E;--hover:rgba(255,255,255,.2);--r-l:22px;--r-m:14px}
-/* Nouvelles variantes */
-:root[data-pal=aurora]{--bg:#0A1020;--panel:rgba(17,26,46,.82);--panel2:rgba(26,37,64,.86);--ink:#E8F1FF;--muted:#A9B8D6;--line:rgba(94,240,194,.2);--run:#7FD8FF;--run-m:#2F8FCB;--build:#F5B971;--build-m:#C27F2C;--doing:#D3B0FF;--warn:#FFC76B;--ok:#6FF0B0;--danger:#FF9AA8;--onacc:#04121A;--r-l:18px;--r-m:12px;--head:"Bahnschrift","Segoe UI",sans-serif;--p-border:1px solid rgba(183,148,255,.18);--p-shadow:0 12px 34px rgba(2,6,20,.5);--p-filter:blur(10px)}
-:root[data-pal=lavender]{--bg:#F1EEFA;--panel:#FFFFFF;--panel2:#E9E4F7;--ink:#2A2340;--muted:#5C5378;--line:#D9D2EE;--run:#3A55B8;--run-m:#4F6BD6;--build:#9A4E12;--build-m:#C46A26;--doing:#7B3FB8;--warn:#8A5200;--ok:#1E6B4C;--danger:#B3262E;--onacc:#FFFFFF;--hover:#F3EFFC;--r-l:22px;--r-m:14px;--r-p:999px;--p-border:1px solid #E2DBF3;--p-shadow:0 6px 20px rgba(80,60,150,.08)}
-:root[data-pal=coffee]{--bg:#1A120D;--panel:#241913;--panel2:#33241B;--ink:#F3E6D6;--muted:#CDB8A0;--line:#4A372A;--run:#9CCFE0;--run-m:#3C93AE;--build:#E9B872;--build-m:#B07D33;--doing:#E0B8D8;--warn:#E9B872;--ok:#A9D49A;--danger:#F0A08C;--onacc:#1A120D;--r-l:16px;--r-m:10px;--head:Georgia,"Palatino Linotype",serif;--p-border:1px solid #3E2D22;--p-shadow:0 8px 24px rgba(0,0,0,.35)}
-:root[data-pal=washi]{--bg:#F5F1E8;--panel:#FFFDF8;--panel2:#EFE8DA;--ink:#1B1B1B;--muted:#555048;--line:#D8CFBE;--run:#1E4E79;--run-m:#2A6CA6;--build:#8C3A14;--build-m:#B8521F;--doing:#5B3A86;--warn:#7A4A00;--ok:#2D5F2E;--danger:#B22A1E;--onacc:#FFFFFF;--r-l:2px;--r-m:2px;--r-p:2px;--body:"Yu Gothic UI","Segoe UI",sans-serif;--head:"Yu Mincho","MS Mincho",Georgia,serif;--p-border:1px solid #DDD3C0}
-:root[data-pal=blueprint]{--bg:#0D3B66;--panel:#0F4577;--panel2:#155089;--ink:#F2F7FF;--muted:#C3D7EE;--line:rgba(255,255,255,.26);--run:#9FE1FF;--run-m:#49B6E6;--build:#FFD37A;--build-m:#D9A23A;--doing:#E2C6FF;--warn:#FFD37A;--ok:#9FF0C0;--danger:#FFB8B0;--onacc:#0D3B66;--hover:rgba(255,255,255,.07);--r-l:2px;--r-m:2px;--r-p:2px;--head:"Cascadia Mono","Consolas",monospace;--p-border:1px solid rgba(255,255,255,.4)}
-:root[data-pal=solar]{--bg:#002B36;--panel:#073642;--panel2:#0B4552;--ink:#EEE8D5;--muted:#A9B7B7;--line:#24525C;--run:#7DBDEE;--run-m:#268BD2;--build:#E0A93B;--build-m:#B58900;--doing:#C8A2E8;--warn:#E8BA4A;--ok:#AFC63F;--danger:#F7928E;--onacc:#002B36;--r-l:8px;--r-m:6px;--p-border:1px solid #1C4A55}
-:root[data-pal=hcl]{--bg:#FFF;--panel:#FFF;--panel2:#F0F0F0;--ink:#000;--muted:#1F1F1F;--line:#000;--run:#003C8F;--run-m:#0050C8;--build:#7A2E00;--build-m:#B04400;--doing:#4B1F7A;--warn:#6B3A00;--ok:#00502E;--danger:#9E0012;--onacc:#FFF;--r-l:6px;--r-m:4px;--r-p:4px;--p-border:2px solid #000}
-:root[data-pal=dim]{--bg:#22252B;--panel:#2A2E35;--panel2:#343942;--ink:#E4E6EA;--muted:#B8BDC6;--line:#474D57;--run:#8EC5F5;--run-m:#4A90C8;--build:#E8B979;--build-m:#B98238;--doing:#CDB6F2;--warn:#E8B979;--ok:#9BD3AE;--danger:#EFA39A;--onacc:#1E2126;--r-l:14px;--r-m:10px;--p-border:1px solid #3A3F48}
-html[data-pal=aurora] body{background:radial-gradient(60% 45% at 15% -5%,rgba(94,240,194,.22),transparent 70%),radial-gradient(55% 40% at 85% 0%,rgba(183,148,255,.22),transparent 70%),radial-gradient(80% 60% at 50% 110%,rgba(47,143,203,.12),transparent 70%),#0A1020;background-attachment:fixed}
-html[data-pal=aurora]{background:#0A1020}
-html[data-pal=aurora] dialog{background:#141E34}
-html[data-pal=aurora] h1,html[data-pal=aurora] .clock{background:linear-gradient(90deg,#5EF0C2,#B794FF);-webkit-background-clip:text;background-clip:text;color:transparent}
-html[data-pal=lavender] body{background:radial-gradient(70% 50% at 100% 0%,#E4DAFB,transparent 70%),#F1EEFA;background-attachment:fixed}
-html[data-pal=lavender] h1,html[data-pal=lavender] .setbody h2{font-weight:600;letter-spacing:-.01em}
-html[data-pal=coffee] body{background:radial-gradient(90% 50% at 50% -10%,rgba(217,160,102,.14),transparent 70%),#1A120D;background-attachment:fixed}
-html[data-pal=coffee] h1,html[data-pal=coffee] .tile b{color:#EBC59A}
-html[data-pal=washi] body{background:#F5F1E8}
-html[data-pal=washi] h1{border-bottom:2px solid var(--accent);padding-bottom:2px}
-html[data-pal=washi] .setbody h2,html[data-pal=washi] .weekhead h2{font-weight:500;letter-spacing:.02em}
-html[data-pal=washi] thead th{border-bottom:1px solid var(--ink)}
-html[data-pal=blueprint] body{background:linear-gradient(rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(90deg,rgba(255,255,255,.07) 1px,transparent 1px) 0 0/24px 24px,linear-gradient(rgba(255,255,255,.12) 1px,transparent 1px) 0 0/120px 120px,linear-gradient(90deg,rgba(255,255,255,.12) 1px,transparent 1px) 0 0/120px 120px,#0D3B66}
-html[data-pal=blueprint] h1,html[data-pal=blueprint] h2,html[data-pal=blueprint] h3{text-transform:uppercase;letter-spacing:.06em}
-html[data-pal=blueprint] td.dure,html[data-pal=blueprint] .tile b{font-family:"Cascadia Mono","Consolas",monospace}
-html[data-pal=blueprint] .card,html[data-pal=blueprint] .tile,html[data-pal=blueprint] .entry,html[data-pal=blueprint] .tablewrap{border-style:dashed}
-html[data-pal=solar] td.dure,html[data-pal=solar] .tile b{font-family:"Cascadia Mono","Consolas",monospace}
-html[data-pal=dim]{font-size:clamp(16px,.45vw + 8px,19px)}
-html[data-pal=dim] body{line-height:1.6}
-/* Rétro : terminal à phosphore */
-html[data-pal=retro] *{border-radius:0!important}
-html[data-pal=retro] .card,html[data-pal=retro] .tile,html[data-pal=retro] .entry,html[data-pal=retro] .tablewrap,html[data-pal=retro] .punch,html[data-pal=retro] .day,html[data-pal=retro] .tlist,html[data-pal=retro] .nlist,html[data-pal=retro] .nedit,html[data-pal=retro] .addtodo,html[data-pal=retro] .setnav,html[data-pal=retro] .lockcard,html[data-pal=retro] dialog,html[data-pal=retro] header nav{border:1px solid var(--line)}
-html[data-pal=retro] h1,html[data-pal=retro] h2,html[data-pal=retro] .clock,html[data-pal=retro] .tile b{text-shadow:0 0 8px color-mix(in srgb,var(--ink) 55%,transparent)}
-html[data-pal=retro] body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:50;background:repeating-linear-gradient(to bottom,rgba(0,0,0,.12) 0 1px,transparent 1px 3px)}
-html[data-pal=retro]{font-size:14px}
-/* Cyberpunk : néons et coins coupés */
-html[data-pal=cyber] body{background:linear-gradient(rgba(0,240,255,.05) 1px,transparent 1px) 0 0/100% 34px,linear-gradient(90deg,rgba(255,42,157,.05) 1px,transparent 1px) 0 0/34px 100%,var(--bg)}
-html[data-pal=cyber] .card,html[data-pal=cyber] .tile,html[data-pal=cyber] .entry,html[data-pal=cyber] .tablewrap,html[data-pal=cyber] .punch,html[data-pal=cyber] .day,html[data-pal=cyber] .tlist,html[data-pal=cyber] .nlist,html[data-pal=cyber] .nedit,html[data-pal=cyber] .addtodo,html[data-pal=cyber] .setnav,html[data-pal=cyber] .lockcard,html[data-pal=cyber] dialog{border:1px solid var(--line);box-shadow:0 0 14px rgba(0,240,255,.1)}
-html[data-pal=cyber] .btn.primary,html[data-pal=cyber] header nav button[aria-selected=true]{clip-path:polygon(9px 0,100% 0,100% calc(100% - 9px),calc(100% - 9px) 100%,0 100%,0 9px);box-shadow:none}
-html[data-pal=cyber] h1,html[data-pal=cyber] .clock{color:#00F0FF;text-shadow:2px 0 0 #FF2A9D}
-html[data-pal=cyber] h2,html[data-pal=cyber] h3{letter-spacing:.03em}
-html[data-pal=cyber] .seg label{border-radius:0}
-html[data-pal=cyber] .seg{border-radius:0}
-html[data-pal=cyber] .tile b{color:#FCEE0A;text-shadow:0 0 10px rgba(252,238,10,.45)}
-/* Steampunk : laiton, cuir et rivets */
-html[data-pal=steam] body{background:radial-gradient(ellipse at 50% 0,#2D1E12,var(--bg) 70%) fixed}
-html[data-pal=steam] .tablewrap,html[data-pal=steam] .day{border:1px solid #8A6A36}
-html[data-pal=steam] .card,html[data-pal=steam] .tile,html[data-pal=steam] .entry,html[data-pal=steam] .punch,html[data-pal=steam] .tlist,html[data-pal=steam] .nlist,html[data-pal=steam] .nedit,html[data-pal=steam] .addtodo,html[data-pal=steam] .setnav,html[data-pal=steam] .lockcard,html[data-pal=steam] dialog{border:1px solid #8A6A36;box-shadow:inset 0 0 0 3px var(--panel),inset 0 0 0 4px rgba(176,141,74,.45)}
-html[data-pal=steam] .tile,html[data-pal=steam] .punch,html[data-pal=steam] .card{background-image:radial-gradient(circle at 9px 9px,#C8A45C 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) 9px,#C8A45C 2.2px,transparent 3px),radial-gradient(circle at 9px calc(100% - 9px),#C8A45C 2.2px,transparent 3px),radial-gradient(circle at calc(100% - 9px) calc(100% - 9px),#C8A45C 2.2px,transparent 3px)}
-html[data-pal=steam] .btn.primary,html[data-pal=steam] header nav button[aria-selected=true]{background:linear-gradient(#E7C17A,#B8893B 55%,#8F6A2B);border:1px solid #5F4520;text-shadow:0 1px 0 rgba(255,235,190,.4)}
-html[data-pal=steam] h1,html[data-pal=steam] h2,html[data-pal=steam] .clock,html[data-pal=steam] .tile b{color:#E7C17A}
-/* Pink glass : verre dépoli */
-html[data-pal=pink] body{background:radial-gradient(circle at 15% 12%,#FFF0F7,transparent 42%),radial-gradient(circle at 85% 80%,#D9C2FF,transparent 50%),linear-gradient(135deg,#FFD0E5,#F6AFD3 55%,#E5B8F2);background-attachment:fixed;min-height:100vh}
-html[data-pal=pink]{background:#F6AFD3}
-html[data-pal=pink].lisible tr.rs-ok>td{background:rgba(120,225,180,.3)}
-html[data-pal=pink].lisible tr.rs-doing>td{background:rgba(255,190,110,.34)}
-html[data-pal=pink].lisible tr.rs-crit>td{background:rgba(255,120,140,.3)}
-html[data-pal=pink] .card,html[data-pal=pink] .tile,html[data-pal=pink] .entry,html[data-pal=pink] .tablewrap,html[data-pal=pink] .punch,html[data-pal=pink] .day,html[data-pal=pink] .tlist,html[data-pal=pink] .nlist,html[data-pal=pink] .nedit,html[data-pal=pink] .addtodo,html[data-pal=pink] .setnav,html[data-pal=pink] .lockcard,html[data-pal=pink] header nav,html[data-pal=pink] #saveBtn,html[data-pal=pink] .searchbtn,html[data-pal=pink] .iconbtn{background:rgba(255,255,255,.42);backdrop-filter:blur(18px) saturate(150%);border:1px solid rgba(255,255,255,.75);box-shadow:0 8px 28px rgba(190,60,130,.14)}
-html[data-pal=pink] dialog{background:rgba(255,245,250,.9);backdrop-filter:blur(22px);border:1px solid rgba(255,255,255,.85);box-shadow:0 18px 50px rgba(190,60,130,.28)}
-html[data-pal=pink] dialog::backdrop{background:rgba(120,40,90,.28)}
-html[data-pal=pink] option{background:#FFF0F7;color:#4A1E3A}
-html[data-pal=pink] tr.dayrow th{background:rgba(255,255,255,.32)}
-html[data-pal=pink] #toast{background:rgba(255,245,250,.94)}
 .abt{width:100%;border-collapse:collapse;font-size:.95rem}
 .abt th,.abt td{border:0;padding:3px 0;text-align:left;vertical-align:top;overflow-wrap:anywhere}
 .abt th{color:var(--muted);font-weight:400;width:34%;padding-right:12px}
@@ -810,6 +772,7 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="rss" aria-selected="false">Flux RSS<span class="count" id="cRss"></span></button>
     <button role="tab" data-tab="watch" aria-selected="false">Veille<span class="count" id="cWatch"></span></button>
     <button role="tab" data-tab="cve" aria-selected="false">Analyse CVE</button>
+    <button role="tab" data-tab="inv" aria-selected="false">Inventaire</button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
   <button class="searchbtn" id="qBtn" title="Rechercher (Ctrl+K)" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Rechercher</span> <kbd>Ctrl+K</kbd></button>
@@ -1028,6 +991,8 @@ dialog h3{margin:16px 0 6px}
   <div id="vBody"></div>
 </main>
 <main id="v-cve" hidden>
+  <div class="seg xviews" role="tablist" aria-label="Vues de l'analyse CVE" id="xViews"><button type="button" data-xv="one">Analyse</button><button type="button" data-xv="lot">Analyse en lot</button><button type="button" data-xv="dd">Suivi DefectDojo</button></div>
+  <div id="xOne">
   <form class="entry xentry" id="xForm" autocomplete="off">
     <label class="f">Identifiant CVE<input type="text" id="xId" required spellcheck="false" placeholder="CVE-2024-3400"></label>
     <label class="f">Outil<input type="text" id="xTool" list="dxTool" required spellcheck="false" placeholder="PAN-OS, OpenSSL, Exchange…"></label>
@@ -1039,6 +1004,42 @@ dialog h3{margin:16px 0 6px}
   <p class="hint since xinfo">Transmis à Gemini : l'identifiant, l'outil et la version, avec la fiche publique de la NVD. Rien n'est envoyé à DefectDojo sans votre clic.</p>
   <p class="lockerr" id="xErr" role="alert"></p>
   <div class="xlayout"><div id="xOut"></div><section class="xhist" id="xHist" hidden></section></div>
+  </div>
+  <div id="xLot" hidden>
+    <section class="xcard">
+      <h3 class="xh3">Analyse en lot</h3>
+      <p class="since" style="margin:0 0 8px">Collez un bulletin, un e-mail ou une liste : Vesper repère les identifiants CVE, 25 au plus, puis les analyse un par un.</p>
+      <textarea id="lText" spellcheck="false" placeholder="CVE-2024-3400, CVE-2024-21762…"></textarea>
+      <div class="wzgrid" style="margin-top:8px"><label class="f">Outil, facultatif<input type="text" id="lTool" list="dxTool" spellcheck="false" placeholder="Laissez vide pour le déduire de chaque fiche"></label><label class="f">Version installée<input type="text" id="lVer" spellcheck="false"></label></div>
+      <p class="hint since" id="lHint" style="margin:6px 0 0"></p>
+      <div class="row" style="margin-top:10px"><span class="since" id="lFound"></span><button class="btn primary" id="lGo" type="button" style="margin-left:auto">Analyser le lot</button><button class="btn" id="lStop" type="button" hidden>Arrêter</button></div>
+      <div class="lprog" id="lProg" hidden><i id="lBar"></i></div><p class="since" id="lStat" role="status" style="margin:6px 0 0"></p>
+    </section>
+    <div id="lOut"></div>
+  </div>
+  <div id="xDD" hidden></div>
+</main>
+<main id="v-inv" hidden>
+  <form class="entry ientry" id="iForm" autocomplete="off">
+    <label class="f">Produit<input type="text" id="iNom" required spellcheck="false" placeholder="OpenSSL, Windows Server, FortiOS…"></label>
+    <label class="f">Version<input type="text" id="iVer" spellcheck="false" placeholder="3.0.13"></label>
+    <label class="f">Éditeur<input type="text" id="iEd" spellcheck="false" placeholder="Fortinet"></label>
+    <label class="f">Type<select id="iType"><option>Logiciel</option><option>Système</option><option>Équipement réseau</option><option>Firmware</option><option>Service en ligne</option><option>Autre</option></select></label>
+    <label class="f wide">Emplacement<input type="text" id="iLieu" spellcheck="false" placeholder="Serveurs, site, usage…"></label>
+    <div class="actions"><label class="check" title="Ajoute ce produit aux vulnérabilités suivies dans la Veille"><input type="checkbox" id="iWatch" checked>Suivre dans la Veille</label><button class="btn primary" id="iSubmit">Ajouter</button><button class="btn" type="button" id="iCancel" hidden>Annuler</button></div>
+  </form>
+  <div class="row tools" style="margin:0 0 12px">
+    <input type="search" id="iQ" placeholder="Rechercher" aria-label="Rechercher dans l'inventaire" style="max-width:260px">
+    <select id="iFType" aria-label="Type"><option value="">Tous les types</option></select>
+    <span class="since" id="iCount"></span>
+    <button class="btn" id="iItop" type="button" style="margin-left:auto">Importer depuis iTop</button>
+    <button class="btn" id="iCsv" type="button">Exporter (CSV)</button>
+  </div>
+  <section class="xcard iimp" id="iImp" hidden></section>
+  <div class="tablewrap"><table class="itable">
+    <thead><tr><th>Produit</th><th>Version</th><th>Éditeur</th><th>Type</th><th>Emplacement</th><th>Veille</th><th>Analyses CVE</th><th><span class="sr">Actions</span></th></tr></thead>
+    <tbody id="iBody"></tbody>
+  </table></div>
 </main>
 <main id="v-stats" hidden>
 
@@ -1093,16 +1094,11 @@ dialog h3{margin:16px 0 6px}
       </section>
       <section class="card" id="sApp">
         <h2>Apparence</h2>
-        <p class="lead">Choisissez une présentation. Chacune a ses couleurs, sa police et ses formes.</p>
-        <h3>Essentiels</h3>
+        <p class="lead">Choisissez un thème de couleurs.</p>
         <div class="themes" id="setTheme"></div>
-        <h3>Lisibilité</h3>
-        <div class="themes" id="setRead"></div>
-        <h3>Styles</h3>
-        <div class="themes" id="setStyle"></div>
         <div id="setAccWrap"><h3>Couleur d'accent</h3>
         <div class="swatches" id="setAccent"></div></div>
-        <p class="hint" id="setAccNote" hidden>Cette présentation a ses propres couleurs. La couleur d'accent se choisit avec Système, Nuit ou Clair.</p>
+        <p class="hint" id="setAccNote" style="margin-top:12px" hidden>Ce thème a ses propres couleurs. La couleur d'accent se choisit avec Classique, Clair ou Sombre.</p>
         <div class="secreset"><button class="btn link" type="button" data-reset="sApp">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sDisp">
@@ -1115,8 +1111,10 @@ dialog h3{margin:16px 0 6px}
       <section class="card" id="sTabs">
         <h2>Onglets et démarrage</h2>
         <p class="lead">Gardez uniquement les onglets utiles et choisissez comment Vesper s'ouvre.</p>
-        <h3>Onglets affichés</h3>
-        <div class="tabchk" id="setTabs"></div>
+        <h3>Onglets affichés et ordre</h3>
+        <p class="hint" style="margin-top:0">Cochez les onglets à afficher. Pour changer l'ordre, faites glisser une ligne ou utilisez les flèches. Vous pouvez aussi faire glisser les onglets directement dans la barre du haut.</p>
+        <ol class="tabord" id="setTabs"></ol>
+        <div class="secreset" style="border:0;margin-top:4px;padding-top:0"><button class="btn link" type="button" id="tabOrdReset">Rétablir l'ordre d'origine</button></div>
         <label class="f setf" style="margin-top:10px">Présentation des onglets<select id="setTabStyle"><option value="text">Noms</option><option value="both">Icônes et noms</option><option value="icons">Icônes seules</option></select></label>
         <p class="hint">Le Journal reste toujours affiché. Un onglet désactivé garde ses données, mais il disparaît aussi de la recherche et du compte rendu.</p>
         <div class="row" style="margin-top:12px"><button class="btn" id="wzRestart" type="button">Relancer l'assistant de configuration</button></div>
@@ -1494,7 +1492,7 @@ const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,7);
 const KEY='journal-de-bord.v1';
-const blank=()=>({version:1,savedAt:0,daily:[],entries:[],checks:[],cves:[],work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},vRead:{},todos:[],notes:[]});
+const blank=()=>({version:1,savedAt:0,daily:[],entries:[],checks:[],cves:[],inv:[],lots:[],cnHist:{},work:[],otReasons:{},feeds:[],feedItems:{},feedRead:{},favs:[],vcache:{},vSeen:{},vRead:{},todos:[],notes:[]});
 
 /* Dates : toujours en heure locale, stockées en AAAA-MM-JJ */
 const pad=n=>String(n).padStart(2,'0');
@@ -2477,7 +2475,7 @@ $('shPick').onclick=async()=>{try{const r=await bkCall({pick:true});if(r.path){$
 const IMP_CRIT=/(critique|critical|z[ée]ro[- ]?day|0[- ]?day|activement exploit|exploit[ée]e?s? activement|actively exploited|exploited in the wild|ran[cç]ongiciel|ransomware|ex[ée]cution de code [àa] distance|ex[ée]cution de code arbitraire [àa] distance|remote code execution|\brce\b|urgent|compromission)/i;
 const IMP_HIGH=/(vuln[ée]rabilit|faille|vulnerab|\bcve-\d|exploit|correctif|security (update|advisory|patch)|mise [àa] jour de s[ée]curit|[ée]l[ée]vation de privil|privilege escalation|contournement|fuite de donn|data (leak|breach)|panne|outage|incident)/i;
 const IMP_RANK={crit:0,mine:1,high:2};
-const impWords=()=>{const seen=new Set(),o=[];for(const w of[...L('hikeys'),...L('wcve')]){const t=w.trim(),k=fold(t);if(k.length>=3&&!seen.has(k)){seen.add(k);o.push([t,k])}}return o};
+const impWords=()=>{const seen=new Set(),o=[];for(const w of[...L('hikeys'),...vProd()]){const t=w.trim(),k=fold(t);if(k.length>=3&&!seen.has(k)){seen.add(k);o.push([t,k])}}return o};
 function impOf(text){const t=String(text||'');if(IMP_CRIT.test(t))return{l:'crit',n:'Critique'};const f=fold(t),w=impWords().find(([,k])=>f.includes(k));if(w)return{l:'mine',n:w[0]};if(IMP_HIGH.test(t))return{l:'high',n:'Sécurité'};return null}
 const impPill=i=>i?`<span class="ipill ${i.l}">${esc(i.n)}</span>`:'';
 const NEW_PILL='<span class="npill">Nouveau</span>';
@@ -2590,7 +2588,7 @@ const vReduce={school:j=>{const seen={},out=[];for(const r of j.results||[]){if(
 async function vFetch(kind,arg,force){const c=vGet(kind,arg);if(!force&&c&&Date.now()-c.at<VTTL[kind])return;
   const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind,arg})}),t=await r.text();if(!r.ok)throw new Error(t.trim());
   state.vcache=state.vcache||{};state.vcache[vKey(kind,arg)]={at:Date.now(),d:vReduce[kind](JSON.parse(t))}}
-const vArgs=()=>({new:[...BULL.map(([k])=>['bulletin',k]),...L('wstatus').map(a=>['status',a]),...L('wrepo').map(a=>['release',a]),...L('wcve').map(a=>['cve',a])],bull:BULL.map(([k])=>['bulletin',k]),cve:L('wcve').map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
+const vArgs=()=>({new:[...BULL.map(([k])=>['bulletin',k]),...L('wstatus').map(a=>['status',a]),...L('wrepo').map(a=>['release',a]),...vProd().map(a=>['cve',a])],bull:BULL.map(([k])=>['bulletin',k]),cve:vProd().map(a=>['cve',a]),status:L('wstatus').map(a=>['status',a]),maj:[...L('wrepo').map(a=>['release',a]),...L('weol').map(a=>['eol',a])]}[VW.sec]);
 const sleep=m=>new Promise(r=>setTimeout(r,m));
 const vBtn=()=>$('vRefresh').textContent=VW.busy[VW.sec]?'Actualisation':'Actualiser';
 /* Chaque section charge de son côté : la pause imposée pour les vulnérabilités ne bloque pas les autres */
@@ -2616,7 +2614,7 @@ const vIsNew=(rk,at,base)=>{if((state.vRead||{})[rk])return false;const t=at?new
 function vMark(keys){const now=Date.now(),r={...(state.vRead||{})};for(const k of keys)r[k]=now;for(const[k,t]of Object.entries(r))if(now-t>60*864e5)delete r[k];state.vRead=r;commit()}
 function vItems(sec){const out=[],bullBase=(state.vSeen||{}).bullAt||0;
   if(sec==='new'||sec==='bull')for(const[k,n]of BULL)for(const i of(vGet('bulletin',k)||{d:[]}).d){const rk='b|'+(i.u||i.t);out.push({rk,u:i.u,t:i.t,at:i.at,src:n,sub:[fD(i.at),i.x&&(i.x.slice(0,170)+(i.x.length>170?'…':''))].filter(Boolean).join(', '),imp:k==='certfr'?{l:'crit',n:'Alerte'}:impOf(`${i.t} ${i.x||''}`),isNew:vIsNew(rk,i.at,bullBase),grp:k})}
-  if(sec==='new'||sec==='cve')for(const a of L('wcve'))for(const v of(vGet('cve',a)||{d:[]}).d){const rk='c|'+v.id;out.push({rk,u:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(v.id),t:v.id,at:v.at,src:'Vulnérabilité, '+a,sub:[fD(v.at),v.txt.slice(0,190)+(v.txt.length>190?'…':'')].filter(Boolean).join(', '),
+  if(sec==='new'||sec==='cve')for(const a of vProd())for(const v of(vGet('cve',a)||{d:[]}).d){const rk='c|'+v.id;out.push({rk,u:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(v.id),t:v.id,at:v.at,src:'Vulnérabilité, '+a,sub:[fD(v.at),v.txt.slice(0,190)+(v.txt.length>190?'…':'')].filter(Boolean).join(', '),
     sev:`<span class="sev ${esc(v.sv)}">${esc(v.sc==null?'Non noté':v.sc+' '+v.sv)}</span>`,imp:v.sv==='CRITICAL'?{l:'crit',n:''}:v.sv==='HIGH'?{l:'high',n:''}:null,isNew:vIsNew(rk,v.at),ana:{id:v.id,tool:a},grp:a})}
   if(sec==='new'||sec==='maj')for(const a of L('wrepo')){const d=(vGet('release',a)||{}).d;if(!d||!d.t)continue;const rk='r|'+a+'|'+d.t;out.push({rk,u:d.u,t:`${a} ${d.t}`,at:d.at,src:'Nouvelle version',sub:[fD(d.at),d.n&&d.n!==d.t?d.n:''].filter(Boolean).join(', '),imp:impOf(`${d.t} ${d.n}`),isNew:vIsNew(rk,d.at)&&(state.vSeen||{})[a]!==d.t,grp:a})}
   if(sec==='new'||sec==='status')for(const a of L('wstatus')){const d=(vGet('status',a)||{}).d;if(!d)continue;for(const i of d.inc){const rk='s|'+(i.u||i.n);out.push({rk,u:i.u,t:i.n,at:'',src:'Incident, '+(d.n||a),sub:i.s,imp:/major|critical/.test(d.ind)?{l:'crit',n:'Incident majeur'}:{l:'high',n:'Incident'},isNew:vIsNew(rk,''),grp:a})}}
@@ -2633,7 +2631,7 @@ function vNew(){const l=vItems('new').filter(o=>o.isNew).sort((a,b)=>vRank(a)-vR
   return groups.map(([g,n])=>{const x=l.filter(o=>(o.imp?o.imp.l:'')===g);return x.length?vCard('new|'+g,n,x.map(o=>vRow(o,true)).join(''),{cls:'vnewcard',count:x.length,n:x.length}):''}).join('')}
 const bullNew=()=>BULL.flatMap(([k])=>(vGet('bulletin',k)||{d:[]}).d).filter(i=>i.at&&new Date(i.at).getTime()>((state.vSeen||{}).bullAt||0));
 function vBull(){const it=vItems('bull');return `<div class="vgrid">${BULL.map(([k,n])=>{const c=vGet('bulletin',k),e=vErr('bulletin',k),x=it.filter(o=>o.grp===k);return vCard('bull|'+k,n,`${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucun bulletin récent.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`,{n:x.filter(o=>o.isNew).length})}).join('')}</div>`}
-function vCve(){const it=vItems('cve');return `<div class="vgrid">${L('wcve').map(a=>{const c=vGet('cve',a),e=vErr('cve',a),x=it.filter(o=>o.grp===a);return vCard('cve|'+a,a,`${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}`,{n:x.filter(o=>o.isNew).length,count:c?x.length:null})}).join('')}</div>`}
+function vCve(){const it=vItems('cve');return `<div class="vgrid">${vProd().map(a=>{const c=vGet('cve',a),e=vErr('cve',a),x=it.filter(o=>o.grp===a);return vCard('cve|'+a,a,`${c?x.map(o=>vRow(o)).join('')||'<p class="vmore">Aucune vulnérabilité publiée depuis 30 jours.</p>':''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement. Une pause est nécessaire entre chaque produit.</p>':''}`,{n:x.filter(o=>o.isNew).length,count:c?x.length:null})}).join('')}</div>`}
 function vStatus(){const lab={none:['vok','Opérationnel'],minor:['vwarn','Incident mineur'],major:['vbad','Incident majeur'],critical:['vbad','Incident critique'],maintenance:['vwarn','Maintenance']},it=vItems('status');
   return `<div class="vgrid">${L('wstatus').map(a=>{const c=vGet('status',a),e=vErr('status',a),d=c&&c.d,l=d&&(lab[d.ind]||['','État inconnu']),x=it.filter(o=>o.grp===a);return vCard('status|'+a,d&&d.n||a,`${d?`${d.bad.map(b=>`<div class="vrow"><span>${esc(b.n)}</span><span class="since">${esc(b.s.replace(/_/g,' '))}</span></div>`).join('')}${x.map(o=>vRow(o)).join('')}${!d.bad.length&&!x.length?'<p class="vmore">Aucun incident en cours.</p>':''}`:''}${e?`<p class="vmore">${esc('Service indisponible : '+e)}</p>`:!c?'<p class="vmore">Chargement.</p>':''}`,{n:x.filter(o=>o.isNew).length,state:l?`<span class="vstate ${l[0]}">${esc(l[1])}</span>`:''})}).join('')}</div>`}
 function vEol(){const t=today();return `<div class="vgrid">${L('weol').map(a=>{const c=vGet('eol',a),e=vErr('eol',a);
@@ -2714,7 +2712,7 @@ function cnFormsDraw(){$('cnLocal').textContent=CN_LOCAL;$('sConnBody').innerHTM
 async function cnLoad(k,force){if(!cnOn(k))return;const n=CN[k];if(n.busy||(!force&&Date.now()-n.at<3e5))return;
   const seq=++n.seq;n.busy=true;n.err='';cnDraw(k);let items=null,err='';
   try{const j=await cnFetch(k,cnCfg(k));if(j.items){items=j.items;err=j.err||''}else err=j.fingerprint?'certificat à valider dans les Paramètres':j.err}catch(e){err='service local injoignable'}
-  const c=CN[k];if(seq!==c.seq)return;c.busy=false;c.at=Date.now();c.err=err;if(items)c.items=items;cnDraw(k)}
+  const c=CN[k];if(seq!==c.seq)return;c.busy=false;c.at=Date.now();c.err=err;if(items)c.items=items;if(items&&k==='centreon')cnHistAdd(items);cnDraw(k)}
 function cnPanel(k){if(!session)return;cnDraw(k);cnLoad(k)}
 const cnStat=s=>({CRITICAL:'Critical',DOWN:'Critical',WARNING:'Warning',UNKNOWN:'Unknown',UNREACHABLE:'Unknown'}[s]||'Unknown');
 const cnSeen=a=>state.checks.some(c=>c.date===ui.chk&&c.hote===a.host&&c.service===a.service);
@@ -2723,11 +2721,11 @@ function cnDraw(k){const p=$(k==='itop'?'itPanel':'cnPanel');if(!cnOn(k)){p.hidd
   const n=CN[k],it=k==='itop',all=n.items?cnMine(k,n.items,cnCfg(k)):[],nReq=all.filter(t=>t.kind==='req').length,nInc=all.filter(t=>t.kind==='inc').length,kf=ui.itKind||'all',open=it?all.filter(t=>kf==='all'||t.kind===kf):all.filter(a=>!cnSeen(a));
   const st=n.busy?'Lecture en cours':n.err&&!n.items?'Erreur : '+n.err:n.items?(it?(n.err?'Attention, '+n.err:''):`${plural(open.length,'alerte')} à reporter`+(n.err?', '+n.err:'')):'';
   const seg=it&&n.items?`<div class="seg itseg" role="radiogroup" aria-label="Tickets affichés">${[['all','Tout',all.length],['req','Demandes',nReq],['inc','Incidents',nInc]].map(([v,l,c])=>`<button type="button" data-cp="kind" data-k="${v}" aria-pressed="${kf===v}">${l} <span class="since">${c}</span></button>`).join('')}</div>`:'';
-  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}${betaTag(k)}</b>${seg}<span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}</div>
+  p.innerHTML=`<div class="cnhead"><b>${CN_LBL[k]}${betaTag(k)}</b>${seg}<span class="since" role="status">${esc(st)}</span><button class="btn" data-cp="load"${n.busy?' disabled':''}>Actualiser</button>${!it&&open.length>1?'<button class="btn" data-cp="all">Tout reporter</button>':''}${!it?`<button class="btn" data-cp="hist" aria-pressed="${!!ui.cnHist}">${ui.cnHist?'Masquer l\'historique':'Historique 30 jours'}</button>`:''}</div>
    ${open.length?`<div class="cnlist">${open.map((x,i)=>it?`<div class="cnrow" data-t="${esc(x.class+'|'+x.id)}"><span class="cntag${x.kind==='inc'?' inc':''}">${x.kind==='inc'?'Incident':'Demande'}, ${esc(CN_ST[x.status]||x.status)}</span><div><b>${esc(x.ref)}</b> ${esc(x.title)}<small>${esc([x.org,x.caller,x.agent].filter(Boolean).join(', '))}</small></div><button class="btn link" data-cp="open" data-i="${i}">Ouvrir</button>${itSeen(x)?'<span class="since">Au journal</span>':`<button class="btn" data-cp="add" data-i="${i}">Préparer</button>`}</div>`
-     :`<div class="cnrow"><span class="cntag">${esc(cnStat(x.status))}</span><div><b>${esc(x.host)}</b> ${esc(x.service)}<small>${esc(x.info)}</small></div><button class="btn" data-cp="rep" data-i="${i}">Reporter</button></div>`).join('')}</div>`:''}`}
+     :`<div class="cnrow"><span class="cntag">${esc(cnStat(x.status))}</span><div><b>${esc(x.host)}</b> ${esc(x.service)}<small>${esc(x.info)}</small></div><button class="btn" data-cp="rep" data-i="${i}">Reporter</button></div>`).join('')}</div>`:''}`+(!it&&ui.cnHist?cnHistHtml():'')}
 const cnAdd=a=>state.checks.push({id:uid(),created:Date.now(),date:ui.chk,source:'Centreon',hote:a.host,service:a.service,statut:cnStat(a.status),message:a.info});
-$('cnPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;const a=b.dataset.cp,open=(CN.centreon.items||[]).filter(x=>!cnSeen(x));
+$('cnPanel').addEventListener('click',ev=>{const b=ev.target.closest('[data-cp]');if(!b)return;if(b.dataset.cp==='hist'){ui.cnHist=!ui.cnHist;return cnDraw('centreon')}if(b.dataset.cp==='hby'){ui.cnHistBy=b.dataset.k;return cnDraw('centreon')}const a=b.dataset.cp,open=(CN.centreon.items||[]).filter(x=>!cnSeen(x));
   if(a==='load')cnLoad('centreon',true);
   if(a==='rep'){const x=open[+b.dataset.i];if(x)undoable('Alerte reportée',()=>cnAdd(x))}
   if(a==='all')undoable(`${plural(open.length,'alerte')} reportées`,()=>open.forEach(cnAdd))});
@@ -2768,7 +2766,8 @@ function nvdParse(j){const v=(j.vulnerabilities||[])[0];if(!v||!v.cve)return nul
   const cpe=[];for(const cf of c.configurations||[])for(const n of cf.nodes||[])for(const x of n.cpeMatch||[]){if(!x.vulnerable||cpe.length>=40)continue;const p=String(x.criteria||'').split(':'),
     r=[p[3],p[4],p[5]&&p[5]!=='*'&&p[5]!=='-'?p[5]:''].filter(Boolean).join(' '),b=[x.versionStartIncluding&&'à partir de '+x.versionStartIncluding,x.versionStartExcluding&&'après '+x.versionStartExcluding,x.versionEndIncluding&&'jusqu\'à '+x.versionEndIncluding+' inclus',x.versionEndExcluding&&'avant '+x.versionEndExcluding].filter(Boolean).join(', ');
     cpe.push(r+(b?' ('+b+')':''))}
-  return{desc:((c.descriptions||[]).find(x=>x.lang==='en')||{}).value||'',score:d.baseScore??null,sev:String(d.baseSeverity||(mm&&mm.baseSeverity)||'').toUpperCase(),vector:d.vectorString||'',cvssv:d.version||'',
+  const prods=[];for(const cf of c.configurations||[])for(const n of cf.nodes||[])for(const x of n.cpeMatch||[]){if(!x.vulnerable)continue;const p=String(x.criteria||'').split(':');if(p[3]&&p[4]&&!prods.some(q=>q[0]===p[3]&&q[1]===p[4])&&prods.length<10)prods.push([p[3],p[4]])}
+  return{prods,desc:((c.descriptions||[]).find(x=>x.lang==='en')||{}).value||'',score:d.baseScore??null,sev:String(d.baseSeverity||(mm&&mm.baseSeverity)||'').toUpperCase(),vector:d.vectorString||'',cvssv:d.version||'',
     cwe:[...new Set((c.weaknesses||[]).flatMap(w=>(w.description||[]).map(x=>x.value)).filter(x=>/^CWE-\d+$/.test(x)))],
     refs:[...new Set((c.references||[]).map(r=>r.url).filter(u=>/^https?:\/\//i.test(u||'')))].slice(0,20),pub:c.published||'',mod:c.lastModified||'',status:c.vulnStatus||'',
     kev:c.cisaExploitAdd?{add:c.cisaExploitAdd,due:c.cisaActionDue||'',act:c.cisaRequiredAction||''}:null,cpe}}
@@ -2790,34 +2789,37 @@ function xPrompt(id,tool,ver,n){const l=[`CVE : ${id}`,`Outil : ${tool}`,`Versio
   return l.join('\n')}
 const xStr=(v,n=1500)=>String(v??'').trim().slice(0,n);
 function xClean(r){const o={};for(const k of Object.keys(X_FIELDS))o[k]=k==='recommandations'?(Array.isArray(r[k])?r[k]:[]).map(x=>xStr(x,400)).filter(Boolean).slice(0,8):xStr(r[k]);return o}
+/* Une analyse : fiche NVD puis Gemini. Renvoie l'analyse, ou lève une erreur (raw : réponse brute). */
+async function nvdFetch(id){try{const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind:'cveid',arg:id})}),t=await r.text();if(!r.ok)throw new Error(t.trim());const n=nvdParse(JSON.parse(t));return n?{nvd:n,err:''}:{nvd:null,err:'CVE absente de la NVD'}}
+  catch(e){return{nvd:null,err:e.message||'NVD injoignable'}}}
+async function xAnalyze(id,tool,ver,nv){const model=ai().model,sent=xPrompt(id,tool||'non précisé, à déduire de la fiche NVD',ver,nv.nvd),t0=performance.now(),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),18e4);
+  try{const r=await fetch(`${GEM}/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':gemKey()},
+      body:JSON.stringify({systemInstruction:{parts:[{text:X_SYS}]},contents:[{role:'user',parts:[{text:sent}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',responseSchema:X_SCHEMA}})});
+    if(!r.ok){const e=new Error(await gemError(r,'analyse '+id));e.raw=gemRaw;e.status=r.status;throw e}
+    const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
+    let res;try{res=JSON.parse(out.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));if(!res||typeof res!=='object')throw 0}
+    catch(e){const er=new Error('La réponse de Gemini est illisible'+(c&&c.finishReason==='MAX_TOKENS'?' car elle a été tronquée':'')+'. Réessayez.');er.raw=out||JSON.stringify(j,null,1);logClient('cve','analyse '+id,er.message);throw er}
+    return{id:uid(),at:Date.now(),cve:id,tool:tool||'',ver,nvd:nv.nvd,nvdErr:nv.err,ai:xClean(res),meta:{model,version:j.modelVersion||'',ms:Math.round(performance.now()-t0),u:j.usageMetadata||{},sent},dd:null}}
+  catch(x){if(x.raw!==undefined||x.status)throw x;const m=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET;logClient('gemini','analyse '+id,m);throw new Error(m)}
+  finally{clearTimeout(to)}}
+function xKeep(list){state.cves=[...list,...(state.cves||[])].filter((x,i,l)=>x.dd||x.lot||l.findIndex(y=>!y.dd&&!y.lot&&y.cve===x.cve&&y.tool===x.tool&&y.ver===x.ver)===i).slice(0,200)}
 async function xRun(ev){if(ev)ev.preventDefault();if(XV.busy)return;
   const id=$('xId').value.trim().toUpperCase().replace(/\s+/g,''),tool=$('xTool').value.trim().slice(0,120),ver=$('xVer').value.trim().slice(0,60);XV.raw='';
   if(!reCve.test(id)){XV.err='Saisissez un identifiant de la forme CVE-2024-12345.';return renderCve()}
   if(!tool){XV.err='Indiquez l\'outil concerné.';return renderCve()}
   if(!gemKey()){XV.err='nokey';return renderCve()}
   $('xId').value=id;XV.busy=true;XV.err='';XV.step='Lecture de la fiche NVD';renderCve();lastUse=Date.now();
-  let nvd=null,nvdErr='';
-  try{const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind:'cveid',arg:id})}),t=await r.text();if(!r.ok)throw new Error(t.trim());nvd=nvdParse(JSON.parse(t));if(!nvd)nvdErr='CVE absente de la NVD'}
-  catch(e){nvdErr=e.message||'NVD injoignable'}
-  if(!session){XV.busy=false;return}
-  XV.step='Analyse par Gemini';renderCve();
-  const model=ai().model,sent=xPrompt(id,tool,ver,nvd),t0=performance.now(),ctl=new AbortController(),to=setTimeout(()=>ctl.abort(),18e4);
-  try{const r=await fetch(`${GEM}/models/${encodeURIComponent(model)}:generateContent`,{method:'POST',signal:ctl.signal,headers:{'Content-Type':'application/json','x-goog-api-key':gemKey()},
-      body:JSON.stringify({systemInstruction:{parts:[{text:X_SYS}]},contents:[{role:'user',parts:[{text:sent}]}],generationConfig:{temperature:0.1,responseMimeType:'application/json',responseSchema:X_SCHEMA}})});
-    if(!r.ok){XV.err=await gemError(r,'analyse '+id);XV.raw=gemRaw;return}
-    const j=await r.json(),c=(j.candidates||[])[0],out=((c&&c.content&&c.content.parts)||[]).filter(p=>!p.thought).map(p=>p.text||'').join('').trim();
-    let res;try{res=JSON.parse(out.replace(/^```(?:json)?\s*/,'').replace(/\s*```$/,''));if(!res||typeof res!=='object')throw 0}
-    catch(e){XV.err='La réponse de Gemini est illisible'+(c&&c.finishReason==='MAX_TOKENS'?' car elle a été tronquée':'')+'. Réessayez.';XV.raw=out||JSON.stringify(j,null,1);logClient('cve','analyse '+id,XV.err);return}
-    if(!session)return;
-    const a={id:uid(),at:Date.now(),cve:id,tool,ver,nvd,nvdErr,ai:xClean(res),meta:{model,version:j.modelVersion||'',ms:Math.round(performance.now()-t0),u:j.usageMetadata||{},sent},dd:null};
-    state.cves=[a,...(state.cves||[]).filter(x=>x.dd||!(x.cve===id&&x.tool===tool&&x.ver===ver))].slice(0,60);ui.xSel=a.id;ui.xSend=null;commit();toast('Analyse terminée')}
-  catch(x){XV.err=x.name==='AbortError'?'Gemini n\'a pas répondu à temps. Réessayez.':NET;logClient('gemini','analyse '+id,XV.err)}
-  finally{clearTimeout(to);XV.busy=false;XV.step='';lastUse=Date.now();if(session&&ui.tab==='cve')renderCve()}}
+  try{const nv=await nvdFetch(id);if(!session)return;XV.step='Analyse par Gemini';renderCve();
+    const a=await xAnalyze(id,tool,ver,nv);if(!session)return;xKeep([a]);ui.xSel=a.id;ui.xSend=null;commit();toast('Analyse terminée')}
+  catch(x){XV.err=x.message;XV.raw=x.raw||''}
+  finally{XV.busy=false;XV.step='';lastUse=Date.now();if(session&&ui.tab==='cve')renderCve()}}
 $('xForm').addEventListener('submit',xRun);
+const invFind=name=>{const k=fold(String(name||'').trim());return k?(state.inv||[]).find(i=>fold(i.nom)===k):null};
+$('xTool').addEventListener('change',()=>{const i=invFind($('xTool').value);if(i&&i.version&&!$('xVer').value.trim()){$('xVer').value=i.version;toast(`Version ${i.version} reprise de votre inventaire`)}});
 /* Depuis la Veille : CVE et produit pré-remplis, la version reprise de la dernière analyse de ce produit */
-function xFrom(id,tool){setTab('cve');const p=(state.cves||[]).find(x=>x.tool.toLowerCase()===tool.toLowerCase()&&x.ver);
+function xFrom(id,tool){ui.xView='one';setTab('cve');const iv=invFind(tool),p=iv&&iv.version?{tool:iv.nom,ver:iv.version}:(state.cves||[]).find(x=>x.tool.toLowerCase()===tool.toLowerCase()&&x.ver);
   $('xId').value=id;$('xTool').value=p?p.tool:tool;$('xVer').value=p?p.ver:'';XV.err='';renderCve();
-  if(p){$('xGo').focus();toast(`Version ${p.ver} reprise de votre dernière analyse. Cliquez sur Analyser.`)}else{$('xVer').focus();toast('Indiquez la version installée, puis cliquez sur Analyser.')}}
+  if(p){$('xGo').focus();toast(`Version ${p.ver} reprise de ${iv&&iv.version?'votre inventaire':'votre dernière analyse'}. Cliquez sur Analyser.`)}else{$('xVer').focus();toast('Indiquez la version installée, puis cliquez sur Analyser.')}}
 const nd=v=>v&&!/^non déterminé\.?$/i.test(v.trim())?v:'';
 const xCur=()=>(state.cves||[]).find(x=>x.id===ui.xSel);
 function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'';
@@ -2866,7 +2868,9 @@ function xCard(a){const n=a.nvd,g=a.ai,sv=n&&n.sev||String(g.severite||'').toUpp
    <details class="xdet"><summary>Détails de la génération</summary><table>${[['Modèle demandé',m.model],['Modèle utilisé',m.version||'Non indiqué'],['Durée',(m.ms/1000).toFixed(1).replace('.',',')+' s'],['Jetons en entrée',num(tk.promptTokenCount)],['Jetons en sortie',num(tk.candidatesTokenCount)],['Jetons au total',num(tk.totalTokenCount)]].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>
     <label class="f">Texte envoyé à Gemini<textarea readonly spellcheck="false">${esc(m.sent)}</textarea></label></details></article>`}
 function renderCve(){if(!session)return;const b=$('xGo');b.disabled=XV.busy;b.textContent=XV.busy?XV.step:'Analyser';
-  $('dxTool').innerHTML=[...new Set((state.cves||[]).map(a=>a.tool))].map(t=>`<option value="${esc(t)}"></option>`).join('');
+  $('dxTool').innerHTML=[...new Set([...(state.inv||[]).map(i=>i.nom),...(state.cves||[]).map(a=>a.tool)].filter(Boolean))].map(t=>`<option value="${esc(t)}"></option>`).join('');
+  const xv=ui.xView||'one';document.querySelectorAll('#xViews [data-xv]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.xv===xv));$('xOne').hidden=xv!=='one';$('xLot').hidden=xv!=='lot';$('xDD').hidden=xv!=='dd';
+  if(xv==='lot')renderLot();if(xv==='dd')renderDD();
   $('xErr').innerHTML=XV.err==='nokey'?'Ajoutez d\'abord votre clé API Gemini. <button class="btn link" type="button" data-x="gem">Configurer Gemini</button>':esc(XV.err)+(XV.err&&XV.raw?`<details class="xdet"><summary>Réponse brute</summary><textarea readonly>${esc(XV.raw)}</textarea></details>`:'');
   const l=state.cves||[];if(!xCur()&&!XV.busy)ui.xSel=l[0]&&l[0].id;const a=xCur();
   $('xOut').innerHTML=a?xCard(a):XV.busy?'':'<div class="xcard"><p class="since" style="margin:0">Saisissez une CVE, l\'outil et sa version pour obtenir une fiche d\'analyse.</p></div>';
@@ -2885,21 +2889,117 @@ $('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-
   if(k==='prep'){const c=cnCfg('dojo');ui.xSend=a.id;ui.xDraft={...xDraft(a),dest:{test:c.test||0,label:c.testLabel||'',prod:c.prod||'',eng:c.eng||'',def:false}};ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
   if(k==='cancel'){ui.xSend=null;ui.xDraft=null;renderCve()}
   if(k==='force'){ui.xForce=true;xSubmit()}});
+/* Vues de l'onglet Analyse CVE */
+$('xViews').addEventListener('click',ev=>{const b=ev.target.closest('[data-xv]');if(!b)return;ui.xView=b.dataset.xv;renderCve()});
+
+/* Analyse en lot : une CVE après l'autre, avec une pause pour respecter la limite de la NVD */
+const LOT={busy:false,stop:false,done:0,total:0,cur:''};
+const lotIds=()=>[...new Set(($('lText').value.toUpperCase().match(/CVE-\d{4}-\d{4,7}/g)||[]))];
+const lotCur=()=>(state.lots||[]).find(l=>l.id===ui.lotSel)||(state.lots||[])[0];
+function lotMatch(nvd){const inv=state.inv||[];if(!nvd||!nvd.prods)return null;
+  for(const[v,p]of nvd.prods){const pk=fold(p.replace(/[_-]+/g,' ')),vk=fold(v.replace(/[_-]+/g,' '));
+    const hit=inv.find(i=>{const k=fold(i.nom);return k.length>=3&&(k===pk||pk.includes(k)||k.includes(pk)||(fold(i.editeur||'')===vk&&k.includes(pk.split(' ')[0])))});if(hit)return hit}return null}
+const prodName=nvd=>{const p=nvd&&nvd.prods&&nvd.prods[0];if(!p)return'';const cap=x=>x.replace(/[_-]+/g,' ').replace(/\b\w/g,c=>c.toUpperCase()),v=cap(p[0]),n=cap(p[1]);return fold(n).includes(fold(v))?n:v+' '+n};
+function lotHint(){const n=lotIds();$('lFound').textContent=n.length?`${n.length} CVE repérée${n.length>1?'s':''}${n.length>25?', seules les 25 premières seront analysées':''}, environ ${Math.ceil(Math.min(n.length,25)*9/60)} min`:'Aucune CVE repérée pour le moment.';
+  $('lHint').textContent=(state.inv||[]).length?'Sans outil, Vesper cherche dans votre inventaire le produit cité par chaque fiche NVD, avec sa version.':'Sans outil, Vesper utilise le produit cité par chaque fiche NVD. Avec un inventaire, il reprendrait aussi votre version.'}
+$('lText').addEventListener('input',lotHint);
+$('lStop').onclick=()=>{LOT.stop=true;$('lStop').disabled=true;$('lStat').textContent='Arrêt après la CVE en cours.'};
+$('lGo').onclick=async()=>{if(LOT.busy)return;const ids=lotIds().slice(0,25),tool=$('lTool').value.trim().slice(0,120),ver=$('lVer').value.trim().slice(0,60);
+  if(!ids.length){$('lStat').textContent='Collez un texte contenant au moins un identifiant CVE.';return}
+  if(!gemKey()){$('lStat').textContent='Ajoutez d\'abord votre clé API Gemini dans les Paramètres.';return}
+  const lot={id:uid(),at:Date.now(),tool,ver,ids:[],errs:[]};Object.assign(LOT,{busy:true,stop:false,done:0,total:ids.length});
+  $('lGo').disabled=true;$('lStop').hidden=false;$('lStop').disabled=false;$('lProg').hidden=false;$('lBar').style.width='0';
+  for(let i=0;i<ids.length&&!LOT.stop&&session;i++){const id=ids[i];LOT.cur=id;lastUse=Date.now();
+    $('lStat').textContent=`${id} (${i+1} sur ${ids.length}) : lecture de la fiche NVD`;
+    if(i)await new Promise(z=>setTimeout(z,6500));
+    const nv=await nvdFetch(id);if(!session)break;let t=tool,v=ver;
+    if(!t){const m=lotMatch(nv.nvd);if(m){t=m.nom;v=m.version||''}else t=prodName(nv.nvd)}
+    $('lStat').textContent=`${id} (${i+1} sur ${ids.length}) : analyse par Gemini${t?' pour '+t+(v?' '+v:''):''}`;
+    try{const a=await xAnalyze(id,t,v,nv);a.lot=lot.id;lot.ids.push(a.id);xKeep([a])}
+    catch(e){lot.errs.push({cve:id,msg:e.message});if(e.status===429){lot.errs.push({cve:'',msg:'Quota Gemini atteint, lot interrompu.'});break}}
+    LOT.done=i+1;$('lBar').style.width=`${LOT.done/ids.length*100}%`;
+    state.lots=[lot,...(state.lots||[]).filter(l=>l.id!==lot.id)].slice(0,20);ui.lotSel=lot.id;commit();renderLot()}
+  LOT.busy=false;$('lGo').disabled=false;$('lStop').hidden=true;$('lProg').hidden=true;
+  $('lStat').textContent=`${lot.ids.length} CVE analysée${lot.ids.length>1?'s':''}${lot.errs.length?`, ${plural(lot.errs.filter(e=>e.cve).length,'échec')}`:''}${LOT.stop?', lot arrêté':''}.`;
+  if(session&&ui.tab==='cve')renderLot();toast('Analyse en lot terminée')};
+const vcOf=a=>a.ai.version_installee_concernee;
+const lotRank=a=>(vcOf(a)==='Oui'?0:vcOf(a)==='Indéterminé'?1:2)*100-(a.nvd&&a.nvd.score!=null?a.nvd.score:0);
+function renderLot(){if(!$('lFound').textContent)lotHint();const lot=lotCur(),box=$('lOut');if(LOT.busy)$('lGo').disabled=true;
+  if(!lot){box.innerHTML='';return}
+  const list=lot.ids.map(id=>(state.cves||[]).find(a=>a.id===id)).filter(Boolean).sort((a,b)=>lotRank(a)-lotRank(b));
+  if(!ui.lotPick||ui.lotPick.lot!==lot.id)ui.lotPick={lot:lot.id,ids:new Set(list.filter(a=>!a.dd&&vcOf(a)==='Oui').map(a=>a.id))};
+  const pick=ui.lotPick.ids,canDD=cnOn('dojo'),nPick=list.filter(a=>pick.has(a.id)&&!a.dd).length;
+  const others=(state.lots||[]).filter(l=>l.id!==lot.id);
+  box.innerHTML=`<div class="lhead"><h3>Lot du ${esc(new Date(lot.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}</h3><span class="since">${list.length} CVE, ${list.filter(a=>vcOf(a)==='Oui').length} concernant votre version</span>
+     ${others.length?`<select id="lPick" aria-label="Lots précédents" style="width:auto;margin-left:auto"><option value="">Lots précédents</option>${others.map(l=>`<option value="${l.id}">${esc(new Date(l.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}, ${l.ids.length} CVE</option>`).join('')}</select>`:''}</div>
+   ${lot.errs.length?`<p class="lockerr">${lot.errs.map(e=>esc((e.cve?e.cve+' : ':'')+e.msg)).join('<br>')}</p>`:''}
+   ${canDD?`<section class="xcard lsend" id="lSend"><div class="xdest" style="margin:0"><h4>Envoi de la sélection vers DefectDojo</h4>
+     <div class="wzgrid xd3"><label class="f">Produit<select data-xd="products" disabled><option>Chargement…</option></select></label><label class="f">Engagement<select data-xd="engagements" disabled></select></label><label class="f">Test<select data-xd="tests" disabled></select></label></div>
+     <p class="since" data-xd="cur" style="margin:6px 0 0">${ui.lotDest&&ui.lotDest.test?'Destination : '+esc(ui.lotDest.label):'Choisissez le produit, l\'engagement puis le test.'}</p>
+     <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-l="send"${nPick?'':' disabled'}>Envoyer ${plural(nPick,'finding')}</button><span class="since" id="lSendMsg" role="status"></span></div>
+     <p class="hint since" style="margin:6px 0 0">Chaque finding reprend la fiche proposée par défaut. Une CVE déjà présente dans le test est ignorée.</p></div></section>`:''}
+   <div class="tablewrap"><table class="ltab"><thead><tr><th class="lchk"><span class="sr">Choisir</span></th><th>CVE</th><th>Gravité</th><th>Outil</th><th>Votre version</th><th>Titre</th><th>DefectDojo</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+   ${list.map(a=>{const n=a.nvd,sv=n&&n.sev||'',vc=vcOf(a),cls={Oui:'yes',Non:'no'}[vc]||'unk';
+     return `<tr data-id="${a.id}"><td class="lchk">${a.dd?'':`<input type="checkbox" data-l="pick" aria-label="Choisir ${esc(a.cve)}"${pick.has(a.id)?' checked':''}>`}</td><td><b>${esc(a.cve)}</b>${n&&n.kev?' <span class="ipill crit">KEV</span>':''}</td>
+       <td>${sv?`<span class="sev ${esc(sv)}">${esc((n.score!=null?n.score+' ':'')+(SEV_FR[sv]||sv))}</span>`:'<span class="since">Non noté</span>'}</td><td>${esc(a.tool||'?')}${a.ver?' '+esc(a.ver):''}</td>
+       <td><span class="xver ${cls}">${{Oui:'Concernée',Non:'Non concernée'}[vc]||'À vérifier'}</span></td><td class="lt">${esc(a.ai.titre)}</td>
+       <td>${a.dd?`<button class="btn link" data-l="ddopen">n° ${esc(a.dd.id)}</button>`:'<span class="since">Non envoyée</span>'}</td><td><button class="btn link" data-l="open">Voir la fiche</button></td></tr>`}).join('')}
+   </tbody></table></div>`;
+  if(canDD){if(!ui.lotDest){const c=cnCfg('dojo');ui.lotDest={test:c.test||0,label:c.testLabel||'',prod:c.prod||'',eng:c.eng||''}}xdInit('#lSend')}}
+$('lOut').addEventListener('change',ev=>{if(ev.target.id==='lPick'&&ev.target.value){ui.lotSel=ev.target.value;renderLot();return}
+  const c=ev.target.closest('[data-l=pick]');if(!c)return;const id=c.closest('tr').dataset.id;if(c.checked)ui.lotPick.ids.add(id);else ui.lotPick.ids.delete(id);
+  const b=document.querySelector('#lSend [data-l=send]'),lot=lotCur(),n=lot.ids.filter(i=>ui.lotPick.ids.has(i)&&!((state.cves||[]).find(a=>a.id===i)||{}).dd).length;if(b){b.disabled=!n;b.textContent=`Envoyer ${plural(n,'finding')}`}});
+$('lOut').addEventListener('click',async ev=>{const b=ev.target.closest('[data-l]');if(!b||b.dataset.l==='pick')return;const tr=b.closest('tr'),a=tr&&(state.cves||[]).find(x=>x.id===tr.dataset.id);
+  if(b.dataset.l==='open'&&a){ui.xSel=a.id;ui.xView='one';ui.xSend=null;$('xId').value=a.cve;$('xTool').value=a.tool;$('xVer').value=a.ver;renderCve();scrollTo(0,0)}
+  if(b.dataset.l==='ddopen'&&a)favOpen({target:a.dd.link});
+  if(b.dataset.l==='send')lotSend(b)});
+async function lotSend(b){const d=ui.lotDest,c=cnCfg('dojo'),msg=$('lSendMsg'),lot=lotCur();if(!d||!d.test){msg.textContent='Choisissez d\'abord la destination.';return}
+  const list=lot.ids.filter(i=>ui.lotPick.ids.has(i)).map(i=>(state.cves||[]).find(a=>a.id===i)).filter(a=>a&&!a.dd);let ok=0,dup=0,ko=0;b.disabled=true;
+  for(const a of list){msg.textContent=`${a.cve} : envoi en cours (${ok+dup+ko+1} sur ${list.length})`;lastUse=Date.now();
+    try{const r=await cnCall('dojo',c,{kind:'check',test:d.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);if(j.items.length){dup++;continue}
+      const x=xDraft(a),r2=await cnCall('dojo',c,{kind:'send',test:d.test,cve:a.cve,finding:{title:x.title,severity:x.sev,description:x.desc,mitigation:x.mit,impact:x.impact,references:x.refs,component:a.tool,componentVersion:a.ver,cvss:x.cvss,cwe:x.cwe,active:true,verified:false}}),j2=await r2.json();
+      if(!r2.ok)throw new Error(j2.error);a.dd={id:j2.id,link:j2.link,at:Date.now(),dest:d.label||''};ok++;commit()}
+    catch(e){ko++;msg.textContent=`${a.cve} : ${e.message}`}}
+  ui.lotPick.ids=new Set();renderLot();$('lSendMsg').textContent=`${ok} finding${ok>1?'s':''} créé${ok>1?'s':''}${dup?`, ${dup} déjà présent${dup>1?'s':''} dans le test`:''}${ko?`, ${plural(ko,'échec')} (voir le journal des erreurs)`:''}.`}
+
+/* Suivi des findings envoyés depuis Vesper */
+const DD={busy:false,err:'',at:0};
+function ddLabel(st){if(!st)return['off','État inconnu'];if(!st.found)return['off','Introuvable'];if(st.mitigated)return['ok','Corrigé'];if(st.falseP)return['off','Faux positif'];if(st.riskAccepted)return['off','Risque accepté'];
+  if(st.outOfScope)return['off','Hors périmètre'];if(st.duplicate)return['off','Doublon'];if(st.active)return[/Critical|High/.test(st.severity)?'crit':'act',st.verified?'Actif, vérifié':'Actif'];return['off','Inactif']}
+async function ddRefresh(){const l=(state.cves||[]).filter(a=>a.dd);if(DD.busy||!l.length||!cnOn('dojo'))return;DD.busy=true;DD.err='';renderDD();
+  try{const r=await cnCall('dojo',cnCfg('dojo'),{kind:'status',ids:l.map(a=>a.dd.id).slice(0,60)}),j=await r.json();if(!r.ok)throw new Error(j.error);
+    for(const st of j.items){const a=l.find(x=>x.dd.id===st.id);if(a){a.dd.st=st;a.dd.checked=Date.now()}}DD.at=Date.now();commit()}
+  catch(e){DD.err=e.message||'DefectDojo injoignable'}DD.busy=false;if(ui.tab==='cve'&&ui.xView==='dd')renderDD()}
+function renderDD(){const l=(state.cves||[]).filter(a=>a.dd).sort((a,b)=>b.dd.at-a.dd.at),box=$('xDD');
+  if(!cnOn('dojo')){box.innerHTML='<div class="xcard"><p class="since" style="margin:0">Connectez DefectDojo dans Paramètres, section Connexions, pour suivre vos findings.</p><div class="row" style="margin-top:8px"><button class="btn" type="button" data-x="ddcfg">Connecter DefectDojo</button></div></div>';return}
+  if(!l.length){box.innerHTML='<div class="xcard"><p class="since" style="margin:0">Aucun finding envoyé depuis Vesper pour le moment.</p></div>';return}
+  if(!DD.busy&&!DD.err&&Date.now()-DD.at>6e5){setTimeout(ddRefresh);}
+  const labs=l.map(a=>ddLabel(a.dd.st)),cnt=k=>labs.filter(x=>x[1].startsWith(k)).length,last=Math.max(...l.map(a=>a.dd.checked||0));
+  box.innerHTML=`<div class="ddhead"><h3>Findings envoyés depuis Vesper</h3><span class="since" role="status">${DD.busy?'Lecture de DefectDojo':DD.err?'Erreur : '+esc(DD.err):last?'État relevé le '+esc(new Date(last).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})):''}</span><button class="btn" type="button" id="ddLoad" style="margin-left:auto"${DD.busy?' disabled':''}>Actualiser</button></div>
+   <div class="ddsum"><span><b>${cnt('Actif')}</b>actifs</span><span><b>${cnt('Corrigé')}</b>corrigés</span><span><b>${cnt('Risque')}</b>risques acceptés</span><span><b>${cnt('Faux')+cnt('Hors')+cnt('Doublon')+cnt('Inactif')}</b>clos autrement</span>${cnt('Introuvable')?`<span><b>${cnt('Introuvable')}</b>introuvables</span>`:''}</div>
+   <div class="tablewrap"><table class="ddtab"><thead><tr><th>Finding</th><th>CVE</th><th>Outil</th><th>Gravité</th><th>État</th><th>Envoyé le</th><th>Destination</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
+   ${l.map((a,i)=>{const st=a.dd.st,[c,t]=labs[i];return `<tr data-id="${a.id}"><td>n° ${esc(a.dd.id)}</td><td><b>${esc(a.cve)}</b></td><td>${esc(a.tool+(a.ver?' '+a.ver:''))}</td><td>${esc(st&&st.severity||'')}</td><td><span class="dds ${c}">${esc(t)}</span>${st&&st.mitigated&&st.mitigatedAt?`<small class="since"> le ${esc(fDay(st.mitigatedAt))}</small>`:''}</td>
+     <td>${esc(new Date(a.dd.at).toLocaleDateString('fr-FR'))}</td><td class="since">${esc(a.dd.dest||'')}</td><td><button class="btn link" data-dd2="open">Ouvrir</button><button class="btn link" data-dd2="fiche">Fiche</button></td></tr>`}).join('')}</tbody></table></div>`;
+  $('ddLoad').onclick=()=>{DD.at=0;ddRefresh()}}
+$('xDD').addEventListener('click',ev=>{const b=ev.target.closest('[data-dd2]');if(!b)return;const a=(state.cves||[]).find(x=>x.id===b.closest('tr').dataset.id);if(!a)return;
+  if(b.dataset.dd2==='open')favOpen({target:a.dd.link});else{ui.xSel=a.id;ui.xView='one';renderCve();scrollTo(0,0)}});
+
 /* Destination DefectDojo choisie au moment de l'envoi, listes gardées en mémoire */
 const XL={products:null,engagements:{},tests:{}};
 async function xdLoad(kind,parent){const have=kind==='products'?XL.products:XL[kind][parent];if(have)return have;
   const r=await cnCall('dojo',cnCfg('dojo'),{kind,parent:+parent||0}),j=await r.json();if(!r.ok)throw new Error(j.error||'DefectDojo injoignable');
   if(kind==='products')XL.products=j.items;else XL[kind][parent]=j.items;return j.items}
-function xdFill(kind,items,sel){const s=document.querySelector(`#xSendF [data-xd=${kind}]`);if(!s)return;s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}"${String(x.id)===String(sel)?' selected':''}>${esc(x.name)}</option>`).join('');s.disabled=!items.length}
-function xdClear(kind){const s=document.querySelector(`#xSendF [data-xd=${kind}]`);if(s){s.innerHTML='';s.disabled=true}}
-async function xdInit(){const d=ui.xDraft&&ui.xDraft.dest,m=document.querySelector('#xSendF [data-xd=cur]');if(!d)return;
-  try{xdFill('products',await xdLoad('products'),d.prod);if(d.prod){xdFill('engagements',await xdLoad('engagements',d.prod),d.eng);if(d.eng)xdFill('tests',await xdLoad('tests',d.eng),d.test)}}
+function xdFill(kind,items,sel,root='#xSendF'){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(!s)return;s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}"${String(x.id)===String(sel)?' selected':''}>${esc(x.name)}</option>`).join('');s.disabled=!items.length}
+function xdClear(kind,root='#xSendF'){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(s){s.innerHTML='';s.disabled=true}}
+async function xdInit(root='#xSendF'){const d=root==='#xSendF'?ui.xDraft&&ui.xDraft.dest:ui.lotDest,m=document.querySelector(`${root} [data-xd=cur]`);if(!d)return;
+  try{xdFill('products',await xdLoad('products'),d.prod,root);if(d.prod){xdFill('engagements',await xdLoad('engagements',d.prod),d.eng,root);if(d.eng)xdFill('tests',await xdLoad('tests',d.eng),d.test,root)}}
   catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.'}}
-$('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data-xd]');if(!s||!ui.xDraft)return;const d=ui.xDraft.dest,k=s.dataset.xd,m=document.querySelector('#xSendF [data-xd=cur]'),txt=x=>{const e=document.querySelector(`#xSendF [data-xd=${x}]`);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
+$('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data-xd]');if(!s)return;const root=s.closest('#lSend')?'#lSend':'#xSendF',d=root==='#lSend'?ui.lotDest:ui.xDraft&&ui.xDraft.dest;if(!d)return;
+  const k=s.dataset.xd,m=document.querySelector(`${root} [data-xd=cur]`),txt=x=>{const e=document.querySelector(`${root} [data-xd=${x}]`);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
   if(k==='def'){d.def=s.checked;return}
   const er=$('xsErr');if(er)er.textContent='';
-  try{if(k==='products'){d.prod=s.value;d.eng='';d.test=0;d.label='';xdClear('engagements');xdClear('tests');if(s.value)xdFill('engagements',await xdLoad('engagements',s.value),'')}
-    if(k==='engagements'){d.eng=s.value;d.test=0;d.label='';xdClear('tests');if(s.value)xdFill('tests',await xdLoad('tests',s.value),'')}
+  try{if(k==='products'){d.prod=s.value;d.eng='';d.test=0;d.label='';xdClear('engagements',root);xdClear('tests',root);if(s.value)xdFill('engagements',await xdLoad('engagements',s.value),'',root)}
+    if(k==='engagements'){d.eng=s.value;d.test=0;d.label='';xdClear('tests',root);if(s.value)xdFill('tests',await xdLoad('tests',s.value),'',root)}
     if(k==='tests'){d.test=+s.value||0;d.label=d.test?`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`:''}}
   catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.';return}
   if(m)m.textContent=d.test?'Destination : '+d.label:'Choisissez le produit, l\'engagement puis le test.'});
@@ -2918,6 +3018,96 @@ async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr')
     if(dest.def)state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:dest.test,testLabel:dest.label,prod:dest.prod,eng:dest.eng}}};ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();toast(`Finding n° ${j.id} créé dans DefectDojo`)}
   catch(x){e.textContent='Échec : '+(x.message||'DefectDojo injoignable')+'.'}
   finally{if(document.contains(b)){b.disabled=false;b.textContent='Envoyer vers DefectDojo'}lastUse=Date.now()}}
+
+/* Inventaire : vos produits et leurs versions, réutilisés par la Veille et l'analyse CVE */
+const INV_TYPES=['Logiciel','Système','Équipement réseau','Firmware','Service en ligne','Autre'];
+function invRows(){const q=fold($('iQ').value.trim()),t=$('iFType').value;return(state.inv||[]).filter(i=>(!t||i.type===t)&&(!q||fold([i.nom,i.version,i.editeur,i.type,i.lieu].join(' ')).includes(q))).sort((a,b)=>a.nom.localeCompare(b.nom,'fr'))}
+const invCves=i=>(state.cves||[]).filter(a=>fold(a.tool)===fold(i.nom)&&(!i.version||!a.ver||a.ver===i.version));
+function renderInv(){const all=state.inv||[],l=invRows();$('iItop').hidden=false;if(prefs().invItopAuto&&cnOn('itop')&&!IMP.auto){IMP.auto=true;impFetch(true)}
+  const ft=$('iFType'),cur=ft.value;ft.innerHTML='<option value="">Tous les types</option>'+INV_TYPES.filter(t=>all.some(i=>i.type===t)).map(t=>`<option${t===cur?' selected':''}>${t}</option>`).join('');
+  $('iCount').textContent=`${plural(all.length,'élément')}, ${all.filter(i=>i.watch).length} suivis dans la Veille`;
+  $('iBody').innerHTML=l.map(i=>{const cv=invCves(i),yes=cv.filter(a=>vcOf(a)==='Oui');
+    return `<tr data-id="${esc(i.id)}"><td class="inom"><b>${esc(i.nom)}</b>${i.src==='itop'?'<span class="srcpill" title="Importé depuis iTop">iTop</span>':''}</td><td>${esc(i.version||'')}</td><td>${esc(i.editeur||'')}</td><td>${esc(i.type||'')}</td><td class="com">${esc(i.lieu||'')}</td>
+      <td><input type="checkbox" data-i="watch" aria-label="Suivre ${esc(i.nom)} dans la Veille"${i.watch?' checked':''}></td>
+      <td>${cv.length?`${plural(cv.length,'analyse')}${yes.length?` <span class="ipill crit">${yes.length} concernant cette version</span>`:''}`:'<span class="since">Aucune</span>'}</td>
+      <td class="act"><button class="btn link" data-i="cve">Analyser une CVE</button><button class="btn link" data-i="edit">Modifier</button><button class="btn link del" data-i="del">Supprimer</button></td></tr>`}).join('')
+    ||`<tr><td colspan="8" class="empty" style="border:0">${all.length?'Aucun élément ne correspond à ces filtres.':'Ajoutez vos logiciels, systèmes et équipements avec leur version : la Veille suivra leurs vulnérabilités et l\'analyse CVE reprendra leur version.'}</td></tr>`}
+function invReset(){ui.invEdit=null;$('iForm').reset();$('iWatch').checked=true;$('iSubmit').textContent='Ajouter';$('iCancel').hidden=true;$('iForm').classList.remove('editing')}
+$('iForm').addEventListener('submit',ev=>{ev.preventDefault();const v={nom:$('iNom').value.trim().slice(0,120),version:$('iVer').value.trim().slice(0,60),editeur:$('iEd').value.trim().slice(0,80),type:$('iType').value,lieu:$('iLieu').value.trim().slice(0,300),watch:$('iWatch').checked};
+  if(!v.nom)return;const dup=(state.inv||[]).find(i=>i.id!==ui.invEdit&&fold(i.nom)===fold(v.nom)&&i.version===v.version);if(dup){toast('Ce produit et cette version sont déjà dans l\'inventaire');return}
+  if(ui.invEdit)Object.assign(state.inv.find(i=>i.id===ui.invEdit),v);else state.inv=[...(state.inv||[]),{id:uid(),at:Date.now(),...v}];
+  toast(ui.invEdit?'Élément enregistré':v.watch?'Ajouté à l\'inventaire et suivi dans la Veille':'Ajouté à l\'inventaire');commit();invReset();renderInv();$('iNom').focus()});
+$('iCancel').onclick=invReset;
+['iQ','iFType'].forEach(i=>$(i).addEventListener('input',renderInv));
+$('iBody').addEventListener('change',ev=>{const c=ev.target.closest('[data-i=watch]');if(!c)return;state.inv.find(i=>i.id===c.closest('tr').dataset.id).watch=c.checked;commit();renderInv()});
+$('iBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-i]');if(!b||b.dataset.i==='watch')return;const id=b.closest('tr').dataset.id,i=state.inv.find(x=>x.id===id);if(!i)return;
+  if(b.dataset.i==='edit'){ui.invEdit=id;$('iNom').value=i.nom;$('iVer').value=i.version||'';$('iEd').value=i.editeur||'';$('iType').value=i.type||'Logiciel';$('iLieu').value=i.lieu||'';$('iWatch').checked=!!i.watch;$('iSubmit').textContent='Enregistrer';$('iCancel').hidden=false;$('iForm').classList.add('editing');$('iNom').focus()}
+  if(b.dataset.i==='del')undoable(`« ${i.nom} » retiré de l'inventaire`,()=>{state.inv=state.inv.filter(x=>x.id!==id)});
+  if(b.dataset.i==='cve'){if(!tabOn('cve')){toast('Activez l\'onglet Analyse CVE dans les Paramètres');return}ui.xView='one';setTab('cve');$('xTool').value=i.nom;$('xVer').value=i.version||'';$('xId').value='';$('xId').focus()}});
+$('iCsv').onclick=()=>{const rows=[['Produit','Version','Éditeur','Type','Emplacement','Suivi Veille'].join(';')];for(const i of invRows())rows.push([safe(i.nom),safe(i.version),safe(i.editeur),i.type,safe(i.lieu),i.watch?'oui':'non'].join(';'));download(`vesper-inventaire-${today()}.csv`,'﻿'+rows.join('\r\n'),'text/csv;charset=utf-8')};
+/* Import depuis iTop : aperçu, choix des éléments, puis ajout ou mise à jour */
+const IMP={busy:false,items:null,notes:[],err:'',auto:false,pick:new Set()};
+const invKey=(n,v)=>fold(n)+'|'+fold(v||'');
+function impPlan(items){const inv=state.inv||[],seen=new Set(items.map(x=>invKey(x.nom,x.version)));
+  return items.map(x=>{const same=inv.find(i=>invKey(i.nom,i.version)===invKey(x.nom,x.version));if(same)return{...x,st:'same',target:same.id};
+    const old=inv.find(i=>fold(i.nom)===fold(x.nom)&&!seen.has(invKey(i.nom,i.version)));if(old)return{...x,st:'upd',target:old.id,old:old.version};return{...x,st:'new'}})}
+async function impFetch(auto){if(IMP.busy)return;if(!cnOn('itop')){if(!auto){IMP.err='iTop n\'est pas connecté : configurez-le dans Paramètres, section Connexions.';IMP.items=null;impDraw()}return}
+  IMP.busy=true;IMP.err='';if(!auto)impDraw();
+  try{const r=await cnCall('itopinv',cnCfg('itop')),j=await r.json();if(!r.ok)throw new Error(j.fingerprint?'certificat à valider dans les Paramètres':j.error);
+    const plan=impPlan(j.items);IMP.notes=j.notes||[];
+    if(auto){const up=plan.filter(x=>x.st==='upd'&&(state.inv.find(i=>i.id===x.target)||{}).src==='itop');let lieu=0;
+      for(const x of plan){const i=state.inv.find(y=>y.id===x.target);if(!i||i.src!=='itop')continue;if(x.st==='upd'){i.version=x.version}if(i.lieu!==x.lieu&&x.lieu){i.lieu=x.lieu;lieu++}i.synced=Date.now()}
+      if(up.length||lieu){commit();renderInv()}const nn=plan.filter(x=>x.st==='new').length;
+      if(up.length||nn)toast(`iTop : ${up.length?plural(up.length,'version mise à jour'):'versions à jour'}${nn?`, ${nn} nouvel${nn>1?'s':''} élément${nn>1?'s':''} à importer`:''}`)}
+    else{IMP.items=plan;IMP.pick=new Set(plan.filter(x=>x.st!=='same').map(x=>x.key))}}
+  catch(e){if(!auto){IMP.err=e.message||'iTop injoignable';IMP.items=null}}
+  IMP.busy=false;if(!auto)impDraw()}
+function impDraw(){const box=$('iImp');if(!IMP.busy&&!IMP.items&&!IMP.err){box.hidden=true;box.innerHTML='';return}box.hidden=false;
+  if(IMP.busy){box.innerHTML='<p class="since" style="margin:0">Lecture de l\'inventaire dans iTop : logiciels installés, systèmes des serveurs, machines virtuelles et postes, équipements réseau.</p>';return}
+  if(IMP.err){box.innerHTML=`<p class="lockerr" style="margin:0">${esc(IMP.err)}</p><div class="row" style="margin-top:8px"><button class="btn" type="button" data-im="cfg">Paramètres iTop</button><button class="btn" type="button" data-im="close">Fermer</button></div>`;return}
+  const l=IMP.items,n=l.filter(x=>IMP.pick.has(x.key)).length,c=k=>l.filter(x=>x.st===k).length,lab={new:['new','Nouveau'],upd:['upd',''],same:['same','Déjà présent']};
+  box.innerHTML=`<h3 class="xh3">Trouvé dans iTop : ${plural(l.length,'élément')}</h3>
+   <p class="since" style="margin:0">${c('new')} nouveau${c('new')>1?'x':''}, ${c('upd')} avec une autre version, ${c('same')} déjà présent${c('same')>1?'s':''}. Seuls les produits et leur version sont lus, sans rien modifier dans iTop.${IMP.notes.length?' Non lu : '+esc(IMP.notes.join(' ; '))+'.':''}</p>
+   ${l.length?`<div class="tablewrap"><table><thead><tr><th><input type="checkbox" data-im="all" aria-label="Tout choisir"${n===l.length?' checked':''}></th><th>Produit</th><th>Version</th><th>Type</th><th>Emplacement</th><th>Dans Vesper</th></tr></thead><tbody>
+   ${l.map(x=>`<tr data-k="${esc(x.key)}"><td><input type="checkbox" data-im="pick" aria-label="Choisir ${esc(x.nom)}"${IMP.pick.has(x.key)?' checked':''}></td><td><b>${esc(x.nom)}</b>${x.editeur&&!x.nom.includes(x.editeur)?`<small class="since"> ${esc(x.editeur)}</small>`:''}</td><td>${esc(x.version||'')}</td><td>${esc(x.type)}</td><td class="com">${esc(x.lieu||'')}</td>
+     <td><span class="istat ${lab[x.st][0]}">${x.st==='upd'?`Version ${esc(x.old||'vide')} remplacée par ${esc(x.version||'vide')}`:lab[x.st][1]}</span></td></tr>`).join('')}</tbody></table></div>`:'<p class="since">Aucun produit avec une version n\'a été trouvé.</p>'}
+   <label class="check" style="margin-top:10px"><input type="checkbox" id="imWatch">Suivre les nouveaux éléments dans la Veille</label>
+   <label class="check"><input type="checkbox" id="imAuto"${prefs().invItopAuto?' checked':''}>Mettre à jour automatiquement les versions venant d'iTop à chaque ouverture de l'inventaire</label>
+   <p class="hint since" style="margin:2px 0 0">Avec cette option, seules les versions et les emplacements des éléments déjà importés sont mis à jour ; les nouveaux éléments restent à importer ici.</p>
+   <div class="row" style="margin-top:10px"><button class="btn primary" type="button" data-im="go"${n?'':' disabled'}>Importer ${plural(n,'élément')}</button><button class="btn" type="button" data-im="close">Annuler</button></div>`}
+$('iItop').onclick=()=>{IMP.auto=true;impFetch(false)};
+$('iImp').addEventListener('change',ev=>{const t=ev.target;
+  if(t.id==='imAuto'){setPref('invItopAuto',t.checked);return}
+  if(t.dataset.im==='all'){IMP.pick=t.checked?new Set(IMP.items.map(x=>x.key)):new Set();impDraw();return}
+  if(t.dataset.im==='pick'){const k=t.closest('tr').dataset.k;if(t.checked)IMP.pick.add(k);else IMP.pick.delete(k);const n=IMP.pick.size,b=$('iImp').querySelector('[data-im=go]');b.disabled=!n;b.textContent=`Importer ${plural(n,'élément')}`}});
+$('iImp').addEventListener('click',ev=>{const b=ev.target.closest('button[data-im]');if(!b)return;
+  if(b.dataset.im==='close'){IMP.items=null;IMP.err='';impDraw();return}
+  if(b.dataset.im==='cfg'){openSettings('sConn');return}
+  if(b.dataset.im==='go'){const w=$('imWatch').checked,now=Date.now();let a=0,u=0;state.inv=state.inv||[];
+    for(const x of IMP.items.filter(x=>IMP.pick.has(x.key))){const t=x.target&&state.inv.find(i=>i.id===x.target);
+      if(t){t.version=x.version;if(x.lieu)t.lieu=x.lieu;if(!t.editeur&&x.editeur)t.editeur=x.editeur;t.src='itop';t.itopKey=x.key;t.synced=now;u++}
+      else{state.inv.push({id:uid(),at:now,nom:x.nom,version:x.version,editeur:x.editeur||'',type:INV_TYPES.includes(x.type)?x.type:'Autre',lieu:x.lieu||'',watch:w,src:'itop',itopKey:x.key,synced:now});a++}}
+    IMP.items=null;commit();impDraw();renderInv();toast(`${a?plural(a,'élément ajouté'):''}${a&&u?', ':''}${u?plural(u,'élément mis à jour'):''} depuis iTop`)}});
+
+/* Produits suivis par la Veille : liste des Paramètres et inventaire */
+const vProd=()=>{const seen=new Set(),o=[];for(const n of[...L('wcve'),...(state.inv||[]).filter(i=>i.watch).map(i=>i.nom)]){const k=fold(n.trim());if(k&&!seen.has(k)){seen.add(k);o.push(n.trim())}}return o};
+
+/* Historique Centreon : alertes relevées chaque jour, et lignes du Check up, sur 30 jours */
+function cnHistAdd(items){if(!items||!items.length)return;const d=today(),h={...(state.cnHist||{})},day={...(h[d]||{})};
+  for(const a of items){const k=a.host+'|'+a.service,s=cnStat(a.status);if(!day[k]||s==='Critical')day[k]=s}h[d]=day;
+  const lim=addDays(d,-60);for(const k of Object.keys(h))if(k<lim)delete h[k];state.cnHist=h;commit()}
+function cnHistRows(){const d=today(),days=[...Array(30)].map((_,i)=>addDays(d,i-29)),m={};
+  const put=(day,host,svc,st)=>{if(!host)return;const k=host+'|'+(svc||'');const r=m[k]=m[k]||{host,svc:svc||'',days:{},last:'',crit:false};r.days[day]=r.days[day]==='Critical'?'Critical':st;if(day>r.last)r.last=day;if(/crit/i.test(st))r.crit=true};
+  for(const day of days){for(const[k,st]of Object.entries((state.cnHist||{})[day]||{})){const[h,s]=k.split('|');put(day,h,s,st)}}
+  for(const c of state.checks||[])if(c.date>=days[0])put(c.date,c.hote,c.service,c.statut||'');
+  return{days,rows:Object.values(m).map(r=>({...r,n:Object.keys(r.days).length})).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last))}}
+function cnHistHtml(){const{days,rows}=cnHistRows(),by=ui.cnHistBy||'svc';let list=rows;
+  if(by==='host'){const m={};for(const r of rows){const x=m[r.host]=m[r.host]||{host:r.host,svc:'',days:{},last:'',crit:false,svcs:new Set()};x.svcs.add(r.svc);for(const[d,s]of Object.entries(r.days))x.days[d]=x.days[d]==='Critical'?'Critical':s;if(r.last>x.last)x.last=r.last;x.crit=x.crit||r.crit}
+    list=Object.values(m).map(x=>({...x,svc:plural(x.svcs.size,'service'),n:Object.keys(x.days).length})).sort((a,b)=>b.n-a.n||b.last.localeCompare(a.last))}
+  const cls=s=>/crit|down/i.test(s)?'c':/warn/i.test(s)?'w':s?'u':'';
+  return `<div class="cnhist"><div class="row" style="gap:8px;margin-bottom:6px"><b>Historique sur 30 jours</b><div class="seg itseg" role="radiogroup" aria-label="Regroupement"><button type="button" data-cp="hby" data-k="svc" aria-pressed="${by==='svc'}">Par service</button><button type="button" data-cp="hby" data-k="host" aria-pressed="${by==='host'}">Par serveur</button></div><span class="since">Alertes relevées par Vesper et lignes du Check up</span></div>
+   ${list.length?`<div class="tablewrap" style="max-height:360px"><table><thead><tr><th>Serveur</th><th>${by==='host'?'Services':'Service'}</th><th>Jours en alerte</th><th>Dernière fois</th><th>30 derniers jours</th></tr></thead><tbody>${list.slice(0,40).map(r=>`<tr><td><b>${esc(r.host)}</b></td><td>${esc(r.svc)}</td><td>${r.n>=5?`<span class="ipill crit">${r.n}</span>`:r.n}</td><td>${esc(fmtD(r.last,{day:'numeric',month:'short'}))}</td><td><div class="hstrip" aria-label="${r.n} jours en alerte sur 30">${days.map(d=>`<i class="${cls(r.days[d]||'')}" title="${esc(fmtD(d,{day:'numeric',month:'short'})+(r.days[d]?' : '+r.days[d]:''))}"></i>`).join('')}</div></td></tr>`).join('')}</tbody></table></div>`
+   :'<p class="since" style="margin:0">Aucune alerte sur les 30 derniers jours. L\'historique se remplit à chaque lecture de Centreon.</p>'}</div>`}
 
 /* Calendrier du Suivi de travail et Google Agenda */
 const GC={key:'',ev:[],at:0,busy:false,err:'',acc:'',partial:false,seq:0};
@@ -3008,7 +3198,8 @@ const TAB_INFO={journal:['Journal','Vos tâches du jour : flux Run ou Build, cat
  favs:['Favoris','Vos sites et applications à ouvrir en un clic, avec icônes.'],
  rss:['Flux RSS','Un lecteur de flux pour suivre vos sites, avec Korben déjà ajouté.'],
  watch:['Veille','Alertes CERT-FR, bulletins Microsoft, vulnérabilités, mises à jour et état des services.'],
- cve:['Analyse CVE','Fiche d\'une CVE pour un outil et sa version, rédigée par Gemini à partir de la NVD, avec envoi facultatif vers DefectDojo.'],
+ cve:['Analyse CVE','Fiche d\'une CVE pour un outil et sa version, rédigée par Gemini à partir de la NVD, analyse en lot, envoi et suivi dans DefectDojo.'],
+ inv:['Inventaire','Vos logiciels, systèmes et équipements avec leur version, réutilisés par la Veille et l\'analyse CVE.'],
  stats:['Statistiques','Temps par période, répartition Run et Build, catégories et sujets récurrents.']};
 const WZ={i:0,steps:[]};
 const wzTxt=(id,l)=>`<textarea id="${id}" spellcheck="false">${esc(l.join('\n'))}</textarea>`;
@@ -3043,8 +3234,8 @@ const WZS={
  watch:{t:'Veille',l:'Indiquez ce que vous voulez suivre, avec des noms génériques, sans nom de serveur.',
   draw:()=>`<div class="wzgrid"><label class="f">Produits pour les vulnérabilités${wzTxt('wzCve',L('wcve'))}</label><label class="f">Produits pour la fin de vie (endoflife.date)${wzTxt('wzEol',L('weol'))}</label><label class="f">Dépôts GitHub suivis${wzTxt('wzRepo',L('wrepo'))}</label><label class="f">Pages d'état des services${wzTxt('wzStat',L('wstatus'))}</label></div>`,
   save:()=>{setList('wcve',wzLines('wzCve'));setList('weol',wzLines('wzEol'));setList('wrepo',wzLines('wzRepo'));setList('wstatus',wzLines('wzStat'))}},
- look:{t:'Apparence et démarrage',l:'Choisissez une présentation. Elle s\'applique tout de suite.',
-  draw:()=>{const on=['journal',...OPT_TABS.filter(([k])=>tabOn(k)).map(([k])=>k)];return `<div class="themes" id="wzThemes">${['dark','light','contrast','sepia','dusk','ocean'].map(k=>themeCard([k,THEMES[k]])).join('')}</div><p class="hint since" style="margin:8px 0 0">Les autres présentations sont dans les Paramètres.</p><div class="wzgrid" style="margin-top:12px"><label class="f">Onglet à l'ouverture<select id="wzStart">${on.map(k=>`<option value="${k}"${k===prefs().startTab?' selected':''}>${esc(TAB_INFO[k][0])}</option>`).join('')}</select></label><label class="f">Présentation des onglets<select id="wzStyle">${[['text','Noms'],['both','Icônes et noms'],['icons','Icônes seules']].map(([v,n])=>`<option value="${v}"${v===prefs().tabStyle?' selected':''}>${n}</option>`).join('')}</select></label></div>`},
+ look:{t:'Apparence et démarrage',l:'Choisissez un thème de couleurs. Il s\'applique tout de suite.',
+  draw:()=>{const on=['journal',...OPT_TABS.filter(([k])=>tabOn(k)).map(([k])=>k)];return `<div class="themes" id="wzThemes">${Object.entries(THEMES).map(themeCard).join('')}</div><div class="wzgrid" style="margin-top:12px"><label class="f">Onglet à l'ouverture<select id="wzStart">${on.map(k=>`<option value="${k}"${k===prefs().startTab?' selected':''}>${esc(TAB_INFO[k][0])}</option>`).join('')}</select></label><label class="f">Présentation des onglets<select id="wzStyle">${[['text','Noms'],['both','Icônes et noms'],['icons','Icônes seules']].map(([v,n])=>`<option value="${v}"${v===prefs().tabStyle?' selected':''}>${n}</option>`).join('')}</select></label></div>`},
   save:()=>{setPref('startTab',$('wzStart').value);setPref('tabStyle',$('wzStyle').value)}}};
 function wzBuild(){const on=Object.keys(WZS).filter(k=>k==='who'||k==='tabs'||k==='conn'||k==='look'||k==='journal'||tabOn(k));WZ.steps=on}
 function wzShow(){const k=WZ.steps[WZ.i],s=WZS[k],n=WZ.steps.length;$('wzStep').textContent=`Étape ${WZ.i+1} sur ${n}`;$('wzBar').style.width=`${(WZ.i+1)/n*100}%`;$('wzTitle').textContent=s.t;$('wzLead').textContent=s.l;$('wzBody').innerHTML=s.draw();$('wzErr').textContent='';if(k==='who')$('wzName').focus();
@@ -3060,36 +3251,23 @@ $('wzRestart').onclick=wzStart;
 
 /* Thème */
 const ACCENTS={bleu:['Bleu','#3F5FE0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3A6FF'],violet:['Violet','#7C4DDB','#B79CFF'],rose:['Rose','#C22F6F','#FF8DBD'],rouge:['Rouge','#C93A3A','#FF8F8F'],orange:['Orange','#B4500F','#FFA866'],ambre:['Ambre','#8F6200','#F2C14E'],vert:['Vert','#0C7F5B','#5FD3A2'],sarcelle:['Sarcelle','#0A7886','#5FD0DE'],ardoise:['Ardoise','#566579','#AEBBCB']};
-const T=(n,g,m,bg,pa,ink,acc,acc2,font,d)=>({n,g,m,bg,pa,ink,acc,acc2,font,d});
+const T=(n,g,m,bg,pa,ink,acc,acc2,font,d,pal)=>({n,g,m,bg,pa,ink,acc,acc2,font,d,pal:!!pal});
 const SANS='"Segoe UI",sans-serif',SERIF='Georgia,serif',MONO='Consolas,monospace';
 const THEMES={
- system:T('Système','base','','#6B7280','#E5E7EB','#111','','',SANS,'Suit le réglage de Windows'),
- dark:T('Nuit','base','dark','#12161F','#242C3F','#E8ECF4','','',SANS,'Sombre et sobre'),
+ dark:T('Classique','base','dark','#12161F','#242C3F','#E8ECF4','','',SANS,'Le bleu nuit d\'origine de Vesper'),
  light:T('Clair','base','light','#EEF1F7','#FFFFFF','#1A2233','','',SANS,'Lumineux et sobre'),
- contrast:T('Contraste élevé','read','dark','#000000','#1E1E1E','#FFFFFF','#FFD400','#FFD400',SANS,'Noir et blanc, cadres nets'),
- clear:T('Clarté','read','light','#FFFFFF','#EEF1F4','#000000','#0B5CAD','#0B5CAD','Verdana,sans-serif','Texte grand, couleurs adaptées au daltonisme'),
- sepia:T('Confort de lecture','read','light','#F3EAD6','#FBF5E6','#241C10','#6E4312','#6E4312',SERIF,'Papier chaud, grand texte aéré'),
- soft:T('Nuit douce','read','dark','#1B1712','#312A21','#F2E8D8','#D9A25F','#E8BE85',SANS,'Sombre et chaud, moins de lumière bleue'),
- dusk:T('Crépuscule','style','dark','#2C2A6E','#6E3F86','#F7ECE0','#F0A25C','#FFC98F',SERIF,'Le ciel de Vesper, étoiles et verre'),
- ocean:T('Océan','style','dark','#0A3546','#0E4858','#E6FAF8','#2DD4BF','#7EEFE0',SANS,'Grand large et houle'),
- forest:T('Forêt','style','dark','#10180F','#233420','#EEF3E2','#8BC34A','#B6E07E','Cambria,serif','Mousse et sous-bois'),
- graphite:T('Graphite','style','dark','#141618','#272B2F','#ECEEF0','#FF7A1A','#FFA45C',MONO,'Établi technique, chiffres à chasse fixe'),
- sand:T('Sable','style','light','#F1EADB','#FBF7EC','#1F2A44','#24457A','#24457A',SERIF,'Carnet ligné à l\'encre bleue'),
- mist:T('Brume','style','light','#EDF2F0','#FAFCFB','#1D2B28','#2F6B63','#2F6B63',SANS,'Épure nordique, très aérée'),
- retro:T('Rétro','style','dark','#050A06','#102014','#7DFF9B','#33D65C','#7DFF9B',MONO,'Terminal à phosphore vert'),
- cyber:T('Cyberpunk','style','dark','#0B0714','#211A3E','#EAF6FF','#FF2A9D','#00F0FF',SANS,'Néons et coins coupés'),
- steam:T('Steampunk','style','dark','#17100A','#36261A','#F1E2C4','#C8963E','#E7C17A','"Palatino Linotype",serif','Laiton, cuir et rivets'),
- pink:T('Pink glass','style','light','#F6AFD3','#FFF0F7','#4A1E3A','#D6337E','#B01E66',SANS,'Verre dépoli rose'),
- aurora:T('Aurore boréale','style','dark','#0A1020','#1A2540','#E8F1FF','#5EF0C2','#B794FF','"Bahnschrift",sans-serif','Lueurs vertes et violettes sur nuit polaire'),
- lavender:T('Lavande','style','light','#F1EEFA','#FFFFFF','#2A2340','#6D4AD0','#6D4AD0',SANS,'Pastel lilas, formes très arrondies'),
- coffee:T('Café','style','dark','#1A120D','#33241B','#F3E6D6','#D9A066','#EBC59A',SERIF,'Torréfaction, crème et caramel'),
- washi:T('Washi','style','light','#F5F1E8','#FFFDF8','#1B1B1B','#B8372A','#A3291D','"Yu Mincho",serif','Papier japonais, encre et vermillon'),
- blueprint:T('Plan','style','dark','#0D3B66','#155089','#F2F7FF','#FFFFFF','#FFD37A',MONO,'Plan d\'architecte, quadrillage et traits blancs'),
- solar:T('Solarisé','style','dark','#002B36','#0B4552','#EEE8D5','#D9A91C','#4CC4B9',SANS,'Bleu pétrole et tons chauds, repos des yeux'),
- hcl:T('Contraste élevé clair','read','light','#FFFFFF','#F0F0F0','#000000','#0035A8','#0035A8',SANS,'Blanc et noir, cadres nets'),
- dim:T('Pénombre','read','dark','#22252B','#343942','#E4E6EA','#8AB4F8','#A8C7FA',SANS,'Gris doux pour pièce sombre, texte agrandi')};
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['stats','Statistiques']];
-const OPTIN=['cve'];
+ sombre:T('Sombre','base','dark','#0E0F11','#212428','#ECEDEF','','',SANS,'Noir profond et gris neutres',1),
+ dracula:T('Dracula','style','dark','#282A36','#44475A','#F8F8F2','#BD93F9','#FF79C6',SANS,'La palette des développeurs, violet et rose',1),
+ noel:T('Christmas','style','dark','#0D2318','#1A4230','#F7F1E3','#D7263D','#F2C14E',SERIF,'Sapin, rouge et or, flocons de neige',1),
+ paques:T('Easter','style','light','#FFF8EC','#F4EEFB','#3B2E4A','#8E5CC7','#7A48B5',SANS,'Œufs pastel, lilas et jaune poussin',1),
+ stpatrick:T('St Patrick','style','light','#EDF6EE','#E2F0E4','#12341F','#187A42','#187A42',SANS,'Vert trèfle et or',1)};
+const OLD_LIGHT=['clear','sepia','sand','mist','pink','lavender','washi','hcl'];
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['inv','Inventaire'],['stats','Statistiques']];
+const OPTIN=['cve','inv'];
+const ALL_TABS=()=>['journal',...OPT_TABS.map(([k])=>k)];
+const tabOrder=()=>{const all=ALL_TABS(),o=(prefs().tabOrder||[]).filter(k=>all.includes(k));return [...new Set([...o,...all])]};
+function setTabOrder(o){state.settings={...prefs(),tabOrder:o};commit();applyTheme();renderSettings()}
+function moveTab(k,to){const o=tabOrder().filter(x=>x!==k);o.splice(Math.max(0,Math.min(to,o.length)),0,k);setTabOrder(o)}
 const tabOn=t=>OPTIN.includes(t)?prefs().onTabs.includes(t):!prefs().offTabs.includes(t);
 function setTabsOn(m){const p=prefs();let off=p.offTabs,on=p.onTabs;for(const[k,v]of Object.entries(m)){if(OPTIN.includes(k))on=v?[...new Set([...on,k])]:on.filter(x=>x!==k);else off=v?off.filter(x=>x!==k):[...new Set([...off,k])]}state.settings={...p,offTabs:off,onTabs:on};commit();render()}
 /* Jours fériés français : calculés localement, sans service externe */
@@ -3109,6 +3287,7 @@ const TAB_ICONS={journal:'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0
  rss:'M5 11a8 8 0 0 1 8 8M5 5a14 14 0 0 1 14 14M6 18h.01',
  watch:'M12 3l8 3v6c0 4.5-3.2 7.5-8 9c-4.8-1.5-8-4.5-8-9V6zM9 12l2 2l4-4',
  cve:'M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15zM21 21l-5.2-5.2M10.5 7v4.5M10.5 14.5h.01',
+ inv:'M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7M12 11v10',
  stats:'M4 20V10M10 20V4M16 20v-7M21 20H3'};
 document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=b.firstChild,n=t.textContent.trim();
   const l=document.createElement('span');l.className='tl';l.textContent=n;b.replaceChild(l,t);
@@ -3122,11 +3301,12 @@ $('abBeta').innerHTML=Object.values(BETA).map(n=>`<li>${esc(n)}</li>`).join('');
 document.querySelectorAll('nav [data-tab]').forEach(b=>{if(b.dataset.tab in BETA){b.querySelector('.tl').insertAdjacentHTML('afterend',betaTag(b.dataset.tab));b.title+=' (bêta)';b.setAttribute('aria-label',b.title)}});
 const DAY=[['08:00','12:00'],['13:00','16:00']],DEF_SCHED=[DAY,DAY,DAY,DAY,DAY,[],[]],DAYS=['Lundi','Mardi','Mercredi','Jeudi','Vendredi','Samedi','Dimanche'];
 const sysDark=matchMedia('(prefers-color-scheme: dark)');
-const prefs=()=>({userName:'',rssShow:'unread',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings});
+const prefs=()=>{const p={userName:'',rssShow:'unread',wkView:'week',theme:'dark',accent:'bleu',autoLock:15,lisibilite:false,workWeek:false,startTab:'journal',backupDir:'',otTol:5,schedule:DEF_SCHED,offTabs:['work','shots','favs','rss','watch','stats'],onTabs:[],shotDir:'',schoolZone:'Zone B',ferieZone:'metropole',tabStyle:'text',...state.settings};if(!THEMES[p.theme])p.theme=OLD_LIGHT.includes(p.theme)||(p.theme==='system'&&!sysDark.matches)?'light':'dark';return p};
 function applyTheme(){
   const p=prefs(),a=ACCENTS[p.accent]||ACCENTS.bleu,r=document.documentElement;
-  const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=p.theme==='system'?(sysDark.matches?'dark':'light'):th.m;
-  if(sty)r.dataset.pal=p.theme;else delete r.dataset.pal;
+  const th=THEMES[p.theme]||THEMES.dark,sty=!!th.acc,mode=th.m;
+  if(th.pal)r.dataset.pal=p.theme;else delete r.dataset.pal;
+  {const nv=document.querySelector('header nav[role=tablist]');for(const k of tabOrder()){const b=nv.querySelector(`[data-tab="${k}"]`);if(b)nv.appendChild(b)}}
   document.querySelectorAll('nav [data-tab]').forEach(b=>b.hidden=b.dataset.tab!=='journal'&&!tabOn(b.dataset.tab));
   r.classList.toggle('tabs-both',p.tabStyle==='both');r.classList.toggle('tabs-icons',p.tabStyle==='icons');
   r.classList.toggle('lisible',!!p.lisibilite);r.dataset.theme=mode;const ac=sty?th.acc:a[1],a2=sty?th.acc2:mode==='dark'?a[2]:a[1];r.style.setProperty('--accent',ac);r.style.setProperty('--accent2',a2);r.style.setProperty('--focus',a2);
@@ -3134,8 +3314,8 @@ function applyTheme(){
 function setPref(k,v){state.settings={...prefs(),[k]:v};commit();applyTheme();renderSettings()}
 const themeCard=([k,t])=>{const p=prefs();return `<button class="thm" data-k="${k}" aria-pressed="${k===p.theme}"><i style="background:${t.bg};color:${t.ink};font-family:${esc(t.font)}"><em>Aa</em><b style="background:${t.pa}"></b><b style="background:${t.acc||(ACCENTS[p.accent]||ACCENTS.bleu)[1]}"></b></i><span>${esc(t.n)}</span><small>${esc(t.d)}</small></button>`};
 function renderSettings(){const p=prefs();
-  for(const[id,g]of[['setTheme','base'],['setRead','read'],['setStyle','style']])$(id).innerHTML=Object.entries(THEMES).filter(([k,t])=>t.g===g).map(themeCard).join('');
-  $('setTabs').innerHTML=OPT_TABS.map(([k,n])=>`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${n}${betaTag(k)}</label>`).join('');
+  $('setTheme').innerHTML=Object.entries(THEMES).map(themeCard).join('');
+  {const o=tabOrder(),N=Object.fromEntries(OPT_TABS);$('setTabs').innerHTML=o.map((k,i)=>`<li draggable="true" data-o="${k}" class="${k==='journal'||tabOn(k)?'':'off'}"><span class="grip" aria-hidden="true" title="Faire glisser">⋮⋮</span>${k==='journal'?'<span class="fixed">Journal<small>toujours affiché</small></span>':`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${N[k]}${betaTag(k)}</label>`}<button class="mv" type="button" data-mv="-1" aria-label="Monter ${esc(TAB_INFO[k]?TAB_INFO[k][0]:k)}" title="Monter"${i?'':' disabled'}>↑</button><button class="mv" type="button" data-mv="1" aria-label="Descendre ${esc(TAB_INFO[k]?TAB_INFO[k][0]:k)}" title="Descendre"${i<o.length-1?'':' disabled'}>↓</button></li>`).join('')}
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
   $('setName').value=p.userName;renderGcal();$('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
   document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
@@ -3164,7 +3344,7 @@ function renderHome(){const p=prefs(),on=OPT_TABS.filter(([k])=>tabOn(k)).length
     ['sGem','Gemini',gemKey()?`Modèle ${ai().model}`:'Sert au compte rendu et à l\'analyse CVE',gemKey()?'ok':'opt',gemKey()?'Clé enregistrée':'Facultatif, non configuré'],
     ['sGcal','Google Agenda','Évènements dans la vue Calendrier',gcOn()?'ok':'opt',gcOn()?'Connecté':'Facultatif, non connecté'],
     ['sConn','Connexions','Centreon, iTop et DefectDojo',cn.length?'ok':'opt',cn.length?'Configuré : '+cn.join(', '):'Facultatif, aucune connexion'],
-    ['sWatch','Veille',tabOn('watch')?`${L('wcve').length} produits suivis pour les vulnérabilités`:'L\'onglet Veille est désactivé','',''],
+    ['sWatch','Veille',tabOn('watch')?`${vProd().length} produits suivis pour les vulnérabilités`:'L\'onglet Veille est désactivé','',''],
     ['sLog','Journal des erreurs',nLog?'De nouvelles erreurs sont à consulter':'Aucune nouvelle erreur',nLog?'warn':'',nLog?plural(nLog,'nouvelle erreur'):'']];
   $('homeGrid').innerHTML=items.map(([id,t,d,c,m])=>`<button class="hcard" type="button" data-go="${id}"><b>${esc(t)}${id==='sGcal'||id==='sConn'?betaTag('gcal'):''}</b><span>${esc(d)}</span>${m?`<em class="${c}">${esc(m)}</em>`:''}</button>`).join('');
   const dot=(id,c,t)=>{const e=$(id);e.className='sdot '+c;e.title=t};
@@ -3172,7 +3352,7 @@ function renderHome(){const p=prefs(),on=OPT_TABS.filter(([k])=>tabOn(k)).length
   dot('dGcal',gcOn()?'ok':'',gcOn()?'Connecté':'Non connecté');dot('dConn',cn.length?'ok':'',cn.length?'Configuré':'Non configuré')}
 $('homeGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)setShow(b.dataset.go)});
 document.querySelector('#sHome [data-wz]').onclick=wzStart;
-const RESET={sApp:[['theme','accent'],[],'Apparence'],sDisp:[['lisibilite','workWeek'],[],'Affichage'],sTabs:[['offTabs','onTabs','tabStyle','startTab'],[],'Onglets et démarrage'],
+const RESET={sApp:[['theme','accent'],[],'Apparence'],sDisp:[['lisibilite','workWeek'],[],'Affichage'],sTabs:[['offTabs','onTabs','tabStyle','startTab','tabOrder'],[],'Onglets et démarrage'],
   sLists:[[],['cats','stats','cstats','tools','svcs','reasons'],'Listes de choix'],sWork:[['schedule','schoolZone','ferieZone','otTol'],[],'Horaires et calendrier'],sWatch:[[],['hikeys','wcve','wstatus','weol','wrepo'],'Veille']};
 $('setBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-reset]');if(!b)return;const[keys,lists,n]=RESET[b.dataset.reset];
   undoable(`${n} : réglages par défaut rétablis`,()=>{const st={...state.settings};keys.forEach(k=>delete st[k]);if(lists.length){st.lists={...(st.lists||{})};lists.forEach(k=>delete st.lists[k])}state.settings=st});applyTheme();renderSettings()});
@@ -3200,6 +3380,18 @@ $('setRes').addEventListener('mousedown',ev=>{const b=ev.target.closest('[data-i
 $('setQ').addEventListener('blur',()=>setTimeout(()=>{$('setRes').hidden=true},150));
 $('setWeek').addEventListener('input',ev=>setPref('workWeek',ev.target.checked));
 $('setTabs').addEventListener('input',ev=>setTabsOn({[ev.target.dataset.k]:ev.target.checked}));
+$('setTabs').addEventListener('click',ev=>{const b=ev.target.closest('[data-mv]');if(!b)return;const k=b.closest('li').dataset.o,i=tabOrder().indexOf(k);moveTab(k,i+ +b.dataset.mv);requestAnimationFrame(()=>{const n=$('setTabs').querySelector(`[data-o="${k}"] [data-mv="${b.dataset.mv}"]`);if(n&&!n.disabled)n.focus();else{const m=$('setTabs').querySelector(`[data-o="${k}"] .mv:not(:disabled)`);if(m)m.focus()}})});
+$('tabOrdReset').onclick=()=>{setTabOrder([]);toast('Ordre des onglets rétabli')};
+/* Glisser-déposer : liste des paramètres et barre d'onglets */
+function dragOrder(root,sel,key,horiz){let src=null;
+  root.addEventListener('dragstart',ev=>{const it=ev.target.closest&&ev.target.closest(sel);if(!it)return;src=it.dataset[key];it.classList.add('drag');ev.dataTransfer.effectAllowed='move';try{ev.dataTransfer.setData('text/plain',src)}catch(e){}});
+  const clear=()=>root.querySelectorAll('.over,.drag').forEach(x=>x.classList.remove('over','after','drag'));
+  const pos=(it,ev)=>{const r=it.getBoundingClientRect();return horiz?ev.clientX>r.left+r.width/2:ev.clientY>r.top+r.height/2};
+  root.addEventListener('dragover',ev=>{if(!src)return;const it=ev.target.closest(sel);if(!it||it.dataset[key]===src)return;ev.preventDefault();root.querySelectorAll('.over').forEach(x=>x!==it&&x.classList.remove('over','after'));it.classList.add('over');it.classList.toggle('after',pos(it,ev))});
+  root.addEventListener('drop',ev=>{const it=ev.target.closest(sel);if(!src||!it||it.dataset[key]===src){clear();src=null;return}ev.preventDefault();const o=tabOrder().filter(x=>x!==src);let i=o.indexOf(it.dataset[key]);if(pos(it,ev))i++;o.splice(i,0,src);clear();src=null;setTabOrder(o)});
+  root.addEventListener('dragend',()=>{clear();src=null})}
+dragOrder($('setTabs'),'li[data-o]','o',false);
+{const nv=document.querySelector('header nav[role=tablist]');nv.querySelectorAll('[data-tab]').forEach(b=>{b.draggable=true});dragOrder(nv,'[data-tab]','tab',true)}
 $('setTabStyle').addEventListener('input',ev=>setPref('tabStyle',ev.target.value));
 $('setStart').addEventListener('input',ev=>setPref('startTab',ev.target.value));
 document.querySelectorAll('[data-l]').forEach(t=>t.addEventListener('change',()=>{setList(t.dataset.l,t.value.split('\n'));t.value=L(t.dataset.l).join('\n')}));
@@ -3224,13 +3416,13 @@ $('setBtn').onclick=()=>openSettings();
 $('setLis').addEventListener('input',ev=>setPref('lisibilite',ev.target.checked));
 $('setLock').addEventListener('input',ev=>setPref('autoLock',+ev.target.value));
 $('pwBtn').onclick=()=>{$('pwForm').hidden=false;$('pwErr').textContent='';$('pwCur').focus()};
-for(const i of['setTheme','setRead','setStyle'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
+for(const i of['setTheme'])$(i).addEventListener('click',ev=>{const b=ev.target.closest('.thm');if(b)setPref('theme',b.dataset.k)});
 $('setAccent').addEventListener('click',ev=>{const b=ev.target.closest('.swatch');if(b)setPref('accent',b.dataset.k)});
 sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';if(ui.tab==='watch'&&t!=='watch'&&VW.sec==='bull')vMarkSeen();ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','cve','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','cve','inv','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='journal'){renderStrip();renderTable();cnPanel('itop')}
@@ -3244,6 +3436,7 @@ function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='favs')renderFavs()
   if(ui.tab==='watch')renderWatch(true)
   if(ui.tab==='cve')renderCve()
+  if(ui.tab==='inv')renderInv()
   if(ui.tab==='settings'){renderSettings();renderAi()}}
 $('saveBtn').onclick=()=>openSettings('sSave');
 $('expJson').onclick=()=>download(`vesper-${today()}.json`,JSON.stringify({...state,secrets:undefined},null,1),'application/json');

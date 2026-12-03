@@ -28,6 +28,10 @@ func TestDojo(t *testing.T) {
 			io.WriteString(w, `{"results":[{"id":5,"name":"Veille","status":"In Progress"}]}`)
 		case p == "/dd/api/v2/tests/":
 			io.WriteString(w, `{"results":[{"id":9,"title":"","test_type":42,"test_type_name":"Manual Code Review"},{"id":10,"title":"CVE","test_type":{"id":7}}]}`)
+		case p == "/dd/api/v2/findings/101/":
+			io.WriteString(w, `{"id":101,"title":"CVE-2024-3400 - PAN-OS","severity":"Critical","active":false,"verified":true,"is_mitigated":true,"mitigated":"2026-12-01T10:00:00Z"}`)
+		case p == "/dd/api/v2/findings/102/":
+			io.WriteString(w, `{"id":102,"title":"Autre","severity":"High","active":true,"risk_accepted":true}`)
 		case p == "/dd/api/v2/tests/9/":
 			io.WriteString(w, `{"id":9,"test_type":42}`)
 		case p == "/dd/api/v2/findings/" && r.Method == "GET":
@@ -95,6 +99,12 @@ func TestDojo(t *testing.T) {
 	c.Finding.Title = " "
 	if _, err = dojo(c); err == nil {
 		t.Fatal("titre vide accepté")
+	}
+	c.Kind, c.IDs = "status", []int{101, 102, 999}
+	res, err = dojo(c)
+	b, _ = json.Marshal(res)
+	if err != nil || !strings.Contains(string(b), `"id":101,"found":true`) || !strings.Contains(string(b), `"mitigated":true`) || !strings.Contains(string(b), `"riskAccepted":true`) || !strings.Contains(string(b), `"id":999,"found":false`) {
+		t.Fatal(string(b), err)
 	}
 	c.Secret = "MAUVAISE"
 	c.Kind = ""

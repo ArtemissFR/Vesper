@@ -223,9 +223,82 @@ func ddSend(c connReq) (map[string]any, error) {
 	return map[string]any{"id": r.ID, "link": fmt.Sprintf("%s/finding/%d", base, r.ID)}, nil
 }
 
+type ddState struct {
+	ID          int    `json:"id"`
+	Found       bool   `json:"found"`
+	Title       string `json:"title"`
+	Severity    string `json:"severity"`
+	Active      bool   `json:"active"`
+	Verified    bool   `json:"verified"`
+	Mitigated   bool   `json:"mitigated"`
+	FalseP      bool   `json:"falseP"`
+	RiskAcc     bool   `json:"riskAccepted"`
+	OutOfScope  bool   `json:"outOfScope"`
+	Duplicate   bool   `json:"duplicate"`
+	MitigatedAt string `json:"mitigatedAt"`
+	Updated     string `json:"updated"`
+	Link        string `json:"link"`
+}
+
+// ddStatus relit l'état des findings envoyés depuis Vesper, un par un (60 au plus).
+func ddStatus(c connReq) (map[string]any, error) {
+	if len(c.IDs) == 0 {
+		return map[string]any{"items": []ddState{}}, nil
+	}
+	if len(c.IDs) > 60 {
+		c.IDs = c.IDs[:60]
+	}
+	base, err := connBase(c.URL)
+	if err != nil {
+		return nil, err
+	}
+	if c.Secret == "" {
+		return nil, errors.New("indiquez la clé API")
+	}
+	cl := connClient(c.Pin)
+	out := []ddState{}
+	for _, id := range c.IDs {
+		if id <= 0 {
+			continue
+		}
+		req, _ := http.NewRequest("GET", fmt.Sprintf("%s/api/v2/findings/%d/", base, id), nil)
+		req.Header.Set("Authorization", "Token "+c.Secret)
+		req.Header.Set("Accept", "application/json")
+		st := ddState{ID: id, Link: fmt.Sprintf("%s/finding/%d", base, id)}
+		var r struct {
+			Title       string `json:"title"`
+			Severity    string `json:"severity"`
+			Active      bool   `json:"active"`
+			Verified    bool   `json:"verified"`
+			IsMitigated bool   `json:"is_mitigated"`
+			FalseP      bool   `json:"false_p"`
+			RiskAcc     bool   `json:"risk_accepted"`
+			OutOfScope  bool   `json:"out_of_scope"`
+			Duplicate   bool   `json:"duplicate"`
+			Mitigated   string `json:"mitigated"`
+			LastStatus  string `json:"last_status_update"`
+		}
+		err := connDo(cl, req, &r)
+		if err != nil && strings.Contains(err.Error(), "introuvable") {
+			out = append(out, st)
+			continue
+		}
+		if err != nil {
+			return nil, err
+		}
+		st.Found, st.Title, st.Severity = true, cleanText(r.Title, 300), r.Severity
+		st.Active, st.Verified, st.Mitigated, st.FalseP, st.RiskAcc, st.OutOfScope, st.Duplicate = r.Active, r.Verified, r.IsMitigated, r.FalseP, r.RiskAcc, r.OutOfScope, r.Duplicate
+		st.MitigatedAt, st.Updated = r.Mitigated, r.LastStatus
+		out = append(out, st)
+	}
+	return map[string]any{"items": out}, nil
+}
+
 func dojo(c connReq) (map[string]any, error) {
 	c.CVE = strings.ToUpper(strings.TrimSpace(c.CVE))
 	switch c.Kind {
+	case "status":
+		return ddStatus(c)
 	case "check":
 		return ddCheck(c)
 	case "send":

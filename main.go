@@ -109,7 +109,7 @@ func alreadyRunning() bool {
 	return string(b) == signature
 }
 
-const appVersion = "1.2.0"
+const appVersion = "1.3.0"
 
 // buildDate est renseignée à la compilation.
 var buildDate = ""
