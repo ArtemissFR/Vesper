@@ -77,7 +77,7 @@ func TestDojo(t *testing.T) {
 		t.Fatal(string(b), err)
 	}
 	c.Kind = "send"
-	c.Finding = &ddFinding{Title: "CVE-2024-3400 - PAN-OS", Severity: "Critical", Description: "d", CVSS: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H", CWE: 77, Active: true, Component: "PAN-OS", ComponentVersion: "10.2.9"}
+	c.Finding = &ddFinding{Title: "CVE-2024-3400 - PAN-OS", Severity: "Critical", Description: "d", CVSS: "CVSS:3.1/AV:N/AC:L/PR:N/UI:N/S:C/C:H/I:H/A:H", CWE: 77, Active: true, Component: "PAN-OS", ComponentVersion: "10.2.9", PublishDate: "2024-04-12"}
 	res, err = dojo(c)
 	if err != nil || res["id"] != 101 || !strings.HasSuffix(res["link"].(string), "/dd/finding/101") {
 		t.Fatal(res, err)
@@ -85,6 +85,14 @@ func TestDojo(t *testing.T) {
 	if sent["numerical_severity"] != "S0" || sent["found_by"].([]any)[0] != float64(42) || sent["cvssv3"] == nil || sent["cwe"] != float64(77) || sent["test"] != float64(9) {
 		t.Fatal(sent)
 	}
+	if sent["publish_date"] != "2024-04-12" || sent["component_version"] != "10.2.9" {
+		t.Fatal(sent)
+	}
+	c.Finding.PublishDate = "12/04/2024"
+	if _, err = dojo(c); err == nil {
+		t.Fatal("date invalide acceptée")
+	}
+	c.Finding.PublishDate = ""
 	if v := sent["vulnerability_ids"].([]any)[0].(map[string]any)["vulnerability_id"]; v != "CVE-2024-3400" {
 		t.Fatal(v)
 	}

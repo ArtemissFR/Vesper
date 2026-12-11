@@ -8,7 +8,9 @@ import (
 	"path/filepath"
 	"runtime"
 	"strings"
+	"sync"
 	"syscall"
+	"time"
 	"unsafe"
 
 	webview2 "github.com/jchv/go-webview2"
@@ -45,6 +47,10 @@ func runNative(dir string) (ok bool) {
 		return false
 	}
 	defer w.Destroy()
+	nativeMu.Lock()
+	nativeWV = w
+	nativeMu.Unlock()
+	defer func() { nativeMu.Lock(); nativeWV = nil; nativeMu.Unlock() }()
 	w.SetSize(900, 620, webview2.HintMin)
 	w.Navigate(appURL)
 	w.Run()
@@ -120,4 +126,72 @@ func feedProxy(r *http.Request) (*url.URL, error) {
 		srv = "http://" + srv
 	}
 	return url.Parse(srv)
+}
+
+/* Plein écran de la fenêtre native : retrait du cadre et occupation de tout l'écran. */
+var (
+	nativeMu   sync.Mutex
+	nativeWV   webview2.WebView
+	fullSaved  [11]uint32
+	fullActive bool
+)
+
+const wsOverlapped = 0x00CF0000
+
+type monInfo struct {
+	Size          uint32
+	Monitor, Work [4]int32
+	Flags         uint32
+}
+
+func applyFullscreen(h uintptr, on bool) {
+	gwlStyle := ^uintptr(15) // -16
+	style, _, _ := user32.NewProc("GetWindowLongPtrW").Call(h, gwlStyle)
+	if on && !fullActive {
+		fullSaved[0] = 44
+		user32.NewProc("GetWindowPlacement").Call(h, uintptr(unsafe.Pointer(&fullSaved[0])))
+		mon, _, _ := user32.NewProc("MonitorFromWindow").Call(h, 2)
+		mi := monInfo{Size: uint32(unsafe.Sizeof(monInfo{}))}
+		if r, _, _ := user32.NewProc("GetMonitorInfoW").Call(mon, uintptr(unsafe.Pointer(&mi))); r == 0 {
+			return
+		}
+		user32.NewProc("SetWindowLongPtrW").Call(h, gwlStyle, style&^wsOverlapped)
+		m := mi.Monitor
+		user32.NewProc("SetWindowPos").Call(h, 0, uintptr(m[0]), uintptr(m[1]), uintptr(m[2]-m[0]), uintptr(m[3]-m[1]), 0x0200|0x0020)
+		fullActive = true
+	} else if !on && fullActive {
+		user32.NewProc("SetWindowLongPtrW").Call(h, gwlStyle, style|wsOverlapped)
+		user32.NewProc("SetWindowPlacement").Call(h, uintptr(unsafe.Pointer(&fullSaved[0])))
+		user32.NewProc("SetWindowPos").Call(h, 0, 0, 0, 0, 0, 0x0001|0x0002|0x0004|0x0200|0x0020)
+		fullActive = false
+	}
+}
+
+// windowFullscreen applique op (on, off, toggle ou get) et renvoie l'état obtenu.
+func windowFullscreen(op string) (native, full bool) {
+	nativeMu.Lock()
+	w := nativeWV
+	nativeMu.Unlock()
+	if w == nil {
+		return false, false
+	}
+	done := make(chan bool, 1)
+	w.Dispatch(func() {
+		h := uintptr(w.Window())
+		switch op {
+		case "on":
+			applyFullscreen(h, true)
+		case "off":
+			applyFullscreen(h, false)
+		case "toggle":
+			applyFullscreen(h, !fullActive)
+		}
+		done <- fullActive
+	})
+	select {
+	case f := <-done:
+		return true, f
+	case <-time.After(3 * time.Second):
+		return true, fullActive
+	}
 }

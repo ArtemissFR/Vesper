@@ -18,6 +18,8 @@ func fatal(msg string) {
 
 func runNative(string) bool { return false }
 
+func windowFullscreen(string) (bool, bool) { return false, false }
+
 func focusExisting() bool { return false }
 
 const autostartAvailable = false

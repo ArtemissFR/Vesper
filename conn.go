@@ -34,6 +34,8 @@ type connReq struct {
 	CVE          string
 	Finding      *ddFinding
 	IDs          []int
+	// iTop : gestion d'un ticket
+	Class, ID, Act, Text, Code string
 }
 
 // connErr porte l'empreinte d'un certificat non reconnu.
@@ -324,7 +326,7 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			return
 		}
 		var c connReq
-		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 16<<10))
+		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 64<<10))
 		if json.Unmarshal(b, &c) != nil {
 			http.Error(w, "requête invalide", 400)
 			return
@@ -338,6 +340,10 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			res, err = itopTickets(c)
 		case "itopinv":
 			res, err = itopInventory(c)
+		case "itopticket":
+			res, err = itopTicket(c)
+		case "itopact":
+			res, err = itopAct(c)
 		case "dojo":
 			res, err = dojo(c)
 		default:
@@ -347,6 +353,9 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 		w.Header().Set("Cache-Control", "no-store")
 		if err != nil {
 			op := c.Kind
+			if c.Act != "" {
+				op = c.Act
+			}
 			if op == "" {
 				op = "lecture"
 			}

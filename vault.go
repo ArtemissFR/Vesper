@@ -272,6 +272,7 @@ func (v *vault) change(cur, next string) error {
 	if err := writeAtomic(v.path(), seal(key, naad, plain)); err != nil {
 		return err
 	}
+	v.reencImages(old, key)
 	wipe(v.key)
 	v.key, v.aad = key, naad
 	return nil
@@ -328,6 +329,9 @@ func (v *vault) pushExtra() error {
 	if err == nil {
 		if err = writeAtomic(filepath.Join(dir, vaultName), b); err == nil {
 			err = writeAtomic(filepath.Join(dir, "vesper-"+time.Now().Format("2006-01-02")+".vault"), b)
+		}
+		if err == nil {
+			err = copyImages(v.imgDir(), filepath.Join(dir, "images"))
 		}
 	}
 	v.Lock()

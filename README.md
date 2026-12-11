@@ -85,6 +85,11 @@ Vesper existe en version installable et en version portable, sans droits adminis
 - État des services publiés au format Statuspage.
 - Utilisez des noms de produits génériques : ces services voient l'adresse IP et les termes demandés.
 - Alertes CERT-FR et bulletins de sécurité Microsoft.
+- Quatre vues :
+  - **Vue d'ensemble** : compteurs (à traiter en priorité, non lus, vulnérabilités graves, services en incident, fins de support proches), liste des éléments prioritaires, état des services et fins de support à venir. Chaque compteur ouvre le fil déjà filtré.
+  - **Fil d'actualité** : toutes les sources dans une seule liste chronologique, regroupée par jour puis par semaine. Recherche plein texte (touche `/`, mots surlignés), filtres par type, gravité, produit et période, et « non lus seulement ». Un clic déplie le détail : description complète, ouverture de la source, analyse Gemini, autres éléments du produit.
+  - **Par produit** : une carte par outil suivi, qui réunit ses vulnérabilités, sa dernière version et sa fin de support, triées par gravité.
+  - **Services** : état détaillé des pages de statut.
 
 ### Statistiques et compte rendu
 
@@ -97,10 +102,18 @@ Vesper existe en version installable et en version portable, sans droits adminis
 
 - Recherche globale avec `Ctrl+K` dans le journal, le check up, les tâches et les notes.
 - Page Paramètres organisée par sections.
-- Sept thèmes de couleurs : Classique, Clair, Sombre, Dracula, Christmas, Easter et St Patrick. Classique, Clair et Sombre acceptent la couleur d'accent de votre choix. Un ancien thème est remplacé automatiquement par Classique ou Clair.
-- Dix couleurs d'accent pour Système, Nuit et Clair.
+- Dix thèmes de couleurs : Classique, Clair, Sombre, Dracula, Christmas, Easter, St Patrick, Frutiger Aero (ciel, bulles, boutons en verre brillant), Glassy (verre dépoli façon iPhone, boutons en pilule) et Années 80 (synthwave, néons, soleil couchant, boutons biseautés). Classique, Clair et Sombre acceptent la couleur d'accent de votre choix. Un ancien thème est remplacé automatiquement par Classique ou Clair.
+- Dix couleurs d'accent pour Classique, Clair et Sombre.
 - Listes personnalisables : catégories, statuts, outils, services et raisons d'heures supplémentaires.
 - Onglets activables, sauf le Journal, et choix de l'onglet à l'ouverture.
+- **DefectDojo, date de publication et version en production :** le formulaire d'envoi propose la date de publication de la CVE (reprise de la NVD) et la version de l'outil en production (celle saisie pour l'analyse, sinon celle de l'Inventaire). Les deux restent modifiables, sont écrites dans la description et transmises dans les champs `publish_date` et `component_version` du finding, aussi pour les envois en lot.
+- **Tickets iTop gérés dans Vesper :** le bouton **Gérer** du panneau iTop, ou l'étiquette **iTop** d'une ligne du journal, ouvre le ticket : description, demandeur, affectation, échanges avec le demandeur (présentés comme une conversation) et notes internes. Depuis cette fenêtre : envoyer un message au demandeur (journal public) ou une note interne (journal privé), mettre en attente, résoudre (solution et type de résolution), rouvrir ou clôturer. À la résolution, Vesper peut noter la tâche au journal avec le temps passé. Le compte iTop doit avoir le droit de modifier les tickets (profil Support Agent ou équivalent) en plus de REST Services User.
+- **Images dans le journal :** collez une capture (Ctrl+V), glissez un fichier ou cliquez sur **Image** dans le formulaire ; une ligne existante reçoit une image par son action **Image**. Les miniatures s'affichent dans la ligne et s'ouvrent dans une visionneuse (copier, enregistrer, retirer). Les images sont réduites à 2 200 px au plus, chiffrées avec la clé du coffre et rangées dans le dossier `images` à côté du coffre ; elles sont aussi copiées dans le dossier de sauvegarde supplémentaire. Une image retirée de toutes les lignes est effacée après un jour.
+- **Panneaux Centreon et iTop repliables :** la flèche à gauche du titre réduit le panneau à une ligne qui garde le résumé (nombre de critiques et warnings, ou de demandes et incidents). L'état est mémorisé.
+- **Centreon, tri par service impacté :** les alertes se trient par gravité, par service impacté (disque, swap, mémoire, processeur, réseau, web, base de données, sauvegarde, services, NTP…) ou par hôte, et se filtrent par type de service. « Reporter ces N » reporte uniquement les alertes affichées.
+- **Lisibilité + :** couleurs d'état saturées, étiquettes pleines (Critical, Warning, Run, Build, gravités CVE), lignes et alertes teintées avec une barre de couleur plus épaisse.
+- **Plein écran :** touche F11 ou bouton en haut à droite (à côté du cadenas). L'option **Ouvrir en plein écran** (Paramètres, Affichage) l'active à chaque ouverture du coffre. La fenêtre perd son cadre et couvre tout l'écran où elle se trouve ; F11 la remet à sa taille d'avant.
+- **Favoris, icônes des sites :** le bouton **Icône du site** du formulaire télécharge le favicon du site (icône déclarée par la page, la plus grande d'abord, sinon `/favicon.ico`). **Récupérer les icônes des sites** le fait pour tous les favoris web sans icône, et un nouveau favori web sans icône la reçoit automatiquement. L'image est convertie en PNG et gardée dans le coffre ; Vesper contacte uniquement le site du favori.
 - Ordre des onglets libre : faites glisser un onglet dans la barre du haut, ou utilisez les flèches dans **Paramètres**, **Onglets et démarrage**. Le Journal peut aussi être déplacé.
 - Barre d'onglets en noms, en icônes et noms, ou en icônes seules.
 - Semaine de travail sans samedi ni dimanche, et lancement avec Windows.
@@ -199,6 +212,8 @@ Avant de l'utiliser, vérifiez que la politique de sécurité de votre entrepris
 - **Couleurs des titres :** rouge pour une menace grave ou exploitée (critique, zero-day, exploitation active, exécution de code à distance, alerte CERT-FR, CVE critique), orange pour la sécurité (faille, correctif, incident, CVE élevée), couleur d'accent pour vos produits suivis et vos mots-clés. Les mots-clés se règlent dans **Paramètres**, **Veille**.
 - **Nouveautés de la Veille :** la première section rassemble tout ce qui n'a pas encore été ouvert (bulletins, vulnérabilités, versions, incidents), classé en « À traiter en priorité », « Vos produits et mots-clés », « Sécurité » et « Autres nouveautés ». Un élément reste nouveau 14 jours tant qu'il n'a pas été ouvert. **Tout marquer comme lu** vide la section affichée.
 - **Cartes repliables :** chaque source de la Veille (bulletin, produit, dépôt, service) se replie d'un clic sur son titre, avec le nombre de nouveautés affiché quand elle est repliée ; **Tout replier** et **Tout déplier** agissent sur la section affichée. Vesper retient l'état de chaque carte.
+- **Import iTop de l'inventaire :** un aperçu s'ouvre d'abord, rien n'est importé sans clic sur Importer. Filtres (à importer, nouveaux, autre version, déjà présents), type et recherche ; cochez ou décochez élément par élément, ou tous les éléments affichés. La colonne « Ce qui changera » indique l'effet de chaque ligne.
+- **Catalogue d'outils :** dans **Paramètres**, **Veille** (et dans l'assistant), une barre de recherche parcourt environ 300 outils courants (systèmes, virtualisation, pare-feu, sécurité, bases de données, supervision, DevOps, sauvegarde, ITSM…), avec un filtre par catégorie. **Ajouter** remplit d'un coup les vulnérabilités suivies, le nom endoflife.date pour la fin de support et le dépôt GitHub pour les nouvelles versions, selon les cases cochées. Un outil absent du catalogue s'ajoute tel quel, et les listes restent modifiables à la main.
 - **Flux RSS :** affichage par défaut des articles non lus, regroupés par jour, avec un filtre **Importants** et la possibilité de remettre un article en non lu.
 
 ## Inventaire

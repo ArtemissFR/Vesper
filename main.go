@@ -223,6 +223,20 @@ func main() {
 		}
 		w.WriteHeader(204)
 	})
+	// Plein écran de la fenêtre Vesper (fenêtre native seulement).
+	mux.HandleFunc("/api/window", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		op := r.URL.Query().Get("op")
+		if op != "on" && op != "off" && op != "toggle" {
+			op = "get"
+		}
+		native, full := windowFullscreen(op)
+		w.Header().Set("Content-Type", "application/json")
+		json.NewEncoder(w).Encode(map[string]bool{"native": native, "full": full})
+	})
 	mux.HandleFunc("/api/bye", func(w http.ResponseWriter, r *http.Request) {
 		if !authed(r) {
 			http.Error(w, "refusé", 403)
@@ -355,8 +369,10 @@ func main() {
 		json.NewEncoder(w).Encode(map[string]bool{"available": autostartAvailable, "enabled": autostartEnabled()})
 	})
 	registerShots(mux, inSession)
+	registerImages(mux, vlt, inSession)
 	registerFeeds(mux, inSession)
 	registerFavs(mux, inSession)
+	registerFavicon(mux, inSession)
 	registerVeille(mux, inSession)
 	registerGcal(mux, inSession)
 	registerConn(mux, inSession)

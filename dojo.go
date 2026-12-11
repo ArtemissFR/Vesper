@@ -14,6 +14,7 @@ import (
 	"regexp"
 	"strconv"
 	"strings"
+	"time"
 )
 
 var (
@@ -24,7 +25,7 @@ var (
 
 type ddFinding struct {
 	Title, Severity, Description, Mitigation, Impact, References string
-	Component, ComponentVersion, CVSS                            string
+	Component, ComponentVersion, CVSS, PublishDate               string
 	CWE                                                          int
 	Active, Verified                                             bool
 }
@@ -184,6 +185,11 @@ func ddSend(c connReq) (map[string]any, error) {
 	if !ok {
 		return nil, errors.New("gravité invalide")
 	}
+	if f.PublishDate != "" {
+		if _, err := time.Parse("2006-01-02", f.PublishDate); err != nil {
+			return nil, errors.New("date de publication invalide")
+		}
+	}
 	if strings.TrimSpace(f.Title) == "" || strings.TrimSpace(f.Description) == "" {
 		return nil, errors.New("le titre et la description sont obligatoires")
 	}
@@ -203,6 +209,9 @@ func ddSend(c connReq) (map[string]any, error) {
 		"references": clip(f.References, 8000), "component_name": clip(f.Component, 200), "component_version": clip(f.ComponentVersion, 100),
 		"active": f.Active, "verified": f.Verified, "vulnerability_ids": []map[string]string{{"vulnerability_id": c.CVE}},
 		"static_finding": false, "dynamic_finding": false, "tags": []string{"vesper"},
+	}
+	if f.PublishDate != "" {
+		p["publish_date"] = f.PublishDate
 	}
 	if reCVSS.MatchString(f.CVSS) {
 		p["cvssv3"] = f.CVSS
