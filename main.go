@@ -223,6 +223,37 @@ func main() {
 		}
 		w.WriteHeader(204)
 	})
+	// Notifications Windows : affichage et lecture du dernier clic.
+	mux.HandleFunc("/api/notify", func(w http.ResponseWriter, r *http.Request) {
+		if !authed(r) || r.Method != http.MethodPost {
+			http.Error(w, "refusé", 403)
+			return
+		}
+		w.Header().Set("Content-Type", "application/json")
+		if r.URL.Query().Get("op") == "click" {
+			json.NewEncoder(w).Encode(map[string]string{"tag": notifyClicked()})
+			return
+		}
+		var c struct {
+			Title, Text, Tag, Sound string
+			Volume                  int
+		}
+		if r.URL.Query().Get("op") == "sound" {
+			b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 1<<10))
+			json.Unmarshal(b, &c)
+			json.NewEncoder(w).Encode(map[string]bool{"native": playSound(c.Sound, c.Volume)})
+			return
+		}
+		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 8<<10))
+		if json.Unmarshal(b, &c) != nil || strings.TrimSpace(c.Title) == "" {
+			http.Error(w, "requête invalide", 400)
+			return
+		}
+		if c.Sound == "" {
+			c.Sound = "system"
+		}
+		json.NewEncoder(w).Encode(map[string]bool{"native": notifySend(c.Title, c.Text, c.Tag, c.Sound, c.Volume)})
+	})
 	// Plein écran de la fenêtre Vesper (fenêtre native seulement).
 	mux.HandleFunc("/api/window", func(w http.ResponseWriter, r *http.Request) {
 		if !authed(r) {
@@ -370,6 +401,7 @@ func main() {
 	})
 	registerShots(mux, inSession)
 	registerImages(mux, vlt, inSession)
+	registerDebug(mux, inSession)
 	registerFeeds(mux, inSession)
 	registerFavs(mux, inSession)
 	registerFavicon(mux, inSession)

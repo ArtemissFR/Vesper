@@ -312,6 +312,19 @@ func dojo(c connReq) (map[string]any, error) {
 		return ddCheck(c)
 	case "send":
 		return ddSend(c)
+	case "note":
+		return ddNote(c)
 	}
 	return ddList(c)
+}
+
+// ddNote ajoute une note au finding (par exemple la référence du ticket de correction).
+func ddNote(c connReq) (map[string]any, error) {
+	if c.FindingID <= 0 || strings.TrimSpace(c.Text) == "" {
+		return nil, errors.New("données incomplètes")
+	}
+	if err := ddDo(c, "POST", "findings/"+strconv.Itoa(c.FindingID)+"/notes/", map[string]any{"entry": clip(c.Text, 4000)}, nil); err != nil {
+		return nil, err
+	}
+	return map[string]any{"ok": true}, nil
 }

@@ -36,6 +36,12 @@ type connReq struct {
 	IDs          []int
 	// iTop : gestion d'un ticket
 	Class, ID, Act, Text, Code string
+	// iTop : création d'un ticket de correction
+	Org, Caller, Team, Urgency, Impact int
+	Title                              string
+	FindingID                          int
+	Agent                              int
+	File                               *attFile
 }
 
 // connErr porte l'empreinte d'un certificat non reconnu.
@@ -244,6 +250,11 @@ type itTicket struct {
 	Agent    string `json:"agent"`
 	Caller   string `json:"caller"`
 	Org      string `json:"org"`
+	Update   string `json:"update"`
+	Start    string `json:"start"`
+	Team     string `json:"team"`
+	AgentID  string `json:"agentId"`
+	TeamID   string `json:"teamId"`
 	Link     string `json:"link"`
 }
 
@@ -267,8 +278,8 @@ func itopTickets(c connReq) (map[string]any, error) {
 	if m == nil || len(oql) > 2000 {
 		return nil, errors.New("la requête doit commencer par SELECT suivi d'une classe")
 	}
-	data, _ := json.Marshal(map[string]string{"operation": "core/get", "class": m[1], "key": oql,
-		"output_fields": "ref,title,status,priority,agent_id_friendlyname,caller_id_friendlyname,org_id_friendlyname"})
+	data, _ := json.Marshal(map[string]any{"operation": "core/get", "class": m[1], "key": oql, "limit": 300,
+		"output_fields": "ref,title,status,priority,agent_id_friendlyname,caller_id_friendlyname,org_id_friendlyname,last_update,start_date,team_id_friendlyname,agent_id,team_id"})
 	form := url.Values{"version": {"1.3"}, "json_data": {string(data)}}
 	if c.Login != "" {
 		form.Set("auth_user", c.Login)
@@ -308,7 +319,7 @@ func itopTickets(c connReq) (map[string]any, error) {
 			id = strconv.FormatInt(int64(v), 10)
 		}
 		out = append(out, itTicket{ID: id, Class: o.Class, Ref: f("ref"), Title: cleanText(f("title"), 200), Status: f("status"), Priority: f("priority"),
-			Agent: f("agent_id_friendlyname"), Caller: f("caller_id_friendlyname"), Org: f("org_id_friendlyname"),
+			Agent: f("agent_id_friendlyname"), Caller: f("caller_id_friendlyname"), Org: f("org_id_friendlyname"), Update: f("last_update"), Start: f("start_date"), Team: f("team_id_friendlyname"), AgentID: idStr(o.Fields["agent_id"]), TeamID: idStr(o.Fields["team_id"]),
 			Link: base + "/pages/UI.php?" + url.Values{"operation": {"details"}, "class": {o.Class}, "id": {id}}.Encode()})
 	}
 	sort.Slice(out, func(i, j int) bool {
@@ -326,7 +337,7 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			return
 		}
 		var c connReq
-		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 64<<10))
+		b, _ := io.ReadAll(http.MaxBytesReader(w, r.Body, 16<<20))
 		if json.Unmarshal(b, &c) != nil {
 			http.Error(w, "requête invalide", 400)
 			return
@@ -344,6 +355,12 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			res, err = itopTicket(c)
 		case "itopact":
 			res, err = itopAct(c)
+		case "itopref":
+			res, err = itopRef(c)
+		case "itopcreate":
+			res, err = itopCreate(c)
+		case "itopatt":
+			res, err = itopAttachments(c)
 		case "dojo":
 			res, err = dojo(c)
 		default:

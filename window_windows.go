@@ -47,6 +47,7 @@ func runNative(dir string) (ok bool) {
 		return false
 	}
 	defer w.Destroy()
+	defer notifyStop()
 	nativeMu.Lock()
 	nativeWV = w
 	nativeMu.Unlock()

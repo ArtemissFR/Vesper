@@ -48,3 +48,11 @@ func feedProxy(r *http.Request) (*url.URL, error) { return http.ProxyFromEnviron
 func launchFile(string) error { return errors.New("disponible uniquement sous Windows") }
 
 func pickFile() string { return "" }
+
+func notifySend(string, string, string, string, int) bool { return false }
+
+func playSound(string, int) bool { return false }
+
+func notifyClicked() string { return "" }
+
+func notifyStop() {}

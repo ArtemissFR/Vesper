@@ -421,21 +421,53 @@ nav[role=tablist] button.over{box-shadow:inset 2px 0 0 var(--accent)}
 nav[role=tablist] button.over.after{box-shadow:inset -2px 0 0 var(--accent)}
 .tabchk{display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:2px 12px;margin-bottom:8px}
 /* Thèmes de couleurs */
-:root[data-pal=sombre]{--bg:#0E0F11;--panel:#17191C;--panel2:#212428;--ink:#ECEDEF;--muted:#A3A8B0;--line:#2E3238;--run:#7CC0F0;--run-m:#3B8FC6;--build:#F0B45A;--build-m:#BD8124;--doing:#C3A8F5;--warn:#F5B450;--ok:#6FD3A0;--danger:#FF8F84;--hover:rgba(255,255,255,.03);--p-border:1px solid #24272C}
+/* Espace : nuit étoilée et nébuleuses */
+:root[data-pal=dark]{--bg:#070B1A;--panel:rgba(16,22,44,.86);--panel2:rgba(30,38,70,.9);--ink:#E9EDFB;--muted:#A7B0D2;--line:#28315A;--run:#7CC4FF;--run-m:#3E8FD8;--build:#FFC46B;--build-m:#C98A2A;--doing:#C7A6FF;--warn:#FFC24D;--ok:#6EE3B4;--danger:#FF8A8A;--hover:rgba(140,160,255,.06);--head:"Segoe UI Variable Display","Segoe UI",sans-serif;--p-border:1px solid rgba(130,150,255,.16);--p-shadow:0 10px 30px rgba(0,0,0,.35)}
+html[data-pal=dark]{background:#070B1A}
+html[data-pal=dark] body{background:radial-gradient(1px 1px at 8% 14%,#fff,transparent),radial-gradient(1px 1px at 22% 62%,rgba(255,255,255,.8),transparent),radial-gradient(1.4px 1.4px at 38% 28%,#fff,transparent),radial-gradient(1px 1px at 51% 81%,rgba(255,255,255,.7),transparent),radial-gradient(1.2px 1.2px at 64% 18%,#fff,transparent),radial-gradient(1px 1px at 77% 47%,rgba(255,255,255,.8),transparent),radial-gradient(1.5px 1.5px at 90% 72%,#fff,transparent),radial-gradient(1px 1px at 15% 90%,rgba(255,255,255,.6),transparent),radial-gradient(55% 40% at 85% 0%,rgba(122,92,255,.28),transparent 70%),radial-gradient(45% 35% at 0% 100%,rgba(0,170,255,.18),transparent 70%),#070B1A;background-size:420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,420px 420px,100% 100%,100% 100%,auto;background-attachment:fixed;min-height:100vh}
+html[data-pal=dark] h1{letter-spacing:.04em}
+html[data-pal=dark] .tile b,html[data-pal=dark] .clock{text-shadow:0 0 14px color-mix(in srgb,var(--accent) 60%,transparent)}
+/* Banquise : glace, neige et ciel polaire */
+:root[data-pal=light]{--bg:#EAF4FA;--panel:rgba(255,255,255,.88);--panel2:#E3EFF7;--ink:#13283A;--muted:#4D6478;--line:#CFE0EC;--run:#0B65B0;--run-m:#3A92D8;--build:#985A00;--build-m:#CC8A20;--doing:#6A3FB4;--warn:#8F5600;--ok:#147A55;--danger:#B42318;--hover:#F2F8FC;--r-l:16px;--r-m:10px;--p-border:1px solid rgba(255,255,255,.95);--p-shadow:0 6px 22px rgba(30,90,140,.10),inset 0 1px 0 #fff;--p-filter:blur(8px)}
+html[data-pal=light] body{background:radial-gradient(70% 30% at 50% -8%,rgba(120,230,210,.35),transparent 70%),radial-gradient(60% 28% at 20% 0%,rgba(150,170,255,.25),transparent 70%),linear-gradient(180deg,#DCEEF8 0%,#EEF6FB 45%,#F8FBFD 100%);background-attachment:fixed;min-height:100vh}
+html[data-pal=light] h1{color:#0E4C7A}
+/* Volcan : basalte, braises et lave */
+:root[data-pal=sombre]{--bg:#110C0B;--panel:rgba(28,20,18,.92);--panel2:#2A1E1A;--ink:#F6ECE6;--muted:#C2ABA0;--line:#3D2A23;--run:#FFB27A;--run-m:#E0753A;--build:#FFD166;--build-m:#C99A2E;--doing:#FF9EC0;--warn:#FFC145;--ok:#9BE38A;--danger:#FF6B57;--onacc:#1A0E0A;--hover:rgba(255,90,31,.06);--head:"Bahnschrift","Segoe UI",sans-serif;--r-l:10px;--r-m:6px;--p-border:1px solid #3A2620;--p-shadow:0 8px 26px rgba(0,0,0,.45)}
+html[data-pal=sombre] body{background:radial-gradient(90% 40% at 50% 115%,rgba(255,80,20,.38),transparent 65%),radial-gradient(40% 25% at 15% 108%,rgba(255,150,40,.25),transparent 70%),linear-gradient(180deg,#0B0807 0%,#140D0B 70%,#1E0F0A 100%);background-attachment:fixed;min-height:100vh}
+html[data-pal=sombre] h1,html[data-pal=sombre] .tile b,html[data-pal=sombre] .clock{color:#FF7A3D;text-shadow:0 0 16px rgba(255,90,31,.45)}
+html[data-pal=sombre] h1,html[data-pal=sombre] h2{text-transform:uppercase;letter-spacing:.06em}
+html[data-pal=sombre] header nav button[aria-selected=true]{background:linear-gradient(180deg,#FF6A2B,#D8400F);color:#fff}
 :root[data-pal=dracula]{--bg:#282A36;--panel:#2F3241;--panel2:#44475A;--ink:#F8F8F2;--muted:#B6BAD6;--line:#4D5168;--run:#8BE9FD;--run-m:#3FB7D2;--build:#FFB86C;--build-m:#D08A3C;--doing:#BD93F9;--warn:#F1FA8C;--ok:#50FA7B;--danger:#FF5555;--onacc:#282A36;--hover:rgba(255,255,255,.03);--p-border:1px solid #3B3E51}
-:root[data-pal=noel]{--bg:#0D2318;--panel:#123122;--panel2:#1A4230;--ink:#F7F1E3;--muted:#C2CDB8;--line:#2A5A40;--run:#9AD4F0;--run-m:#3E9CC6;--build:#F2C14E;--build-m:#C0912A;--doing:#F2A7C3;--warn:#F2C14E;--ok:#8FD99B;--danger:#FF7A7A;--onacc:#FFFFFF;--head:Georgia,"Palatino Linotype",serif;--r-l:14px;--p-border:1px solid rgba(242,193,78,.22);--p-shadow:0 8px 24px rgba(0,0,0,.28)}
 :root[data-pal=paques]{--bg:#FFF8EC;--panel:#FFFFFF;--panel2:#F4EEFB;--ink:#3B2E4A;--muted:#6B5D7C;--line:#E7DCEF;--run:#2F6FA8;--run-m:#5A9AD6;--build:#9A5A0E;--build-m:#D08A2E;--doing:#8E4CC2;--warn:#8F5600;--ok:#2E7D4F;--danger:#B4304A;--onacc:#FFFFFF;--hover:#FBF5FF;--r-l:22px;--r-m:14px;--p-border:1px solid #EFE4F4;--p-shadow:0 6px 18px rgba(142,92,199,.08)}
 :root[data-pal=stpatrick]{--bg:#EDF6EE;--panel:#FFFFFF;--panel2:#E2F0E4;--ink:#12341F;--muted:#4A6553;--line:#CFE3D3;--run:#1D5F8C;--run-m:#2C82BF;--build:#8F6200;--build-m:#C99A1E;--doing:#5E3E9E;--warn:#8A5A00;--ok:#187A42;--danger:#B3261E;--onacc:#FFFFFF;--hover:#F3FAF4;--p-border:1px solid #D3E7D7;--p-shadow:0 4px 14px rgba(24,122,66,.07)}
+html[data-pal=dracula]{--head:Georgia,"Palatino Linotype",serif}
+:root[data-pal=dracula]{--head:Georgia,"Palatino Linotype",serif}
+html[data-pal=dracula] body{background:radial-gradient(circle at 90% 82%,#F8F8F2 0 34px,rgba(248,248,242,.25) 35px 46px,transparent 47px),radial-gradient(60% 45% at 85% 0%,rgba(189,147,249,.22),transparent 70%),radial-gradient(50% 40% at 0% 100%,rgba(255,121,198,.12),transparent 70%),#1E1F29;background-attachment:fixed;min-height:100vh}
 html[data-pal=dracula] h1,html[data-pal=dracula] .clock{color:#FF79C6}
+html[data-pal=dracula] h2{font-variant:small-caps;letter-spacing:.04em}
 html[data-pal=dracula] .tile b{color:#BD93F9}
-html[data-pal=noel] body{background:radial-gradient(1.6px 1.6px at 10% 12%,rgba(255,255,255,.55),transparent),radial-gradient(1.2px 1.2px at 30% 40%,rgba(255,255,255,.4),transparent),radial-gradient(1.8px 1.8px at 55% 8%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 75% 32%,rgba(255,255,255,.4),transparent),radial-gradient(1.6px 1.6px at 90% 15%,rgba(255,255,255,.5),transparent),radial-gradient(1.2px 1.2px at 20% 75%,rgba(255,255,255,.35),transparent),radial-gradient(1.6px 1.6px at 65% 70%,rgba(255,255,255,.4),transparent),radial-gradient(1.2px 1.2px at 85% 88%,rgba(255,255,255,.35),transparent),radial-gradient(90% 50% at 50% -10%,rgba(215,38,61,.18),transparent 70%),var(--bg);background-size:340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,340px 340px,100% 100%,auto;background-attachment:fixed}
-html[data-pal=noel] h1,html[data-pal=noel] .clock,html[data-pal=noel] .tile b{color:#F2C14E}
-html[data-pal=noel] header nav{box-shadow:inset 0 -2px 0 #D7263D}
 html[data-pal=paques] body{background:radial-gradient(60% 40% at 0% 0%,#FDE2EC,transparent 70%),radial-gradient(55% 40% at 100% 0%,#DCEFFB,transparent 70%),radial-gradient(60% 45% at 100% 100%,#E3F6E1,transparent 70%),radial-gradient(55% 40% at 0% 100%,#FFF2C7,transparent 70%),var(--bg);background-attachment:fixed}
 html[data-pal=paques] h1,html[data-pal=paques] .setbody h2{color:#8E5CC7}
 html[data-pal=stpatrick] body{background:radial-gradient(70% 45% at 100% 0%,#D3EBD8,transparent 70%),var(--bg);background-attachment:fixed}
 html[data-pal=stpatrick] h1{border-bottom:2px solid #C99A1E;padding-bottom:2px}
 html[data-pal=stpatrick] .tile b{color:#187A42}
+/* Christmas : canne à sucre rouge et blanche */
+:root[data-pal=noel]{--bg:#FFF8F6;--panel:#FFFFFF;--panel2:#FCEDEE;--ink:#3A1014;--muted:#7A4B50;--line:#F1D3D6;--run:#B5121B;--run-m:#E0464E;--build:#1F7A4D;--build-m:#3FA673;--doing:#8A2BB0;--warn:#A85A00;--ok:#1F7A4D;--danger:#C0111F;--onacc:#FFFFFF;--hover:#FFF1F2;--head:"Segoe UI Black","Arial Rounded MT Bold","Segoe UI",sans-serif;--r-l:18px;--r-m:12px;--r-p:999px;--p-border:2px solid #F6D5D8;--p-shadow:0 6px 18px rgba(192,17,31,.08)}
+html[data-pal=noel] body{background:repeating-linear-gradient(-45deg,rgba(212,32,44,.07) 0 22px,transparent 22px 44px),radial-gradient(70% 50% at 50% 0%,#FFFFFF,transparent 70%),#FFF8F6;background-attachment:fixed;min-height:100vh}
+html[data-pal=noel] header nav{background:#FFFFFF;border:2px solid #D4202C;box-shadow:0 4px 0 #F6C9CD}
+html[data-pal=noel] header nav button[aria-selected=true],html[data-pal=noel] .seg>button[aria-pressed=true],html[data-pal=noel] .seg label:has(input:checked),html[data-pal=noel] .setnav button[aria-current=true]{background:repeating-linear-gradient(-45deg,#D4202C 0 9px,#E8444E 9px 18px);color:#fff;text-shadow:0 1px 0 rgba(0,0,0,.25)}
+html[data-pal=noel] .btn.primary{background:repeating-linear-gradient(-45deg,#D4202C 0 10px,#C0111F 10px 20px);border:2px solid #A30E19;color:#fff;font-weight:700}
+html[data-pal=noel] .btn.primary:hover{filter:brightness(1.08)}
+html[data-pal=noel] .btn:not(.link):not(.primary),html[data-pal=noel] #saveBtn,html[data-pal=noel] .iconbtn{border:2px solid #F1C4C8;background:#fff}
+html[data-pal=noel] .iconbtn[aria-pressed=true]{background:#D4202C;border-color:#A30E19;color:#fff}
+html[data-pal=noel] .card,html[data-pal=noel] .tablewrap,html[data-pal=noel] .vcard,html[data-pal=noel] .connbox,html[data-pal=noel] .vtile,html[data-pal=noel] .tqlist,html[data-pal=noel] #tkPane{background:repeating-linear-gradient(-45deg,#D4202C 0 8px,#FFFFFF 8px 16px) top/100% 6px no-repeat,var(--panel)}
+html[data-pal=noel] .card{padding-top:18px}
+html[data-pal=noel] h1{color:#C0111F}
+html[data-pal=noel] h1::after{content:"";display:inline-block;width:12px;height:30px;margin-left:8px;vertical-align:-6px;border-radius:6px 6px 2px 2px;background:repeating-linear-gradient(-45deg,#D4202C 0 5px,#fff 5px 10px);box-shadow:0 0 0 1.5px #D4202C}
+html[data-pal=noel] .clock,html[data-pal=noel] .tile b{color:#C0111F}
+html[data-pal=noel] input[type=text],html[data-pal=noel] input[type=password],html[data-pal=noel] input[type=search],html[data-pal=noel] input[type=date],html[data-pal=noel] input[type=time],html[data-pal=noel] select,html[data-pal=noel] textarea{background:#FFFDFD;border:1.5px solid #F1C9CD}
+html[data-pal=noel] input:focus,html[data-pal=noel] select:focus,html[data-pal=noel] textarea:focus{border-color:#D4202C}
+html[data-pal=noel] thead th,html[data-pal=noel] tr.dayrow th{background:#FCEDEE}
 /* Frutiger Aero : ciel, bulles et verre brillant */
 :root[data-pal=aero]{--bg:#BFE6FA;--panel:rgba(255,255,255,.6);--panel2:rgba(255,255,255,.78);--ink:#0B2B45;--muted:#3A5E7A;--line:rgba(120,180,220,.55);--run:#0A6FB8;--run-m:#2A9BE0;--build:#A35A00;--build-m:#D88A1E;--doing:#6A3FB8;--warn:#9A5400;--ok:#2E8A1E;--danger:#C0281E;--onacc:#FFFFFF;--hover:rgba(255,255,255,.5);--r-l:16px;--r-m:10px;--head:"Segoe UI","Frutiger","Myriad Pro",sans-serif;--p-border:1px solid rgba(255,255,255,.9);--p-shadow:inset 0 1px 0 rgba(255,255,255,.95),0 8px 26px rgba(16,90,150,.18);--p-filter:blur(14px) saturate(1.4)}
 html[data-pal=aero]{background:linear-gradient(180deg,#3FB3F0 0%,#8ED8FF 38%,#DDF4FF 62%,#B9E68C 82%,#6CC23A 100%) fixed}
@@ -566,6 +598,290 @@ dialog.tkdlg[open]{display:flex;flex-direction:column}
 .tkact{display:grid;gap:8px;background:var(--panel2);border-radius:var(--r-m);padding:10px}
 .tkact h3{margin:0;font-size:.95rem}
 .tkact textarea{min-height:80px}
+.tkpeople{display:flex;flex-direction:column;align-items:flex-start;gap:0;background:var(--panel2);border-radius:var(--r-m);padding:4px 8px;margin-top:4px;max-height:200px;overflow:auto}
+.nsnd{display:grid;gap:6px;max-width:620px}
+.nsrow{display:grid;grid-template-columns:minmax(0,1fr) 190px auto;gap:8px;align-items:center}
+@media (max-width:560px){.nsrow{grid-template-columns:1fr auto}.nsrow span{grid-column:1/-1}}
+.nvol{max-width:360px;margin-top:8px}
+#sNotif .since{white-space:normal}
+.nvol input{padding:0}
+/* Générateur de commandes */
+.cmlayout .tqlist{max-height:calc(100vh - 110px)}
+#cmList{overflow:auto;min-height:0;flex:1;display:grid;gap:2px;align-content:start}
+.cmgrp{font-size:.74rem;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);font-weight:700;margin:10px 6px 2px}
+.cmrow{display:flex;gap:8px;align-items:center;text-align:left;background:none;border:0;border-radius:var(--r-m);padding:7px 10px;cursor:pointer;color:inherit;font:inherit;width:100%}
+.cmrow:hover{background:var(--hover)}
+.cmrow[aria-current=true]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.cmrow span:not(.cmlang):not(.cmstar){flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.cmlang{font-size:.68rem;font-weight:700;border-radius:5px;padding:1px 6px;background:var(--panel2);color:var(--muted);font-family:Consolas,"Cascadia Mono",monospace;flex:none}
+.cmlang.ps{color:var(--run);background:color-mix(in srgb,var(--run) 14%,transparent)}
+.cmlang.bash{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.cmstar{color:var(--warn);flex:none}
+.cmhead{display:flex;gap:8px;align-items:flex-start;flex-wrap:wrap}
+.cmhead h2{flex:1;margin:0}
+.cmbadges{display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 8px}
+.cmbadge{font-size:.76rem;font-weight:600;border-radius:var(--r-p);padding:1px 9px;background:var(--panel2);color:var(--muted)}
+.cmbadge.read{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.cmbadge.mod{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.cmbadge.danger{color:#fff;background:var(--danger)}
+.cmfields{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px 12px;margin:10px 0}
+.cmfields .f{margin:0}
+.cmfields input.bad{border-color:var(--danger)!important}
+.cmcode{position:relative;background:#0B1020;color:#E6EDF7;border-radius:var(--r-m);padding:12px 14px;font-family:Consolas,"Cascadia Mono","Courier New",monospace;font-size:.9rem;line-height:1.55;white-space:pre-wrap;overflow-wrap:anywhere;margin:8px 0;border:1px solid rgba(255,255,255,.08)}
+.cmcode .v{color:#FFD479;background:rgba(255,212,121,.1);border-radius:3px}
+.cmcode .miss{color:#FF8A8A;background:rgba(255,138,138,.12);border-radius:3px;font-style:italic}
+.cmcode .k{color:#7CC4FF}
+.cmcode .s{color:#A5E3A0}
+.cmwarn{border-left:4px solid var(--danger);background:color-mix(in srgb,var(--danger) 8%,var(--panel));border-radius:var(--r-m);padding:8px 12px;margin:8px 0;font-size:.9rem}
+.cmwarn.soft{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 8%,var(--panel))}
+.cmhist{display:grid;gap:4px;grid-template-columns:minmax(0,1fr)}
+.cmhist article{min-width:0}
+#cmHist .dbgcard{overflow:hidden}
+.cmhist article{display:flex;gap:8px;align-items:center;background:var(--panel2);border-radius:var(--r-m);padding:6px 10px}
+.cmhist code{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-family:Consolas,"Cascadia Mono",monospace;font-size:.82rem}
+.cmhist small{color:var(--muted);white-space:nowrap}
+.cmedit textarea{font-family:Consolas,"Cascadia Mono",monospace;min-height:130px}
+#cmPane .btn:disabled{opacity:.45;cursor:not-allowed}
+.cmhelp{font-size:.84rem;color:var(--muted);white-space:normal}
+.cmhelp code{font-family:Consolas,"Cascadia Mono",monospace;background:var(--panel2);border-radius:4px;padding:0 4px;color:var(--ink)}
+/* À faire : détails, sous-tâches, images */
+.tdmeta{display:inline-flex;gap:4px;flex:none}
+.tdchip{font-size:.74rem;font-weight:600;border-radius:var(--r-p);padding:1px 7px;background:var(--panel2);color:var(--muted);white-space:nowrap}
+.tdchip.ok{color:var(--ok);background:color-mix(in srgb,var(--ok) 14%,transparent)}
+.tdbar{flex-basis:100%;height:3px;border-radius:2px;background:var(--panel2);margin:2px 0 0 30px;overflow:hidden}
+.tdbar i{display:block;height:100%;background:var(--ok)}
+.tlist li.open{align-items:flex-start}
+.tddet{flex-basis:100%;display:grid;gap:10px;margin:8px 0 4px 30px;padding:12px;background:var(--panel2);border-radius:var(--r-m)}
+.tddet .f{margin:0}
+.tddesc{min-height:70px;resize:vertical}
+.tdsubs{display:grid;gap:4px}
+.tdsub{display:flex;gap:8px;align-items:center}
+.tdsub .stxt,.tdsub .snew{flex:1;background:transparent;border:1px solid transparent;padding:4px 6px}
+.tdsub .stxt:focus,.tdsub .snew:focus{border-color:var(--line);background:var(--panel)}
+.tdsub.done .stxt{text-decoration:line-through;color:var(--muted)}
+.tdsub.add span{width:18px;text-align:center;color:var(--muted)}
+.tdimgs{display:grid;gap:6px}
+.tdimgs .eimgs{align-items:center}
+.eimg.big{width:96px;height:68px}
+/* Notes : images */
+.nimgs:empty{display:none}
+.nimgh{display:flex;gap:8px;align-items:baseline;margin:8px 0 4px}
+.nimggrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:8px;max-height:260px;overflow:auto}
+.nimggrid figure{position:relative;margin:0;border-radius:var(--r-m);overflow:hidden;background:var(--panel2);aspect-ratio:4/3;border:1px solid var(--line)}
+.nimggrid img{width:100%;height:100%;object-fit:cover;cursor:zoom-in;display:block}
+.nimggrid button{position:absolute;top:4px;right:4px;width:22px;height:22px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;padding:0}
+/* Tickets : interface modernisée */
+.tqquick{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:2px 0 6px}
+.tqquick:empty{display:none}
+.tqq{display:grid;gap:0;text-align:center;background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:6px 2px;cursor:pointer;color:inherit;font:inherit}
+.tqq b{font-size:1.15rem;font-family:var(--head);line-height:1.1}
+.tqq span{font-size:.7rem;color:var(--muted);line-height:1.15}
+.tqq[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
+.tqq:disabled{opacity:.45;cursor:default}
+.tqq.q-hot:not(:disabled) b{color:var(--danger)}.tqq.q-unread:not(:disabled) b{color:var(--accent)}.tqq.q-pending:not(:disabled) b{color:var(--warn)}
+.tqcard{display:grid;gap:4px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:9px 11px 9px 14px;cursor:pointer;color:inherit;font:inherit;position:relative;overflow:hidden;margin-bottom:6px}
+.tqcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
+.tqcard.p1::before{background:var(--danger)}.tqcard.p2::before{background:var(--warn)}.tqcard.p3::before{background:var(--run)}
+.tqcard:hover{border-color:var(--line)}
+.tqcard[aria-current=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 12%,var(--panel2))}
+.tqtop{display:flex;gap:6px;align-items:center;font-size:.76rem;color:var(--muted)}
+.tqref{font-family:Consolas,"Cascadia Mono",monospace;font-weight:700;color:var(--ink)}
+.tqtop time{margin-left:auto;white-space:nowrap}
+.tqcard.unread .tqtop time{color:var(--accent);font-weight:700}
+.tqcard.unread .tqtop time::before{content:"● "}
+.tqtitle{font-weight:600;line-height:1.3;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.tqbot{display:flex;gap:6px;align-items:center;font-size:.82rem;min-width:0}
+.tqwho{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted)}
+.tqbot .tkst{font-size:.7rem;padding:1px 8px}
+.tqas{font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tqas em{color:var(--warn);font-style:normal;font-weight:600}
+.tkav{--h:210;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;font-size:.72rem;font-weight:700;color:#fff;background:hsl(var(--h) 45% 42%)}
+.tkav.none{background:var(--panel2);color:var(--muted);border:1px dashed var(--line)}
+.tqbot .tkav{width:22px;height:22px;font-size:.62rem}
+.tkpri{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;background:var(--panel2);color:var(--muted)}
+.tkpri.p1{background:var(--danger);color:#fff}.tkpri.p2{background:color-mix(in srgb,var(--warn) 20%,transparent);color:var(--warn)}.tkpri.p3{background:color-mix(in srgb,var(--run) 15%,transparent);color:var(--run)}
+.tk2{display:flex;flex-direction:column;min-height:0}
+.tk2top{display:flex;gap:6px;align-items:center;flex-wrap:wrap;padding:14px 20px 0}
+.tkchip{font-size:.76rem;font-weight:600;border-radius:6px;padding:2px 8px;background:var(--panel2);color:var(--muted)}
+.tkchip.mono{font-family:Consolas,"Cascadia Mono",monospace;color:var(--ink)}
+.tkicon{width:32px;height:32px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);cursor:pointer;font-size:1rem;display:inline-grid;place-items:center}
+.tkicon:hover{background:var(--hover)}
+.tk2title{margin:8px 20px 10px;font-size:1.3rem;line-height:1.3;overflow-wrap:anywhere}
+.tk2load{padding:30px 20px;display:flex;gap:10px;align-items:center;color:var(--muted)}
+.tksig{margin:0 20px 12px;border-radius:var(--r-m);padding:10px 14px;display:grid;gap:2px;border-left:4px solid var(--muted);background:var(--panel2)}
+.tksig b{font-weight:700}
+.tksig span{font-size:.9rem;color:var(--muted);overflow-wrap:anywhere}
+.tksig.hot{border-left-color:var(--danger);background:color-mix(in srgb,var(--danger) 10%,var(--panel))}
+.tksig.hot b{color:var(--danger)}
+.tksig.warn,.tksig.wait{border-left-color:var(--warn);background:color-mix(in srgb,var(--warn) 10%,var(--panel))}
+.tksig.ok{border-left-color:var(--run)}
+.tksig.done{border-left-color:var(--ok);background:color-mix(in srgb,var(--ok) 10%,var(--panel))}
+.tkfacts{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:8px;margin:0 20px 12px}
+.tkfacts>div{display:flex;gap:10px;align-items:center;background:var(--panel2);border-radius:var(--r-m);padding:8px 10px;min-width:0}
+.tkfacts span{min-width:0;display:grid}
+.tkfacts small{font-size:.72rem;color:var(--muted);text-transform:uppercase;letter-spacing:.04em}
+.tkfacts b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkfacts em{font-style:normal;font-size:.78rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkfi{width:28px;height:28px;border-radius:50%;display:inline-grid;place-items:center;background:var(--panel);color:var(--muted);flex:none}
+.tkbar{display:flex;flex-wrap:wrap;gap:6px;margin:0 20px 12px}
+.tk2 .tkact{margin:0 20px 12px}
+.tk2body{display:grid;grid-template-columns:minmax(0,1fr) 260px;gap:12px;padding:0 20px 20px;min-height:0}
+@media (max-width:1100px){.tk2body{grid-template-columns:1fr}}
+.tk2main,.tk2side{display:grid;gap:12px;align-content:start;min-width:0}
+.tkcard{background:var(--panel2);border-radius:var(--r-m);padding:12px 14px;min-width:0}
+.tkcard h3{margin:0 0 8px;font-size:.82rem;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.tkcard.ok{border-left:4px solid var(--ok)}
+.tkcard .tkdesc{background:none;padding:0;max-height:none;font-size:.95rem;line-height:1.55}
+.tkcard .tkdesc.clip{max-height:9.5em;overflow:hidden;-webkit-mask:linear-gradient(#000 70%,transparent)}
+.tkconvh{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px}
+.tkconvh h3{margin:0;flex:1}
+.tkconv .tklog{max-height:460px;min-height:120px;padding:6px 2px;background:none}
+.tkday{display:flex;align-items:center;gap:8px;color:var(--muted);font-size:.76rem;margin:6px 0}
+.tkday::before,.tkday::after{content:"";flex:1;height:1px;background:var(--line)}
+.tkday span{text-transform:capitalize}
+.tk2 .tkmsg{display:flex;gap:8px;align-items:flex-end;max-width:88%;background:none;padding:0;border:0;border-radius:0}
+.tk2 .tkmsg.me{align-self:flex-end;flex-direction:row-reverse}
+.tkbub{background:var(--panel);border-radius:14px 14px 14px 4px;padding:8px 12px;min-width:0}
+.tk2 .tkmsg.me .tkbub{background:color-mix(in srgb,var(--accent) 18%,var(--panel));border-radius:14px 14px 4px 14px}
+.tk2 .tkmsg.priv .tkbub{background:color-mix(in srgb,var(--warn) 12%,var(--panel));border:1px dashed color-mix(in srgb,var(--warn) 60%,transparent)}
+.tkbub header{display:flex;gap:8px;align-items:baseline;font-size:.76rem;color:var(--muted);margin-bottom:2px}
+.tkbub header b{color:var(--ink)}
+.tkbub time{margin-left:auto}
+.tkbub div{white-space:pre-line;overflow-wrap:anywhere;font-size:.93rem;line-height:1.45}
+.tklock{color:var(--warn);font-weight:600}
+.tk2 .tkcomp{border-top:1px solid var(--line);padding:10px 0 0;margin-top:6px}
+.tkmode{display:inline-flex;gap:2px;background:var(--panel);border-radius:var(--r-p);padding:2px;justify-self:start}
+.tkmode button{border:0;background:none;border-radius:var(--r-p);padding:4px 12px;cursor:pointer;color:var(--muted);font:inherit;font-size:.85rem}
+.tkmode button[aria-pressed=true]{background:var(--accent);color:var(--onacc)}
+.tk2 .tkcomp.priv .tkmode button[aria-pressed=true]{background:var(--warn);color:#1a1a1a}
+.tkfile{display:flex;gap:8px;align-items:center;background:none;border:0;padding:4px 0;cursor:pointer;color:inherit;font:inherit;text-align:left;width:100%}
+.tkfile span:last-child{display:grid;min-width:0}
+.tkfile b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
+.tkfile small{color:var(--muted);font-size:.75rem}
+.tkfile:hover b{text-decoration:underline}
+.tkext{font-size:.62rem;font-weight:700;background:var(--panel);border-radius:5px;padding:5px 4px;min-width:34px;text-align:center;color:var(--accent)}
+#tkPane .tkconv .tklog,dialog.tkdlg .tkconv .tklog{max-height:480px}
+dialog.tkdlg .tk2{overflow:auto;max-height:92vh}
+/* Debug */
+.dbghead{gap:12px}
+.dbglbl{font-family:var(--head);font-weight:700;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;color:var(--onacc);background:var(--danger);border-radius:6px;padding:3px 8px}
+.dbgcard{background:var(--panel);border-radius:var(--r-l);border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);padding:16px 18px;margin-bottom:12px;min-width:0}
+.dbgcard h2{margin:0 0 6px;font-size:1.1rem}
+.dbgcard h3{margin:14px 0 6px;font-size:.98rem}
+.dbgrow{display:flex;flex-wrap:wrap;gap:10px;align-items:end}
+.dbgrow .f{margin:0}
+.dbgrow select{width:auto}
+.dbgkpi{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:10px 0}
+.dbgkpi div{background:var(--panel2);border-radius:var(--r-m);padding:10px 12px}
+.dbgkpi b{display:block;font-size:1.5rem;font-family:var(--head);line-height:1.15}
+.dbgkpi small{color:var(--muted);font-size:.82rem}
+.dbgkpi .hot b{color:var(--danger)}
+.dbgrec{display:inline-flex;align-items:center;gap:8px;font-weight:700;color:var(--danger)}
+.dbgrec::before{content:"";width:10px;height:10px;border-radius:50%;background:var(--danger);animation:dbgblink 1.2s infinite}
+@keyframes dbgblink{50%{opacity:.25}}
+@media (prefers-reduced-motion:reduce){.dbgrec::before{animation:none}}
+.dbgchart{position:relative;margin:8px 0 2px}
+.dbgchart svg{display:block;width:100%;height:auto;overflow:visible}
+.dbgchart .grid line{stroke:var(--line);stroke-width:1}
+.dbgchart .axis text{fill:var(--muted);font-size:11px}
+.dbgchart .l-cpu{fill:none;stroke:var(--accent);stroke-width:2;stroke-linejoin:round}
+.dbgchart .l-mem{fill:none;stroke:var(--doing);stroke-width:2;stroke-linejoin:round}
+.dbgchart .a-cpu{fill:color-mix(in srgb,var(--accent) 14%,transparent)}
+.dbgchart .slowband{fill:color-mix(in srgb,var(--danger) 13%,transparent)}
+.dbgchart .xh{stroke:var(--muted);stroke-width:1;stroke-dasharray:3 3}
+.dbgleg{display:flex;gap:16px;flex-wrap:wrap;font-size:.85rem;color:var(--muted);margin-top:4px}
+.dbgleg i{display:inline-block;width:14px;height:3px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.dbgtip{position:absolute;pointer-events:none;background:var(--panel);border:1px solid var(--line);box-shadow:0 8px 24px rgba(0,0,0,.25);border-radius:10px;padding:8px 10px;font-size:.82rem;min-width:200px;z-index:5}
+.dbgtip b{display:block;margin-bottom:4px}
+.dbgtip div{display:flex;justify-content:space-between;gap:12px}
+.dbgtip small{color:var(--muted)}
+.dbgslow{display:grid;gap:6px}
+.dbgslow article{border-left:4px solid var(--danger);background:color-mix(in srgb,var(--danger) 7%,var(--panel));border-radius:var(--r-m);padding:8px 12px}
+.dbgslow header{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline}
+.dbgslow header b{font-weight:600}
+.dbgslow ul{margin:4px 0 0;padding-left:18px;font-size:.9rem}
+.dbgtbl{width:100%;border-collapse:collapse;font-size:.9rem}
+.dbgtbl th{text-align:left;font-weight:600;color:var(--muted);font-size:.8rem;padding:6px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+.dbgtbl th button{background:none;border:0;color:inherit;font:inherit;cursor:pointer;padding:0}
+.dbgtbl th button[aria-pressed=true]{color:var(--ink)}
+.dbgtbl td{padding:6px 8px;border-bottom:1px solid var(--line);vertical-align:top}
+.dbgtbl td.n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.dbgtbl th.n{text-align:right}
+.dbgtbl td small{display:block;color:var(--muted);font-size:.78rem;overflow-wrap:anywhere}
+.dbgbar{display:inline-block;height:6px;border-radius:3px;background:var(--accent);vertical-align:middle;margin-left:6px;min-width:2px}
+.dbgwrap{overflow:auto;max-height:520px}
+.dbghist{display:grid;gap:4px}
+.dbghist button{display:flex;gap:10px;align-items:baseline;justify-content:space-between;text-align:left;background:var(--panel2);border:0;border-radius:var(--r-m);padding:8px 12px;cursor:pointer;color:inherit;font:inherit}
+.dbghist button:hover{background:var(--hover)}
+.dbghist small{color:var(--muted)}
+/* Observateur */
+.evtools{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.evtools select,.evtools input{width:auto}
+.evtools .evsrc{width:200px}
+.evtools .evid{width:90px}
+.evlv button{display:inline-flex;gap:6px;align-items:center}
+.evlv .dot{width:8px;height:8px;border-radius:50%}
+.evsum{display:grid;grid-template-columns:minmax(0,2fr) minmax(220px,1fr);gap:12px;margin-top:12px}
+@media (max-width:900px){.evsum{grid-template-columns:1fr}}
+.evhist{display:flex;align-items:flex-end;gap:2px;height:90px;padding-top:4px;border-bottom:1px solid var(--line)}
+.evhist button{flex:1;display:flex;flex-direction:column-reverse;gap:1px;background:none;border:0;padding:0;height:100%;cursor:default;min-width:3px}
+.evhist button i{display:block;border-radius:2px 2px 0 0;width:100%}
+.evhist button:hover i{filter:brightness(1.15)}
+.evaxis{display:flex;justify-content:space-between;font-size:.75rem;color:var(--muted);margin-top:4px}
+.evsrcs{display:grid;gap:2px;font-size:.88rem}
+.evsrcs button{display:flex;justify-content:space-between;gap:8px;background:none;border:0;border-radius:6px;padding:4px 6px;cursor:pointer;color:inherit;font:inherit;text-align:left}
+.evsrcs button:hover{background:var(--hover)}
+.evsrcs span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evlist{margin-top:12px;display:grid;gap:0;background:var(--panel);border-radius:var(--r-l);overflow:hidden;border:var(--p-border,0)}
+.evrow{border-top:1px solid var(--line)}
+.evrow:first-child{border-top:0}
+.evhead{display:grid;grid-template-columns:110px 150px minmax(0,1fr) auto;gap:4px 12px;align-items:center;width:100%;text-align:left;background:none;border:0;padding:9px 14px;cursor:pointer;color:inherit;font:inherit}
+.evhead:hover{background:var(--hover)}
+.evlvl{font-size:.74rem;font-weight:700;border-radius:6px;padding:2px 8px;text-align:center;white-space:nowrap}
+.evlvl.l1{background:var(--danger);color:#fff}
+.evlvl.l2{color:var(--danger);background:color-mix(in srgb,var(--danger) 14%,transparent)}
+.evlvl.l3{color:var(--warn);background:color-mix(in srgb,var(--warn) 16%,transparent)}
+.evlvl.l4{color:var(--muted);background:var(--panel2)}
+.evwhen{font-size:.84rem;color:var(--muted);white-space:nowrap}
+.evwhen b{color:var(--ink);font-weight:500;display:block}
+.evmain{min-width:0}
+.evmain b{display:block;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evmain small{display:block;color:var(--muted);font-size:.84rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.evcnt{font-size:.78rem;font-weight:700;background:var(--panel2);border-radius:var(--r-p);padding:1px 8px;white-space:nowrap}
+.evdet{padding:2px 14px 14px 136px}
+.evdet pre{white-space:pre-wrap;overflow-wrap:anywhere;font-family:inherit;font-size:.9rem;line-height:1.5;margin:0 0 8px;background:var(--panel2);border-radius:var(--r-m);padding:10px 12px;max-height:340px;overflow:auto}
+.evdet dl{display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.85rem;margin:0 0 8px}
+.evdet dt{color:var(--muted)}.evdet dd{margin:0;overflow-wrap:anywhere}
+@media (max-width:760px){.evhead{grid-template-columns:auto minmax(0,1fr)}.evhead .evwhen{grid-column:2}.evdet{padding-left:14px}}
+.evrow mark{background:color-mix(in srgb,var(--warn) 35%,transparent);color:inherit;border-radius:3px}
+dialog.evpick{width:min(640px,calc(100vw - 32px))}
+.tqlayout{display:grid;grid-template-columns:minmax(300px,400px) minmax(0,1fr);gap:12px;align-items:start}
+@media (max-width:980px){.tqlayout{grid-template-columns:1fr}}
+.tqlist{background:var(--panel);border-radius:var(--r-l);border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);padding:10px;position:sticky;top:8px;max-height:calc(100vh - 150px);display:flex;flex-direction:column}
+.tqtools{display:grid;gap:8px;margin-bottom:6px}
+.tqtools select{width:auto}
+.tqinfo{margin:2px 4px 6px;font-size:.84rem}
+#tqRows{overflow:auto;min-height:0;flex:1;display:grid;gap:2px;align-content:start}
+.tqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;text-align:left;background:none;border:0;border-radius:var(--r-m);padding:8px 10px;cursor:pointer;color:inherit;font:inherit;position:relative}
+.tqrow:hover{background:var(--hover)}
+.tqrow[aria-current=true]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
+.tqrow b{font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tqrow.unread b::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--accent);margin-right:6px;vertical-align:1px}
+.tqrow small{color:var(--muted);font-size:.8rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tqrow .tkst{font-size:.72rem;padding:1px 8px;justify-self:end}
+.tqpri{font-size:.72rem;font-weight:700;justify-self:end}
+.tqpri.p1{color:var(--danger)}.tqpri.p2{color:var(--warn)}
+.tqpane{min-width:0}
+#tkPane{background:var(--panel);border-radius:var(--r-l);border:var(--p-border,0);box-shadow:var(--p-shadow,none);backdrop-filter:var(--p-filter,none);overflow:hidden;display:flex;flex-direction:column;min-height:300px}
+#tkPane .tkgrid{max-height:calc(100vh - 230px)}
+#tkPane .tklog{max-height:calc(100vh - 470px)}
+.tqempty{padding:40px 20px;text-align:center;color:var(--muted)}
+.tqempty b{display:block;color:var(--ink);margin-bottom:6px;font-size:1.05rem}
+.tkatt{list-style:none;margin:4px 0 0;padding:0;display:grid;gap:2px}
+.tkatt li{display:flex;gap:8px;align-items:baseline}
+.tkatt small{color:var(--muted)}
+.tqnew{padding:16px 20px;display:grid;gap:8px;overflow:auto}
+.tqnew h2{margin:0 0 4px}
 .tkerr{color:var(--danger);font-size:.88rem;margin:0}
 .tkerr:empty{display:none}
 .shname{flex:1;min-width:220px;overflow:hidden}
@@ -930,7 +1246,7 @@ select.st.encours{background:rgba(183,156,255,.15);color:var(--doing)}
 
 .addtodo{display:grid;grid-template-columns:1fr 150px auto;gap:8px;background:var(--panel);border-radius:var(--r-l);padding:12px 14px;margin-bottom:14px}
 .tlist{background:var(--panel);border-radius:var(--r-l);list-style:none;margin:0 0 16px;padding:4px 0;overflow:hidden}
-.tlist li{display:flex;gap:10px;align-items:center;padding:6px 14px;border-top:1px solid var(--line)}
+.tlist li{display:flex;flex-wrap:wrap;gap:10px;align-items:center;padding:6px 14px;border-top:1px solid var(--line)}
 .tlist li:first-child{border-top:0}
 .tlist input[type=checkbox]{width:18px;height:18px;flex:none;accent-color:var(--accent)}
 .tlist .txt{border:0;background:none;flex:1;padding:3px 4px}
@@ -1037,6 +1353,9 @@ dialog h3{margin:16px 0 6px}
     <button role="tab" data-tab="watch" aria-selected="false">Veille<span class="count" id="cWatch"></span></button>
     <button role="tab" data-tab="cve" aria-selected="false">Analyse CVE</button>
     <button role="tab" data-tab="inv" aria-selected="false">Inventaire</button>
+    <button role="tab" data-tab="tickets" aria-selected="false">Tickets iTop<span class="count" id="cTk"></span></button>
+    <button role="tab" data-tab="cmds" aria-selected="false">Commandes</button>
+    <button role="tab" data-tab="debug" aria-selected="false">Debug<span class="count" id="cDbg"></span></button>
     <button role="tab" data-tab="stats" aria-selected="false">Statistiques</button>
   </nav>
   <button class="searchbtn" id="qBtn" title="Rechercher (Ctrl+K)" aria-label="Rechercher"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-4-4"/></svg><span>Rechercher</span> <kbd>Ctrl+K</kbd></button>
@@ -1198,8 +1517,9 @@ dialog h3{margin:16px 0 6px}
     </div>
     <div class="nedit" id="nEdit" hidden>
       <input type="text" id="nTitle" placeholder="Titre" aria-label="Titre">
-      <textarea id="nBody" placeholder="Écrivez ici" aria-label="Contenu de la note"></textarea>
-      <div class="nfoot"><span id="nDate"></span><button class="btn link del" id="nDel">Supprimer la note</button></div>
+      <textarea id="nBody" placeholder="Écrivez ici (collez une capture avec Ctrl+V pour l'ajouter à la note)" aria-label="Contenu de la note"></textarea>
+      <div class="nimgs" id="nImgs"></div>
+      <div class="nfoot"><span id="nDate"></span><button class="btn link" id="nImgAdd" type="button">Ajouter une image</button><button class="btn link del" id="nDel">Supprimer la note</button></div>
     </div>
     <div class="nedit empty" id="nNone">Sélectionnez une note ou créez-en une.</div>
   </div>
@@ -1301,6 +1621,40 @@ dialog h3{margin:16px 0 6px}
   </div>
   <div id="xDD" hidden></div>
 </main>
+<main id="v-tickets" hidden>
+  <div class="statbar tqhead">
+    <div class="seg vtabs" id="tqView" role="tablist" aria-label="Tickets affichés"></div>
+    <div class="row" style="margin-left:auto;gap:6px"><button class="btn" id="tqMe" type="button"></button><button class="btn" id="tqRefresh" type="button">Actualiser</button><button class="btn primary" id="tqNew" type="button">Nouveau ticket</button></div>
+  </div>
+  <div class="tqlayout">
+    <section class="tqlist">
+      <div class="tqtools"><div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="tqQ" placeholder="Référence, titre, demandeur…" aria-label="Filtrer les tickets" autocomplete="off"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><div class="seg vchips" id="tqKind" role="group" aria-label="Type"></div><select id="tqSort" aria-label="Trier"><option value="upd">Mis à jour récemment</option><option value="pri">Priorité</option><option value="old">Plus anciens d'abord</option></select></div></div>
+      <div class="tqquick" id="tqQuick" role="group" aria-label="Filtres rapides"></div>
+      <p class="since tqinfo" id="tqInfo" role="status"></p>
+      <div id="tqRows"></div>
+    </section>
+    <section class="tqpane"><div id="tkPane"></div></section>
+  </div>
+</main>
+<main id="v-cmds" hidden>
+  <div class="tqlayout cmlayout">
+    <section class="tqlist">
+      <div class="tqtools"><div class="vsearch"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="cmQ" placeholder="Rechercher : verrouillé, port, disque…" aria-label="Rechercher une commande" autocomplete="off"></div>
+        <div class="row" style="gap:6px;flex-wrap:wrap"><select id="cmCat" aria-label="Catégorie"></select><button class="btn primary" type="button" id="cmNew">Nouveau modèle</button></div></div>
+      <div id="cmList"></div>
+    </section>
+    <section class="tqpane"><div id="cmPane" class="dbgcard"></div><div id="cmHist"></div></section>
+  </div>
+</main>
+<main id="v-debug" hidden>
+  <div class="statbar dbghead">
+    <span class="dbglbl">Debug</span>
+    <div class="seg vtabs" id="dbgView" role="tablist" aria-label="Outils de débogage"><button data-d="proc">Gestionnaire de tâches</button><button data-d="evt">Observateur d'événements</button></div>
+  </div>
+  <div id="dbgProc"></div>
+  <div id="dbgEvt" hidden></div>
+</main>
 <main id="v-inv" hidden>
   <form class="entry ientry" id="iForm" autocomplete="off">
     <label class="f">Produit<input type="text" id="iNom" required spellcheck="false" placeholder="OpenSSL, Windows Server, FortiOS…"></label>
@@ -1348,6 +1702,7 @@ dialog h3{margin:16px 0 6px}
       <button data-s="sHome">Vue d'ensemble</button>
       <button data-s="sApp">Apparence</button>
       <button data-s="sDisp">Affichage</button>
+      <button data-s="sNotif">Notifications</button>
       <button data-s="sTabs">Onglets et démarrage</button>
       <h4>Travail</h4>
       <button data-s="sLists">Listes de choix</button>
@@ -1380,8 +1735,23 @@ dialog h3{margin:16px 0 6px}
         <div class="themes" id="setTheme"></div>
         <div id="setAccWrap"><h3>Couleur d'accent</h3>
         <div class="swatches" id="setAccent"></div></div>
-        <p class="hint" id="setAccNote" style="margin-top:12px" hidden>Ce thème a ses propres couleurs. La couleur d'accent se choisit avec Classique, Clair ou Sombre.</p>
+        <p class="hint" id="setAccNote" style="margin-top:12px" hidden>Ce thème a ses propres couleurs. La couleur d'accent se choisit avec Espace ou Banquise.</p>
         <div class="secreset"><button class="btn link" type="button" data-reset="sApp">Rétablir les réglages par défaut de cette rubrique</button></div>
+      </section>
+      <section class="card" id="sNotif">
+        <h2>Notifications</h2>
+        <p class="lead">Vesper vérifie régulièrement vos outils et affiche une notification Windows quand quelque chose demande votre attention. Un clic sur la notification ouvre l'élément concerné.</p>
+        <div class="optrow"><label class="check"><input type="checkbox" id="nCn"><span><b>Alerte Centreon critique</b><small>Un hôte ou un service passe en état critique (ou hôte injoignable). Plusieurs alertes à la fois sont regroupées.</small></span></label></div>
+        <div class="optrow"><label class="check"><input type="checkbox" id="nIt"><span><b>Réponse d'un demandeur dans iTop</b><small>Le demandeur d'un de vos tickets ajoute un message.</small></span></label></div>
+        <div class="optrow"><label class="check"><input type="checkbox" id="nCve"><span><b>CVE critique sur un outil de l'inventaire</b><small>Une nouvelle vulnérabilité critique est publiée pour un outil de l'Inventaire suivi dans la Veille. Vérifié au plus une fois par heure (limite de la NVD).</small></span></label></div>
+        <h3>Sons</h3>
+        <div class="nsnd" id="nSounds"></div>
+        <label class="f nvol">Volume des sons de Vesper <span class="since" id="nVolV"></span><input type="range" id="nVol" min="10" max="100" step="5"></label>
+        <p class="hint since" style="margin-top:0">« Son de Windows » utilise le son de notification réglé dans Windows et respecte le mode Ne pas déranger. Les sons de Vesper sont joués par Vesper lui-même.</p>
+        <label class="f" style="max-width:320px;margin-top:8px">Vérifier toutes les<select id="nEvery"><option value="2">2 minutes</option><option value="5">5 minutes</option><option value="10">10 minutes</option><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+        <div class="row" style="margin-top:10px;gap:10px;align-items:center"><button class="btn" type="button" id="nTest">Envoyer une notification de test</button><span class="since" id="nState"></span></div>
+        <p class="hint since" style="margin-top:8px">Les vérifications ont lieu tant que Vesper est ouvert et déverrouillé : les accès à Centreon et iTop sont dans le coffre. À la première vérification, Vesper retient ce qui existe déjà sans vous notifier.</p>
+        <div class="secreset"><button class="btn link" type="button" data-reset="sNotif">Rétablir les réglages par défaut de cette rubrique</button></div>
       </section>
       <section class="card" id="sDisp">
         <h2>Affichage</h2>
@@ -1734,7 +2104,7 @@ Ton objectif : Générer un contenu "prêt à copier-coller" qui s'insère parfa
     <button class="btn" id="imZoom">Taille réelle</button>
     <button class="btn" id="imCopy">Copier l'image</button>
     <button class="btn" id="imSave">Enregistrer sous…</button>
-    <button class="btn" id="imDel">Retirer de la ligne</button>
+    <button class="btn" id="imDel">Retirer</button>
     <button class="btn" id="imClose">Fermer</button>
   </div>
   <div class="shview">
@@ -1931,6 +2301,7 @@ async function openVault(){
   const d=prefs().backupDir;if(d)bkCall({dir:d}).catch(()=>{});
   dailyRun();
   setTimeout(imgGc,5e3);
+  ntStart();
   if(prefs().fullscreen)fsSet('on');
 }
 $('lForm').addEventListener('submit',async ev=>{ev.preventDefault();
@@ -2152,10 +2523,20 @@ $('csvBtn').onclick=()=>{
 };
 
 /* À faire */
-function todoItem(t){const late=!t.done&&t.due&&t.due<today();
-  return `<li class="${t.done?'done':''}${late?' late':''}" data-id="${esc(t.id)}"><input type="checkbox" aria-label="Terminée"${t.done?' checked':''}>
-  <input type="text" class="txt" value="${esc(t.text)}" aria-label="Tâche"><input type="date" class="due" value="${esc(t.due||'')}" aria-label="Échéance">
-  <button class="btn link" data-a="log">Ajouter au journal</button><button class="btn link del" data-a="del">Supprimer</button></li>`}
+function imgThumbs(l,key){return (l||[]).map((x,i)=>`<span class="eimg big"><img src="${imgUrl(x.id)}" alt="${esc(x.n||'Image')}" data-iv="${key}" data-i="${i}" loading="lazy"><button type="button" data-idel="${key}" data-i="${i}" aria-label="Retirer l'image ${i+1}" title="Retirer">×</button></span>`).join('')}
+function todoItem(t){const late=!t.done&&t.due&&t.due<today(),subs=t.subs||[],sd=subs.filter(x=>x.done).length,op=ui.tOpen===t.id,im=t.imgs||[];
+  const meta=[subs.length?`<span class="tdchip${sd===subs.length?' ok':''}" title="Sous-tâches terminées">☑ ${sd}/${subs.length}</span>`:'',t.desc?'<span class="tdchip" title="Description">≡</span>':'',im.length?`<span class="tdchip" title="Images">▣ ${im.length}</span>`:''].join('');
+  return `<li class="${t.done?'done':''}${late?' late':''}${op?' open':''}" data-id="${esc(t.id)}"><input type="checkbox" aria-label="Terminée"${t.done?' checked':''}>
+  <input type="text" class="txt" value="${esc(t.text)}" aria-label="Tâche">${meta?`<span class="tdmeta">${meta}</span>`:''}<input type="date" class="due" value="${esc(t.due||'')}" aria-label="Échéance">
+  <button class="btn link" data-a="det" aria-expanded="${op}">${op?'Masquer':'Détails'}</button><button class="btn link" data-a="log">Ajouter au journal</button><button class="btn link del" data-a="del">Supprimer</button>
+  ${subs.length&&!op?`<div class="tdbar" aria-hidden="true"><i style="width:${Math.round(sd/subs.length*100)}%"></i></div>`:''}
+  ${op?`<div class="tddet">
+    <label class="f">Description<textarea class="tddesc" placeholder="Détails, contexte, liens…" rows="3">${esc(t.desc||'')}</textarea></label>
+    <div class="tdsubs"><b>Sous-tâches${subs.length?` <small class="since">${sd}/${subs.length}</small>`:''}</b>
+      ${subs.map(x=>`<div class="tdsub${x.done?' done':''}" data-sid="${esc(x.id)}"><input type="checkbox" class="sdone" aria-label="Sous-tâche terminée"${x.done?' checked':''}><input type="text" class="stxt" value="${esc(x.text)}" aria-label="Sous-tâche"><button type="button" class="btn link del" data-a="sdel" aria-label="Supprimer la sous-tâche">×</button></div>`).join('')}
+      <div class="tdsub add"><span aria-hidden="true">+</span><input type="text" class="snew" placeholder="Ajouter une sous-tâche (Entrée)" aria-label="Nouvelle sous-tâche"></div></div>
+    <div class="tdimgs"><b>Images</b><div class="eimgs" style="display:flex">${imgThumbs(im,'t')}<button type="button" class="btn" data-a="img">Ajouter une image</button></div><small class="since">Vous pouvez aussi coller une capture (Ctrl+V) ou glisser une image ici.</small></div>
+  </div>`:''}</li>`}
 function renderTodo(){
   const open=state.todos.filter(t=>!t.done).sort((a,b)=>(a.due||'9999').localeCompare(b.due||'9999')||a.created-b.created);
   const done=state.todos.filter(t=>t.done).sort((a,b)=>(b.doneAt||0)-(a.doneAt||0));
@@ -2166,14 +2547,28 @@ function logTodo(t){setTab('journal');resetForm();fillForm({date:today(),flux:'R
 $('tForm').addEventListener('submit',ev=>{ev.preventDefault();const x=$('tTxt').value.trim();if(!x)return;
   state.todos.push({id:uid(),text:x,due:$('tDue').value,done:false,created:Date.now()});$('tTxt').value='';$('tDue').value='';commit();renderTodo();$('tTxt').focus()});
 const todoRoot=$('v-todo');
-todoRoot.addEventListener('click',ev=>{const a=ev.target.dataset.a;if(!a)return;const id=ev.target.closest('li').dataset.id,t=state.todos.find(x=>x.id===id);
+todoRoot.addEventListener('click',ev=>{const iv=ev.target.closest('[data-iv="t"]'),idl=ev.target.closest('[data-idel="t"]');if(iv||idl){const t=state.todos.find(x=>x.id===ev.target.closest('li[data-id]').dataset.id);if(iv)return imgShow(t.imgs||[],+iv.dataset.i,t);const i=+idl.dataset.i;return undoable('Image retirée',()=>{t.imgs.splice(i,1);if(!t.imgs.length)delete t.imgs})}
+  const a=ev.target.dataset.a;if(!a)return;const li=ev.target.closest('li[data-id]');if(!li)return;const id=li.dataset.id,t=state.todos.find(x=>x.id===id);
+  if(a==='det'){ui.tOpen=ui.tOpen===id?null:id;renderTodo();if(ui.tOpen){const d=todoRoot.querySelector(`li[data-id="${CSS.escape(id)}"] .tddesc`);if(d&&!t.desc)d.focus()}return}
+  if(a==='sdel'){const sid=ev.target.closest('[data-sid]').dataset.sid;t.subs=(t.subs||[]).filter(x=>x.id!==sid);commit();return renderTodo()}
+  if(a==='img'){imgPick(async f=>{const ids=await imgUploadAll(f);if(ids.length){t.imgs=[...(t.imgs||[]),...ids];commit();renderTodo()}});return}
   if(a==='del')undoable('Tâche supprimée',()=>{state.todos=state.todos.filter(x=>x.id!==id)});
   if(a==='log')logTodo(t)});
 todoRoot.addEventListener('change',ev=>{const li=ev.target.closest('li[data-id]');if(!li)return;const t=state.todos.find(x=>x.id===li.dataset.id);
-  if(ev.target.type==='checkbox'){t.done=ev.target.checked;t.doneAt=t.done?Date.now():null;commit();renderTodo();
+  if(ev.target.type==='checkbox'&&!ev.target.classList.contains('sdone')){t.done=ev.target.checked;t.doneAt=t.done?Date.now():null;commit();renderTodo();
     if(t.done)toast('Tâche terminée','Ajouter au journal',()=>logTodo(t))}
   else if(ev.target.classList.contains('txt')){if(ev.target.value.trim()){t.text=ev.target.value.trim();commit()}else ev.target.value=t.text}
-  else if(ev.target.classList.contains('due')){t.due=ev.target.value;commit();renderTodo()}});
+  else if(ev.target.classList.contains('due')){t.due=ev.target.value;commit();renderTodo()}
+  else if(ev.target.classList.contains('sdone')){const x=(t.subs||[]).find(y=>y.id===ev.target.closest('[data-sid]').dataset.sid);if(x){x.done=ev.target.checked;commit();renderTodo();if(t.subs.every(y=>y.done)&&!t.done)toast('Toutes les sous-tâches sont terminées','Terminer la tâche',()=>{t.done=true;t.doneAt=Date.now();commit();renderTodo()})}}
+  else if(ev.target.classList.contains('stxt')){const x=(t.subs||[]).find(y=>y.id===ev.target.closest('[data-sid]').dataset.sid);if(x&&ev.target.value.trim()){x.text=ev.target.value.trim();commit()}}});
+todoRoot.addEventListener('input',ev=>{if(!ev.target.classList.contains('tddesc'))return;const t=state.todos.find(x=>x.id===ev.target.closest('li[data-id]').dataset.id);t.desc=ev.target.value;clearTimeout(ui.tdT);ui.tdT=setTimeout(commit,400)});
+todoRoot.addEventListener('keydown',ev=>{if(ev.key!=='Enter'||!ev.target.classList.contains('snew'))return;ev.preventDefault();const v=ev.target.value.trim();if(!v)return;const id=ev.target.closest('li[data-id]').dataset.id,t=state.todos.find(x=>x.id===id);
+  t.subs=[...(t.subs||[]),{id:uid(),text:v,done:false}];if(t.done){t.done=false;t.doneAt=null}commit();renderTodo();const n=todoRoot.querySelector(`li[data-id="${CSS.escape(id)}"] .snew`);if(n)n.focus()});
+/* Images collées ou glissées sur une tâche ouverte */
+async function todoAddImgs(t,files){const ids=await imgUploadAll(files);if(ids.length){t.imgs=[...(t.imgs||[]),...ids];commit();renderTodo();toast(ids.length>1?`${ids.length} images ajoutées`:'Image ajoutée à la tâche')}}
+todoRoot.addEventListener('paste',ev=>{const li=ev.target.closest('li.open[data-id]');if(!li)return;const f=[...(ev.clipboardData||{}).files||[]].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();todoAddImgs(state.todos.find(x=>x.id===li.dataset.id),f)}});
+todoRoot.addEventListener('dragover',ev=>{if(ev.target.closest('li.open[data-id]')&&[...ev.dataTransfer.types].includes('Files'))ev.preventDefault()});
+todoRoot.addEventListener('drop',ev=>{const li=ev.target.closest('li.open[data-id]');if(!li)return;const f=[...ev.dataTransfer.files].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();todoAddImgs(state.todos.find(x=>x.id===li.dataset.id),f)}});
 
 /* Notes */
 function renderNotes(){
@@ -2183,12 +2578,19 @@ function renderNotes(){
     ||`<div class="empty">${q?'Aucune note trouvée.':'Aucune note pour le moment.'}</div>`;
 }
 function openNote(id){ui.noteId=id;const n=state.notes.find(x=>x.id===id);$('nEdit').hidden=!n;$('nNone').hidden=!!n;
-  if(n){$('nTitle').value=n.title;$('nBody').value=n.body;noteDate(n)}renderNotes()}
+  if(n){$('nTitle').value=n.title;$('nBody').value=n.body;noteDate(n);noteImgs(n)}renderNotes()}
+function noteImgs(n){const l=n.imgs||[];$('nImgs').innerHTML=l.length?`<div class="nimgh"><b>Images</b><small class="since">${l.length}</small></div><div class="nimggrid">${l.map((x,i)=>`<figure><img src="${imgUrl(x.id)}" alt="${esc(x.n||'Image')}" data-ni="${i}" loading="lazy"><button type="button" data-nd="${i}" aria-label="Retirer l'image ${i+1}" title="Retirer">×</button></figure>`).join('')}</div>`:''}
+async function noteAddImgs(files){const n=state.notes.find(x=>x.id===ui.noteId);if(!n)return;const ids=await imgUploadAll(files);if(ids.length){n.imgs=[...(n.imgs||[]),...ids];n.updated=Date.now();commit();noteImgs(n);noteDate(n);toast(ids.length>1?`${ids.length} images ajoutées à la note`:'Image ajoutée à la note')}}
 const noteDate=n=>$('nDate').textContent='Modifiée le '+new Date(n.updated).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'});
 $('nNew').onclick=()=>{const n={id:uid(),title:'',body:'',updated:Date.now()};state.notes.push(n);commit();$('nQ').value='';openNote(n.id);$('nTitle').focus()};
 $('nList').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)openNote(b.dataset.id)});
 $('nQ').addEventListener('input',renderNotes);
 for(const[f,k]of[['nTitle','title'],['nBody','body']])$(f).addEventListener('input',()=>{const n=state.notes.find(x=>x.id===ui.noteId);if(!n)return;n[k]=$(f).value;n.updated=Date.now();commit();noteDate(n);renderNotes()});
+$('nImgAdd').onclick=()=>imgPick(noteAddImgs);
+$('nImgs').addEventListener('click',ev=>{const n=state.notes.find(x=>x.id===ui.noteId);if(!n)return;const v=ev.target.closest('[data-ni]'),d=ev.target.closest('[data-nd]');if(v)imgShow(n.imgs||[],+v.dataset.ni,n);if(d){const i=+d.dataset.nd;undoable('Image retirée de la note',()=>{n.imgs.splice(i,1);if(!n.imgs.length)delete n.imgs})}});
+$('nEdit').addEventListener('paste',ev=>{const f=[...(ev.clipboardData||{}).files||[]].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();noteAddImgs(f)}});
+$('nEdit').addEventListener('dragover',ev=>{if([...ev.dataTransfer.types].includes('Files'))ev.preventDefault()});
+$('nEdit').addEventListener('drop',ev=>{const f=[...ev.dataTransfer.files].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();noteAddImgs(f)}});
 $('nDel').onclick=()=>{const id=ui.noteId;undoable('Note supprimée',()=>{state.notes=state.notes.filter(x=>x.id!==id);ui.noteId=null})};
 
 /* Périodes, partagées par les statistiques et le compte rendu */
@@ -3203,7 +3605,7 @@ $('eForm').addEventListener('drop',ev=>{$('eForm').classList.remove('drop');cons
 /* Visionneuse */
 const IV={list:[],i:0,e:null};
 function imgShow(list,i,e){if(!list.length)return;IV.list=list;IV.i=Math.min(i,list.length-1);IV.e=e;$('imScroll').classList.remove('full');$('imZoom').textContent='Taille réelle';imgDraw();if(!$('imDlg').open)$('imDlg').showModal()}
-function imgDraw(){const x=IV.list[IV.i];$('imImg').src=imgUrl(x.id);$('imImg').alt=x.n||'Image';$('imName').textContent=IV.e?IV.e.nom:'Image jointe';
+function imgDraw(){const x=IV.list[IV.i];$('imImg').src=imgUrl(x.id);$('imImg').alt=x.n||'Image';$('imName').textContent=IV.e?(IV.e.nom||IV.e.text||IV.e.title||'Image'):'Image jointe';
   $('imInfo').textContent=`${IV.i+1} sur ${IV.list.length}${x.n?' · '+x.n:''}${x.at?' · ajoutée le '+new Date(x.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}`;
   $('imPrev').disabled=IV.i<=0;$('imNext').disabled=IV.i>=IV.list.length-1;$('imDel').hidden=!IV.e}
 $('imPrev').onclick=()=>{if(IV.i>0){IV.i--;imgDraw()}};$('imNext').onclick=()=>{if(IV.i<IV.list.length-1){IV.i++;imgDraw()}};
@@ -3212,9 +3614,9 @@ $('imZoom').onclick=()=>{const f=$('imScroll').classList.toggle('full');$('imZoo
 $('imDlg').addEventListener('keydown',ev=>{if(ev.key==='ArrowLeft')$('imPrev').click();if(ev.key==='ArrowRight')$('imNext').click()});
 $('imCopy').onclick=async()=>{try{const b=await (await fetch(imgUrl(IV.list[IV.i].id))).blob();const png=b.type==='image/png'?b:await new Promise(async r=>{const im=new Image();im.src=URL.createObjectURL(b);await im.decode();const c=document.createElement('canvas');c.width=im.naturalWidth;c.height=im.naturalHeight;c.getContext('2d').drawImage(im,0,0);c.toBlob(r,'image/png')});await navigator.clipboard.write([new ClipboardItem({'image/png':png})]);toast('Image copiée')}catch(e){toast('Copie impossible')}};
 $('imSave').onclick=async()=>{const x=IV.list[IV.i],b=await (await fetch(imgUrl(x.id))).blob(),a=document.createElement('a');a.href=URL.createObjectURL(b);a.download=(x.n&&/\.\w+$/.test(x.n)?x.n.replace(/\.\w+$/,''):'vesper-image')+'.'+(b.type.split('/')[1]||'png');a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)};
-$('imDel').onclick=()=>{const e=IV.e;if(!e)return;const id=IV.list[IV.i].id;$('imDlg').close();undoable('Image retirée de la ligne',()=>{e.imgs=(e.imgs||[]).filter(x=>x.id!==id);if(!e.imgs.length)delete e.imgs})};
+$('imDel').onclick=()=>{const e=IV.e;if(!e)return;const id=IV.list[IV.i].id;$('imDlg').close();undoable('Image retirée',()=>{e.imgs=(e.imgs||[]).filter(x=>x.id!==id);if(!e.imgs.length)delete e.imgs})};
 /* Les images que plus aucune ligne n'utilise sont effacées après un jour */
-function imgGc(){if(!session||!state)return;const keep=[];for(const e of state.entries||[])for(const x of e.imgs||[])keep.push(x.id);api('/api/imggc',{method:'POST',body:JSON.stringify({keep})}).catch(()=>{})}
+function imgGc(){if(!session||!state)return;const keep=[];for(const e of [...(state.entries||[]),...(state.todos||[]),...(state.notes||[])])for(const x of e.imgs||[])keep.push(x.id);api('/api/imggc',{method:'POST',body:JSON.stringify({keep})}).catch(()=>{})}
 
 /* Tickets iTop gérés depuis Vesper */
 const reTkRef=/\b([RI])-\d{3,}\b/;
@@ -3225,46 +3627,105 @@ const TK_OPEN=['new','assigned','escalated_tto','escalated_ttr','approved','redi
 const TK_CODES=[['assistance','Assistance'],['bug fixed','Bug corrigé'],['hardware repair','Réparation matérielle'],['software patch','Correctif logiciel'],['system update','Mise à jour système'],['training','Formation'],['other','Autre']];
 const tkStCls=s=>s==='pending'?'s-pending':s==='resolved'||s==='closed'?'s-done':'s-open';
 async function tkCall(x){const r=await cnCall('itop'+(x.act?'act':'ticket'),cnCfg('itop'),x),j=await r.json();if(!r.ok)throw new Error(j.fingerprint?'certificat iTop à valider dans les Paramètres':j.error||'iTop injoignable');return j}
-async function tkOpen(cls,id,entryId){TK.d=null;TK.err='';TK.act='';TK.tab='pub';TK.mode='public';TK.draft='';TK.entry=entryId||null;TK.key={class:cls,id};TK.busy=true;tkDraw();if(!$('tkDlg').open)$('tkDlg').showModal();
-  try{TK.d=await tkCall({class:cls,id:String(id)})}catch(e){TK.err=e.message}TK.busy=false;tkDraw()}
+async function tkOpen(cls,id,entryId,pane){TK.d=null;TK.err='';TK.act='';TK.tab='all';TK.descOpen=false;TK.mode='public';TK.draft='';TK.solDraft='';TK.entry=entryId||null;TK.key={class:cls,id};TK.busy=true;TK.att=null;TK.pane=!!pane;
+  if(pane){if($('tkDlg').open)$('tkDlg').close();$('tkBody').innerHTML=''}else{$('tkPane')&&($('tkPane').innerHTML='');if(!$('tkDlg').open)$('tkDlg').showModal()}tkDraw();
+  const seq=TK.seq=(TK.seq||0)+1;try{const d=await tkCall({class:cls,id:String(id)});if(seq!==TK.seq)return;TK.d=d;tkSeen(cls,id,d.update)}catch(e){if(seq!==TK.seq)return;TK.err=e.message}TK.busy=false;tkDraw();tkAttLoad()}
+async function tkAttLoad(){const k=TK.key;try{const r=await cnCall('itopatt',cnCfg('itop'),{class:k.class,id:String(k.id)}),j=await r.json();if(!r.ok)throw new Error(j.error);if(TK.key===k){TK.att=j.items;tkDraw()}}catch(e){if(TK.key===k){TK.att={err:e.message};tkDraw()}}}
+function tkSeen(cls,id,u){if(!u)return;state.itView={...(state.itView||{}),[cls+':'+id]:u};commit()}
 const tkWho=(l)=>{const me=(cnCfg('itop').login||'').toLowerCase(),c=(TK.d.caller||'').toLowerCase();const u=(l.user||'').toLowerCase();return u&&c&&(u===c||c.includes(u)||u.includes(c))?'caller':me&&u===me?'me':'agent'};
-function tkDraw(){const d=TK.d,b=$('tkBody');
-  if(!d){b.innerHTML=`<div class="tkhead"><h2 id="tkTitle">Ticket iTop</h2><button class="btn" type="button" data-tk="close">Fermer</button></div><div style="padding:20px">${TK.busy?'<p class="since">Lecture du ticket dans iTop…</p>':`<p class="tkerr">${esc(TK.err)}</p>`}</div>`;return}
-  const st=d.status,open=TK_OPEN.includes(st),log=TK.tab==='pub'?d.public:d.private;
-  const msgs=log.length?log.map(l=>{const w=TK.tab==='pub'?tkWho(l):'agent';return `<article class="tkmsg${w==='caller'?'':' me'}${TK.tab==='priv'?' priv':''}"><header><b>${esc(l.user||'?')}</b><span>${esc(fmtTk(l.date))}</span>${w==='caller'?'<span>demandeur</span>':''}</header><div>${esc(l.text)}</div></article>`}).join(''):`<p class="tkempty">${TK.tab==='pub'?'Aucun échange avec le demandeur pour l\'instant.':'Aucune note interne.'}</p>`;
+const tkTs=t=>{if(!t)return NaN;return +new Date(String(t).replace(' ','T'))};
+function tkAgo(t){const ms=Date.now()-tkTs(t);if(isNaN(ms))return'';const m=Math.round(ms/6e4);if(m<1)return"à l'instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`il y a ${h} h`;const d=Math.round(h/24);return d<31?`il y a ${d} j`:`il y a ${Math.round(d/30)} mois`}
+function tkAge(t){const ms=Date.now()-tkTs(t);if(isNaN(ms))return'';const h=ms/36e5;return h<1?`${Math.max(1,Math.round(h*60))} min`:h<48?`${Math.round(h)} h`:`${Math.round(h/24)} j`}
+const TK_PRI={1:['P1','Critique','p1'],2:['P2','Haute','p2'],3:['P3','Moyenne','p3'],4:['P4','Basse','p4']};
+function tkAvatar(n){n=String(n||'?').trim();const ini=n.split(/[\s.\-_]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class="tkav" style="--h:${h}" aria-hidden="true">${esc(ini)}</span>`}
+/* Ce qu'il faut voir en premier sur un ticket */
+function tkSignal(d){const st=d.status,pub=d.public||[],last=pub[pub.length-1],who=last?tkWho(last):'';
+  if(st==='closed')return['done','Ticket clos',d.solution?'Solution : '+d.solution.split('\n')[0]:''];
+  if(st==='resolved')return['done','Résolu, en attente de clôture',d.solution?'Solution : '+d.solution.split('\n')[0]:'Le demandeur peut encore rouvrir le ticket.'];
+  if(last&&who==='caller')return['hot',`${d.caller||'Le demandeur'} a répondu ${tkAgo(last.date)}`,'À vous de répondre : '+last.text.replace(/\s+/g,' ').slice(0,180)];
+  if(st==='pending')return['wait','En attente',d.pending||'Le ticket est en attente.'];
+  if(!d.agent&&!d.team)return['hot','Personne n\'est affecté','Prenez-le en charge ou affectez-le à une équipe.'];
+  if(!d.agent)return['warn',`Affecté à l'équipe ${d.team}`,'Aucun agent ne l\'a encore pris en charge.'];
+  const idle=(Date.now()-tkTs(d.update))/864e5;if(idle>=2)return['warn',`Sans activité depuis ${Math.round(idle)} jours`,'Pensez à relancer ou à mettre à jour le demandeur.'];
+  if(last&&who!=='caller')return['ok','Dernier message envoyé '+tkAgo(last.date),'En attente du retour du demandeur.'];
+  return['ok','En cours de traitement',''];}
+function tkDraw(){const d=TK.d,b=TK.pane?$('tkPane'):$('tkBody');if(!b)return;
+  const closeBtn=TK.pane?'':'<button class="tkicon" type="button" data-tk="close" title="Fermer" aria-label="Fermer">✕</button>';
+  if(!d){b.innerHTML=`<div class="tk2"><div class="tk2top"><span class="tkchip">Ticket iTop</span><span style="flex:1"></span>${closeBtn}</div><div class="tk2load">${TK.busy?'<span class="vspin"></span> Lecture du ticket dans iTop…':`<p class="tkerr">${esc(TK.err)}</p>`}</div></div>`;return}
+  const st=d.status,open=TK_OPEN.includes(st),me=prefs().itMe||{},live=st!=='closed'&&st!=='resolved'&&st!=='rejected',pri=TK_PRI[d.priority]||['P?','—','p4'],sig=tkSignal(d);
   const act=TK.act==='resolve'?`<div class="tkact"><h3>Résoudre le ticket</h3><label class="f">Solution (visible du demandeur)<textarea id="tkSol" placeholder="Décrivez ce qui a été fait">${esc(TK.solDraft||'')}</textarea></label>
-      <label class="f">Type de résolution<select id="tkCode">${TK_CODES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label>
-      <label class="check"><input type="checkbox" id="tkJour" checked>Noter dans le journal Vesper</label><label class="f" id="tkDurW">Temps passé (min)<input type="text" inputmode="decimal" id="tkDur" placeholder="30"></label>
+      <div class="wzgrid"><label class="f">Type de résolution<select id="tkCode">${TK_CODES.map(([k,n])=>`<option value="${k}">${n}</option>`).join('')}</select></label><label class="f" id="tkDurW">Temps passé (min)<input type="text" inputmode="decimal" id="tkDur" placeholder="30"></label></div>
+      <label class="check"><input type="checkbox" id="tkJour" checked>Noter dans le journal Vesper</label>
       <div class="row"><button class="btn primary" type="button" data-tk="doresolve"${TK.busy?' disabled':''}>Résoudre dans iTop</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`
-    :TK.act==='close'?`<div class="tkact"><h3>Clôturer le ticket ?</h3><p class="since" style="margin:0">Un ticket clos ne peut plus être rouvert ni modifié dans iTop.</p><div class="row"><button class="btn primary" type="button" data-tk="doclose"${TK.busy?' disabled':''}>Clôturer définitivement</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`:TK.act==='pending'?`<div class="tkact"><h3>Mettre en attente</h3><label class="f">Raison (facultative)<textarea id="tkPend" placeholder="En attente du retour du demandeur"></textarea></label><div class="row"><button class="btn primary" type="button" data-tk="dopending"${TK.busy?' disabled':''}>Mettre en attente</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`:'';
-  const btns=[open||st==='pending'?['resolve','Résoudre…','primary']:null,open?['pending','Mettre en attente…','']:null,st==='resolved'?['reopen','Rouvrir','']:null,st==='resolved'?['close','Clôturer','']:null].filter(Boolean);
-  b.innerHTML=`<div class="tkhead"><span class="tkst ${tkStCls(st)}">${esc(CN_ST[st]||st)}</span><h2 id="tkTitle">${esc(d.ref)} · ${esc(d.title)}<small>${esc([d.class==='Incident'?'Incident':'Demande',d.org,d.caller&&'demandé par '+d.caller].filter(Boolean).join(' · '))}</small></h2><button class="btn" type="button" data-tk="reload"${TK.busy?' disabled':''}>Actualiser</button><button class="btn" type="button" data-tk="web">Ouvrir dans iTop</button><button class="btn" type="button" data-tk="close">Fermer</button></div>
-  <div class="tkgrid"><div class="tkmain"><div class="tktabs" role="tablist"><button type="button" role="tab" data-tk="tpub" aria-selected="${TK.tab==='pub'}">Échanges avec le demandeur (${d.public.length})</button><button type="button" role="tab" data-tk="tpriv" aria-selected="${TK.tab==='priv'}">Notes internes (${d.private.length})</button></div>
-    <div class="tklog" id="tkLog">${msgs}</div>
-    ${st!=='closed'?`<div class="tkcomp${TK.mode==='private'?' priv':''}"><textarea id="tkMsg" placeholder="${TK.mode==='public'?'Votre message au demandeur…':'Note interne, invisible du demandeur…'}" aria-label="Message">${esc(TK.draft)}</textarea>
-      <div class="row"><div class="seg itseg" role="radiogroup" aria-label="Destinataire"><button type="button" data-tk="mpub" aria-pressed="${TK.mode==='public'}">Message au demandeur</button><button type="button" data-tk="mpriv" aria-pressed="${TK.mode==='private'}">Note interne</button></div><button class="btn primary" type="button" data-tk="send" style="margin-left:auto"${TK.busy?' disabled':''}>${TK.mode==='public'?'Envoyer au demandeur':'Ajouter la note'}</button></div>
-      <p class="hint since">${TK.mode==='public'?`Visible par ${esc(d.caller||'le demandeur')} dans iTop (et notifié selon vos règles iTop).`:'Visible seulement par les équipes support dans iTop.'} Ctrl+Entrée pour envoyer.</p></div>`:''}
-    <p class="tkerr" style="padding:0 14px 10px">${esc(TK.err)}</p></div>
-  <div class="tkside">${btns.length&&!TK.act?`<div class="row" style="gap:6px;flex-wrap:wrap">${btns.map(([k,n,c])=>`<button class="btn ${c}" type="button" data-tk="${k}"${TK.busy?' disabled':''}>${n}</button>`).join('')}</div>`:''}${act}
-    <dl class="tkmeta"><dt>Demandeur</dt><dd>${esc(d.caller||'—')}</dd><dt>Organisation</dt><dd>${esc(d.org||'—')}</dd><dt>Affecté à</dt><dd>${esc([d.agent,d.team].filter(Boolean).join(', ')||'—')}</dd><dt>Priorité</dt><dd>${esc(({1:'Critique',2:'Haute',3:'Moyenne',4:'Basse'})[d.priority]||d.priority||'—')}</dd>${d.service?`<dt>Service</dt><dd>${esc(d.service)}</dd>`:''}<dt>Ouvert le</dt><dd>${esc(fmtTk(d.start)||'—')}</dd><dt>Mis à jour</dt><dd>${esc(fmtTk(d.update)||'—')}</dd>${d.pending&&st==='pending'?`<dt>En attente</dt><dd>${esc(d.pending)}</dd>`:''}</dl>
-    ${d.solution?`<div><b>Solution</b><div class="tkdesc">${esc(d.solution)}</div></div>`:''}
-    <div><b>Description</b><div class="tkdesc">${esc(d.description||'Aucune description.')}</div></div></div></div>`;
+    :TK.act==='assign'?`<div class="tkact"><h3>Affecter le ticket</h3><div class="wzgrid"><label class="f">Équipe<select id="tkTeam"><option value="0">${XT.teams?'Choisir':'Chargement…'}</option>${(XT.teams||[]).map(x=>`<option value="${x.id}"${+x.id===+TK.aTeam?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label>
+      <label class="f">Agent<select id="tkAgent"${TK.agents?'':' disabled'}><option value="0">${TK.aTeam?(TK.agents?(TK.agents.length?'Choisir':'Aucun membre dans cette équipe'):'Chargement…'):'Choisissez d\'abord l\'équipe'}</option>${(TK.agents||[]).map(x=>`<option value="${x.id}"${+x.id===+TK.aAgent?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
+      <div class="row"><button class="btn primary" type="button" data-tk="doassign"${TK.busy?' disabled':''}>Affecter</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`
+    :TK.act==='edit'?`<div class="tkact"><h3>Modifier le ticket</h3><label class="f">Titre<input type="text" id="tkETitle" maxlength="250" value="${esc(d.title)}"></label>${d.class==='UserRequest'||d.class==='Incident'?`<div class="wzgrid"><label class="f">Urgence<select id="tkEUrg">${TK_URG.map(([k,n])=>`<option value="${k}"${+d.urgency===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="f">Impact<select id="tkEImp">${TK_IMP.map(([k,n])=>`<option value="${k}"${+d.impact===k?' selected':''}>${n}</option>`).join('')}</select></label></div><p class="hint since" style="margin:0">La priorité est recalculée par iTop.</p>`:''}
+      <div class="row"><button class="btn primary" type="button" data-tk="doedit"${TK.busy?' disabled':''}>Enregistrer dans iTop</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`
+    :TK.act==='close'?`<div class="tkact"><h3>Clôturer le ticket ?</h3><p class="since" style="margin:0">Un ticket clos ne peut plus être rouvert ni modifié dans iTop.</p><div class="row"><button class="btn primary" type="button" data-tk="doclose"${TK.busy?' disabled':''}>Clôturer définitivement</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`
+    :TK.act==='pending'?`<div class="tkact"><h3>Mettre en attente</h3><label class="f">Raison (facultative)<textarea id="tkPend" placeholder="En attente du retour du demandeur"></textarea></label><div class="row"><button class="btn primary" type="button" data-tk="dopending"${TK.busy?' disabled':''}>Mettre en attente</button><button class="btn" type="button" data-tk="noact">Annuler</button></div></div>`:'';
+  const primary=st==='resolved'?['reopen','Rouvrir']:open||st==='pending'?['resolve','Résoudre…']:null;
+  const sec=[live&&st!=='closed'?['reply','Répondre']:null,live&&me.id&&String(d.agentId)!==String(me.id)?['take','Prendre en charge']:null,live?['assign','Affecter']:null,open?['pending','Mettre en attente']:null,live?['edit','Modifier']:null,st==='resolved'?['close','Clôturer']:null].filter(Boolean);
+  /* fil de discussion : messages publics et notes internes mêlés, par jour */
+  const all=[...(d.public||[]).map(l=>({...l,k:'pub'})),...(d.private||[]).map(l=>({...l,k:'priv'}))].sort((x,y)=>String(x.date).localeCompare(String(y.date)));
+  const tab=TK.tab||'all',feed=all.filter(l=>tab==='all'||(tab==='pub'?l.k==='pub':tab==='priv'?l.k==='priv':true)).filter(l=>tab!=='caller'||(l.k==='pub'&&tkWho(l)==='caller'));
+  let lastDay='';const msgs=feed.length?feed.map(l=>{const w=l.k==='pub'?tkWho(l):'agent',day=String(l.date).slice(0,10),sep=day!==lastDay?`<div class="tkday"><span>${esc(new Date(tkTs(l.date)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</span></div>`:'';lastDay=day;
+    return `${sep}<article class="tkmsg${w==='caller'?' caller':' me'}${l.k==='priv'?' priv':''}">${w==='caller'?tkAvatar(l.user):''}<div class="tkbub"><header><b>${esc(l.user||'?')}</b>${l.k==='priv'?'<span class="tklock">Note interne</span>':w==='caller'?'<span>demandeur</span>':''}<time title="${esc(fmtTk(l.date))}">${esc(new Date(tkTs(l.date)).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}</time></header><div>${esc(l.text)}</div></div></article>`}).join(''):`<p class="tkempty">${tab==='priv'?'Aucune note interne.':'Aucun échange pour l\'instant.'}</p>`;
+  const cnt=k=>k==='all'?all.length:k==='caller'?all.filter(l=>l.k==='pub'&&tkWho(l)==='caller').length:all.filter(l=>l.k===k).length;
+  const longDesc=(d.description||'').length>500,descOpen=TK.descOpen||!longDesc;
+  const att=TK.att==null?'<p class="since">Lecture…</p>':TK.att.err?`<p class="since">${esc('Indisponibles : '+TK.att.err)}</p>`:TK.att.length?`<ul class="tkatt">${TK.att.map(x=>`<li><button type="button" class="tkfile" data-tk="attget" data-id="${esc(x.id)}"><span class="tkext">${esc((x.name.split('.').pop()||'?').slice(0,4).toUpperCase())}</span><span><b>${esc(x.name)}</b><small>${(x.size/1024).toFixed(x.size<10240?1:0)} Ko</small></span></button></li>`).join('')}</ul>`:'<p class="since">Aucune.</p>';
+  b.innerHTML=`<div class="tk2">
+   <div class="tk2top"><span class="tkchip mono">${esc(d.ref)}</span><span class="tkchip">${d.class==='Incident'?'Incident':'Demande'}</span><span class="tkst ${tkStCls(st)}">${esc(CN_ST[st]||st)}</span><span class="tkpri ${pri[2]}" title="Priorité ${esc(pri[1])}">${pri[0]} · ${esc(pri[1])}</span><span style="flex:1"></span>
+    <button class="tkicon" type="button" data-tk="reload" title="Actualiser" aria-label="Actualiser"${TK.busy?' disabled':''}>↻</button><button class="tkicon" type="button" data-tk="web" title="Ouvrir dans iTop" aria-label="Ouvrir dans iTop">↗</button>${closeBtn}</div>
+   <h2 class="tk2title" id="tkTitle">${esc(d.title)}</h2>
+   <div class="tksig ${sig[0]}" role="status"><b>${esc(sig[1])}</b>${sig[2]?`<span>${esc(sig[2])}</span>`:''}</div>
+   <div class="tkfacts">
+    <div>${tkAvatar(d.caller)}<span><small>Demandeur</small><b>${esc(d.caller||'—')}</b>${d.org?`<em>${esc(d.org)}</em>`:''}</span></div>
+    <div>${d.agent?tkAvatar(d.agent):'<span class="tkav none" aria-hidden="true">?</span>'}<span><small>Affecté à</small><b>${esc(d.agent||(d.team?'Équipe '+d.team:'Personne'))}</b>${d.agent&&d.team?`<em>${esc(d.team)}</em>`:''}</span></div>
+    <div><span class="tkfi" aria-hidden="true">⏱</span><span><small>Ouvert depuis</small><b>${esc(tkAge(d.start)||'—')}</b><em>${esc(fmtTk(d.start))}</em></span></div>
+    <div><span class="tkfi" aria-hidden="true">✎</span><span><small>Dernière activité</small><b>${esc(tkAgo(d.update)||'—')}</b><em>${esc(fmtTk(d.update))}</em></span></div>
+   </div>
+   ${!TK.act&&(primary||sec.length)?`<div class="tkbar">${primary?`<button class="btn primary" type="button" data-tk="${primary[0]}"${TK.busy?' disabled':''}>${primary[1]}</button>`:''}${sec.map(([k,n])=>`<button class="btn" type="button" data-tk="${k}"${TK.busy?' disabled':''}>${n}</button>`).join('')}</div>`:''}
+   ${act}
+   <p class="tkerr" style="margin:0 20px">${esc(TK.err)}</p>
+   <div class="tk2body"><div class="tk2main">
+    <section class="tkcard"><h3>Description</h3><div class="tkdesc${descOpen?'':' clip'}">${esc(d.description||'Aucune description.')}</div>${longDesc?`<button class="btn link" type="button" data-tk="desc">${descOpen?'Réduire':'Lire la suite'}</button>`:''}</section>
+    ${d.solution?`<section class="tkcard ok"><h3>Solution</h3><div class="tkdesc">${esc(d.solution)}</div></section>`:''}
+    <section class="tkcard tkconv"><div class="tkconvh"><h3>Conversation</h3><div class="seg vchips" role="tablist" aria-label="Afficher">${[['all','Tout'],['caller','Demandeur'],['pub','Échanges publics'],['priv','Notes internes']].map(([k,n])=>`<button type="button" data-tk="t${k}" aria-pressed="${tab===k}">${n}<small>${cnt(k)}</small></button>`).join('')}</div></div>
+     <div class="tklog" id="tkLog">${msgs}</div>
+     ${st!=='closed'?`<div class="tkcomp${TK.mode==='private'?' priv':''}"><div class="tkmode" role="radiogroup" aria-label="Destinataire"><button type="button" data-tk="mpub" aria-pressed="${TK.mode==='public'}">Répondre au demandeur</button><button type="button" data-tk="mpriv" aria-pressed="${TK.mode==='private'}">Note interne</button></div>
+      <textarea id="tkMsg" placeholder="${TK.mode==='public'?`Votre message à ${esc(d.caller||'au demandeur')}…`:'Note interne, invisible du demandeur…'}" aria-label="Message">${esc(TK.draft)}</textarea>
+      <div class="row" style="align-items:center"><span class="hint since">${TK.mode==='public'?'Visible par le demandeur dans iTop.':'Visible seulement par les équipes support.'} Ctrl+Entrée pour envoyer.</span><button class="btn primary" type="button" data-tk="send" style="margin-left:auto"${TK.busy?' disabled':''}>${TK.mode==='public'?'Envoyer':'Ajouter la note'}</button></div></div>`:''}
+    </section></div>
+   <aside class="tk2side">
+    <section class="tkcard"><h3>Détails</h3><dl class="tkmeta"><dt>Priorité</dt><dd><span class="tkpri ${pri[2]}">${pri[0]} · ${esc(pri[1])}</span></dd><dt>Urgence</dt><dd>${esc((TK_URG.find(x=>x[0]===+d.urgency)||[0,'—'])[1])}</dd><dt>Impact</dt><dd>${esc((TK_IMP.find(x=>x[0]===+d.impact)||[0,'—'])[1])}</dd><dt>Organisation</dt><dd>${esc(d.org||'—')}</dd>${d.service?`<dt>Service</dt><dd>${esc(d.service)}</dd>`:''}<dt>Équipe</dt><dd>${esc(d.team||'—')}</dd><dt>Ouvert le</dt><dd>${esc(fmtTk(d.start)||'—')}</dd>${d.resolved?`<dt>Résolu le</dt><dd>${esc(fmtTk(d.resolved))}</dd>`:''}${d.pending&&st==='pending'?`<dt>En attente</dt><dd>${esc(d.pending)}</dd>`:''}</dl></section>
+    <section class="tkcard"><div class="row" style="align-items:center;gap:8px"><h3 style="flex:1;margin:0">Pièces jointes${TK.att&&TK.att.length?` <small class="since">${TK.att.length}</small>`:''}</h3>${st!=='closed'?`<button class="btn link" type="button" data-tk="attpick"${TK.busy?' disabled':''}>Joindre</button>`:''}</div>${att}</section>
+   </aside></div></div>`;
   const lg=$('tkLog');if(lg)lg.scrollTop=lg.scrollHeight}
 const fmtTk=t=>{if(!t)return'';const d=new Date(t.replace(' ','T'));return isNaN(d)?t:d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})};
-async function tkDo(x,ok){TK.busy=true;TK.err='';tkDraw();try{TK.d=await tkCall({class:TK.key.class,id:String(TK.key.id),...x});TK.act='';if(ok)toast(ok);cnLoad('itop',true)}catch(e){TK.err=e.message}TK.busy=false;tkDraw()}
+async function tkDo(x,ok){TK.busy=true;TK.err='';tkDraw();try{TK.d=await tkCall({class:TK.key.class,id:String(TK.key.id),...x});tkSeen(TK.key.class,TK.key.id,TK.d.update);TK.act='';if(ok)toast(ok);cnLoad('itop',true);if(ui.tab==='tickets')tqLoad(true)}catch(e){TK.err=e.message}TK.busy=false;tkDraw()}
 function tkJournal(dur){const d=TK.d;let e=TK.entry&&state.entries.find(x=>x.id===TK.entry);if(!e)e=[...state.entries].reverse().find(x=>(x.itop&&x.itop.id===d.id&&x.itop.class===d.class)||(x.nom||'').includes(d.ref));
   const res=L('stats').includes('Résolu')?'Résolu':L('stats')[0];
   if(e&&e.date===today()){e.statut=res;if(dur)e.duree=(e.duree||0)+dur;e.itop={class:d.class,id:d.id,ref:d.ref}}
   else state.entries.push({id:uid(),created:Date.now(),date:today(),flux:'Run',categorie:L('cats').includes(d.class==='Incident'?'Incident':'Demande')?(d.class==='Incident'?'Incident':'Demande'):L('cats')[0],nom:`${d.ref} - ${d.title}`,statut:res,duree:dur||0,commentaire:'',itop:{class:d.class,id:d.id,ref:d.ref}});
   commit();if(ui.tab==='journal')render()}
-$('tkDlg').addEventListener('input',ev=>{if(ev.target.id==='tkMsg')TK.draft=ev.target.value;if(ev.target.id==='tkSol')TK.solDraft=ev.target.value;if(ev.target.id==='tkJour')$('tkDurW').hidden=!ev.target.checked});
-$('tkDlg').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.id==='tkMsg'){ev.preventDefault();$('tkDlg').querySelector('[data-tk=send]').click()}});
-$('tkDlg').addEventListener('click',ev=>{const b=ev.target.closest('[data-tk]');if(!b||b.disabled)return;const a=b.dataset.tk;
+function tkBind(R){R.addEventListener('input',ev=>{if(ev.target.id==='tkMsg')TK.draft=ev.target.value;if(ev.target.id==='tkSol')TK.solDraft=ev.target.value;if(ev.target.id==='tkJour')$('tkDurW').hidden=!ev.target.checked;if(ev.target.id==='tkTeam'){TK.aTeam=+ev.target.value;TK.aAgent=0;TK.agents=null;tkDraw();if(TK.aTeam)tkAgents()}if(ev.target.id==='tkAgent')TK.aAgent=+ev.target.value});
+R.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.id==='tkMsg'){ev.preventDefault();R.querySelector('[data-tk=send]').click()}});
+R.addEventListener('click',ev=>{const b=ev.target.closest('[data-tk]');if(!b||b.disabled)return;const a=b.dataset.tk;
   if(a==='close')return $('tkDlg').close();
-  if(a==='reload')return tkOpen(TK.key.class,TK.key.id,TK.entry);
+  if(a==='take'){const me=prefs().itMe||{},team=+TK.d.teamId||+me.team;if(!team){TK.act='assign';TK.aTeam=0;TK.aAgent=+me.id;TK.agents=null;tkTeams();return tkDraw()}return tkDo({act:'assign',team,agent:+me.id},'Ticket pris en charge')}
+  if(a==='assign'){TK.act='assign';TK.aTeam=+TK.d.teamId||+(prefs().itMe||{}).team||0;TK.aAgent=+TK.d.agentId||0;TK.agents=null;tkTeams();if(TK.aTeam)tkAgents();return tkDraw()}
+  if(a==='doassign'){const t=+$('tkTeam').value,g=+$('tkAgent').value;if(!t||!g){TK.err='Choisissez l\'équipe et l\'agent.';return tkDraw()}return tkDo({act:'assign',team:t,agent:g},'Ticket affecté')}
+  if(a==='edit'){TK.act='edit';tkDraw();return $('tkETitle').focus()}
+  if(a==='doedit'){const x={act:'update',title:$('tkETitle').value};if($('tkEUrg')){x.urgency=+$('tkEUrg').value;x.impact=+$('tkEImp').value}return tkDo(x,'Ticket modifié')}
+  if(a==='attpick'){const f=document.createElement('input');f.type='file';f.onchange=()=>{const x=f.files[0];if(x)tkAttach(x)};f.click();return}
+  if(a==='attget')return tkAttGet(b.dataset.id);
+  if(a==='reload')return tkOpen(TK.key.class,TK.key.id,TK.entry,TK.pane);
   if(a==='web')return favOpen({target:TK.d.link,name:TK.d.ref});
-  if(a==='tpub'||a==='tpriv'){TK.tab=a==='tpub'?'pub':'priv';TK.mode=TK.tab==='pub'?'public':'private';return tkDraw()}
-  if(a==='mpub'||a==='mpriv'){TK.mode=a==='mpub'?'public':'private';TK.tab=a==='mpub'?'pub':'priv';tkDraw();return $('tkMsg').focus()}
+  if(['tall','tcaller','tpub','tpriv'].includes(a)){TK.tab=a.slice(1);if(TK.tab==='priv')TK.mode='private';else if(TK.tab!=='all')TK.mode='public';return tkDraw()}
+  if(a==='desc'){TK.descOpen=!TK.descOpen;return tkDraw()}
+  if(a==='reply'){TK.mode='public';tkDraw();const m=$('tkMsg');if(m){m.scrollIntoView({block:'center',behavior:'smooth'});m.focus()}return}
+  if(a==='mpub'||a==='mpriv'){TK.mode=a==='mpub'?'public':'private';tkDraw();return $('tkMsg').focus()}
   if(a==='send'){const t=TK.draft.trim();if(!t)return $('tkMsg').focus();const m=TK.mode;tkDo({act:m,text:t},m==='public'?'Message envoyé au demandeur':'Note interne ajoutée').then(()=>{if(!TK.err)TK.draft='';tkDraw()});return}
   if(a==='resolve'||a==='pending'){TK.act=a;if(a==='resolve'&&!TK.solDraft){const e=TK.entry&&state.entries.find(x=>x.id===TK.entry);TK.solDraft=e&&e.commentaire||''}tkDraw();const f=$(a==='resolve'?'tkSol':'tkPend');if(f)f.focus();return}
   if(a==='noact'){TK.act='';return tkDraw()}
@@ -3273,7 +3734,375 @@ $('tkDlg').addEventListener('click',ev=>{const b=ev.target.closest('[data-tk]');
   if(a==='dopending')return tkDo({act:'pending',text:$('tkPend').value},'Ticket mis en attente');
   if(a==='reopen')return tkDo({act:'reopen'},'Ticket rouvert');
   if(a==='close'){TK.act='close';return tkDraw()}
-  if(a==='doclose')return tkDo({act:'close'},'Ticket clôturé')});
+  if(a==='doclose')return tkDo({act:'close'},'Ticket clôturé')});}
+tkBind($('tkDlg'));
+async function tkTeams(){if(XT.teams)return;try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'teams'}),j=await r.json();if(!r.ok)throw new Error(j.error);XT.teams=j.items}catch(e){TK.err='Équipes indisponibles : '+e.message}tkDraw()}
+async function tkAgents(){const t=TK.aTeam;try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'agents',team:t}),j=await r.json();if(!r.ok)throw new Error(j.error);if(TK.aTeam===t){TK.agents=j.items;tkDraw()}}catch(e){TK.err='Agents indisponibles : '+e.message;tkDraw()}}
+async function tkAttach(file){if(file.size>10e6){TK.err='Fichier trop lourd : 10 Mo au plus.';return tkDraw()}
+  const data=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result).split(',')[1]||'');r.onerror=ko;r.readAsDataURL(file)});
+  await tkDo({act:'attach',org:+TK.d.orgId||0,file:{name:file.name||'fichier',type:file.type||'application/octet-stream',data}},`« ${file.name} » joint au ticket`);if(!TK.err){TK.att=null;tkDraw();tkAttLoad()}}
+async function tkAttGet(id){const k=TK.key;try{const r=await cnCall('itopatt',cnCfg('itop'),{class:k.class,id:String(k.id),code:String(id)}),j=await r.json();if(!r.ok)throw new Error(j.error);const x=j.items[0];if(!x)throw new Error('introuvable');
+  const bin=atob(x.data),u=new Uint8Array(bin.length);for(let i=0;i<bin.length;i++)u[i]=bin.charCodeAt(i);const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([u],{type:x.type||'application/octet-stream'}));a.download=x.name||'piece-jointe';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),4e3)}catch(e){toast('Téléchargement impossible : '+e.message)}}
+
+
+
+/* Notifications : vérification périodique de Centreon, iTop et des CVE de l'inventaire */
+const NT={last:0,cveLast:0,busy:false,at:0,timer:0,clickT:0};
+const SOUNDS=[['none','Aucun son'],['system','Son de Windows'],['alerte','Alerte'],['carillon','Carillon'],['signal','Signal'],['ding','Ding'],['discret','Discret']];
+const SOUND_NOTES={carillon:[[880,0,320],[1175,140,420],[1319,280,650]],alerte:[[988,0,170],[740,210,170],[988,420,170],[740,630,260]],ding:[[1568,0,750]],discret:[[660,0,130],[880,95,200]],signal:[[523,0,160],[659,130,160],[784,260,360]]};
+function ntPrefs(){const p=prefs().notif||{},ok=v=>SOUNDS.some(x=>x[0]===v);return{cn:p.cn!==false,it:p.it!==false,cve:p.cve!==false,every:[2,5,10,15,30].includes(+p.every)?+p.every:5,
+  sCn:ok(p.sCn)?p.sCn:'alerte',sIt:ok(p.sIt)?p.sIt:'carillon',sCve:ok(p.sCve)?p.sCve:'signal',vol:Math.min(100,Math.max(10,+p.vol||70))}}
+let ntAC=null;
+function ntWebSound(name,vol){const ns=SOUND_NOTES[name];if(!ns)return;try{ntAC=ntAC||new (window.AudioContext||window.webkitAudioContext)();const ac=ntAC;ac.resume&&ac.resume();const t0=ac.currentTime+.02,g0=ac.createGain();g0.gain.value=.35*vol/100;g0.connect(ac.destination);
+  for(const[f,at,dur]of ns){for(const[h,a]of[[1,1],[2,.25],[3,.08]]){const o=ac.createOscillator(),g=ac.createGain();o.frequency.value=f*h;const s0=t0+at/1000,e=s0+dur/1000;g.gain.setValueAtTime(0,s0);g.gain.linearRampToValueAtTime(a,s0+.006);g.gain.exponentialRampToValueAtTime(.0008,e);o.connect(g);g.connect(g0);o.start(s0);o.stop(e+.02)}}}catch(e){}}
+async function ntSound(name,vol){if(name==='none'||name==='system')return;try{const j=await(await api('/api/notify?op=sound',{method:'POST',body:JSON.stringify({sound:name,volume:vol})})).json();if(j.native)return}catch(e){}ntWebSound(name,vol)}
+function ntSet(k,v){setPref('notif',{...ntPrefs(),[k]:v})}
+for(const[id,k]of[['nCn','cn'],['nIt','it'],['nCve','cve']])$(id).addEventListener('input',ev=>ntSet(k,ev.target.checked));
+$('nEvery').addEventListener('input',ev=>ntSet('every',+ev.target.value));
+function ntSoundsDraw(){const p=ntPrefs();$('nSounds').innerHTML=[['sCn','Alerte Centreon critique'],['sIt','Réponse d\'un demandeur'],['sCve','CVE critique']].map(([k,l])=>`<div class="nsrow"><span>${l}</span><select data-ns="${k}" aria-label="Son : ${l}">${SOUNDS.map(([v,n])=>`<option value="${v}"${p[k]===v?' selected':''}>${n}</option>`).join('')}</select><button class="btn" type="button" data-nsplay="${k}"${p[k]==='none'||p[k]==='system'?' disabled':''} aria-label="Écouter le son : ${l}">Écouter</button></div>`).join('');$('nVol').value=p.vol;$('nVolV').textContent=p.vol+' %'}
+$('nSounds').addEventListener('input',ev=>{const s=ev.target.closest('[data-ns]');if(!s)return;ntSet(s.dataset.ns,s.value);ntSoundsDraw();ntSound(s.value,ntPrefs().vol)});
+$('nSounds').addEventListener('click',ev=>{const b=ev.target.closest('[data-nsplay]');if(b){const p=ntPrefs();ntSound(p[b.dataset.nsplay],p.vol)}});
+$('nVol').addEventListener('input',ev=>{$('nVolV').textContent=ev.target.value+' %'});
+$('nVol').addEventListener('change',ev=>{ntSet('vol',+ev.target.value);const p=ntPrefs();ntSound(p.sCn!=='none'&&p.sCn!=='system'?p.sCn:'carillon',p.vol)});
+async function notify(title,text,tag){toast(`${title} : ${text}`);const p=ntPrefs(),k=String(tag||'').split('|')[0],sound=k==='cn'?p.sCn:k==='it'?p.sIt:k==='cve'?p.sCve:p.sIt;
+  try{const r=await api('/api/notify',{method:'POST',body:JSON.stringify({title,text,tag,sound,volume:p.vol})}),j=await r.json();if(j.native)return true}catch(e){}
+  ntWebSound(sound,p.vol);
+  try{if('Notification' in window&&Notification.permission==='granted'){const n=new Notification(title,{body:text,tag});n.onclick=()=>{focus();ntOpen(tag)};return true}}catch(e){}
+  return false}
+$('nTest').onclick=async()=>{let nat=false;try{nat=(await(await api('/api/notify',{method:'POST',body:JSON.stringify({title:'Vesper',text:'Les notifications fonctionnent. Cliquez ici pour revenir à Vesper.',tag:'test',sound:ntPrefs().sIt,volume:ntPrefs().vol})})).json()).native}catch(e){}
+  if(nat){$('nState').textContent='Notification envoyée.';return}
+  try{if('Notification' in window&&Notification.permission==='default')await Notification.requestPermission()}catch(e){}
+  const ok=await notify('Vesper','Les notifications fonctionnent. Cliquez ici pour revenir à Vesper.','test');$('nState').textContent=ok?'Notification envoyée.':'Notifications Windows indisponibles ici : seuls les messages dans Vesper s\'affichent.'};
+function ntOpen(tag){if(!tag||tag==='test')return;const[k,a,b]=tag.split('|');
+  if(k==='cn'){setTab('checks');const m=prefs().cnFold||{};if(m.centreon){delete m.centreon;setPref('cnFold',m);cnDraw('centreon')}}
+  else if(k==='it'){setTab('journal');tkOpen(a,b)}
+  else if(k==='cve'){if(a&&b&&tabOn('cve'))xFrom(a,b);else{setTab('watch');vGo({v:'feed',type:'cve',sev:'crit',per:'30'})}}}
+const ntSeen=()=>state.nSeen||(state.nSeen={cn:null,it:{},cveP:{},cve:{}});
+const isCrit=a=>a.status==='CRITICAL'||a.status==='DOWN'||a.status==='UNREACHABLE';
+function ntCentreon(){const S=ntSeen(),it=(CN.centreon.items||[]).filter(isCrit),keys=it.map(a=>a.host+'|'+a.service);
+  if(!S.cn){S.cn=Object.fromEntries(keys.map(k=>[k,1]));return}
+  const nw=it.filter(a=>!S.cn[a.host+'|'+a.service]);S.cn=Object.fromEntries(keys.map(k=>[k,1]));
+  if(!nw.length)return;const one=nw[0];
+  notify(nw.length>1?`${nw.length} nouvelles alertes Centreon critiques`:'Alerte Centreon critique',nw.length>1?nw.slice(0,4).map(a=>`${a.host} ${a.service}`).join(', ')+(nw.length>4?'…':''):`${one.host} · ${one.service}${one.info?' : '+one.info:''}`,'cn')}
+async function ntItop(){const S=ntSeen(),items=CN.itop.items||[];let fetched=0;const nw=[];const me=(cnCfg('itop').login||'').toLowerCase();
+  for(const t of items){const k=t.class+':'+t.id,s=S.it[k];if(!t.update)continue;if(!s){S.it[k]={u:t.update};continue}if(s.u===t.update||fetched>=8)continue;
+    fetched++;try{const d=await tkCall({class:t.class,id:String(t.id)}),c=(d.caller||'').toLowerCase();
+      const fromCaller=(d.public||[]).filter(l=>{const u=(l.user||'').toLowerCase();return u&&u!==me&&c&&(u===c||c.includes(u)||u.includes(c))&&l.date>s.u});
+      if(fromCaller.length)nw.push({t,d,l:fromCaller[fromCaller.length-1]})}catch(e){continue}
+    S.it[k]={u:t.update}}
+  const live=new Set(items.map(t=>t.class+':'+t.id));for(const k of Object.keys(S.it))if(!live.has(k))delete S.it[k];
+  for(const x of nw.slice(0,3))notify(`${x.d.caller||'Le demandeur'} a répondu sur ${x.t.ref}`,x.l.text.replace(/\s+/g,' ').slice(0,200),`it|${x.t.class}|${x.t.id}`)}
+function ntCve(){const S=ntSeen(),inv=new Set((state.inv||[]).map(i=>fold(i.nom)));const nw=[];
+  for(const n of vProd()){if(!inv.has(fold(n)))continue;const c=vGet('cve',n);if(!c)continue;const crit=(c.d||[]).filter(v=>v.sv==='CRITICAL'||(v.sc!=null&&v.sc>=9));
+    if(!S.cveP[n]){S.cveP[n]=1;for(const v of crit)S.cve[v.id]=1;continue}
+    for(const v of crit)if(!S.cve[v.id]){S.cve[v.id]=1;nw.push({v,n})}}
+  const ids=Object.keys(S.cve);if(ids.length>3000)for(const k of ids.slice(0,ids.length-3000))delete S.cve[k];
+  if(!nw.length)return;const x=nw[0];
+  notify(nw.length>1?`${nw.length} nouvelles CVE critiques sur votre inventaire`:`CVE critique : ${x.v.id}`,nw.length>1?nw.slice(0,4).map(y=>`${y.v.id} (${y.n})`).join(', '):`${x.n}${x.v.sc!=null?', score '+x.v.sc:''} : ${(x.v.txt||'').slice(0,160)}`,nw.length>1?'cve':`cve|${x.v.id}|${x.n}`)}
+async function ntTick(force){if(!session||NT.busy)return;const p=ntPrefs(),now=Date.now();if(!force&&now-NT.last<p.every*6e4)return;NT.busy=true;NT.last=now;
+  try{if(p.cn&&cnOn('centreon')){await cnLoad('centreon',true);if(CN.centreon.items)ntCentreon()}
+    if(p.it&&cnOn('itop')){await cnLoad('itop',true);if(CN.itop.items)await ntItop()}
+    if(p.cve&&tabOn('watch')&&(state.inv||[]).length&&now-NT.cveLast>Math.max(p.every*6e4,36e5)&&vBusyKey()==='all'){NT.cveLast=now;await vLoad(false);ntCve()}
+    NT.at=Date.now();commit()}catch(e){}finally{NT.busy=false}}
+async function ntClicks(){if(!session||!window.DESK)return;try{const j=await(await api('/api/notify?op=click',{method:'POST'})).json();if(j.tag)ntOpen(j.tag)}catch(e){}}
+function ntStart(){clearInterval(NT.timer);clearInterval(NT.clickT);NT.last=Date.now()-ntPrefs().every*6e4+2e4;NT.timer=setInterval(ntTick,3e4);NT.clickT=setInterval(ntClicks,2e3)}
+
+
+/* Module Tickets iTop : files de tickets, détail et création */
+const TQ_QUICK=[['hot','P1 et P2',t=>+t.priority&&+t.priority<=2],['unread','Mis à jour',t=>tqUnread(t)],['new','Nouveaux',t=>t.status==='new'],['pending','En attente',t=>t.status==='pending'],['none','Non affectés',t=>!t.agent]];
+const TQ={quick:'',items:null,busy:false,err:'',at:0,view:null,kind:'',q:'',sort:'upd',seq:0,me:null,newT:null,timer:0};
+const TQ_VIEWS=[['mine','Mes tickets'],['team','Mon équipe'],['unassigned','Non affectés'],['open','Tous ouverts'],['done','Résolus (7 j)']];
+const tqMe=()=>prefs().itMe||{};
+function tqOql(cls){const me=tqMe(),v=TQ.view,open="status NOT IN ('closed','resolved','rejected')";
+  if(v==='mine')return me.id?`SELECT ${cls} WHERE agent_id = ${+me.id} AND ${open}`:'';
+  if(v==='team')return me.team?`SELECT ${cls} WHERE team_id = ${+me.team} AND ${open}`:'';
+  if(v==='unassigned')return `SELECT ${cls} WHERE agent_id = 0 AND ${open}`;
+  if(v==='done')return `SELECT ${cls} WHERE status IN ('resolved','closed') AND last_update > DATE_SUB(NOW(), INTERVAL 7 DAY)`;
+  return `SELECT ${cls} WHERE ${open}`}
+async function tqLoad(force){if(!cnOn('itop')||TQ.busy&&!force)return;const seq=++TQ.seq;TQ.busy=true;TQ.err='';tqDrawList();
+  const c=cnCfg('itop'),out=[],errs=[];
+  for(const cls of['UserRequest','Incident']){const oql=tqOql(cls);if(!oql)continue;try{const r=await cnCall('itop',c,{oql}),j=await r.json();if(!r.ok)throw new Error(j.fingerprint?'certificat iTop à valider dans les Paramètres':j.error);out.push(...j.items.map(t=>({...t,kind:cls==='Incident'?'inc':'req'})))}catch(e){errs.push((cls==='Incident'?'Incidents':'Demandes')+' : '+e.message)}}
+  if(seq!==TQ.seq)return;TQ.busy=false;TQ.at=Date.now();TQ.items=out;TQ.err=errs.join(' ; ');
+  if(!state.itView){state.itView=Object.fromEntries(out.map(t=>[t.class+':'+t.id,t.update]));commit()}
+  tqDrawList();tqBadge()}
+const tqUnread=t=>{const v=(state.itView||{})[t.class+':'+t.id];return !v||String(t.update)>String(v)};
+function tqBadge(){const n=(TQ.view==='mine'&&TQ.items||[]).filter(tqUnread).length;$('cTk').textContent=n||''}
+function tqList(){const w=fold(TQ.q).split(/\s+/).filter(Boolean),qf=(TQ_QUICK.find(x=>x[0]===TQ.quick)||[])[2];let l=(TQ.items||[]).filter(t=>(!qf||qf(t))&&(!TQ.kind||t.kind===TQ.kind)&&w.every(x=>fold(`${t.ref} ${t.title} ${t.caller} ${t.org} ${t.agent} ${t.team}`).includes(x)));
+  const p=t=>+t.priority||9;l.sort(TQ.sort==='pri'?(a,b)=>p(a)-p(b)||String(b.update).localeCompare(String(a.update)):TQ.sort==='old'?(a,b)=>String(a.start).localeCompare(String(b.start)):(a,b)=>String(b.update).localeCompare(String(a.update)));return l}
+function tqDrawList(){const me=tqMe();
+  $('tqView').innerHTML=TQ_VIEWS.map(([k,n])=>`<button type="button" data-v="${k}" aria-selected="${TQ.view===k}">${n}</button>`).join('');
+  $('tqMe').textContent=me.id?`Vous : ${me.name}${me.teamName?' · '+me.teamName:''}`:'Qui êtes-vous dans iTop ?';
+  const all=TQ.items||[];$('tqKind').innerHTML=[['','Tout'],['req','Demandes'],['inc','Incidents']].map(([k,n])=>`<button type="button" data-k="${k}" aria-pressed="${TQ.kind===k}">${n}<small>${k?all.filter(t=>t.kind===k).length:all.length}</small></button>`).join('');
+  const need=(TQ.view==='mine'&&!me.id)||(TQ.view==='team'&&!me.team);
+  if(need){$('tqInfo').textContent='';$('tqRows').innerHTML=`<div class="tqempty"><b>Indiquez qui vous êtes dans iTop</b>${TQ.view==='team'?'Choisissez aussi votre équipe pour voir ses tickets.':'Vesper affichera les tickets qui vous sont affectés.'}<p><button class="btn primary" type="button" data-tq="me">Choisir</button></p></div>`;return}
+  const l=tqList();$('tqInfo').textContent=TQ.busy?'Lecture des tickets dans iTop…':TQ.err?'Erreur : '+TQ.err:TQ.items?`${l.length} ticket${l.length>1?'s':''}${TQ.at?' · mis à jour à '+new Date(TQ.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}`:'';
+  const sel=TK.pane&&TK.key?TK.key.class+':'+TK.key.id:'';
+  const Q=TQ_QUICK.map(([k,n,f])=>[k,n,all.filter(f).length]);
+  $('tqQuick').innerHTML=all.length?Q.map(([k,n,c])=>`<button type="button" class="tqq q-${k}" data-qk="${k}" aria-pressed="${TQ.quick===k}"${c?'':' disabled'}><b>${c}</b><span>${n}</span></button>`).join(''):'';
+  $('tqRows').innerHTML=l.length?l.map(t=>{const p=TK_PRI[t.priority]||['','','p4'];return `<button type="button" class="tqcard ${p[2]}${tqUnread(t)?' unread':''}" data-tq="open" data-c="${esc(t.class)}" data-i="${esc(t.id)}" aria-current="${sel===t.class+':'+t.id}">
+    <span class="tqtop"><span class="tqref">${esc(t.ref)}</span>${p[0]?`<span class="tkpri ${p[2]}">${p[0]}</span>`:''}<span class="tqtype">${t.kind==='inc'?'Incident':'Demande'}</span><time>${esc(tkAgo(t.update))}</time></span>
+    <b class="tqtitle">${esc(t.title)}</b>
+    <span class="tqbot">${tkAvatar(t.caller)}<span class="tqwho">${esc(t.caller||'—')}</span><span class="tkst ${tkStCls(t.status)}">${esc(CN_ST[t.status]||t.status)}</span></span>
+    <span class="tqas">${t.agent?'→ '+esc(t.agent):t.team?'→ équipe '+esc(t.team):'<em>Non affecté</em>'}</span></button>`}).join(''):TQ.items&&!TQ.busy?'<div class="tqempty"><b>Aucun ticket</b>Rien dans cette file pour l\'instant.</div>':''}
+function renderTq(auto){if(!TQ.view)TQ.view=prefs().tqView||'mine';
+  if(!cnOn('itop')){$('tqRows').innerHTML='';$('tqInfo').textContent='';$('tkPane').innerHTML='<div class="tqempty"><b>iTop n\'est pas connecté</b>Configurez la connexion iTop pour gérer vos tickets ici.<p><button class="btn primary" type="button" data-tq="cfg">Configurer iTop</button></p></div>';return}
+  tqDrawList();if(!TK.pane||!TK.key)tqPaneEmpty();if(auto&&(!TQ.items||Date.now()-TQ.at>6e4))tqLoad();
+  clearInterval(TQ.timer);TQ.timer=setInterval(()=>{if(ui.tab==='tickets'&&!document.hidden)tqLoad()},12e4)}
+function tqPaneEmpty(){if(TQ.newT)return tqNewDraw();$('tkPane').innerHTML='<div class="tqempty"><b>Choisissez un ticket</b>Son détail, les échanges avec le demandeur et les actions s\'afficheront ici.</div>'}
+/* Choix de « qui je suis » : personne et équipe iTop */
+function tqMeForm(){TQ.newT=null;TK.pane=false;TK.key=null;const m=tqMe();TQ.me={q:'',people:[],id:m.id||0,name:m.name||'',team:m.team||0,err:''};tqMeDraw();tkTeamsQ()}
+function tqMeDraw(){const f=TQ.me;$('tkPane').innerHTML=`<div class="tqnew"><h2>Qui êtes-vous dans iTop ?</h2><p class="since" style="margin:0">Vesper s'en sert pour « Mes tickets », « Mon équipe » et « Prendre en charge ». Ces informations restent dans le coffre.</p>
+  <label class="f">Votre fiche personne<input type="search" id="tqMeQ" value="${esc(f.q)}" placeholder="${f.id?esc(f.name)+' (tapez pour changer)':'Votre nom ou e-mail'}"></label>
+  ${f.id?`<p class="since" style="margin:0">Choisi : <b>${esc(f.name)}</b></p>`:''}${f.people.length?`<div class="tkpeople">${f.people.map(p=>`<button type="button" class="btn link" data-tq="mepick" data-id="${esc(p.id)}" data-n="${esc(p.name)}">${esc(p.name)}${p.sub?' · '+esc(p.sub):''}</button>`).join('')}</div>`:''}
+  <label class="f">Votre équipe<select id="tqMeTeam"><option value="0">${XT.teams?'Aucune':'Chargement…'}</option>${(XT.teams||[]).map(x=>`<option value="${x.id}"${+x.id===+f.team?' selected':''}>${esc(x.name)}${x.sub?' ('+esc(x.sub)+')':''}</option>`).join('')}</select></label>
+  <p class="tkerr">${esc(f.err)}</p><div class="row"><button class="btn primary" type="button" data-tq="mesave">Enregistrer</button><button class="btn" type="button" data-tq="cancel">Annuler</button></div></div>`}
+async function tkTeamsQ(){if(!XT.teams){try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'teams'}),j=await r.json();if(!r.ok)throw new Error(j.error);XT.teams=j.items}catch(e){if(TQ.me)TQ.me.err='Équipes indisponibles : '+e.message;if(TQ.newT)TQ.newT.err='Équipes indisponibles : '+e.message}}
+  if(!XT.orgs){try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'orgs'}),j=await r.json();if(r.ok)XT.orgs=j.items}catch(e){}}
+  if(TQ.me&&$('tqMeQ'))tqMeDraw();if(TQ.newT)tqNewDraw()}
+async function tqPeople(q,cb){try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'persons',text:q}),j=await r.json();if(!r.ok)throw new Error(j.error);cb(j.items,'')}catch(e){cb([],'Recherche impossible : '+e.message)}}
+/* Nouveau ticket */
+function tqNew(){TK.pane=false;TK.key=null;TQ.me=null;const c=prefs().itCorr||{},me=tqMe();TQ.newT={cls:'UserRequest',org:c.org||0,caller:0,callerName:'',q:'',people:[],team:me.team||c.team||0,agent:me.id||0,agentName:me.name||'',agents:null,urg:3,imp:3,title:'',text:'',err:'',busy:false};tqNewDraw();tkTeamsQ();if(TQ.newT.team)tqNewAgents();tqDrawList()}
+async function tqNewAgents(){const n=TQ.newT,t=n.team;n.agents=null;try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'agents',team:t}),j=await r.json();if(!r.ok)throw new Error(j.error);if(TQ.newT===n&&n.team===t){n.agents=j.items;tqNewDraw()}}catch(e){n.err='Agents indisponibles : '+e.message;tqNewDraw()}}
+function tqNewDraw(){const n=TQ.newT;if(!n)return;const foc=document.activeElement&&document.activeElement.id;const sel=(id,l,v,ph)=>`<select id="${id}"${l?'':' disabled'}><option value="0">${l?ph:'Chargement…'}</option>${(l||[]).map(x=>`<option value="${x.id}"${+x.id===+v?' selected':''}>${esc(x.name)}${x.sub?' ('+esc(x.sub)+')':''}</option>`).join('')}</select>`;
+  $('tkPane').innerHTML=`<div class="tqnew"><h2>Nouveau ticket</h2>
+   <div class="wzgrid"><label class="f">Type<select id="tnCls"><option value="UserRequest"${n.cls==='UserRequest'?' selected':''}>Demande</option><option value="Incident"${n.cls==='Incident'?' selected':''}>Incident</option></select></label><label class="f">Organisation${sel('tnOrg',XT.orgs,n.org,'Choisir')}</label></div>
+   <label class="f">Demandeur<input type="search" id="tnQ" value="${esc(n.q)}" placeholder="${n.caller?esc(n.callerName)+' (tapez pour changer)':'Nom ou e-mail, 2 lettres au moins'}"></label>${n.caller?`<p class="since" style="margin:0">Demandeur : <b>${esc(n.callerName)}</b></p>`:''}
+   ${n.people.length?`<div class="tkpeople">${n.people.map(p=>`<button type="button" class="btn link" data-tq="npick" data-id="${esc(p.id)}" data-n="${esc(p.name)}" data-org="${esc(p.org||'')}">${esc(p.name)}${p.sub?' · '+esc(p.sub):''}</button>`).join('')}</div>`:''}
+   <div class="wzgrid"><label class="f">Équipe${sel('tnTeam',XT.teams,n.team,'Aucune')}</label><label class="f">Agent<select id="tnAgent"${n.team&&!n.agents?' disabled':''}><option value="0">${!n.team?'Aucun':n.agents?'Aucun':'Chargement…'}</option>${(n.agents||[]).map(x=>`<option value="${x.id}"${+x.id===+n.agent?' selected':''}>${esc(x.name)}</option>`).join('')}</select></label></div>
+   <div class="wzgrid"><label class="f">Urgence<select id="tnUrg">${TK_URG.map(([k,x])=>`<option value="${k}"${n.urg===k?' selected':''}>${x}</option>`).join('')}</select></label><label class="f">Impact<select id="tnImp">${TK_IMP.map(([k,x])=>`<option value="${k}"${n.imp===k?' selected':''}>${x}</option>`).join('')}</select></label></div>
+   <label class="f">Titre<input type="text" id="tnTitle" maxlength="250" value="${esc(n.title)}"></label>
+   <label class="f">Description<textarea id="tnText" style="min-height:160px">${esc(n.text)}</textarea></label>
+   <p class="tkerr">${esc(n.err)}</p><div class="row"><button class="btn primary" type="button" data-tq="ncreate"${n.busy?' disabled':''}>${n.busy?'Création…':'Créer dans iTop'}</button><button class="btn" type="button" data-tq="cancel">Annuler</button></div></div>`;
+  if(foc&&$(foc)&&/^(tnQ|tnTitle|tnText)$/.test(foc)){const e=$(foc);e.focus();if(e.setSelectionRange)e.setSelectionRange(e.value.length,e.value.length)}}
+let tqQT=0;
+$('tkPane').addEventListener('input',ev=>{const t=ev.target,n=TQ.newT,m=TQ.me;
+  if(m&&t.id==='tqMeQ'){m.q=t.value;clearTimeout(tqQT);tqQT=setTimeout(()=>{const q=m.q.trim();if(q.length<2){m.people=[];return tqMeDraw()}tqPeople(q,(l,e)=>{m.people=l;m.err=e||(l.length?'':'Aucune personne trouvée.');tqMeDraw();const i=$('tqMeQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)})},300)}
+  if(m&&t.id==='tqMeTeam')m.team=+t.value;
+  if(!n)return;
+  if(t.id==='tnQ'){n.q=t.value;clearTimeout(tqQT);tqQT=setTimeout(()=>{const q=n.q.trim();if(q.length<2){n.people=[];return tqNewDraw()}tqPeople(q,(l,e)=>{n.people=l;n.err=e||(l.length?'':'Aucune personne trouvée.');tqNewDraw()})},300)}
+  if(t.id==='tnCls')n.cls=t.value;if(t.id==='tnOrg')n.org=+t.value;if(t.id==='tnUrg')n.urg=+t.value;if(t.id==='tnImp')n.imp=+t.value;if(t.id==='tnTitle')n.title=t.value;if(t.id==='tnText')n.text=t.value;if(t.id==='tnAgent')n.agent=+t.value;
+  if(t.id==='tnTeam'){n.team=+t.value;n.agent=0;n.agents=null;tqNewDraw();if(n.team)tqNewAgents()}});
+tkBind($('tkPane'));
+$('tkPane').addEventListener('click',async ev=>{const b=ev.target.closest('[data-tq]');if(!b)return;const a=b.dataset.tq,n=TQ.newT,m=TQ.me;
+  if(a==='cfg')return openSettings('sConn');
+  if(a==='me')return tqMeForm();
+  if(a==='cancel'){TQ.newT=null;TQ.me=null;return tqPaneEmpty()}
+  if(a==='mepick'){m.id=+b.dataset.id;m.name=b.dataset.n;m.people=[];m.q='';m.err='';return tqMeDraw()}
+  if(a==='mesave'){if(!m.id){m.err='Choisissez votre fiche personne.';return tqMeDraw()}const t=(XT.teams||[]).find(x=>+x.id===+m.team);setPref('itMe',{id:m.id,name:m.name,team:m.team||0,teamName:t?t.name:''});TQ.me=null;toast('Profil iTop enregistré');tqPaneEmpty();return tqLoad(true)}
+  if(a==='npick'){n.caller=+b.dataset.id;n.callerName=b.dataset.n;n.people=[];n.q='';n.err='';if(!n.org&&b.dataset.org)n.org=+b.dataset.org;return tqNewDraw()}
+  if(a==='ncreate'){n.err='';if(!n.org)n.err='Choisissez l\'organisation.';else if(!n.caller)n.err='Choisissez le demandeur.';else if(!n.title.trim()||!n.text.trim())n.err='Le titre et la description sont obligatoires.';if(n.err)return tqNewDraw();
+    n.busy=true;tqNewDraw();try{const r=await cnCall('itopcreate',cnCfg('itop'),{class:n.cls,org:n.org,caller:n.caller,team:n.team,agent:n.agent,urgency:n.urg,impact:n.imp,title:n.title,text:n.text}),j=await r.json();if(!r.ok)throw new Error(j.error);
+      TQ.newT=null;toast(`Ticket ${j.ref||''} créé dans iTop`);tkOpen(j.class,j.id,null,true);tqLoad(true)}catch(e){n.busy=false;n.err=e.message;tqNewDraw()}}});
+$('tqRows').addEventListener('click',ev=>{const b=ev.target.closest('[data-tq]');if(!b)return;if(b.dataset.tq==='me')return tqMeForm();TQ.newT=null;TQ.me=null;tkOpen(b.dataset.c,b.dataset.i,null,true);setTimeout(tqDrawList,0)});
+$('tqView').addEventListener('click',ev=>{const b=ev.target.closest('[data-v]');if(!b)return;TQ.view=b.dataset.v;setPref('tqView',TQ.view);TQ.items=null;tqDrawList();tqLoad(true)});
+$('tqQuick').addEventListener('click',ev=>{const b=ev.target.closest('[data-qk]');if(b){TQ.quick=TQ.quick===b.dataset.qk?'':b.dataset.qk;tqDrawList()}});
+$('tqKind').addEventListener('click',ev=>{const b=ev.target.closest('[data-k]');if(b){TQ.kind=b.dataset.k;tqDrawList()}});
+$('tqSort').addEventListener('input',ev=>{TQ.sort=ev.target.value;tqDrawList()});
+$('tqQ').addEventListener('input',ev=>{TQ.q=ev.target.value;tqDrawList()});
+$('tqRefresh').onclick=()=>{tqLoad(true);if(TK.pane&&TK.key)tkOpen(TK.key.class,TK.key.id,null,true)};
+$('tqNew').onclick=tqNew;$('tqMe').onclick=tqMeForm;
+
+
+/* Module Debug : gestionnaire de tâches (enregistrement) et observateur d'événements */
+const DBG={view:null,st:null,rep:null,poll:0,sort:'cpuSec',q:'',busy:false,err:'',hi:null};
+const fBytes=b=>{b=+b||0;const u=['o','Ko','Mo','Go','To'];let i=0;while(b>=1024&&i<4){b/=1024;i++}return(b>=100||i===0?Math.round(b):b.toFixed(1)).toString().replace('.',',')+' '+u[i]};
+const fDur=ms=>{const s=Math.round(ms/1000),h=Math.floor(s/3600),m=Math.floor(s%3600/60),r=s%60;return h?`${h} h ${String(m).padStart(2,'0')}`:m?`${m} min ${String(r).padStart(2,'0')} s`:`${r} s`};
+const fHM=t=>new Date(t).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit',second:'2-digit'});
+const fDT=t=>new Date(t).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'medium'});
+const pct=v=>(Math.round(v*10)/10).toString().replace('.',',')+' %';
+async function dbgApi(op,body){const r=await api('/api/debug/proc?op='+op,{method:'POST',body:JSON.stringify(body||{})}),j=await r.json();if(!r.ok)throw new Error(j.error||'erreur');return j}
+function renderDbg(){if(!DBG.view)DBG.view=prefs().dbgView||'proc';document.querySelectorAll('#dbgView button').forEach(b=>b.setAttribute('aria-selected',b.dataset.d===DBG.view));
+  $('dbgProc').hidden=DBG.view!=='proc';$('dbgEvt').hidden=DBG.view!=='evt';if(DBG.view==='proc')dpRefresh();else evRender(true)}
+$('dbgView').addEventListener('click',ev=>{const b=ev.target.closest('[data-d]');if(!b)return;DBG.view=b.dataset.d;setPref('dbgView',DBG.view);renderDbg()});
+async function dpRefresh(){try{DBG.st=await dbgApi('status')}catch(e){DBG.st={available:false,err:e.message}}dpDraw();dpPoll()}
+function dpPoll(){clearTimeout(DBG.poll);if(!DBG.st||!DBG.st.on){$('cDbg').textContent='';return}$('cDbg').textContent='REC';const seq=DBG.seq=(DBG.seq||0)+1;DBG.poll=setTimeout(async()=>{if(seq!==DBG.seq||DBG.busy)return;try{const st=await dbgApi('status');if(seq!==DBG.seq||DBG.busy)return;DBG.st=st;if(!st.on){const j=await dbgApi('last');if(j.report)dpSave(j.report)}}catch(e){}if(seq!==DBG.seq)return;if(ui.tab==='debug'&&DBG.view==='proc')dpDraw();dpPoll()},2000)}
+function dpSave(rep){if(!rep)return;const id='r'+rep.start;const l=(state.dbgRecs||[]).filter(x=>x.id!==id);l.unshift({id,rep});state.dbgRecs=l.slice(0,5);commit();DBG.rep=rep;DBG.recId=id}
+/* Graphique : processeur et mémoire en %, un seul axe 0-100 */
+function dpChart(tl,slow,h,id){if(!tl.length)return '<p class="since">Pas encore de mesure.</p>';const W=900,H=h||220,L=36,R=8,T=10,B=24,t0=tl[0].T||tl[0].t,t1=(tl[tl.length-1].t)||t0+1,sp=Math.max(1,t1-t0);
+  const x=t=>L+(t-t0)/sp*(W-L-R),y=v=>T+(1-v/100)*(H-T-B);const path=k=>tl.map((p,i)=>(i?'L':'M')+x(p.t).toFixed(1)+' '+y(p[k]).toFixed(1)).join('');
+  const area='M'+x(tl[0].t)+' '+y(0)+tl.map(p=>'L'+x(p.t).toFixed(1)+' '+y(p.cpu).toFixed(1)).join('')+'L'+x(tl[tl.length-1].t)+' '+y(0)+'Z';
+  const ticks=[0,25,50,75,100].map(v=>`<line x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/>`).join('');
+  const lab=[0,50,100].map(v=>`<text x="${L-6}" y="${y(v)+4}" text-anchor="end">${v}</text>`).join('')+[0,.5,1].map(f=>`<text x="${L+f*(W-L-R)}" y="${H-6}" text-anchor="${f===0?'start':f===1?'end':'middle'}">${fHM(t0+f*sp).slice(0,5)}</text>`).join('');
+  const bands=(slow||[]).map(s=>`<rect class="slowband" x="${x(s.from)-2}" y="${T}" width="${Math.max(4,x(s.to)-x(s.from)+4)}" height="${H-T-B}"/>`).join('');
+  return `<div class="dbgchart" id="${id}" data-t0="${t0}" data-sp="${sp}"><svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Processeur et mémoire en pourcentage au cours de l'enregistrement">${bands}<g class="grid">${ticks}</g><path class="a-cpu" d="${area}"/><path class="l-mem" d="${path('mem')}"/><path class="l-cpu" d="${path('cpu')}"/><g class="axis">${lab}</g><line class="xh" y1="${T}" y2="${H-B}" x1="-10" x2="-10"/></svg><div class="dbgtip" hidden></div></div>
+  <div class="dbgleg"><span><i style="background:var(--accent)"></i>Processeur</span><span><i style="background:var(--doing)"></i>Mémoire</span>${(slow||[]).length?'<span><i style="background:color-mix(in srgb,var(--danger) 40%,transparent);height:10px"></i>Moment de lenteur</span>':''}</div>`}
+function dpHover(id,tl){const c=$(id);if(!c)return;const svg=c.querySelector('svg'),tip=c.querySelector('.dbgtip'),xh=c.querySelector('.xh');
+  svg.onmousemove=ev=>{const r=svg.getBoundingClientRect(),W=900,L=36,R=8,fx=(ev.clientX-r.left)/r.width*W,t0=+c.dataset.t0,sp=+c.dataset.sp,t=t0+(fx-L)/(W-L-R)*sp;
+    let best=tl[0];for(const p of tl)if(Math.abs(p.t-t)<Math.abs(best.t-t))best=p;const px=L+(best.t-t0)/sp*(W-L-R);xh.setAttribute('x1',px);xh.setAttribute('x2',px);
+    tip.hidden=false;tip.innerHTML=`<b>${fHM(best.t)}</b><div><span>Processeur</span><b>${pct(best.cpu)}</b></div><div><span>Mémoire</span><b>${pct(best.mem)}</b></div>${best.io?`<div><span>Disque</span><span>${fBytes(best.io)}/s</span></div>`:''}${(best.top||[]).filter(x=>x.c>0).slice(0,3).map(x=>`<div><small>${esc(x.n)}${x.u?' · '+esc(x.u.split('\\').pop()):''}</small><small>${pct(x.c)}</small></div>`).join('')}`;
+    const tx=(px/W)*r.width;tip.style.left=Math.min(r.width-210,Math.max(0,tx+12))+'px';tip.style.top='6px'};
+  svg.onmouseleave=()=>{tip.hidden=true;xh.setAttribute('x1',-10);xh.setAttribute('x2',-10)}}
+function dpDraw(){const st=DBG.st||{},box=$('dbgProc');
+  if(st.available===false){box.innerHTML=`<div class="dbgcard"><h2>Gestionnaire de tâches</h2><p class="since">${esc(st.err||'Disponible seulement sous Windows.')}</p></div>`;return}
+  if(st.on){const rc=(st.recent||[]).map(p=>({...p,t:p.t||p.T})),last=rc[rc.length-1]||{},el=Date.now()-st.start;
+    box.innerHTML=`<div class="dbgcard"><div class="row" style="align-items:center;gap:12px"><span class="dbgrec">Enregistrement en cours</span><span class="since">depuis ${fDur(el)} · une mesure toutes les ${st.interval} s · arrêt automatique après ${fDur(st.maxDur*1000)}</span><button class="btn primary" type="button" data-dp="stop" style="margin-left:auto"${DBG.busy?' disabled':''}>Arrêter et voir le rapport</button></div>
+      <div class="dbgkpi"><div class="${last.cpu>=85?'hot':''}"><b>${last.cpu!=null?pct(last.cpu):'…'}</b><small>Processeur maintenant</small></div><div class="${last.mem>=90?'hot':''}"><b>${last.mem!=null?pct(last.mem):'…'}</b><small>Mémoire utilisée</small></div><div><b>${last.io!=null?fBytes(last.io)+'/s':'…'}</b><small>Lecture et écriture disque</small></div><div><b>${st.samples||0}</b><small>mesures</small></div></div>
+      ${dpChart(rc,null,160,'dpLive')}
+      <h3>En ce moment</h3>${(last.top||[]).length?`<table class="dbgtbl"><thead><tr><th>Processus</th><th>Compte</th><th class="n">Processeur</th><th class="n">Mémoire</th></tr></thead><tbody>${last.top.map(x=>`<tr><td>${esc(x.n)}</td><td>${esc(x.u||'—')}</td><td class="n">${pct(x.c)}</td><td class="n">${fBytes(x.m)}</td></tr>`).join('')}</tbody></table>`:'<p class="since">Première mesure en cours…</p>'}
+      <p class="hint since" style="white-space:normal">Vous pouvez changer d'onglet : l'enregistrement continue tant que Vesper est ouvert.</p></div>`;dpHover('dpLive',rc);return}
+  const recs=state.dbgRecs||[];if(DBG.rep)return dpReport();
+  box.innerHTML=`<div class="dbgcard"><h2>Enregistrer l'activité des processus</h2><p class="since" style="white-space:normal;margin:0 0 10px">Démarrez l'enregistrement quand une lenteur est signalée ou avant une période sensible, puis arrêtez-le. Vesper mesure régulièrement le processeur, la mémoire et le disque de chaque processus, avec le compte qui l'exécute, et vous montre ce qui a chargé la machine et à quel moment.</p>
+    <div class="dbgrow"><label class="f">Une mesure toutes les<select id="dpIv"><option value="1">1 seconde</option><option value="2" selected>2 secondes</option><option value="5">5 secondes</option></select></label><label class="f">Arrêt automatique après<select id="dpMax"><option value="900">15 minutes</option><option value="3600" selected>1 heure</option><option value="14400">4 heures</option><option value="28800">8 heures</option></select></label><button class="btn primary" type="button" data-dp="start"${DBG.busy?' disabled':''}>Enregistrer</button></div>
+    <p class="tkerr">${esc(DBG.err||st.err||'')}</p>
+    <p class="hint since" style="white-space:normal;margin-top:6px">Sans droits administrateur, certains processus système ne peuvent pas être lus en détail : le rapport le signale. Rien ne quitte ce poste.</p></div>
+    ${recs.length?`<div class="dbgcard"><h2>Enregistrements précédents</h2><div class="dbghist">${recs.map(r=>`<button type="button" data-dp="open" data-id="${r.id}"><span><b>${fDT(r.rep.start)}</b> · ${fDur(r.rep.end-r.rep.start)}</span><small>pic processeur ${pct(r.rep.peakCpu)} · ${r.rep.slow.length?r.rep.slow.length+' moment'+(r.rep.slow.length>1?'s':'')+' de lenteur':'aucune lenteur'}</small></button>`).join('')}</div></div>`:''}`}
+function dpReport(){const R=DBG.rep;for(const k of['slow','procs','users','timeline'])R[k]=R[k]||[];const q=fold(DBG.q),k=DBG.sort,tl=R.timeline.map(p=>({...p,t:p.t||p.T})),
+  procs=R.procs.filter(p=>!q||fold(`${p.name} ${p.user} ${p.path}`).includes(q)).sort((a,b)=>(b[k]||0)-(a[k]||0)),dur=(R.end-R.start)/1000,maxC=Math.max(...R.procs.map(p=>p.cpuSec),0.01);
+  const col=(key,l)=>`<th class="n"><button type="button" data-dp="sort" data-k="${key}" aria-pressed="${k===key}">${l}${k===key?' ↓':''}</button></th>`;
+  $('dbgProc').innerHTML=`<div class="dbgcard"><div class="row" style="align-items:center;gap:8px;flex-wrap:wrap"><h2 style="margin:0;flex:1">Rapport du ${fDT(R.start)}</h2><button class="btn" type="button" data-dp="events">Voir les événements de cette période</button><button class="btn" type="button" data-dp="csv">Exporter (CSV)</button><button class="btn" type="button" data-dp="del">Supprimer</button><button class="btn" type="button" data-dp="back">Nouvel enregistrement</button></div>
+    <div class="dbgkpi"><div><b>${fDur(R.end-R.start)}</b><small>de ${fHM(R.start)} à ${fHM(R.end)}</small></div><div class="${R.peakCpu>=85?'hot':''}"><b>${pct(R.peakCpu)}</b><small>pic processeur (moyenne ${pct(R.avgCpu)})</small></div><div class="${R.peakMem>=90?'hot':''}"><b>${pct(R.peakMem)}</b><small>pic mémoire sur ${fBytes(R.memTotal)}</small></div><div class="${R.slow.length?'hot':''}"><b>${R.slow.length}</b><small>moment${R.slow.length>1?'s':''} de lenteur</small></div></div>
+    ${dpChart(tl,R.slow,220,'dpRep')}
+    ${R.partial?'<p class="hint since" style="white-space:normal">Certains processus n\'ont pas pu être lus en détail (droits insuffisants) : lancez Vesper en administrateur pour un rapport complet.</p>':''}</div>
+   <div class="dbgcard"><h2>Moments de lenteur</h2>${R.slow.length?`<p class="since" style="margin:0 0 8px;white-space:normal">Périodes où le processeur a dépassé 85 % ou la mémoire 90 %, avec les processus les plus gourmands à ce moment.</p><div class="dbgslow">${R.slow.map(s=>`<article><header><b>${fHM(s.from)} – ${fHM(s.to)}</b><span class="since">${fDur(Math.max(R.interval*1000,s.to-s.from))} · ${esc(s.why)} · pic ${pct(s.peakCpu)} processeur, ${pct(s.peakMem)} mémoire</span></header><ul>${s.culprits.map(c=>`<li><b>${esc(c.n)}</b> (${esc(c.u||'compte inconnu')}) : jusqu'à ${pct(c.c)} du processeur, ${fBytes(c.m)} de mémoire</li>`).join('')}</ul></article>`).join('')}</div>`:'<p class="since">Aucune période de saturation pendant cet enregistrement : la lenteur vient peut-être du réseau, d\'un serveur distant ou du disque (voir la colonne Disque).</p>'}</div>
+   <div class="dbgcard"><h2>Par compte</h2><table class="dbgtbl"><thead><tr><th>Compte</th><th class="n">Processeur moyen</th><th class="n">Temps processeur</th><th class="n">Mémoire</th><th class="n">Disque</th><th class="n">Processus</th></tr></thead><tbody>${R.users.slice(0,15).map(u=>`<tr><td>${esc(u.user)}</td><td class="n">${pct(u.cpuSec/dur/R.ncpu*100)}</td><td class="n">${u.cpuSec.toFixed(1).replace('.',',')} s</td><td class="n">${fBytes(u.peakMem)}</td><td class="n">${fBytes(u.io)}</td><td class="n">${u.procs}</td></tr>`).join('')}</tbody></table></div>
+   <div class="dbgcard"><div class="row" style="align-items:center;gap:8px"><h2 style="margin:0;flex:1">Processus</h2><input type="search" id="dpQ" placeholder="Filtrer : nom, compte, chemin" value="${esc(DBG.q)}" style="max-width:280px"></div>
+    <div class="dbgwrap"><table class="dbgtbl"><thead><tr><th>Processus</th><th>Compte</th>${col('cpuSec','Temps processeur')}${col('peakCpu','Pic processeur')}${col('peakMem','Pic mémoire')}${col('io','Disque')}</tr></thead><tbody>
+    ${procs.slice(0,150).map(p=>`<tr><td>${esc(p.name)} <small>PID ${p.pid}${p.path?' · '+esc(p.path):''}</small></td><td>${esc(p.user||'—')}</td><td class="n">${p.cpuSec.toFixed(1).replace('.',',')} s<span class="dbgbar" style="width:${Math.round(p.cpuSec/maxC*60)}px"></span><small>${pct(p.cpuSec/dur/R.ncpu*100)} en moyenne</small></td><td class="n">${pct(p.peakCpu)}</td><td class="n">${fBytes(p.peakMem)}</td><td class="n">${fBytes(p.io)}</td></tr>`).join('')}</tbody></table></div>
+    <p class="hint since" style="white-space:normal">Les pourcentages sont rapportés à l'ensemble des ${R.ncpu} cœurs, comme dans le Gestionnaire des tâches de Windows.</p></div>`;
+  dpHover('dpRep',tl)}
+$('dbgProc').addEventListener('input',ev=>{if(ev.target.id==='dpQ'){DBG.q=ev.target.value;const p=ev.target.selectionStart;dpReport();const i=$('dpQ');i.focus();i.setSelectionRange(p,p)}});
+$('dbgProc').addEventListener('click',async ev=>{const b=ev.target.closest('[data-dp]');if(!b)return;const a=b.dataset.dp;
+  if(a==='start'){DBG.busy=true;DBG.err='';dpDraw();try{DBG.st=await dbgApi('start',{interval:+$('dpIv').value,max:+$('dpMax').value});DBG.rep=null;toast('Enregistrement démarré')}catch(e){DBG.err=e.message}DBG.busy=false;dpDraw();dpPoll()}
+  if(a==='stop'){DBG.busy=true;DBG.seq=(DBG.seq||0)+1;clearTimeout(DBG.poll);dpDraw();try{const rep=await dbgApi('stop');dpSave(rep);DBG.st=await dbgApi('status');toast('Enregistrement terminé')}catch(e){toast(e.message)}DBG.busy=false;dpDraw();dpPoll()}
+  if(a==='open'){const r=(state.dbgRecs||[]).find(x=>x.id===b.dataset.id);if(r){DBG.rep=r.rep;DBG.recId=r.id;DBG.q='';dpDraw();scrollTo(0,0)}}
+  if(a==='back'){DBG.rep=null;dpDraw()}
+  if(a==='sort'){DBG.sort=b.dataset.k;dpReport()}
+  if(a==='del'){const id=DBG.recId;DBG.rep=null;undoable('Enregistrement supprimé',()=>{state.dbgRecs=(state.dbgRecs||[]).filter(x=>x.id!==id)});dpDraw()}
+  if(a==='events'){const R=DBG.rep;EV.f={...EV.f,from:new Date(R.start-6e4).toISOString(),to:new Date(R.end+6e4).toISOString(),hours:0};DBG.view='evt';renderDbg();evLoad()}
+  if(a==='csv'){const R=DBG.rep,dur=(R.end-R.start)/1000,rows=[['Processus','PID','Compte','Chemin','Temps processeur (s)','Processeur moyen (%)','Pic processeur (%)','Pic mémoire (octets)','Disque (octets)'],...R.procs.map(p=>[p.name,p.pid,p.user,p.path||'',p.cpuSec,(p.cpuSec/dur/R.ncpu*100).toFixed(2),p.peakCpu,p.peakMem,p.io])];
+    const csv='\ufeff'+rows.map(r=>r.map(v=>{v=String(v??'');return /[;"\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v}).join(';')).join('\r\n');const el=document.createElement('a');el.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));el.download=`vesper-processus-${new Date(R.start).toISOString().slice(0,16).replace(/[:T]/g,'-')}.csv`;el.click();setTimeout(()=>URL.revokeObjectURL(el.href),4e3)}});
+
+/* Observateur d'événements */
+const EV={items:null,busy:false,err:'',ms:0,f:{log:'System',hours:24,levels:[1,2,3],source:'',eventId:'',from:'',to:''},q:'',group:true,open:null,logs:null,lvF:null};
+const EV_LOGS=[['System','Système'],['Application','Application'],['Security','Sécurité'],['Setup','Installation'],['Microsoft-Windows-PowerShell/Operational','PowerShell'],['Microsoft-Windows-TaskScheduler/Operational','Planificateur de tâches'],['Microsoft-Windows-TerminalServices-LocalSessionManager/Operational','Sessions Bureau à distance'],['Microsoft-Windows-WindowsUpdateClient/Operational','Windows Update'],['Microsoft-Windows-Windows Defender/Operational','Microsoft Defender']];
+const EV_LV=[[1,'Critique','var(--danger)'],[2,'Erreur','var(--danger)'],[3,'Avertissement','var(--warn)'],[4,'Information','var(--muted)']];
+const evLvName=l=>(EV_LV.find(x=>x[0]===l)||[0,'Information'])[1];
+async function evLoad(){const f=EV.f;EV.busy=true;EV.err='';EV.open=null;evRender();
+  try{const r=await api('/api/debug/events',{method:'POST',body:JSON.stringify({log:f.log,levels:f.levels,hours:f.from?0:f.hours,from:f.from,to:f.to,source:f.source.trim(),eventId:+f.eventId||0,max:1000})}),j=await r.json();if(!r.ok)throw new Error(j.error);EV.items=j.items;EV.ms=j.ms;EV.max=j.max}catch(e){EV.err=e.message;EV.items=null}
+  EV.busy=false;evRender()}
+function evRel(t){const d=(Date.now()-new Date(t))/1000;return d<60?'à l\'instant':d<3600?`il y a ${Math.floor(d/60)} min`:d<86400?`il y a ${Math.floor(d/3600)} h`:`il y a ${Math.floor(d/86400)} j`}
+function evList(){const w=fold(EV.q).split(/\s+/).filter(Boolean);let l=(EV.items||[]).filter(e=>(!EV.lvF||e.level===EV.lvF)&&w.every(x=>fold(`${e.source} ${e.id} ${e.message} ${e.data} ${e.task}`).includes(x)));
+  if(!EV.group)return l.map(e=>({e,n:1,first:e.time}));const g=new Map();for(const e of l){const k=e.source+'|'+e.id+'|'+e.level;const x=g.get(k);if(x){x.n++;x.first=e.time}else g.set(k,{e,n:1,first:e.time})}return[...g.values()]}
+function evRender(auto){const f=EV.f,box=$('dbgEvt');if(auto&&!EV.items&&!EV.busy&&!EV.err)return evLoad();
+  const its=EV.items||[],cnt=l=>its.filter(e=>e.level===l).length,rows=evList(),hl=t=>vEsc(t,EV.q);
+  const custom=!!f.from;
+  // histogramme
+  let hist='';if(its.length){const ts=its.map(e=>+new Date(e.time)),t0=custom?+new Date(f.from):Math.min(...ts),t1=custom?+new Date(f.to):Date.now(),n=40,sp=Math.max(1,t1-t0),bk=Array.from({length:n},()=>[0,0,0]);
+    for(const e of its){const i=Math.min(n-1,Math.max(0,Math.floor((+new Date(e.time)-t0)/sp*n)));bk[i][e.level<=2?0:e.level===3?1:2]++}const mx=Math.max(1,...bk.map(b=>b[0]+b[1]+b[2]));
+    hist=`<div class="evhist" role="img" aria-label="Répartition des événements dans le temps">${bk.map((b,i)=>`<button type="button" title="${fDT(t0+i*sp/n)} : ${b[0]} erreur${b[0]>1?'s':''}, ${b[1]} avertissement${b[1]>1?'s':''}, ${b[2]} information${b[2]>1?'s':''}">${b[0]?`<i style="height:${b[0]/mx*100}%;background:var(--danger)"></i>`:''}${b[1]?`<i style="height:${b[1]/mx*100}%;background:var(--warn)"></i>`:''}${b[2]?`<i style="height:${b[2]/mx*100}%;background:color-mix(in srgb,var(--muted) 50%,transparent)"></i>`:''}</button>`).join('')}</div><div class="evaxis"><span>${fDT(t0)}</span><span>${fDT(t1)}</span></div><div class="dbgleg"><span><i style="background:var(--danger);height:8px"></i>Critique et erreur</span><span><i style="background:var(--warn);height:8px"></i>Avertissement</span><span><i style="background:color-mix(in srgb,var(--muted) 50%,transparent);height:8px"></i>Information</span></div>`}
+  const srcs={};for(const e of its)srcs[e.source]=(srcs[e.source]||0)+1;const top=Object.entries(srcs).sort((a,b)=>b[1]-a[1]).slice(0,8);
+  box.innerHTML=`<div class="dbgcard"><div class="evtools">
+    <select id="evLog" aria-label="Journal">${EV_LOGS.map(([k,n])=>`<option value="${esc(k)}"${f.log===k?' selected':''}>${n}</option>`).join('')}${EV_LOGS.some(x=>x[0]===f.log)?'':`<option value="${esc(f.log)}" selected>${esc(f.log)}</option>`}<option value="__other">Autre journal…</option></select>
+    ${custom?`<span class="tkst s-open">Du ${fDT(f.from)} au ${fDT(f.to)}</span><button class="btn link" type="button" data-ev="nocustom">Revenir aux périodes</button>`:`<div class="seg vchips" role="group" aria-label="Période">${[[1,'1 h'],[24,'24 h'],[168,'7 j'],[720,'30 j']].map(([h,n])=>`<button type="button" data-ev="h" data-h="${h}" aria-pressed="${f.hours===h}">${n}</button>`).join('')}</div>`}
+    <div class="seg vchips evlv" role="group" aria-label="Niveaux">${EV_LV.map(([l,n,c])=>`<button type="button" data-ev="lv" data-lv="${l}" aria-pressed="${f.levels.includes(l)}"><i class="dot" style="background:${c}"></i>${n}${EV.items&&f.levels.includes(l)?`<small>${cnt(l)}</small>`:''}</button>`).join('')}</div>
+    <input type="text" class="evsrc" id="evSrc" placeholder="Source exacte" value="${esc(f.source)}" aria-label="Source"><input type="text" class="evid" id="evId" inputmode="numeric" placeholder="ID" value="${esc(f.eventId)}" aria-label="Identifiant d'événement">
+    <button class="btn primary" type="button" data-ev="load"${EV.busy?' disabled':''}>${EV.busy?'Lecture…':'Lire le journal'}</button></div>
+    ${EV.logs&&f.log==='__other'?'':''}
+    <div class="row" style="gap:10px;align-items:center;margin-top:10px;flex-wrap:wrap"><div class="vsearch" style="flex:1 1 260px"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input type="search" id="evQ" placeholder="Rechercher dans les messages, sources, ID…" value="${esc(EV.q)}" aria-label="Rechercher dans les événements"></div>
+      <label class="check"><input type="checkbox" id="evGroup"${EV.group?' checked':''}>Regrouper les événements identiques</label></div>
+    <p class="${EV.err?'tkerr':'since'}" style="margin:8px 0 0">${EV.busy?'Lecture du journal…':EV.err?esc(EV.err):EV.items?`${its.length} événement${its.length>1?'s':''}${its.length>=EV.max?` (les ${EV.max} plus récents)`:''} · lu en ${(EV.ms/1000).toFixed(1).replace('.',',')} s${EV.lvF?` · filtré sur ${evLvName(EV.lvF)}`:''}`:''}</p>
+    ${its.length?`<div class="evsum"><div>${hist}</div><div><b style="font-size:.9rem">Sources les plus fréquentes</b><div class="evsrcs">${top.map(([n,c])=>`<button type="button" data-ev="src" data-s="${esc(n)}" title="Filtrer sur cette source"><span>${esc(n)}</span><b>${c}</b></button>`).join('')}</div></div></div>`:''}</div>
+   ${EV.items?rows.length?`<div class="evlist">${rows.slice(0,400).map(({e,n,first},i)=>{const k=e.source+'|'+e.record,op=EV.open===k;return `<div class="evrow"><button type="button" class="evhead" data-ev="open" data-k="${esc(k)}" aria-expanded="${op}"><span class="evlvl l${e.level}">${evLvName(e.level)}</span><span class="evwhen"><b>${esc(evRel(e.time))}</b>${esc(fDT(e.time))}</span><span class="evmain"><b>${hl(e.source)} · ${e.id}</b><small>${hl((e.message||e.data||'(aucun message)').split('\n')[0].slice(0,220))}</small></span>${n>1?`<span class="evcnt" title="Première occurrence : ${esc(fDT(first))}">× ${n}</span>`:'<span></span>'}</button>
+     ${op?`<div class="evdet"><pre>${hl(e.message||'(Le message de cet événement n\'est pas disponible sur ce poste.)')}</pre><dl><dt>Source</dt><dd>${esc(e.source)}</dd><dt>ID</dt><dd>${e.id}</dd><dt>Niveau</dt><dd>${evLvName(e.level)}</dd><dt>Date</dt><dd>${esc(fDT(e.time))}</dd>${n>1?`<dt>Occurrences</dt><dd>${n} (première le ${esc(fDT(first))})</dd>`:''}${e.task?`<dt>Catégorie</dt><dd>${esc(e.task)}</dd>`:''}${e.keywords?`<dt>Mots-clés</dt><dd>${esc(e.keywords)}</dd>`:''}${e.computer?`<dt>Ordinateur</dt><dd>${esc(e.computer)}</dd>`:''}${e.user?`<dt>Utilisateur (SID)</dt><dd>${esc(e.user)}</dd>`:''}<dt>N° d'enregistrement</dt><dd>${e.record}</dd></dl>${e.data?`<pre>${hl(e.data)}</pre>`:''}
+       <div class="row" style="gap:6px;flex-wrap:wrap"><button class="btn" type="button" data-ev="copy" data-k="${esc(k)}">Copier</button><button class="btn" type="button" data-ev="src" data-s="${esc(e.source)}">Filtrer sur cette source</button><button class="btn" type="button" data-ev="sameid" data-s="${esc(e.source)}" data-i="${e.id}">Uniquement cet ID</button></div></div>`:''}</div>`}).join('')}</div>${rows.length>400?`<p class="since">Seules les 400 premières lignes sont affichées : affinez la recherche.</p>`:''}`:`<div class="dbgcard tqempty"><b>Aucun événement</b>Rien ne correspond à ces critères. Élargissez la période ou les niveaux.</div>`:''}`}
+$('dbgEvt').addEventListener('click',ev=>{const b=ev.target.closest('[data-ev]');if(!b)return;const a=b.dataset.ev,f=EV.f;
+  if(a==='load'){f.source=$('evSrc').value;f.eventId=$('evId').value;return evLoad()}
+  if(a==='h'){f.hours=+b.dataset.h;return evLoad()}
+  if(a==='nocustom'){f.from=f.to='';f.hours=24;return evLoad()}
+  if(a==='lv'){const l=+b.dataset.lv;f.levels=f.levels.includes(l)?f.levels.filter(x=>x!==l):[...f.levels,l].sort();if(!f.levels.length)f.levels=[l];return evLoad()}
+  if(a==='src'){f.source=b.dataset.s;f.eventId='';return evLoad()}
+  if(a==='sameid'){f.source=b.dataset.s;f.eventId=b.dataset.i;return evLoad()}
+  if(a==='open'){EV.open=EV.open===b.dataset.k?null:b.dataset.k;evRender();const n=$('dbgEvt').querySelector(`[data-ev="open"][data-k="${CSS.escape(b.dataset.k)}"]`);if(n)n.focus({preventScroll:true});return}
+  if(a==='copy'){const e=(EV.items||[]).find(x=>x.source+'|'+x.record===b.dataset.k);if(e)navigator.clipboard.writeText(`${evLvName(e.level)} · ${e.source} · ID ${e.id} · ${fDT(e.time)}${e.computer?' · '+e.computer:''}\n${e.message}${e.data?'\n\n'+e.data:''}`).then(()=>toast('Événement copié'),()=>toast('Copie impossible'))}});
+$('dbgEvt').addEventListener('change',async ev=>{const t=ev.target;
+  if(t.id==='evLog'){if(t.value==='__other'){const n=await evAskLog();if(n){EV.f.log=n;EV.f.source='';EV.f.eventId=''}evRender();if(n)evLoad();return}EV.f.log=t.value;EV.f.source='';EV.f.eventId='';evLoad()}
+  if(t.id==='evGroup'){EV.group=t.checked;evRender()}});
+$('dbgEvt').addEventListener('input',ev=>{if(ev.target.id==='evQ'){EV.q=ev.target.value;const p=ev.target.selectionStart;evRender();const i=$('evQ');i.focus();i.setSelectionRange(p,p)}});
+$('dbgEvt').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.target.id==='evSrc'||ev.target.id==='evId')){ev.preventDefault();EV.f.source=$('evSrc').value;EV.f.eventId=$('evId').value;evLoad()}});
+/* Choix d'un autre journal parmi ceux du poste */
+async function evAskLog(){if(!EV.logs){try{const r=await api('/api/debug/events?op=logs',{method:'POST',body:'{}'}),j=await r.json();if(!r.ok)throw new Error(j.error);EV.logs=j.logs}catch(e){toast('Liste des journaux indisponible : '+e.message);return null}}
+  return new Promise(res=>{const d=document.createElement('dialog');d.className='evpick';d.innerHTML=`<h2 style="margin:0 0 8px">Autre journal</h2><input type="search" placeholder="Rechercher parmi ${EV.logs.length} journaux" style="width:100%"><div class="evsrcs" style="max-height:50vh;overflow:auto;margin-top:8px"></div><div class="row" style="margin-top:10px"><button class="btn" type="button">Annuler</button></div>`;
+    document.body.appendChild(d);const inp=d.querySelector('input'),list=d.querySelector('.evsrcs'),draw=()=>{const w=fold(inp.value);list.innerHTML=EV.logs.filter(l=>!w||fold(l).includes(w)).slice(0,200).map(l=>`<button type="button" data-lg="${esc(l)}"><span>${esc(l)}</span></button>`).join('')};draw();
+    inp.oninput=draw;const done=v=>{d.close();d.remove();res(v)};list.onclick=e=>{const b=e.target.closest('[data-lg]');if(b)done(b.dataset.lg)};d.querySelector('.row .btn').onclick=()=>done(null);d.addEventListener('cancel',()=>done(null));d.showModal();inp.focus()})}
+
+
+/* Générateur de commandes : modèles avec champs {{nom:Libellé=défaut}}, choix {{nom:Libellé=a|b}}, segments facultatifs [[…]] */
+const CM_BUILTIN=(()=>{let c='';const o=[];for(const l of "#Active Directory\nad-user|Informations d'un utilisateur|ps|read|1|Compte, état, verrouillage, dernière connexion, mot de passe et groupes.|Get-ADUser -Identity '{{user:Identifiant (sAMAccountName)}}' -Properties * | Select-Object Name,SamAccountName,Enabled,LockedOut,LastLogonDate,PasswordLastSet,PasswordExpired,EmailAddress,Department,Title,@{n='Groupes';e={($_.MemberOf | ForEach-Object { ($_ -split ',')[0] -replace 'CN=' }) -join ', '}}\nad-unlock|Déverrouiller un compte|ps|mod|1|Déverrouille le compte puis affiche son état.|Unlock-ADAccount -Identity '{{user:Identifiant}}'; Get-ADUser -Identity '{{user:Identifiant}}' -Properties LockedOut,BadLogonCount | Select-Object Name,LockedOut,BadLogonCount\nad-reset|Réinitialiser un mot de passe|ps|mod|1|Le nouveau mot de passe est demandé à l'exécution (il n'apparaît pas dans la commande). L'utilisateur devra le changer à la prochaine connexion.|Set-ADAccountPassword -Identity '{{user:Identifiant}}' -Reset -NewPassword (Read-Host -AsSecureString 'Nouveau mot de passe'); Set-ADUser -Identity '{{user:Identifiant}}' -ChangePasswordAtLogon $true; Unlock-ADAccount -Identity '{{user:Identifiant}}'\nad-locked|Comptes verrouillés|ps|read|1|Liste tous les comptes actuellement verrouillés.|Search-ADAccount -LockedOut | Select-Object Name,SamAccountName,LastLogonDate | Sort-Object Name\nad-groups|Groupes d'un utilisateur|ps|read|1|Groupes dont l'utilisateur est membre direct.|Get-ADPrincipalGroupMembership -Identity '{{user:Identifiant}}' | Sort-Object Name | Select-Object Name,GroupScope,GroupCategory\nad-members|Membres d'un groupe|ps|read|1|Membres du groupe, y compris ceux des groupes imbriqués.|Get-ADGroupMember -Identity '{{group:Groupe}}' -Recursive | Sort-Object Name | Select-Object Name,SamAccountName,objectClass\nad-addgroup|Ajouter un utilisateur à un groupe|ps|mod|1|Ajoute le compte au groupe puis vérifie.|Add-ADGroupMember -Identity '{{group:Groupe}}' -Members '{{user:Identifiant}}'; Get-ADPrincipalGroupMembership -Identity '{{user:Identifiant}}' | Where-Object Name -eq '{{group:Groupe}}'\nad-inactive|Comptes inactifs|ps|read|1|Comptes utilisateurs actifs sans connexion depuis le nombre de jours indiqué.|Search-ADAccount -AccountInactive -TimeSpan {{days:Jours sans connexion=90}}.00:00:00 -UsersOnly | Where-Object Enabled | Sort-Object LastLogonDate | Select-Object Name,SamAccountName,LastLogonDate\nad-pwdexp|Mots de passe bientôt expirés|ps|read|1|Comptes dont le mot de passe expire dans les prochains jours.|Get-ADUser -Filter 'Enabled -eq $true -and PasswordNeverExpires -eq $false' -Properties 'msDS-UserPasswordExpiryTimeComputed' | Select-Object Name,SamAccountName,@{n='Expire le';e={[datetime]::FromFileTime($_.'msDS-UserPasswordExpiryTimeComputed')}} | Where-Object { $_.'Expire le' -gt (Get-Date) -and $_.'Expire le' -lt (Get-Date).AddDays({{days:Dans les jours=7}}) } | Sort-Object 'Expire le'\nad-pc|Informations d'un ordinateur|ps|read|1|Système, version, adresse IP et dernière connexion d'un ordinateur du domaine.|Get-ADComputer -Identity '{{pc:Ordinateur}}' -Properties OperatingSystem,OperatingSystemVersion,LastLogonDate,IPv4Address,Description,Enabled | Select-Object Name,Enabled,OperatingSystem,OperatingSystemVersion,IPv4Address,LastLogonDate,Description\n#Réseau\nnet-port|Tester un port|ps|read|0|Vérifie qu'un hôte répond sur un port TCP (pare-feu, service arrêté…).|Test-NetConnection -ComputerName '{{host:Hôte}}' -Port {{port:Port=443}} | Select-Object ComputerName,RemoteAddress,RemotePort,TcpTestSucceeded\nnet-ping|Ping continu|cmd|read|0|Ping sans fin (Ctrl+C pour arrêter).|ping -t {{host:Hôte}}\nnet-trace|Traceroute|cmd|read|0|Chemin réseau jusqu'à l'hôte, sans résolution des noms (plus rapide).|tracert -d {{host:Hôte}}\nnet-dns|Résolution DNS|ps|read|0|Interroge le DNS, éventuellement sur un serveur précis.|Resolve-DnsName -Name '{{name:Nom à résoudre}}' -Type {{type:Type=A|AAAA|CNAME|MX|TXT|PTR|SRV|NS}}[[ -Server '{{dns:Serveur DNS (facultatif)}}']]\nnet-flush|Vider le cache DNS|cmd|mod|0|Vide le cache DNS du poste puis l'affiche.|ipconfig /flushdns && ipconfig /displaydns | more\nnet-ip|Configuration IP|ps|read|0|Adresses, passerelle et DNS de chaque carte réseau.|Get-NetIPConfiguration -Detailed | Format-List InterfaceAlias,IPv4Address,IPv4DefaultGateway,DNSServer,NetProfile\nnet-conn|Connexions établies et processus|ps|read|0|Connexions TCP ouvertes avec le processus qui les utilise.|Get-NetTCPConnection -State Established | Select-Object LocalAddress,LocalPort,RemoteAddress,RemotePort,@{n='Processus';e={(Get-Process -Id $_.OwningProcess -ErrorAction SilentlyContinue).ProcessName}} | Sort-Object RemoteAddress\nnet-listen|Qui écoute sur un port ?|ps|read|0|Processus en écoute sur un port local.|Get-NetTCPConnection -LocalPort {{port:Port=3389}} -State Listen | Select-Object LocalAddress,LocalPort,OwningProcess,@{n='Processus';e={(Get-Process -Id $_.OwningProcess).ProcessName}}\n#Services et processus\nsvc-state|État d'un service|ps|read|0|État d'un service, sur ce poste ou un poste distant.|Get-Service -ComputerName '{{host:Ordinateur=localhost}}' -Name '{{svc:Nom du service}}' | Select-Object MachineName,Name,DisplayName,Status,StartType\nsvc-restart|Redémarrer un service distant|ps|mod|1|Redémarre le service sur l'ordinateur indiqué (WinRM requis) puis affiche son état.|Invoke-Command -ComputerName '{{host:Ordinateur}}' -ScriptBlock { Restart-Service -Name '{{svc:Nom du service}}' -Force; Get-Service -Name '{{svc:Nom du service}}' }\nsvc-stopped|Services automatiques arrêtés|ps|read|0|Services en démarrage automatique qui ne tournent pas.|Get-CimInstance -ClassName Win32_Service -ComputerName '{{host:Ordinateur=localhost}}' -Filter \"StartMode='Auto' AND State<>'Running'\" | Select-Object Name,DisplayName,State,ExitCode\nproc-top|Processus les plus gourmands|ps|read|0|Processus triés par temps processeur, avec leur mémoire.|Get-Process | Sort-Object CPU -Descending | Select-Object -First {{n:Nombre=15}} Name,Id,CPU,@{n='Mémoire (Mo)';e={[math]::Round($_.WS/1MB)}}\nproc-kill|Arrêter un processus|ps|danger|0|Force l'arrêt de tous les processus portant ce nom. Le travail non enregistré est perdu.|Stop-Process -Name '{{proc:Nom du processus (sans .exe)}}' -Force\n#Système\nsys-disk|Espace disque|ps|read|0|Taille et espace libre des disques locaux d'un ordinateur.|Get-CimInstance -ClassName Win32_LogicalDisk -ComputerName '{{host:Ordinateur=localhost}}' -Filter 'DriveType=3' | Select-Object DeviceID,@{n='Taille (Go)';e={[math]::Round($_.Size/1GB,1)}},@{n='Libre (Go)';e={[math]::Round($_.FreeSpace/1GB,1)}},@{n='Libre (%)';e={[math]::Round($_.FreeSpace/$_.Size*100)}}\nsys-boot|Dernier démarrage et version|ps|read|0|Date du dernier démarrage, système et version.|Get-CimInstance -ClassName Win32_OperatingSystem -ComputerName '{{host:Ordinateur=localhost}}' | Select-Object CSName,Caption,Version,LastBootUpTime\nsys-reboot|Redémarrer avec un délai|cmd|danger|1|Redémarre l'ordinateur après le délai, avec un message aux utilisateurs connectés.|shutdown /r /m \\\\{{host:Ordinateur}} /t {{sec:Délai en secondes=300}} /c \"{{msg:Message aux utilisateurs=Redémarrage pour maintenance}}\"\nsys-abort|Annuler un redémarrage programmé|cmd|mod|1|Annule un arrêt ou redémarrage en attente.|shutdown /a /m \\\\{{host:Ordinateur}}\nsys-kb|Dernières mises à jour installées|ps|read|0|Correctifs les plus récents installés sur l'ordinateur.|Get-HotFix -ComputerName '{{host:Ordinateur=localhost}}' | Sort-Object InstalledOn -Descending | Select-Object -First {{n:Nombre=15}} HotFixID,Description,InstalledOn,InstalledBy\nsys-sessions|Sessions ouvertes|cmd|read|0|Utilisateurs connectés à un serveur (Bureau à distance compris).|query user /server:{{host:Serveur}}\nsys-logoff|Fermer une session|cmd|danger|1|Ferme la session indiquée ; le travail non enregistré de l'utilisateur est perdu.|logoff {{id:ID de session}} /server:{{host:Serveur}}\nsys-big|Plus gros fichiers d'un dossier|ps|read|0|Les fichiers les plus lourds, pour libérer de la place.|Get-ChildItem -Path '{{path:Dossier=C:\\}}' -Recurse -File -ErrorAction SilentlyContinue | Sort-Object Length -Descending | Select-Object -First {{n:Nombre=20}} FullName,@{n='Taille (Mo)';e={[math]::Round($_.Length/1MB)}},LastWriteTime\nsys-events|Erreurs récentes du journal|ps|read|0|Erreurs et événements critiques des dernières heures.|Get-WinEvent -ComputerName '{{host:Ordinateur=localhost}}' -FilterHashtable @{LogName='{{log:Journal=System|Application}}'; Level=1,2; StartTime=(Get-Date).AddHours(-{{h:Heures=24}})} -ErrorAction SilentlyContinue | Select-Object TimeCreated,ProviderName,Id,Message\nsys-gpupdate|Appliquer les stratégies de groupe|cmd|mod|0|Force l'application des GPO puis affiche celles qui s'appliquent.|gpupdate /force && gpresult /r /scope {{scope:Portée=computer|user}}\nsys-certs|Certificats qui expirent|ps|read|1|Certificats de l'ordinateur qui expirent dans les prochains jours.|Get-ChildItem -Path Cert:\\LocalMachine\\My | Where-Object { $_.NotAfter -lt (Get-Date).AddDays({{days:Dans les jours=30}}) } | Select-Object Subject,NotAfter,Thumbprint\n#Fichiers et partages\nsmb-shares|Partages d'un serveur|ps|read|1|Partages SMB et leur chemin.|Get-SmbShare -CimSession '{{host:Serveur=localhost}}' | Select-Object Name,Path,Description\nsmb-open|Qui a ouvert ce fichier ?|ps|read|1|Utilisateurs qui ont un fichier ouvert sur un serveur de fichiers.|Get-SmbOpenFile -CimSession '{{host:Serveur=localhost}}' | Where-Object Path -like '*{{f:Nom ou partie du chemin}}*' | Select-Object ClientUserName,ClientComputerName,Path,FileId\nrobo-mirror|Copie miroir (Robocopy)|cmd|danger|0|Rend la destination identique à la source : les fichiers absents de la source sont supprimés de la destination.|robocopy \"{{src:Dossier source}}\" \"{{dst:Dossier destination}}\" /MIR /R:2 /W:5 /MT:16 /LOG:\"{{logf:Fichier de log=C:\\Temp\\robocopy.log}}\"\n#Linux\nlx-health|État d'un serveur Linux|bash|read|0|Espace disque, mémoire et charge via SSH.|ssh {{user:Utilisateur=root}}@{{host:Serveur}} \"df -h; free -m; uptime\"\nlx-svc|État d'un service Linux|bash|read|0|État et derniers messages d'un service systemd via SSH.|ssh {{user:Utilisateur=root}}@{{host:Serveur}} \"systemctl status {{svc:Service}} --no-pager; journalctl -u {{svc:Service}} -n {{n:Lignes=30}} --no-pager\"".split('\n')){if(l[0]==='#'){c=l.slice(1);continue}const p=l.split('|');const[id,t,lang,risk,admin,desc]=p,cmd=p.slice(6).join('|');o.push({id:'b:'+id,t,cat:c,lang,risk,admin:admin==='1',desc,cmd,builtin:true})}return o})();
+const CM_LANG={ps:'PowerShell',cmd:'Invite de commandes',bash:'Bash (Linux)'},CM_RISK={read:'Lecture seule',mod:'Modifie la configuration',danger:'Action à risque'};
+const CM={sel:null,vals:{},q:'',cat:'',edit:null,copied:0};
+const cmAll=()=>[...CM_BUILTIN.filter(b=>!(state.cmdHide||[]).includes(b.id)),...(state.cmds||[])];
+const cmGet=id=>cmAll().find(x=>x.id===id);
+/* Champs d'un modèle, dans l'ordre d'apparition */
+function cmFields(cmd){const out=[],seen=new Set();for(const m of cmd.matchAll(/\{\{([a-zA-Z0-9_]+)(?::([^=}]*))?(?:=([^}]*))?\}\}/g)){const n=m[1];if(seen.has(n)){const f=out.find(x=>x.n===n);if(!f.l&&m[2])f.l=m[2];if(f.d===''&&m[3])f.d=m[3];continue}seen.add(n);out.push({n,l:(m[2]||'').trim(),d:m[3]||''})}
+  for(const f of out){f.opts=f.d.includes('|')?f.d.split('|'):null;f.def=f.opts?f.opts[0]:f.d;f.num=/^\d+$/.test(f.def);f.opt=/facultatif/i.test(f.l)||!!f.inOpt}
+  for(const m of cmd.matchAll(/\[\[([\s\S]*?)\]\]/g))for(const k of m[1].matchAll(/\{\{([a-zA-Z0-9_]+)/g)){const f=out.find(x=>x.n===k[1]);if(f)f.opt=true}
+  return out}
+const cmEsc=(lang,v)=>lang==='ps'?v.replace(/'/g,"''"):v;
+/* Construit la commande ; html=true pour l'aperçu coloré */
+function cmBuild(t,vals,html){const F=cmFields(t.cmd),val=n=>{const f=F.find(x=>x.n===n);const v=vals[n];return v==null?(f?f.def:''):v};
+  let c=t.cmd.replace(/\[\[([\s\S]*?)\]\]/g,(m,inner)=>{const ks=[...inner.matchAll(/\{\{([a-zA-Z0-9_]+)/g)].map(k=>k[1]);return ks.every(k=>String(val(k)).trim())?inner:''});
+  if(!html)return c.replace(/\{\{([a-zA-Z0-9_]+)[^}]*\}\}/g,(m,n)=>cmEsc(t.lang,String(val(n)).trim()));
+  const parts=[];let last=0;for(const m of c.matchAll(/\{\{([a-zA-Z0-9_]+)[^}]*\}\}/g)){parts.push(cmHl(c.slice(last,m.index),t.lang));const v=String(val(m[1])).trim(),f=F.find(x=>x.n===m[1]);parts.push(v?`<span class="v">${esc(cmEsc(t.lang,v))}</span>`:`<span class="miss">${esc(f&&f.l||m[1])}</span>`);last=m.index+m[0].length}
+  parts.push(cmHl(c.slice(last),t.lang));return parts.join('')}
+function cmHl(s,lang){let h=esc(s);if(lang==='ps')h=h.replace(/(^|[\s(;{|])([A-Z][a-z]+-[A-Za-z]+)/g,'$1<span class="k">$2</span>');return h.replace(/(-[A-Z][A-Za-z]+)/g,'<span class="k">$1</span>')}
+function cmIssues(t,vals){const F=cmFields(t.cmd),miss=[],warn=[];for(const f of F){const v=String(vals[f.n]??f.def).trim();if(!v){if(!f.opt)miss.push(f.l||f.n);continue}
+  if(f.num&&!/^\d+$/.test(v))warn.push(`« ${f.l||f.n} » doit être un nombre.`);
+  if(t.lang==='cmd'&&/[&|<>^%"]/.test(v))warn.push(`« ${f.l||f.n} » contient un caractère spécial pour l'invite de commandes (& | < > ^ % ") : vérifiez la commande avant de l'exécuter.`);
+  if(t.lang==='bash'&&/[$`"'\;|&<>]/.test(v))warn.push(`« ${f.l||f.n} » contient un caractère spécial pour le shell : vérifiez la commande avant de l'exécuter.`);
+  if(t.lang==='ps'&&/[`$"]/.test(v))warn.push(`« ${f.l||f.n} » contient $, " ou \` : vérifiez la commande avant de l'exécuter.`)}return{miss,warn}}
+function renderCm(){const all=cmAll(),cats=[...new Set(all.map(x=>x.cat))];$('cmCat').innerHTML=`<option value="">Toutes les catégories</option><option value="__fav"${CM.cat==='__fav'?' selected':''}>Favoris</option>${cats.map(c=>`<option${CM.cat===c?' selected':''}>${esc(c)}</option>`).join('')}`;
+  if(!CM.sel||!cmGet(CM.sel))CM.sel=(state.cmdFav||[])[0]&&cmGet(state.cmdFav[0])?state.cmdFav[0]:all[0].id;cmList();if(CM.edit)cmEditDraw();else cmPane();cmHist()}
+function cmList(){const w=fold(CM.q).split(/\s+/).filter(Boolean),fav=state.cmdFav||[];const l=cmAll().filter(t=>(CM.cat==='__fav'?fav.includes(t.id):!CM.cat||t.cat===CM.cat)&&w.every(x=>fold(`${t.t} ${t.cat} ${t.desc} ${t.cmd} ${CM_LANG[t.lang]}`).includes(x)));
+  const groups=[];for(const t of l){let g=groups.find(x=>x[0]===t.cat);if(!g){g=[t.cat,[]];groups.push(g)}g[1].push(t)}
+  $('cmList').innerHTML=l.length?groups.map(([c,ts])=>`<div class="cmgrp">${esc(c)}</div>${ts.map(t=>`<button type="button" class="cmrow" data-cm="${esc(t.id)}" aria-current="${t.id===CM.sel}"><span class="cmlang ${t.lang}">${t.lang==='ps'?'PS':t.lang==='cmd'?'CMD':'SH'}</span><span>${esc(t.t)}</span>${fav.includes(t.id)?'<span class="cmstar" aria-label="Favori">★</span>':''}</button>`).join('')}`).join(''):'<div class="tqempty"><b>Aucune commande</b>Essayez un autre mot, ou créez votre modèle.</div>'}
+function cmPane(){const t=cmGet(CM.sel);if(!t){$('cmPane').innerHTML='';return}const F=cmFields(t.cmd),vals=CM.vals[t.id]||(CM.vals[t.id]={}),iss=cmIssues(t,vals),fav=(state.cmdFav||[]).includes(t.id),rv=state.cmdVals||{};
+  $('cmPane').innerHTML=`<div class="cmhead"><h2>${esc(t.t)}</h2><button class="btn" type="button" data-ca="fav" aria-pressed="${fav}">${fav?'★ Favori':'☆ Favori'}</button><button class="btn" type="button" data-ca="dup">${t.builtin?'Personnaliser':'Dupliquer'}</button>${t.builtin?'':'<button class="btn" type="button" data-ca="edit">Modifier</button><button class="btn" type="button" data-ca="del">Supprimer</button>'}</div>
+   <div class="cmbadges"><span class="cmbadge">${esc(CM_LANG[t.lang]||t.lang)}</span><span class="cmbadge ${t.risk}">${esc(CM_RISK[t.risk]||'')}</span>${t.admin?'<span class="cmbadge">Droits administrateur</span>':''}<span class="cmbadge">${esc(t.cat)}</span>${t.builtin?'':'<span class="cmbadge">Mon modèle</span>'}</div>
+   <p class="cmhelp" style="margin:0">${esc(t.desc||'')}</p>
+   ${F.length?`<div class="cmfields">${F.map(f=>{const v=vals[f.n]??f.def,dl=(rv[f.n]||[]).filter(x=>x!==v);return `<label class="f">${esc(f.l||f.n)}${f.opt?' <small class="since">facultatif</small>':''}${f.opts?`<select data-cf="${esc(f.n)}">${f.opts.map(o=>`<option${o===v?' selected':''}>${esc(o)}</option>`).join('')}</select>`:`<input type="text" data-cf="${esc(f.n)}" value="${esc(v)}" ${f.num?'inputmode="numeric"':''} list="cmdl-${esc(f.n)}" autocomplete="off" spellcheck="false" class="${!String(v).trim()&&!f.opt?'bad':''}">${dl.length?`<datalist id="cmdl-${esc(f.n)}">${dl.map(x=>`<option value="${esc(x)}">`).join('')}</datalist>`:''}`}</label>`}).join('')}</div>`:''}
+   <div class="cmcode" id="cmOut" aria-live="polite">${cmBuild(t,vals,true)}</div>
+   ${iss.miss.length?`<p class="since" style="margin:0">À remplir : ${esc(iss.miss.join(', '))}.</p>`:''}${iss.warn.map(w=>`<div class="cmwarn soft">${esc(w)}</div>`).join('')}
+   ${t.risk==='danger'?`<div class="cmwarn"><b>Attention :</b> ${esc(t.desc)} Vérifiez l'ordinateur et les valeurs avant d'exécuter.</div>`:''}
+   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap"><button class="btn primary" type="button" data-ca="copy"${iss.miss.length?' disabled':''}>Copier la commande</button><button class="btn" type="button" data-ca="jour"${iss.miss.length?' disabled':''}>Copier et noter au journal</button><button class="btn link" type="button" data-ca="reset">Valeurs par défaut</button></div>
+   <p class="cmhelp" style="margin-top:10px">Vesper ne lance pas la commande : collez-la dans ${t.lang==='ps'?'PowerShell':t.lang==='cmd'?'l\'invite de commandes':'un terminal'}${t.admin?' ouvert en administrateur':''}.</p>`}
+function cmHist(){const h=state.cmdHist||[];$('cmHist').innerHTML=h.length?`<div class="dbgcard"><div class="row" style="align-items:center"><h3 style="margin:0;flex:1">Récemment copiées</h3><button class="btn link" type="button" data-ca="hclear">Vider</button></div><div class="cmhist" style="margin-top:8px">${h.slice(0,10).map((x,i)=>`<article><code title="${esc(x.c)}">${esc(x.c)}</code><small>${esc(x.t)} · ${new Date(x.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}</small><button class="btn link" type="button" data-ca="hcopy" data-i="${i}">Copier</button></article>`).join('')}</div></div>`:''}
+async function cmCopy(note){const t=cmGet(CM.sel),vals=CM.vals[t.id]||{},c=cmBuild(t,vals,false);
+  try{await navigator.clipboard.writeText(c)}catch(e){toast('Copie impossible');return}
+  const rv={...(state.cmdVals||{})};for(const f of cmFields(t.cmd)){const v=String(vals[f.n]??'').trim();if(v&&v!==f.def)rv[f.n]=[v,...(rv[f.n]||[]).filter(x=>x!==v)].slice(0,8)}state.cmdVals=rv;
+  state.cmdHist=[{c,t:t.t,at:Date.now()},...(state.cmdHist||[]).filter(x=>x.c!==c)].slice(0,30);
+  if(note){state.entries.push({id:uid(),created:Date.now(),date:today(),flux:'Run',categorie:L('cats')[0],nom:t.t,statut:L('stats')[0],duree:0,commentaire:c.slice(0,500)});toast('Commande copiée et notée au journal')}else toast('Commande copiée');
+  commit();cmHist()}
+$('cmQ').addEventListener('input',ev=>{CM.q=ev.target.value;cmList()});
+$('cmCat').addEventListener('input',ev=>{CM.cat=ev.target.value;cmList()});
+$('cmList').addEventListener('click',ev=>{const b=ev.target.closest('[data-cm]');if(!b)return;CM.sel=b.dataset.cm;CM.edit=null;cmList();cmPane();if(matchMedia('(max-width:980px)').matches)$('cmPane').scrollIntoView({behavior:'smooth'})});
+$('cmPane').addEventListener('input',ev=>{const f=ev.target.closest('[data-cf]');if(f){const t=cmGet(CM.sel);(CM.vals[t.id]||(CM.vals[t.id]={}))[f.dataset.cf]=f.value;const iss=cmIssues(t,CM.vals[t.id]);$('cmOut').innerHTML=cmBuild(t,CM.vals[t.id],true);f.classList.toggle('bad',!f.value.trim()&&iss.miss.includes(f.closest('label').firstChild.textContent.trim()));
+  for(const b of $('cmPane').querySelectorAll('[data-ca=copy],[data-ca=jour]'))b.disabled=!!iss.miss.length;clearTimeout(CM.rt);CM.rt=setTimeout(()=>{const a=document.activeElement,id=a&&a.dataset.cf,pos=a&&a.selectionStart;cmPane();if(id){const n=$('cmPane').querySelector(`[data-cf="${CSS.escape(id)}"]`);if(n){n.focus();if(n.setSelectionRange&&pos!=null)n.setSelectionRange(pos,pos)}}},700)}
+  if(CM.edit)cmEditInput(ev)});
+$('cmPane').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&(ev.ctrlKey||ev.metaKey)&&ev.target.closest('[data-cf]')){ev.preventDefault();const b=$('cmPane').querySelector('[data-ca=copy]');if(b&&!b.disabled)b.click()}});
+$('cmHist').addEventListener('click',ev=>{const b=ev.target.closest('[data-ca]');if(!b)return;if(b.dataset.ca==='hclear'){state.cmdHist=[];commit();cmHist()}if(b.dataset.ca==='hcopy'){const x=(state.cmdHist||[])[+b.dataset.i];if(x)navigator.clipboard.writeText(x.c).then(()=>toast('Commande copiée'),()=>toast('Copie impossible'))}});
+$('cmPane').addEventListener('click',ev=>{const b=ev.target.closest('[data-ca]');if(!b)return;const a=b.dataset.ca,t=cmGet(CM.sel);
+  if(a==='copy')return cmCopy(false);if(a==='jour')return cmCopy(true);
+  if(a==='reset'){CM.vals[t.id]={};return cmPane()}
+  if(a==='fav'){const f=state.cmdFav||[];state.cmdFav=f.includes(t.id)?f.filter(x=>x!==t.id):[t.id,...f];commit();cmList();return cmPane()}
+  if(a==='dup'){CM.edit={id:null,t:t.builtin?t.t:t.t+' (copie)',cat:t.builtin?'Mes commandes':t.cat,lang:t.lang,risk:t.risk,admin:t.admin,desc:t.desc,cmd:t.cmd,err:''};return cmEditDraw()}
+  if(a==='edit'){CM.edit={...t,err:''};return cmEditDraw()}
+  if(a==='del'){const id=t.id;CM.sel=null;undoable('Modèle supprimé',()=>{state.cmds=(state.cmds||[]).filter(x=>x.id!==id);state.cmdFav=(state.cmdFav||[]).filter(x=>x!==id)});return renderCm()}
+  if(a==='ecancel'){CM.edit=null;return cmPane()}
+  if(a==='esave'){const e=CM.edit;e.err=!e.t.trim()?'Donnez un nom au modèle.':!e.cmd.trim()?'La commande est vide.':'';if(e.err)return cmEditDraw();
+    const v={id:e.id||'u:'+uid(),t:e.t.trim(),cat:e.cat.trim()||'Mes commandes',lang:e.lang,risk:e.risk,admin:!!e.admin,desc:e.desc.trim(),cmd:e.cmd.trim()};
+    state.cmds=[...(state.cmds||[]).filter(x=>x.id!==v.id),v];commit();CM.edit=null;CM.sel=v.id;toast('Modèle enregistré');return renderCm()}});
+function cmEditInput(ev){const k=ev.target.dataset.ce;if(!k)return;CM.edit[k]=ev.target.type==='checkbox'?ev.target.checked:ev.target.value;if(k==='cmd'){const F=cmFields(CM.edit.cmd);$('ceFields').textContent=F.length?'Champs détectés : '+F.map(f=>f.l||f.n).join(', '):'Aucun champ détecté.'}}
+function cmEditDraw(){const e=CM.edit,cats=[...new Set(cmAll().map(x=>x.cat))],F=cmFields(e.cmd);
+  $('cmPane').innerHTML=`<div class="cmedit"><h2 style="margin:0 0 8px">${e.id?'Modifier le modèle':'Nouveau modèle'}</h2>
+   <div class="wzgrid"><label class="f">Nom<input type="text" data-ce="t" value="${esc(e.t)}" maxlength="120"></label><label class="f">Catégorie<input type="text" data-ce="cat" value="${esc(e.cat)}" list="cmCats" maxlength="60"><datalist id="cmCats">${cats.map(c=>`<option value="${esc(c)}">`).join('')}</datalist></label></div>
+   <div class="wzgrid xd3"><label class="f">Langage<select data-ce="lang">${Object.entries(CM_LANG).map(([k,n])=>`<option value="${k}"${e.lang===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="f">Effet<select data-ce="risk">${Object.entries(CM_RISK).map(([k,n])=>`<option value="${k}"${e.risk===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="check" style="align-self:end"><input type="checkbox" data-ce="admin"${e.admin?' checked':''}>Droits administrateur</label></div>
+   <label class="f">Description<input type="text" data-ce="desc" value="${esc(e.desc||'')}" maxlength="300"></label>
+   <label class="f">Commande<textarea data-ce="cmd" spellcheck="false">${esc(e.cmd)}</textarea></label>
+   <p class="since" id="ceFields" style="margin:0">${F.length?'Champs détectés : '+esc(F.map(f=>f.l||f.n).join(', ')):'Aucun champ détecté.'}</p>
+   <p class="cmhelp">Champ : <code>{{serveur:Nom du serveur}}</code> · avec valeur par défaut : <code>{{port:Port=443}}</code> · liste de choix : <code>{{type:Type=A|MX|TXT}}</code> · partie retirée si le champ est vide : <code>[[ -Server '{{dns:Serveur DNS}}']]</code>. Un même nom réutilisé ne demande la valeur qu'une fois. En PowerShell, les apostrophes saisies sont doublées automatiquement.</p>
+   <p class="tkerr">${esc(e.err||'')}</p>
+   <div class="row" style="gap:8px"><button class="btn primary" type="button" data-ca="esave">Enregistrer le modèle</button><button class="btn" type="button" data-ca="ecancel">Annuler</button></div></div>`}
+$('cmNew').onclick=()=>{CM.edit={id:null,t:'',cat:'Mes commandes',lang:'ps',risk:'read',admin:false,desc:'',cmd:'',err:''};cmEditDraw();$('cmPane').querySelector('[data-ce=t]').focus()};
 
 const cnAdd=a=>state.checks.push({id:uid(),created:Date.now(),date:ui.chk,source:'Centreon',hote:a.host,service:a.service,statut:cnStat(a.status),message:a.info});
 function cnFoldSet(k){const m={...(prefs().cnFold||{})};if(m[k])delete m[k];else m[k]=1;setPref('cnFold',m);cnDraw(k);const b=$(k==='itop'?'itPanel':'cnPanel').querySelector('.cnfold');if(b)b.focus()}
@@ -3394,6 +4223,49 @@ function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'',pv=prodVerOf(a),p
 function xText(a){const g=a.ai,n=a.nvd;return[`${a.cve} : ${g.titre}`,`${a.tool}${a.ver?' '+a.ver:''}, version installée concernée : ${g.version_installee_concernee}`,n&&n.score!=null?`CVSS ${n.cvssv} : ${n.score} ${n.sev}`:'',n&&n.kev?'Exploitée activement selon la CISA (KEV)':'','',
   ...[['Résumé',g.resume],['Versions affectées',g.versions_affectees],['Version installée',g.justification_version],['Conditions d\'exploitation',g.conditions],['Exploitation connue',g.exploitation],['Impact',g.impact],['Correctif',g.correctif],['Contournement',g.contournement]].filter(([,v])=>nd(v)).map(([k,v])=>`${k} : ${v}`),
   g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',`Analyse rédigée par Gemini, à vérifier. https://nvd.nist.gov/vuln/detail/${a.cve}`].filter((x,i,l)=>x||l[i-1]).join('\n').trim()}
+
+/* Ticket de correction iTop depuis une analyse CVE envoyée dans DefectDojo */
+const XT={orgs:null,teams:null};
+const TK_URG=[[1,'Critique'],[2,'Haute'],[3,'Moyenne'],[4,'Basse']],TK_IMP=[[1,'Un département'],[2,'Un service'],[3,'Une personne']];
+function xTkDraft(a){const n=a.nvd,g=a.ai,sv=(n&&n.sev||String(g.severite||'')).toUpperCase(),pv=prodVerOf(a),iv=invFind(a.tool),c=prefs().itCorr||{};
+  const pri={CRITICAL:[1,2],HIGH:[2,2],MEDIUM:[3,3],LOW:[4,3]}[sv]||[3,3];
+  const text=[`Appliquer le correctif de la vulnérabilité ${a.cve} : ${g.titre}`,'',`Outil : ${a.tool}${pv?' '+pv+' (version en production)':''}`,n&&n.score!=null?`Gravité : CVSS ${n.score} (${SEV_FR[sv]||sv})`:nd(g.severite)&&`Gravité : ${g.severite}`,
+    n&&n.pub?`Publiée le ${fDay(n.pub)}`:'',nd(g.versions_affectees)&&`Versions affectées : ${g.versions_affectees}`,iv&&iv.lieu?`Machines concernées : ${iv.lieu}`:'',n&&n.kev?'Exploitation active connue (catalogue CISA KEV).':'','',
+    nd(g.correctif)&&`Correctif : ${g.correctif}`,nd(g.contournement)&&`Contournement : ${g.contournement}`,g.recommandations&&g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',
+    `Finding DefectDojo n° ${a.dd.id} : ${a.dd.link}`,`Fiche NVD : https://nvd.nist.gov/vuln/detail/${a.cve}`].filter(x=>typeof x==='string').join('\n').replace(/\n{3,}/g,'\n\n').trim();
+  return{cls:c.cls||'UserRequest',org:c.org||0,team:c.team||0,caller:c.caller||0,callerName:c.callerName||'',q:'',people:[],urg:pri[0],imp:pri[1],title:`Appliquer le correctif ${a.cve} - ${a.tool}${pv?' '+pv:''}`.slice(0,250),text,note:true,err:'',busy:false}}
+async function xTkLoad(){const c=cnCfg('itop');for(const k of['orgs','teams'])if(!XT[k]){try{const r=await cnCall('itopref',c,{kind:k}),j=await r.json();if(!r.ok)throw new Error(j.error);XT[k]=j.items}catch(e){if(ui.xTkD)ui.xTkD.err=`Liste iTop indisponible (${k==='orgs'?'organisations':'équipes'}) : ${e.message}`;XT[k]=null}}
+  const d=ui.xTkD;if(d&&!d.org&&XT.orgs&&XT.orgs.length===1)d.org=+XT.orgs[0].id;xTkRedraw()}
+function xTkRedraw(){const f=$('xTkF');if(!f||!ui.xTkD)return;const q=document.activeElement&&document.activeElement.id==='xTkQ';f.outerHTML=xTkForm(xCur());if(q){const i=$('xTkQ');i.focus();i.setSelectionRange(i.value.length,i.value.length)}}
+function xTkForm(a){const d=ui.xTkD,ur=d.cls==='UserRequest';
+  const sel=(k,l,v,ph)=>`<select data-t="${k}"${l?'':' disabled'}><option value="0">${l?ph:'Chargement…'}</option>${(l||[]).map(x=>`<option value="${x.id}"${+x.id===+v?' selected':''}>${esc(x.name)}${x.sub?' ('+esc(x.sub)+')':''}</option>`).join('')}</select>`;
+  return `<form class="xsend" id="xTkF" autocomplete="off"><h3>Ticket de correction iTop</h3>
+   <div class="wzgrid xd3"><label class="f">Type<select data-t="cls">${[['UserRequest','Demande'],['NormalChange','Changement normal'],['RoutineChange','Changement de routine']].map(([k,n])=>`<option value="${k}"${d.cls===k?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label class="f">Organisation${sel('org',XT.orgs,d.org,'Choisir')}</label><label class="f">Équipe (facultatif)${sel('team',XT.teams,d.team,'Aucune')}</label></div>
+   <label class="f">Demandeur${ur?'':' (facultatif)'}<input type="search" id="xTkQ" data-t="q" value="${esc(d.q)}" placeholder="${d.caller?esc(d.callerName)+' (tapez pour changer)':'Nom ou e-mail, 2 lettres au moins'}"></label>
+   ${d.caller?`<p class="since" style="margin:2px 0 0">Demandeur : <b>${esc(d.callerName)}</b></p>`:''}
+   ${d.people.length?`<div class="tkpeople">${d.people.map(p=>`<button type="button" class="btn link" data-x="tkpick" data-id="${esc(p.id)}" data-n="${esc(p.name)}" data-org="${esc(p.org||'')}">${esc(p.name)}${p.sub?' · '+esc(p.sub):''}</button>`).join('')}</div>`:''}
+   ${ur?`<div class="wzgrid"><label class="f">Urgence<select data-t="urg">${TK_URG.map(([k,n])=>`<option value="${k}"${d.urg===k?' selected':''}>${n}</option>`).join('')}</select></label><label class="f">Impact<select data-t="imp">${TK_IMP.map(([k,n])=>`<option value="${k}"${d.imp===k?' selected':''}>${n}</option>`).join('')}</select></label></div>`:''}
+   <label class="f">Titre<input type="text" data-t="title" maxlength="250" value="${esc(d.title)}"></label>
+   <label class="f">Description<textarea data-t="text" style="min-height:200px">${esc(d.text)}</textarea></label>
+   ${cnOn('dojo')?`<label class="check"><input type="checkbox" data-t="note"${d.note?' checked':''}>Ajouter la référence du ticket en note sur le finding DefectDojo n° ${esc(a.dd.id)}</label>`:''}
+   <p class="lockerr" role="alert">${esc(d.err)}</p>
+   <div class="row" style="margin-top:8px"><button class="btn primary" type="button" data-x="tkgo"${d.busy?' disabled':''}>${d.busy?'Création en cours…':'Créer le ticket dans iTop'}</button><button class="btn" type="button" data-x="tkcancel">Annuler</button></div></form>`}
+let xTkQT=0;
+$('v-cve').addEventListener('input',ev=>{const e=ev.target.closest('[data-t]');if(!e||!ui.xTkD)return;const d=ui.xTkD,k=e.dataset.t;
+  d[k]=e.type==='checkbox'?e.checked:['org','team','urg','imp'].includes(k)?+e.value:e.value;
+  if(k==='cls')xTkRedraw();
+  if(k==='q'){clearTimeout(xTkQT);xTkQT=setTimeout(async()=>{const q=d.q.trim();if(q.length<2){d.people=[];return xTkRedraw()}
+    try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'persons',text:q}),j=await r.json();if(!r.ok)throw new Error(j.error);if(ui.xTkD===d&&d.q.trim()===q){d.people=j.items;if(!j.items.length)d.err='Aucune personne trouvée.';else d.err='';xTkRedraw()}}catch(err){d.err='Recherche impossible : '+err.message;xTkRedraw()}},300)}});
+async function xTkSubmit(){const a=xCur(),d=ui.xTkD;if(!a||!d)return;d.err='';
+  if(!d.org)d.err='Choisissez l\'organisation.';else if(d.cls==='UserRequest'&&!d.caller)d.err='Choisissez le demandeur (recherche par nom).';else if(!d.title.trim()||!d.text.trim())d.err='Le titre et la description sont obligatoires.';
+  if(d.err)return xTkRedraw();d.busy=true;xTkRedraw();lastUse=Date.now();
+  try{const r=await cnCall('itopcreate',cnCfg('itop'),{class:d.cls,org:d.org,caller:d.caller,team:d.team,urgency:d.urg,impact:d.imp,title:d.title,text:d.text}),j=await r.json();if(!r.ok)throw new Error(j.error);
+    a.itop={class:j.class,id:j.id,ref:j.ref||('#'+j.id),link:j.link,at:Date.now()};setPref('itCorr',{cls:d.cls,org:d.org,team:d.team,caller:d.caller,callerName:d.callerName});commit();
+    let msg=`Ticket ${a.itop.ref} créé dans iTop`;
+    if(d.note&&cnOn('dojo')){try{const r2=await cnCall('dojo',cnCfg('dojo'),{kind:'note',findingId:a.dd.id,text:`Ticket de correction iTop ${a.itop.ref} : ${a.itop.link}`}),j2=await r2.json();if(!r2.ok)throw new Error(j2.error);msg+=', note ajoutée au finding'}catch(e){msg+=`, note non ajoutée au finding (${e.message})`}}
+    ui.xTk=null;ui.xTkD=null;renderCve();toast(msg);if(cnOn('itop'))cnLoad('itop',true)}
+  catch(e){d.busy=false;d.err=e.message;xTkRedraw()}}
 function xSendForm(){const d=ui.xDraft,c=cnCfg('dojo');return `<form class="xsend" id="xSendF" autocomplete="off"><h3>Envoi vers DefectDojo</h3>
   <div class="xdest"><h4>Destination du finding</h4>
    <div class="wzgrid xd3"><label class="f">Produit<select data-xd="products" disabled><option>Chargement…</option></select></label><label class="f">Engagement<select data-xd="engagements" disabled></select></label><label class="f">Test<select data-xd="tests" disabled></select></label></div>
@@ -3412,7 +4284,7 @@ function xCard(a){const n=a.nvd,g=a.ai,sv=n&&n.sev||String(g.severite||'').toUpp
   const vc={Oui:['yes','concernée'],Non:['no','non concernée']}[g.version_installee_concernee]||['unk','à vérifier'];
   const sec=(t,v)=>nd(v)?`<div class="xsec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
   const cwe=n&&n.cwe.length?n.cwe.join(', '):nd(g.cwe),u=g.meta,m=a.meta,tk=m.u||{};
-  const dd=a.dd?`<span class="vok">Envoyée dans DefectDojo, finding n° ${esc(a.dd.id)}</span><button class="btn" data-x="ddopen">Ouvrir le finding</button>`
+  const dd=a.dd?`<span class="vok">Envoyée dans DefectDojo, finding n° ${esc(a.dd.id)}</span><button class="btn" data-x="ddopen">Ouvrir le finding</button>${a.itop?`<span class="vok">Ticket de correction ${esc(a.itop.ref)}</span>${a.itop.class==='UserRequest'?'<button class="btn" data-x="tkman">Gérer</button>':''}<button class="btn link" data-x="tkweb">Ouvrir dans iTop</button>`:cnOn('itop')&&ui.xTk!==a.id?'<button class="btn primary" data-x="tkprep">Créer un ticket de correction dans iTop</button>':''}`
     :cnOn('dojo')?(ui.xSend===a.id?'':'<button class="btn primary" data-x="prep">Préparer l\'envoi vers DefectDojo</button>'):'<button class="btn" data-x="ddcfg">Connecter DefectDojo</button>';
   return `<article class="xcard"><div class="xhead"><h2>${esc(a.cve)}</h2>${sev?`<span class="sev ${sev}">${esc((n&&n.score!=null?n.score+' ':'')+SEV_FR[sev])}</span>`:''}${a.ver?`<span class="xver ${vc[0]}">Version ${esc(a.ver)} ${vc[1]}</span>`:''}</div>
    <p class="xtitle">${esc(g.titre)}</p>
@@ -3425,7 +4297,7 @@ function xCard(a){const n=a.nvd,g=a.ai,sv=n&&n.sev||String(g.severite||'').toUpp
     ${sec('Fiabilité de l\'analyse',[g.confiance&&'Confiance '+g.confiance.toLowerCase(),nd(g.limites)].filter(Boolean).join('. '))}
     ${n&&n.refs.length?`<div class="xsec"><h4>Références</h4><div class="xrefs">${n.refs.map((r,i)=>`<button class="btn link" data-x="ref" data-i="${i}" title="${esc(r)}">${esc(r.replace(/^https?:\/\//,''))}</button>`).join('')}</div></div>`:''}</div>
    <div class="row xact">${dd}<button class="btn" data-x="copy">Copier</button><button class="btn" data-x="nvd">Ouvrir sur la NVD</button><button class="btn link del" data-x="del">Supprimer</button></div>
-   ${ui.xSend===a.id?xSendForm():''}
+   ${ui.xSend===a.id?xSendForm():''}${ui.xTk===a.id&&ui.xTkD?xTkForm(a):''}
    <details class="xdet"><summary>Détails de la génération</summary><table>${[['Modèle demandé',m.model],['Modèle utilisé',m.version||'Non indiqué'],['Durée',(m.ms/1000).toFixed(1).replace('.',',')+' s'],['Jetons en entrée',num(tk.promptTokenCount)],['Jetons en sortie',num(tk.candidatesTokenCount)],['Jetons au total',num(tk.totalTokenCount)]].map(([k,v])=>`<tr><th scope="row">${k}</th><td>${esc(v)}</td></tr>`).join('')}</table>
     <label class="f">Texte envoyé à Gemini<textarea readonly spellcheck="false">${esc(m.sent)}</textarea></label></details></article>`}
 function renderCve(){if(!session)return;const b=$('xGo');b.disabled=XV.busy;b.textContent=XV.busy?XV.step:'Analyser';
@@ -3449,6 +4321,12 @@ $('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-
   if(k==='del')undoable('Analyse supprimée',()=>{state.cves=state.cves.filter(x=>x.id!==a.id);ui.xSel=null;ui.xSend=null});
   if(k==='prep'){const c=cnCfg('dojo');ui.xSend=a.id;ui.xDraft={...xDraft(a),dest:{test:c.test||0,label:c.testLabel||'',prod:c.prod||'',eng:c.eng||'',def:false}};ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
   if(k==='cancel'){ui.xSend=null;ui.xDraft=null;renderCve()}
+  if(k==='tkweb')favOpen({target:a.itop.link,name:a.itop.ref});
+  if(k==='tkman')tkOpen(a.itop.class,a.itop.id);
+  if(k==='tkprep'){ui.xTk=a.id;ui.xTkD=xTkDraft(a);renderCve();xTkLoad();const f=$('xTkF');if(f)f.scrollIntoView({block:'start',behavior:'smooth'})}
+  if(k==='tkcancel'){ui.xTk=null;ui.xTkD=null;renderCve()}
+  if(k==='tkpick'){const d=ui.xTkD;d.caller=+b.dataset.id;d.callerName=b.dataset.n;d.people=[];d.q='';d.err='';if(!d.org&&b.dataset.org)d.org=+b.dataset.org;xTkRedraw()}
+  if(k==='tkgo')xTkSubmit()
   if(k==='force'){ui.xForce=true;xSubmit()}});
 /* Vues de l'onglet Analyse CVE */
 $('xViews').addEventListener('click',ev=>{const b=ev.target.closest('[data-xv]');if(!b)return;ui.xView=b.dataset.xv;renderCve()});
@@ -3810,6 +4688,9 @@ const TAB_INFO={journal:['Journal','Vos tâches du jour : flux Run ou Build, cat
  rss:['Flux RSS','Un lecteur de flux pour suivre vos sites, avec Korben déjà ajouté.'],
  watch:['Veille','Alertes CERT-FR, bulletins Microsoft, vulnérabilités, mises à jour et état des services.'],
  cve:['Analyse CVE','Fiche d\'une CVE pour un outil et sa version, rédigée par Gemini à partir de la NVD, analyse en lot, envoi et suivi dans DefectDojo.'],
+ cmds:['Commandes','Générateur de commandes PowerShell, CMD et Linux à partir de modèles à remplir, prêtes à copier.'],
+ debug:['Debug','Outils de diagnostic du poste : enregistrement de l\'activité des processus et observateur d\'événements Windows.'],
+ tickets:['Tickets iTop','Gestion complète de vos tickets iTop : files de tickets, échanges, affectation, résolution, pièces jointes et création.'],
  inv:['Inventaire','Vos logiciels, systèmes et équipements avec leur version, réutilisés par la Veille et l\'analyse CVE.'],
  stats:['Statistiques','Temps par période, répartition Run et Build, catégories et sujets récurrents.']};
 const WZ={i:0,steps:[]};
@@ -3865,19 +4746,19 @@ const ACCENTS={bleu:['Bleu','#3F5FE0','#8AA4FF'],indigo:['Indigo','#4B4FC9','#A3
 const T=(n,g,m,bg,pa,ink,acc,acc2,font,d,pal)=>({n,g,m,bg,pa,ink,acc,acc2,font,d,pal:!!pal});
 const SANS='"Segoe UI",sans-serif',SERIF='Georgia,serif',MONO='Consolas,monospace';
 const THEMES={
- dark:T('Classique','base','dark','#12161F','#242C3F','#E8ECF4','','',SANS,'Le bleu nuit d\'origine de Vesper'),
- light:T('Clair','base','light','#EEF1F7','#FFFFFF','#1A2233','','',SANS,'Lumineux et sobre'),
- sombre:T('Sombre','base','dark','#0E0F11','#212428','#ECEDEF','','',SANS,'Noir profond et gris neutres',1),
- dracula:T('Dracula','style','dark','#282A36','#44475A','#F8F8F2','#BD93F9','#FF79C6',SANS,'La palette des développeurs, violet et rose',1),
- noel:T('Christmas','style','dark','#0D2318','#1A4230','#F7F1E3','#D7263D','#F2C14E',SERIF,'Sapin, rouge et or, flocons de neige',1),
- paques:T('Easter','style','light','#FFF8EC','#F4EEFB','#3B2E4A','#8E5CC7','#7A48B5',SANS,'Œufs pastel, lilas et jaune poussin',1),
- stpatrick:T('St Patrick','style','light','#EDF6EE','#E2F0E4','#12341F','#187A42','#187A42',SANS,'Vert trèfle et or',1),
- aero:T('Frutiger Aero','style','light','linear-gradient(180deg,#3FB3F0,#DDF4FF 60%,#8FD45A)','rgba(255,255,255,.75)','#0B2B45','#1683D8','#0F6CB8','"Segoe UI",sans-serif','Ciel, bulles et boutons en verre brillant',1),
- glassy:T('Glassy','style','dark','radial-gradient(60% 70% at 15% 20%,#FF5E8A,transparent 70%),radial-gradient(60% 70% at 90% 20%,#5E5CE6,transparent 70%),radial-gradient(70% 70% at 80% 100%,#0A84FF,transparent 70%),#1B1033','rgba(255,255,255,.22)','#FFFFFF','#0A84FF','#64D2FF','-apple-system,"Segoe UI Variable Display","Segoe UI",sans-serif','Verre dépoli façon iPhone, pilules arrondies',1),
- eighties:T('Années 80','style','dark','linear-gradient(180deg,#0B001A,#2A0050 50%,#FF4F9A 78%,#140028 78%)','#3A0E68','#FDF0FF','#FF2BD6','#00E5FF','"Arial Black",Impact,sans-serif','Synthwave : néons, soleil couchant et grille',1)};
+ dark:T('Espace','base','dark','radial-gradient(1px 1px at 20% 30%,#fff,transparent),radial-gradient(1px 1px at 70% 60%,#fff,transparent),radial-gradient(60% 50% at 85% 0%,#4B3AA8,transparent 70%),#070B1A','rgba(30,38,70,.95)','#E9EDFB','','',SANS,'Univers cosmique : nuit étoilée et nébuleuses, accent au choix',1),
+ light:T('Banquise','base','light','linear-gradient(180deg,#BFEFE4,#DCEEF8 40%,#F8FBFD)','#FFFFFF','#13283A','','',SANS,'Univers polaire : glace, neige et aurore, accent au choix',1),
+ sombre:T('Volcan','style','dark','radial-gradient(90% 60% at 50% 120%,#FF5014,transparent 65%),#110C0B','#2A1E1A','#F6ECE6','#FF5A1F','#FFB020','"Bahnschrift","Segoe UI",sans-serif','Univers volcanique : basalte, braises et coulées de lave',1),
+ dracula:T('Gothique','style','dark','radial-gradient(circle at 80% 22%,#F8F8F2 0 7px,transparent 8px),#1E1F29','#44475A','#F8F8F2','#BD93F9','#FF79C6','Georgia,serif','Univers gothique : château sous la lune, violet et rose (palette Dracula)',1),
+ noel:T('Christmas','style','light','repeating-linear-gradient(-45deg,#D4202C 0 10px,#FFFFFF 10px 20px)','#FFFFFF','#3A1014','#D4202C','#C0111F','"Segoe UI Black","Segoe UI",sans-serif','Univers de Noël : canne à sucre rouge et blanche',1),
+ paques:T('Easter','style','light','#FFF8EC','#F4EEFB','#3B2E4A','#8E5CC7','#7A48B5',SANS,'Univers de Pâques : œufs pastel, lilas et jaune poussin',1),
+ stpatrick:T('St Patrick','style','light','#EDF6EE','#E2F0E4','#12341F','#187A42','#187A42',SANS,'Univers irlandais : vert trèfle et or',1),
+ aero:T('Frutiger Aero','style','light','linear-gradient(180deg,#3FB3F0,#DDF4FF 60%,#8FD45A)','rgba(255,255,255,.75)','#0B2B45','#1683D8','#0F6CB8','"Segoe UI",sans-serif','Univers Frutiger Aero : ciel, bulles et boutons en verre brillant',1),
+ glassy:T('Glassy','style','dark','radial-gradient(60% 70% at 15% 20%,#FF5E8A,transparent 70%),radial-gradient(60% 70% at 90% 20%,#5E5CE6,transparent 70%),radial-gradient(70% 70% at 80% 100%,#0A84FF,transparent 70%),#1B1033','rgba(255,255,255,.22)','#FFFFFF','#0A84FF','#64D2FF','-apple-system,"Segoe UI Variable Display","Segoe UI",sans-serif','Univers du verre : verre dépoli façon iPhone, pilules arrondies',1),
+ eighties:T('Synthwave','style','dark','linear-gradient(180deg,#0B001A,#2A0050 50%,#FF4F9A 78%,#140028 78%)','#3A0E68','#FDF0FF','#FF2BD6','#00E5FF','"Arial Black",Impact,sans-serif','Univers des années 80 : néons, soleil couchant et grille',1)};
 const OLD_LIGHT=['clear','sepia','sand','mist','pink','lavender','washi','hcl'];
-const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['inv','Inventaire'],['stats','Statistiques']];
-const OPTIN=['cve','inv'];
+const OPT_TABS=[['checks','Check up'],['work','Suivi de travail'],['todo','À faire'],['notes','Notes'],['shots','Captures'],['favs','Favoris'],['rss','Flux RSS'],['watch','Veille'],['cve','Analyse CVE'],['inv','Inventaire'],['tickets','Tickets iTop'],['cmds','Commandes'],['debug','Debug'],['stats','Statistiques']];
+const OPTIN=['cve','inv','tickets','cmds','debug'];
 const ALL_TABS=()=>['journal',...OPT_TABS.map(([k])=>k)];
 const tabOrder=()=>{const all=ALL_TABS(),o=(prefs().tabOrder||[]).filter(k=>all.includes(k));return [...new Set([...o,...all])]};
 function setTabOrder(o){state.settings={...prefs(),tabOrder:o};commit();applyTheme();renderSettings()}
@@ -3902,12 +4783,15 @@ const TAB_ICONS={journal:'M5 4h12a2 2 0 0 1 2 2v14H7a2 2 0 0 1-2-2zM5 18a2 2 0 0
  watch:'M12 3l8 3v6c0 4.5-3.2 7.5-8 9c-4.8-1.5-8-4.5-8-9V6zM9 12l2 2l4-4',
  cve:'M10.5 3a7.5 7.5 0 1 0 0 15a7.5 7.5 0 0 0 0-15zM21 21l-5.2-5.2M10.5 7v4.5M10.5 14.5h.01',
  inv:'M4 7l8-4 8 4-8 4-8-4zM4 7v10l8 4 8-4V7M12 11v10',
+ cmds:'M4 5h16v14H4zM7 9l3 3-3 3M12 15h5',
+ debug:'M9 9V6a3 3 0 0 1 6 0v3M6 13H3M21 13h-3M6 18l-2 2M18 18l2 2M6 9l-2-2M18 9l2-2M7 9h10v6a5 5 0 0 1-10 0z',
+ tickets:'M4 7a2 2 0 0 1 2-2h12a2 2 0 0 1 2 2v3a2 2 0 0 0 0 4v3a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2v-3a2 2 0 0 0 0-4zM10 5v14',
  stats:'M4 20V10M10 20V4M16 20v-7M21 20H3'};
 document.querySelectorAll('nav [data-tab]').forEach(b=>{const k=b.dataset.tab,t=b.firstChild,n=t.textContent.trim();
   const l=document.createElement('span');l.className='tl';l.textContent=n;b.replaceChild(l,t);
   b.insertAdjacentHTML('afterbegin',`<svg class="tico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${TAB_ICONS[k]}"/></svg>`);
   b.title=n;b.setAttribute('aria-label',n)});
-const BETA={cve:'Analyse CVE (fiche NVD et Gemini)',gcal:'Google Agenda',centreon:'Centreon',itop:'iTop',dojo:'DefectDojo'};
+const BETA={cmds:'Commandes',debug:'Debug',tickets:'Tickets iTop',cve:'Analyse CVE (fiche NVD et Gemini)',gcal:'Google Agenda',centreon:'Centreon',itop:'iTop',dojo:'DefectDojo'};
 const BETA_TXT='Module en bêta : il n\'a été testé qu\'avec des serveurs simulés. Vérifiez ses résultats avant de vous y fier, et signalez tout problème.';
 const betaTag=k=>k in BETA?'<span class="beta">Bêta</span>':'';
 document.querySelectorAll('.betanote').forEach(e=>e.textContent=BETA_TXT);
@@ -3931,8 +4815,8 @@ function renderSettings(){const p=prefs();
   $('setTheme').innerHTML=Object.entries(THEMES).map(themeCard).join('');
   {const o=tabOrder(),N=Object.fromEntries(OPT_TABS);$('setTabs').innerHTML=o.map((k,i)=>`<li draggable="true" data-o="${k}" class="${k==='journal'||tabOn(k)?'':'off'}"><span class="grip" aria-hidden="true" title="Faire glisser">⋮⋮</span>${k==='journal'?'<span class="fixed">Journal<small>toujours affiché</small></span>':`<label class="check"><input type="checkbox" data-k="${k}"${tabOn(k)?' checked':''}>${N[k]}${betaTag(k)}</label>`}<button class="mv" type="button" data-mv="-1" aria-label="Monter ${esc(TAB_INFO[k]?TAB_INFO[k][0]:k)}" title="Monter"${i?'':' disabled'}>↑</button><button class="mv" type="button" data-mv="1" aria-label="Descendre ${esc(TAB_INFO[k]?TAB_INFO[k][0]:k)}" title="Descendre"${i<o.length-1?'':' disabled'}>↓</button></li>`).join('')}
   [...$('setStart').options].forEach(o=>o.disabled=o.value!=='journal'&&!tabOn(o.value));
-  $('setName').value=p.userName;renderGcal();$('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;$('setFull').checked=!!p.fullscreen;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
-  document.querySelectorAll('[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
+  $('setName').value=p.userName;renderGcal();$('setZone').value=p.schoolZone;$('setFer').value=p.ferieZone;renderAbout();renderShotCfg();renderSched();$('setTol').value=String(p.otTol);$('setLock').value=String(p.autoLock);$('setLis').checked=!!p.lisibilite;{ntSoundsDraw();const n=ntPrefs();$('nCn').checked=n.cn;$('nIt').checked=n.it;$('nCve').checked=n.cve;$('nEvery').value=String(n.every);$('nState').textContent=NT.at?'Dernière vérification à '+new Date(NT.at).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}):''}$('setFull').checked=!!p.fullscreen;$('setWeek').checked=!!p.workWeek;$('setStart').value=tabOn(p.startTab)?p.startTab:'journal';$('setTabStyle').value=p.tabStyle;
+  document.querySelectorAll('textarea[data-l]').forEach(t=>{if(document.activeElement!==t)t.value=L(t.dataset.l).join('\n')});
   if(!$('setTp').contains(document.activeElement))toolPicker($('setTp'),{get:L,set:(k,v)=>{setList(k,v);const t=document.querySelector(`[data-l="${k}"]`);if(t)t.value=L(k).join('\n')}});
   const fixed=!!(THEMES[p.theme]||{}).acc;$('setAccWrap').hidden=fixed;$('setAccNote').hidden=!fixed;
   $('setAccent').innerHTML=Object.entries(ACCENTS).map(([k,a])=>`<button class="swatch" data-k="${k}" style="background:${a[1]}" title="${a[0]}" aria-label="${a[0]}" aria-pressed="${k===p.accent}"></button>`).join('');
@@ -3967,7 +4851,7 @@ function renderHome(){const p=prefs(),on=OPT_TABS.filter(([k])=>tabOn(k)).length
   dot('dGcal',gcOn()?'ok':'',gcOn()?'Connecté':'Non connecté');dot('dConn',cn.length?'ok':'',cn.length?'Configuré':'Non configuré')}
 $('homeGrid').addEventListener('click',ev=>{const b=ev.target.closest('[data-go]');if(b)setShow(b.dataset.go)});
 document.querySelector('#sHome [data-wz]').onclick=wzStart;
-const RESET={sApp:[['theme','accent'],[],'Apparence'],sDisp:[['lisibilite','workWeek','fullscreen'],[],'Affichage'],sTabs:[['offTabs','onTabs','tabStyle','startTab','tabOrder'],[],'Onglets et démarrage'],
+const RESET={sApp:[['theme','accent'],[],'Apparence'],sNotif:[['notif']],sDisp:[['lisibilite','workWeek','fullscreen'],[],'Affichage'],sTabs:[['offTabs','onTabs','tabStyle','startTab','tabOrder'],[],'Onglets et démarrage'],
   sLists:[[],['cats','stats','cstats','tools','svcs','reasons'],'Listes de choix'],sWork:[['schedule','schoolZone','ferieZone','otTol'],[],'Horaires et calendrier'],sWatch:[[],['hikeys','wcve','wstatus','weol','wrepo'],'Veille']};
 $('setBody').addEventListener('click',ev=>{const b=ev.target.closest('[data-reset]');if(!b)return;const[keys,lists,n]=RESET[b.dataset.reset];
   undoable(`${n} : réglages par défaut rétablis`,()=>{const st={...state.settings};keys.forEach(k=>delete st[k]);if(lists.length){st.lists={...(st.lists||{})};lists.forEach(k=>delete st.lists[k])}state.settings=st});applyTheme();renderSettings()});
@@ -4051,13 +4935,16 @@ sysDark.addEventListener('change',applyTheme);
 
 /* Navigation et dialogue */
 function setTab(t){if(t!=='settings'&&t!=='journal'&&!tabOn(t))t='journal';if(ui.tab==='watch'&&t!=='watch'&&VW.sec==='bull')vMarkSeen();ui.tab=t;document.querySelectorAll('nav button').forEach(b=>b.setAttribute('aria-selected',b.dataset.tab===t));
-  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','cve','inv','stats','settings'])$('v-'+v).hidden=v!==t;render()}
+  $('setBtn').setAttribute('aria-pressed',t==='settings');for(const v of['journal','checks','work','todo','notes','shots','favs','rss','watch','cve','inv','tickets','cmds','debug','stats','settings'])$('v-'+v).hidden=v!==t;render()}
 document.querySelector('nav').addEventListener('click',ev=>{const b=ev.target.closest('button');if(b)setTab(b.dataset.tab)});
 function render(){applyTheme();counts();saveLabel();
   if(ui.tab==='journal'){renderStrip();renderTable();cnPanel('itop')}
   if(ui.tab==='todo')renderTodo();
   if(ui.tab==='notes')openNote(state.notes.some(n=>n.id===ui.noteId)?ui.noteId:null)
   if(ui.tab==='stats')renderStats()
+  if(ui.tab==='tickets')renderTq(true)
+  if(ui.tab==='debug')renderDbg()
+  if(ui.tab==='cmds')renderCm()
   if(ui.tab==='checks')renderChecks()
   if(ui.tab==='work'){renderWork();schoolLoad()}
   if(ui.tab==='shots')loadShots()
