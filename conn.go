@@ -42,6 +42,7 @@ type connReq struct {
 	FindingID                          int
 	Agent                              int
 	File                               *attFile
+	Inline                             []itImg
 }
 
 // connErr porte l'empreinte d'un certificat non reconnu.
@@ -255,6 +256,7 @@ type itTicket struct {
 	Team     string `json:"team"`
 	AgentID  string `json:"agentId"`
 	TeamID   string `json:"teamId"`
+	CallerID string `json:"callerId"`
 	Link     string `json:"link"`
 }
 
@@ -279,7 +281,7 @@ func itopTickets(c connReq) (map[string]any, error) {
 		return nil, errors.New("la requête doit commencer par SELECT suivi d'une classe")
 	}
 	data, _ := json.Marshal(map[string]any{"operation": "core/get", "class": m[1], "key": oql, "limit": 300,
-		"output_fields": "ref,title,status,priority,agent_id_friendlyname,caller_id_friendlyname,org_id_friendlyname,last_update,start_date,team_id_friendlyname,agent_id,team_id"})
+		"output_fields": "ref,title,status,priority,agent_id_friendlyname,caller_id_friendlyname,org_id_friendlyname,last_update,start_date,team_id_friendlyname,agent_id,team_id,caller_id"})
 	form := url.Values{"version": {"1.3"}, "json_data": {string(data)}}
 	if c.Login != "" {
 		form.Set("auth_user", c.Login)
@@ -319,7 +321,7 @@ func itopTickets(c connReq) (map[string]any, error) {
 			id = strconv.FormatInt(int64(v), 10)
 		}
 		out = append(out, itTicket{ID: id, Class: o.Class, Ref: f("ref"), Title: cleanText(f("title"), 200), Status: f("status"), Priority: f("priority"),
-			Agent: f("agent_id_friendlyname"), Caller: f("caller_id_friendlyname"), Org: f("org_id_friendlyname"), Update: f("last_update"), Start: f("start_date"), Team: f("team_id_friendlyname"), AgentID: idStr(o.Fields["agent_id"]), TeamID: idStr(o.Fields["team_id"]),
+			Agent: f("agent_id_friendlyname"), Caller: f("caller_id_friendlyname"), Org: f("org_id_friendlyname"), Update: f("last_update"), Start: f("start_date"), Team: f("team_id_friendlyname"), AgentID: idStr(o.Fields["agent_id"]), TeamID: idStr(o.Fields["team_id"]), CallerID: idStr(o.Fields["caller_id"]),
 			Link: base + "/pages/UI.php?" + url.Values{"operation": {"details"}, "class": {o.Class}, "id": {id}}.Encode()})
 	}
 	sort.Slice(out, func(i, j int) bool {
@@ -361,6 +363,10 @@ func registerConn(mux *http.ServeMux, inSession func(*http.Request) bool) {
 			res, err = itopCreate(c)
 		case "itopatt":
 			res, err = itopAttachments(c)
+		case "itopimg":
+			res, err = itopImages(c)
+		case "itopphoto":
+			res, err = itopPhotos(c)
 		case "dojo":
 			res, err = dojo(c)
 		default:

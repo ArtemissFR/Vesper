@@ -80,9 +80,11 @@ func itopPost(c connReq, data map[string]any) (map[string]any, error) {
 }
 
 type itLog struct {
-	Date string `json:"date"`
-	User string `json:"user"`
-	Text string `json:"text"`
+	Date string  `json:"date"`
+	User string  `json:"user"`
+	UID  string  `json:"uid,omitempty"`
+	Text string  `json:"text"`
+	Imgs []itImg `json:"imgs,omitempty"`
 }
 
 func itLogs(v any) []itLog {
@@ -96,7 +98,12 @@ func itLogs(v any) []itLog {
 		if t == "" {
 			t = g("message")
 		}
-		out = append(out, itLog{Date: g("date"), User: g("user_login"), Text: htmlText(t, 20000)})
+		l := itLog{Date: g("date"), User: g("user_login"), UID: idStr(x["user_id"]), Imgs: htmlImages(t)}
+		if len(l.Imgs) > 0 {
+			t = reImgTag.ReplaceAllString(t, "")
+		}
+		l.Text = htmlText(t, 20000)
+		out = append(out, l)
 	}
 	sort.SliceStable(out, func(i, j int) bool { return out[i].Date < out[j].Date })
 	return out
@@ -142,7 +149,7 @@ func itopTicket(c connReq) (map[string]any, error) {
 		base, _ := connBase(c.URL)
 		return map[string]any{
 			"class": class, "id": id, "ref": g("ref"), "title": cleanText(g("title"), 300),
-			"description": htmlText(g("description"), 30000), "status": g("status"), "priority": g("priority"),
+			"description": htmlText(reImgTag.ReplaceAllString(g("description"), ""), 30000), "descImgs": htmlImages(g("description")), "status": g("status"), "priority": g("priority"),
 			"urgency": g("urgency"), "impact": g("impact"),
 			"caller": g("caller_id_friendlyname"), "agent": g("agent_id_friendlyname"), "team": g("team_id_friendlyname"),
 			"org": g("org_id_friendlyname"), "service": g("service_id_friendlyname"),
@@ -181,11 +188,22 @@ func itopAct(c connReq) (map[string]any, error) {
 	var data map[string]any
 	switch c.Act {
 	case "public", "private":
-		if text == "" {
+		if text == "" && len(c.Inline) == 0 {
 			return nil, errors.New("le message est vide")
 		}
+		base, _ := connBase(c.URL)
+		msg := imgsHTML(base, c.Inline)
+		if text != "" {
+			msg = textHTML(text) + msg
+		}
 		data = map[string]any{"operation": "core/update", "comment": "Vesper", "class": class, "key": id, "output_fields": "status",
-			"fields": map[string]any{c.Act + "_log": map[string]any{"add_item": map[string]any{"message": textHTML(text), "format": "html"}}}}
+			"fields": map[string]any{c.Act + "_log": map[string]any{"add_item": map[string]any{"message": msg, "format": "html"}}}}
+	case "inlineimg":
+		im, err := itopInlineImage(c, class, id)
+		if err != nil {
+			return nil, err
+		}
+		return map[string]any{"id": im.ID, "s": im.S}, nil
 	case "resolve":
 		if text == "" {
 			return nil, errors.New("décrivez la solution")
@@ -244,7 +262,7 @@ func itopAct(c connReq) (map[string]any, error) {
 		if mt == "" {
 			mt = "application/octet-stream"
 		}
-		f := map[string]any{"item_class": class, "item_id": id, "contents": map[string]any{"data": c.File.Data, "filename": cleanText(c.File.Name, 200), "mimetype": mt}}
+		f := map[string]any{"item_class": class, "item_id": id, "expire": farExpire(), "contents": map[string]any{"data": c.File.Data, "filename": cleanText(c.File.Name, 200), "mimetype": mt}}
 		if c.Org > 0 {
 			f["item_org_id"] = c.Org
 		}

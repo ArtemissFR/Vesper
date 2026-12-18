@@ -336,6 +336,52 @@ td.wday{white-space:nowrap;font-weight:600}
 @media (max-width:760px){.xdest .xd3{grid-template-columns:minmax(0,1fr)}}
 .xsend h3{margin:0 0 6px;font-family:var(--head);font-weight:600}
 .xsend .f{margin-top:8px}
+.xsend{border-top:0;margin-top:18px;padding:16px;border-radius:var(--r-l);background:color-mix(in srgb,var(--accent) 5%,var(--panel2));border:1px solid color-mix(in srgb,var(--accent) 25%,var(--line))}
+.xshead{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}.xshead h3{margin:0;font-size:1.15rem}.xshead p{margin:2px 0 0}
+.xstep{margin-top:12px;padding:12px 14px;border-radius:var(--r-m);background:var(--panel);border:1px solid var(--line)}
+.xstep>header{display:flex;align-items:center;gap:10px}
+.xstep h4{margin:0;font-size:.98rem;font-weight:650}.xstep h4 small{font-weight:400;color:var(--muted)}
+.xnum{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--on-accent,#fff);font-weight:700;font-size:.8rem;flex:none}
+.xok{margin-left:auto;color:var(--ok);font-weight:600;font-size:.85rem}
+.xdpath{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px}
+.xarr{color:var(--muted);font-size:1.2rem;padding-bottom:9px}.xarr.big{font-size:1.3rem}
+@media (max-width:760px){.xdpath{grid-template-columns:minmax(0,1fr)}.xdpath .xarr{display:none}}
+.flab{display:block;font-size:.82rem;color:var(--muted);margin-bottom:4px}
+.xsev{display:flex;flex-wrap:wrap;gap:6px}
+.xsv input{position:absolute;opacity:0;pointer-events:none}
+.xsv span{display:inline-block;padding:6px 14px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-weight:600;font-size:.88rem;color:var(--muted)}
+.xsv input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.xsv input:checked+span{color:#fff;border-color:transparent}
+.xsv.Critical input:checked+span{background:#C62828}.xsv.High input:checked+span{background:#E8590C}.xsv.Medium input:checked+span{background:#B7791F}.xsv.Low input:checked+span{background:#2F7D5B}.xsv.Info input:checked+span{background:#5A6472}
+.xvers{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:end}
+.xvers input[data-d=remVer]{border:1px solid color-mix(in srgb,var(--ok) 55%,transparent)}
+@media (max-width:760px){.xvers{grid-template-columns:minmax(0,1fr)}.xvers .xarr{display:none}}
+.xsflags{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:10px}
+.xflag input{position:absolute;opacity:0;pointer-events:none}
+.xflag span{display:inline-flex;align-items:center;gap:6px;padding:5px 12px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.86rem}
+.xflag span::before{content:"";width:12px;height:12px;border-radius:3px;border:1.5px solid var(--muted)}
+.xflag input:checked+span{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 15%,transparent)}
+.xflag input:checked+span::before{background:var(--accent);border-color:var(--accent);box-shadow:inset 0 0 0 2px var(--panel)}
+.xflag input:focus-visible+span{outline:2px solid var(--accent);outline-offset:2px}
+.xmeta{font-size:.78rem;color:var(--muted);padding:3px 9px;border-radius:999px;background:var(--panel2);font-family:Consolas,"Cascadia Mono",monospace}
+.xstext{margin-top:12px;border-top:1px solid var(--line);padding-top:8px}
+.xstext summary{cursor:pointer;font-weight:600}.xstext summary small{font-weight:400;color:var(--muted);margin-left:6px}
+.xeptool{display:flex;gap:8px;align-items:center;margin-top:8px}.xeptool input{flex:1;max-width:320px}
+.xeplist{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:220px;overflow:auto;padding:2px}
+.xep{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;border:1px solid var(--line);cursor:pointer;font-size:.86rem;font-family:Consolas,"Cascadia Mono",monospace;background:var(--panel2)}
+.xep input{margin:0;accent-color:var(--accent)}
+.xep.on{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 16%,var(--panel2))}
+.xepnone{margin:8px 0 0}
+#xSendF .xdest .xdpath{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr) auto minmax(0,1fr)}
+@media (max-width:760px){#xSendF .xdest .xdpath{grid-template-columns:minmax(0,1fr)}}
+#xSendF .xdest{margin:10px 0 0;padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--line);background:var(--panel2)}
+.xdesth{display:flex;gap:10px;align-items:center}.xdn{font-weight:650;font-size:.86rem;padding:2px 9px;border-radius:999px;background:color-mix(in srgb,var(--accent) 20%,transparent)}
+.xepbox{margin-top:10px;padding-top:8px;border-top:1px dashed var(--line)}.xeph{display:flex;gap:6px;align-items:baseline}.xeph b{font-size:.9rem}
+.xdadd{margin-top:10px}
+.xepadd{display:flex;gap:6px;margin-top:10px}.xepadd input{flex:1;max-width:420px}
+.xsfoot{position:sticky;bottom:8px;display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-top:12px;padding:10px 12px;border-radius:var(--r-m);background:var(--panel);border:1px solid var(--line);box-shadow:0 6px 20px rgba(0,0,0,.25)}
+.xrecap{font-size:.88rem;color:var(--muted);min-width:0}.xrecap b{color:var(--ink)}
+.xdot{margin:0 7px;opacity:.6}.xmiss{color:var(--danger);font-weight:600}.xmiss2{color:var(--warn)}
 .xsend textarea{min-height:90px;resize:vertical}
 .xsend #xsD{min-height:200px}
 .xdet{margin-top:14px;color:var(--muted)}
@@ -679,7 +725,7 @@ dialog.tkdlg[open]{display:flex;flex-direction:column}
 .tqq[aria-pressed=true]{border-color:var(--accent);background:color-mix(in srgb,var(--accent) 14%,transparent)}
 .tqq:disabled{opacity:.45;cursor:default}
 .tqq.q-hot:not(:disabled) b{color:var(--danger)}.tqq.q-unread:not(:disabled) b{color:var(--accent)}.tqq.q-pending:not(:disabled) b{color:var(--warn)}
-.tqcard{display:grid;gap:4px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:9px 11px 9px 14px;cursor:pointer;color:inherit;font:inherit;position:relative;overflow:hidden;margin-bottom:6px}
+.tqcard{display:grid;gap:4px;text-align:left;background:var(--panel2);border:1px solid transparent;border-radius:var(--r-m);padding:9px 11px 9px 14px;cursor:pointer;color:inherit;font:inherit;position:relative;overflow:hidden;margin-bottom:6px;flex:none;min-height:min-content}
 .tqcard::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--line)}
 .tqcard.p1::before{background:var(--danger)}.tqcard.p2::before{background:var(--warn)}.tqcard.p3::before{background:var(--run)}
 .tqcard:hover{border-color:var(--line)}
@@ -696,6 +742,7 @@ dialog.tkdlg[open]{display:flex;flex-direction:column}
 .tqas{font-size:.76rem;color:var(--muted);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .tqas em{color:var(--warn);font-style:normal;font-weight:600}
 .tkav{--h:210;display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;flex:none;font-size:.72rem;font-weight:700;color:#fff;background:hsl(var(--h) 45% 42%)}
+.tkav.ph{background-size:cover;background-position:center;color:transparent}
 .tkav.none{background:var(--panel2);color:var(--muted);border:1px dashed var(--line)}
 .tqbot .tkav{width:22px;height:22px;font-size:.62rem}
 .tkpri{display:inline-block;font-size:.72rem;font-weight:700;border-radius:6px;padding:1px 7px;white-space:nowrap;background:var(--panel2);color:var(--muted)}
@@ -758,6 +805,16 @@ dialog.tkdlg[open]{display:flex;flex-direction:column}
 .tkfile span:last-child{display:grid;min-width:0}
 .tkfile b{font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:.88rem}
 .tkfile small{color:var(--muted);font-size:.75rem}
+.tkthumb{width:44px;height:44px;border-radius:8px;flex:none;background:var(--panel2) center/cover no-repeat;border:1px solid var(--line)}
+.tkimgs{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px}
+.tkimg{width:132px;height:96px;border-radius:10px;border:1px solid var(--line);background:var(--panel);padding:0;overflow:hidden;cursor:zoom-in;display:grid;place-items:center;color:var(--muted);font:inherit;font-size:.75rem}
+.tkimg img{width:100%;height:100%;object-fit:cover;display:block}
+.tkimg:hover{border-color:var(--accent)}
+.tkpend{display:flex;flex-wrap:wrap;gap:6px}
+.tkpimg{position:relative;width:76px;height:58px;border-radius:8px;overflow:hidden;border:1px solid var(--line)}
+.tkpimg img{width:100%;height:100%;object-fit:cover}
+.tkpimg button{position:absolute;top:2px;right:2px;width:20px;height:20px;border-radius:50%;border:0;background:rgba(0,0,0,.65);color:#fff;cursor:pointer;font-size:.7rem;line-height:1}
+.tkcomp.drop{outline:2px dashed var(--accent);outline-offset:2px}
 .tkfile:hover b{text-decoration:underline}
 .tkext{font-size:.62rem;font-weight:700;background:var(--panel);border-radius:5px;padding:5px 4px;min-width:34px;text-align:center;color:var(--accent)}
 #tkPane .tkconv .tklog,dialog.tkdlg .tkconv .tklog{max-height:480px}
@@ -861,7 +918,7 @@ dialog.evpick{width:min(640px,calc(100vw - 32px))}
 .tqtools{display:grid;gap:8px;margin-bottom:6px}
 .tqtools select{width:auto}
 .tqinfo{margin:2px 4px 6px;font-size:.84rem}
-#tqRows{overflow:auto;min-height:0;flex:1;display:grid;gap:2px;align-content:start}
+#tqRows{overflow:auto;min-height:0;flex:1;display:flex;flex-direction:column;gap:2px}
 .tqrow{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 8px;text-align:left;background:none;border:0;border-radius:var(--r-m);padding:8px 10px;cursor:pointer;color:inherit;font:inherit;position:relative}
 .tqrow:hover{background:var(--hover)}
 .tqrow[aria-current=true]{background:color-mix(in srgb,var(--accent) 16%,transparent)}
@@ -1862,7 +1919,8 @@ dialog h3{margin:16px 0 6px}
         <p class="lead">Configurez la génération du compte rendu et l'analyse des CVE. Rien n'est envoyé sans votre clic.</p>
         <h3>Connexion</h3>
         <label class="f">Clé API Gemini, conservée dans le coffre chiffré<input type="password" id="aiKey" autocomplete="off" spellcheck="false"></label>
-        <label class="f" style="margin-top:8px">Modèle, gardez la valeur proposée en cas de doute<input type="text" id="aiModel" list="aiModels" spellcheck="false"><datalist id="aiModels"></datalist></label>
+        <label class="f" style="margin-top:8px">Modèle, gardez la valeur proposée en cas de doute<span class="row" style="gap:6px;flex-wrap:nowrap"><select id="aiModel" style="flex:1"></select><button class="btn" id="aiModelsLoad" type="button" title="Recharger la liste des modèles depuis Google">Actualiser la liste</button></span></label>
+        <label class="f" id="aiModelOther" hidden style="margin-top:6px">Nom exact du modèle<input type="text" id="aiModelTxt" spellcheck="false" placeholder="gemini-..."></label>
         <div class="row" style="margin-top:8px"><button class="btn" id="aiTest">Tester la clé</button><button class="btn link" id="aiGet" type="button">Obtenir une clé sur Google AI Studio</button></div>
         <p class="okmsg" id="aiMsg" role="status"></p>
         <h3>Termes à masquer</h3>
@@ -2972,10 +3030,30 @@ $('gSend').onclick=async()=>{
 $('rPlain').onclick=async()=>{const t=$('rTxt').value.replace(/\*\*/g,'').replace(/^(\s*)\*\s+/gm,'$1• ');
   try{await navigator.clipboard.writeText(t);toast('Texte copié sans astérisques')}catch(e){toast('La copie a échoué')}};
 /* Configuration */
-function renderAi(){const a=ai(),t=curTpl();$('aiKey').value=gemKey();$('aiModel').value=a.model;$('aiTerms').value=a.terms.join('\n');fillTpls('aiTpl');$('aiName').value=t.name;$('aiText').value=t.text;$('aiTplDel').disabled=a.templates.length<2}
+function renderAi(){const a=ai(),t=curTpl();$('aiKey').value=gemKey();aiModelFill();$('aiTerms').value=a.terms.join('\n');fillTpls('aiTpl');$('aiName').value=t.name;$('aiText').value=t.text;$('aiTplDel').disabled=a.templates.length<2}
 $('gCfg').onclick=()=>{$('gemDlg').close();$('repDlg').close();openSettings('sGem')};
 $('aiKey').addEventListener('input',ev=>{state.secrets={...state.secrets,geminiKey:ev.target.value.trim()};commit()});
-$('aiModel').addEventListener('input',ev=>setAi({model:ev.target.value.trim()}));
+function aiModelFill(){const a=ai(),l=Array.isArray(a.models)?a.models:[],sel=$('aiModel'),cur=a.model||'';
+  const rec=l.filter(x=>/^gemini-/.test(x.id)&&!/(preview|exp|tts|image|live|audio|embedding|learnlm)/i.test(x.id)),oth=l.filter(x=>!rec.includes(x));
+  const o=x=>`<option value="${esc(x.id)}">${esc(x.name&&x.name!==x.id?x.name+' ('+x.id+')':x.id)}</option>`;
+  let h=l.length?(rec.length?`<optgroup label="Modèles stables">${rec.map(o).join('')}</optgroup>`:'')+(oth.length?`<optgroup label="Préversions et autres">${oth.map(o).join('')}</optgroup>`:''):'';
+  const known=l.some(x=>x.id===cur);if(cur&&!known)h=`<option value="${esc(cur)}">${esc(cur)}${l.length?' (absent de la liste)':''}</option>`+h;
+  h+='<option value="__other">Autre modèle, saisir le nom…</option>';sel.innerHTML=h;
+  const other=ui.aiOther===true;sel.value=other?'__other':cur;$('aiModelOther').hidden=!other;if(other)$('aiModelTxt').value=cur;
+  if(!l.length&&gemKey()&&!ui.aiModelsTried){ui.aiModelsTried=true;aiModelsLoad(true)}}
+async function aiModelsLoad(quiet){const k=gemKey(),m=$('aiMsg');if(!k){if(!quiet)m.textContent='Saisissez d\'abord votre clé.';return null}
+  const b=$('aiModelsLoad');b.disabled=true;if(!quiet)m.textContent='Chargement des modèles';
+  try{let list=[],tok='';do{const r=await fetch(`${GEM}/models?pageSize=1000${tok?'&pageToken='+encodeURIComponent(tok):''}`,{headers:{'x-goog-api-key':k}});
+      if(!r.ok){if(!quiet)m.textContent=await gemError(r,'liste des modèles');return null}
+      const j=await r.json();list=list.concat(j.models||[]);tok=j.nextPageToken||''}while(tok);
+    const out=list.filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')).map(x=>({id:x.name.replace(/^models\//,''),name:x.displayName||''}));
+    out.sort((a,b)=>b.id.localeCompare(a.id,'fr',{numeric:true}));setAi({models:out});aiModelFill();
+    if(!quiet)m.textContent=`${plural(out.length,'modèle')} ${out.length>1?'disponibles':'disponible'}.`;return out}
+  catch(x){if(!quiet)m.textContent=NET;logClient('gemini','liste des modèles',NET);return null}finally{b.disabled=false}}
+$('aiModel').addEventListener('change',ev=>{const v=ev.target.value;if(v==='__other'){ui.aiOther=true;$('aiModelOther').hidden=false;$('aiModelTxt').value=ai().model;$('aiModelTxt').focus();return}
+  ui.aiOther=false;$('aiModelOther').hidden=true;setAi({model:v})});
+$('aiModelTxt').addEventListener('input',ev=>{const v=ev.target.value.trim();if(v)setAi({model:v})});
+$('aiModelsLoad').onclick=()=>aiModelsLoad(false);
 $('aiTerms').addEventListener('input',ev=>setAi({terms:ev.target.value.split('\n')}));
 $('aiHosts').onclick=()=>{const t=ai().terms.map(x=>x.trim()).filter(Boolean),have=new Set(t.map(fold)),add=[...new Set(state.checks.map(c=>c.hote))].filter(h=>!have.has(fold(h)));
   setAi({terms:[...t,...add]});renderAi();$('aiMsg').textContent=add.length?`${plural(add.length,'serveur')} ${add.length>1?'ajoutés':'ajouté'}.`:'Aucun nouveau serveur à ajouter.'};
@@ -2987,10 +3065,7 @@ $('aiTplNew').onclick=()=>{const a=ai(),t={id:uid(),name:'Nouveau format',text:'
 $('aiTplDel').onclick=()=>{const a=ai();if(a.templates.length<2)return;setAi({templates:a.templates.filter(t=>t.id!==a.tplId),tplId:''});renderAi()};
 $('aiTest').onclick=async()=>{const k=gemKey(),m=$('aiMsg'),b=$('aiTest');if(!k){m.textContent='Saisissez d\'abord votre clé.';return}
   b.disabled=true;m.textContent='Test en cours';
-  try{const r=await fetch(`${GEM}/models?pageSize=200`,{headers:{'x-goog-api-key':k}});
-    if(!r.ok){m.textContent=await gemError(r,'test de la clé');return}
-    const list=((await r.json()).models||[]).filter(x=>(x.supportedGenerationMethods||[]).includes('generateContent')).map(x=>x.name.replace(/^models\//,''));
-    $('aiModels').innerHTML=list.map(x=>`<option value="${esc(x)}"></option>`).join('');
+  try{const l=await aiModelsLoad(false);if(!l)return;const list=l.map(x=>x.id);
     m.textContent=`Clé valide, ${plural(list.length,'modèle')} ${list.length>1?'disponibles':'disponible'}${list.includes(ai().model)?'':'. Le modèle choisi n\'en fait pas partie'}.`}
   catch(x){m.textContent=NET;logClient('gemini','test de la clé',NET)}finally{b.disabled=false}};
 
@@ -3605,7 +3680,7 @@ $('eForm').addEventListener('drop',ev=>{$('eForm').classList.remove('drop');cons
 /* Visionneuse */
 const IV={list:[],i:0,e:null};
 function imgShow(list,i,e){if(!list.length)return;IV.list=list;IV.i=Math.min(i,list.length-1);IV.e=e;$('imScroll').classList.remove('full');$('imZoom').textContent='Taille réelle';imgDraw();if(!$('imDlg').open)$('imDlg').showModal()}
-function imgDraw(){const x=IV.list[IV.i];$('imImg').src=imgUrl(x.id);$('imImg').alt=x.n||'Image';$('imName').textContent=IV.e?(IV.e.nom||IV.e.text||IV.e.title||'Image'):'Image jointe';
+function imgDraw(){const x=IV.list[IV.i];$('imImg').src=x.url||imgUrl(x.id);$('imImg').alt=x.n||'Image';$('imName').textContent=IV.e?(IV.e.nom||IV.e.text||IV.e.title||'Image'):'Image jointe';
   $('imInfo').textContent=`${IV.i+1} sur ${IV.list.length}${x.n?' · '+x.n:''}${x.at?' · ajoutée le '+new Date(x.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}):''}`;
   $('imPrev').disabled=IV.i<=0;$('imNext').disabled=IV.i>=IV.list.length-1;$('imDel').hidden=!IV.e}
 $('imPrev').onclick=()=>{if(IV.i>0){IV.i--;imgDraw()}};$('imNext').onclick=()=>{if(IV.i<IV.list.length-1){IV.i++;imgDraw()}};
@@ -3627,7 +3702,7 @@ const TK_OPEN=['new','assigned','escalated_tto','escalated_ttr','approved','redi
 const TK_CODES=[['assistance','Assistance'],['bug fixed','Bug corrigé'],['hardware repair','Réparation matérielle'],['software patch','Correctif logiciel'],['system update','Mise à jour système'],['training','Formation'],['other','Autre']];
 const tkStCls=s=>s==='pending'?'s-pending':s==='resolved'||s==='closed'?'s-done':'s-open';
 async function tkCall(x){const r=await cnCall('itop'+(x.act?'act':'ticket'),cnCfg('itop'),x),j=await r.json();if(!r.ok)throw new Error(j.fingerprint?'certificat iTop à valider dans les Paramètres':j.error||'iTop injoignable');return j}
-async function tkOpen(cls,id,entryId,pane){TK.d=null;TK.err='';TK.act='';TK.tab='all';TK.descOpen=false;TK.mode='public';TK.draft='';TK.solDraft='';TK.entry=entryId||null;TK.key={class:cls,id};TK.busy=true;TK.att=null;TK.pane=!!pane;
+async function tkOpen(cls,id,entryId,pane){TK.d=null;TK.err='';TK.act='';TK.tab='all';TK.descOpen=false;TK.mode='public';TK.draft='';TK.solDraft='';TK.entry=entryId||null;TK.imgs=[];TK.sending='';TK.key={class:cls,id};TK.busy=true;TK.att=null;TK.pane=!!pane;
   if(pane){if($('tkDlg').open)$('tkDlg').close();$('tkBody').innerHTML=''}else{$('tkPane')&&($('tkPane').innerHTML='');if(!$('tkDlg').open)$('tkDlg').showModal()}tkDraw();
   const seq=TK.seq=(TK.seq||0)+1;try{const d=await tkCall({class:cls,id:String(id)});if(seq!==TK.seq)return;TK.d=d;tkSeen(cls,id,d.update)}catch(e){if(seq!==TK.seq)return;TK.err=e.message}TK.busy=false;tkDraw();tkAttLoad()}
 async function tkAttLoad(){const k=TK.key;try{const r=await cnCall('itopatt',cnCfg('itop'),{class:k.class,id:String(k.id)}),j=await r.json();if(!r.ok)throw new Error(j.error);if(TK.key===k){TK.att=j.items;tkDraw()}}catch(e){if(TK.key===k){TK.att={err:e.message};tkDraw()}}}
@@ -3637,7 +3712,8 @@ const tkTs=t=>{if(!t)return NaN;return +new Date(String(t).replace(' ','T'))};
 function tkAgo(t){const ms=Date.now()-tkTs(t);if(isNaN(ms))return'';const m=Math.round(ms/6e4);if(m<1)return"à l'instant";if(m<60)return`il y a ${m} min`;const h=Math.round(m/60);if(h<24)return`il y a ${h} h`;const d=Math.round(h/24);return d<31?`il y a ${d} j`:`il y a ${Math.round(d/30)} mois`}
 function tkAge(t){const ms=Date.now()-tkTs(t);if(isNaN(ms))return'';const h=ms/36e5;return h<1?`${Math.max(1,Math.round(h*60))} min`:h<48?`${Math.round(h)} h`:`${Math.round(h/24)} j`}
 const TK_PRI={1:['P1','Critique','p1'],2:['P2','Haute','p2'],3:['P3','Moyenne','p3'],4:['P4','Basse','p4']};
-function tkAvatar(n){n=String(n||'?').trim();const ini=n.split(/[\s.\-_]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;return `<span class="tkav" style="--h:${h}" aria-hidden="true">${esc(ini)}</span>`}
+function tkAvatar(n,pid){n=String(n||'?').trim();const ini=n.split(/[\s.\-_]+/).filter(Boolean).slice(0,2).map(x=>x[0]).join('').toUpperCase()||'?';let h=0;for(const c of n)h=(h*31+c.charCodeAt(0))%360;
+  const u=pid&&TKP[pid];return `<span class="tkav${u?' ph':''}" style="--h:${h}${u?`;background-image:url('${u}')`:''}"${pid?` data-tkp="${esc(pid)}"`:''} aria-hidden="true">${esc(ini)}</span>`}
 /* Ce qu'il faut voir en premier sur un ticket */
 function tkSignal(d){const st=d.status,pub=d.public||[],last=pub[pub.length-1],who=last?tkWho(last):'';
   if(st==='closed')return['done','Ticket clos',d.solution?'Solution : '+d.solution.split('\n')[0]:''];
@@ -3649,7 +3725,7 @@ function tkSignal(d){const st=d.status,pub=d.public||[],last=pub[pub.length-1],w
   const idle=(Date.now()-tkTs(d.update))/864e5;if(idle>=2)return['warn',`Sans activité depuis ${Math.round(idle)} jours`,'Pensez à relancer ou à mettre à jour le demandeur.'];
   if(last&&who!=='caller')return['ok','Dernier message envoyé '+tkAgo(last.date),'En attente du retour du demandeur.'];
   return['ok','En cours de traitement',''];}
-function tkDraw(){const d=TK.d,b=TK.pane?$('tkPane'):$('tkBody');if(!b)return;
+function tkDraw(){const d=TK.d,b=TK.pane?$('tkPane'):$('tkBody');if(!b)return;TKIV.length=0;
   const closeBtn=TK.pane?'':'<button class="tkicon" type="button" data-tk="close" title="Fermer" aria-label="Fermer">✕</button>';
   if(!d){b.innerHTML=`<div class="tk2"><div class="tk2top"><span class="tkchip">Ticket iTop</span><span style="flex:1"></span>${closeBtn}</div><div class="tk2load">${TK.busy?'<span class="vspin"></span> Lecture du ticket dans iTop…':`<p class="tkerr">${esc(TK.err)}</p>`}</div></div>`;return}
   const st=d.status,open=TK_OPEN.includes(st),me=prefs().itMe||{},live=st!=='closed'&&st!=='resolved'&&st!=='rejected',pri=TK_PRI[d.priority]||['P?','—','p4'],sig=tkSignal(d);
@@ -3670,18 +3746,18 @@ function tkDraw(){const d=TK.d,b=TK.pane?$('tkPane'):$('tkBody');if(!b)return;
   const all=[...(d.public||[]).map(l=>({...l,k:'pub'})),...(d.private||[]).map(l=>({...l,k:'priv'}))].sort((x,y)=>String(x.date).localeCompare(String(y.date)));
   const tab=TK.tab||'all',feed=all.filter(l=>tab==='all'||(tab==='pub'?l.k==='pub':tab==='priv'?l.k==='priv':true)).filter(l=>tab!=='caller'||(l.k==='pub'&&tkWho(l)==='caller'));
   let lastDay='';const msgs=feed.length?feed.map(l=>{const w=l.k==='pub'?tkWho(l):'agent',day=String(l.date).slice(0,10),sep=day!==lastDay?`<div class="tkday"><span>${esc(new Date(tkTs(l.date)).toLocaleDateString('fr-FR',{weekday:'long',day:'numeric',month:'long'}))}</span></div>`:'';lastDay=day;
-    return `${sep}<article class="tkmsg${w==='caller'?' caller':' me'}${l.k==='priv'?' priv':''}">${w==='caller'?tkAvatar(l.user):''}<div class="tkbub"><header><b>${esc(l.user||'?')}</b>${l.k==='priv'?'<span class="tklock">Note interne</span>':w==='caller'?'<span>demandeur</span>':''}<time title="${esc(fmtTk(l.date))}">${esc(new Date(tkTs(l.date)).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}</time></header><div>${esc(l.text)}</div></div></article>`}).join(''):`<p class="tkempty">${tab==='priv'?'Aucune note interne.':'Aucun échange pour l\'instant.'}</p>`;
+    return `${sep}<article class="tkmsg${w==='caller'?' caller':' me'}${l.k==='priv'?' priv':''}">${tkAvatar(l.user,tkPidOf(l))}<div class="tkbub"><header><b>${esc(l.user||'?')}</b>${l.k==='priv'?'<span class="tklock">Note interne</span>':w==='caller'?'<span>demandeur</span>':''}<time title="${esc(fmtTk(l.date))}">${esc(new Date(tkTs(l.date)).toLocaleTimeString('fr-FR',{hour:'2-digit',minute:'2-digit'}))}</time></header>${l.text?`<div>${esc(l.text)}</div>`:''}${tkImgsHtml(l.imgs)}</div></article>`}).join(''):`<p class="tkempty">${tab==='priv'?'Aucune note interne.':'Aucun échange pour l\'instant.'}</p>`;
   const cnt=k=>k==='all'?all.length:k==='caller'?all.filter(l=>l.k==='pub'&&tkWho(l)==='caller').length:all.filter(l=>l.k===k).length;
   const longDesc=(d.description||'').length>500,descOpen=TK.descOpen||!longDesc;
-  const att=TK.att==null?'<p class="since">Lecture…</p>':TK.att.err?`<p class="since">${esc('Indisponibles : '+TK.att.err)}</p>`:TK.att.length?`<ul class="tkatt">${TK.att.map(x=>`<li><button type="button" class="tkfile" data-tk="attget" data-id="${esc(x.id)}"><span class="tkext">${esc((x.name.split('.').pop()||'?').slice(0,4).toUpperCase())}</span><span><b>${esc(x.name)}</b><small>${(x.size/1024).toFixed(x.size<10240?1:0)} Ko</small></span></button></li>`).join('')}</ul>`:'<p class="since">Aucune.</p>';
+  const att=TK.att==null?'<p class="since">Lecture…</p>':TK.att.err?`<p class="since">${esc('Indisponibles : '+TK.att.err)}</p>`:TK.att.length?`<ul class="tkatt">${TK.att.map(x=>`<li><button type="button" class="tkfile" data-tk="${tkIsImg(x)?'attview':'attget'}" data-id="${esc(x.id)}">${tkIsImg(x)?`<span class="tkthumb"${TKA[x.id]?` style="background-image:url('${TKA[x.id]}')"`:''} data-tka="${esc(x.id)}"></span>`:`<span class="tkext">${esc((x.name.split('.').pop()||'?').slice(0,4).toUpperCase())}</span>`}<span><b>${esc(x.name)}</b><small>${(x.size/1024).toFixed(x.size<10240?1:0)} Ko</small></span></button></li>`).join('')}</ul>`:'<p class="since">Aucune.</p>';
   b.innerHTML=`<div class="tk2">
    <div class="tk2top"><span class="tkchip mono">${esc(d.ref)}</span><span class="tkchip">${d.class==='Incident'?'Incident':'Demande'}</span><span class="tkst ${tkStCls(st)}">${esc(CN_ST[st]||st)}</span><span class="tkpri ${pri[2]}" title="Priorité ${esc(pri[1])}">${pri[0]} · ${esc(pri[1])}</span><span style="flex:1"></span>
     <button class="tkicon" type="button" data-tk="reload" title="Actualiser" aria-label="Actualiser"${TK.busy?' disabled':''}>↻</button><button class="tkicon" type="button" data-tk="web" title="Ouvrir dans iTop" aria-label="Ouvrir dans iTop">↗</button>${closeBtn}</div>
    <h2 class="tk2title" id="tkTitle">${esc(d.title)}</h2>
    <div class="tksig ${sig[0]}" role="status"><b>${esc(sig[1])}</b>${sig[2]?`<span>${esc(sig[2])}</span>`:''}</div>
    <div class="tkfacts">
-    <div>${tkAvatar(d.caller)}<span><small>Demandeur</small><b>${esc(d.caller||'—')}</b>${d.org?`<em>${esc(d.org)}</em>`:''}</span></div>
-    <div>${d.agent?tkAvatar(d.agent):'<span class="tkav none" aria-hidden="true">?</span>'}<span><small>Affecté à</small><b>${esc(d.agent||(d.team?'Équipe '+d.team:'Personne'))}</b>${d.agent&&d.team?`<em>${esc(d.team)}</em>`:''}</span></div>
+    <div>${tkAvatar(d.caller,d.callerId)}<span><small>Demandeur</small><b>${esc(d.caller||'—')}</b>${d.org?`<em>${esc(d.org)}</em>`:''}</span></div>
+    <div>${d.agent?tkAvatar(d.agent,d.agentId):'<span class="tkav none" aria-hidden="true">?</span>'}<span><small>Affecté à</small><b>${esc(d.agent||(d.team?'Équipe '+d.team:'Personne'))}</b>${d.agent&&d.team?`<em>${esc(d.team)}</em>`:''}</span></div>
     <div><span class="tkfi" aria-hidden="true">⏱</span><span><small>Ouvert depuis</small><b>${esc(tkAge(d.start)||'—')}</b><em>${esc(fmtTk(d.start))}</em></span></div>
     <div><span class="tkfi" aria-hidden="true">✎</span><span><small>Dernière activité</small><b>${esc(tkAgo(d.update)||'—')}</b><em>${esc(fmtTk(d.update))}</em></span></div>
    </div>
@@ -3689,19 +3765,20 @@ function tkDraw(){const d=TK.d,b=TK.pane?$('tkPane'):$('tkBody');if(!b)return;
    ${act}
    <p class="tkerr" style="margin:0 20px">${esc(TK.err)}</p>
    <div class="tk2body"><div class="tk2main">
-    <section class="tkcard"><h3>Description</h3><div class="tkdesc${descOpen?'':' clip'}">${esc(d.description||'Aucune description.')}</div>${longDesc?`<button class="btn link" type="button" data-tk="desc">${descOpen?'Réduire':'Lire la suite'}</button>`:''}</section>
+    <section class="tkcard"><h3>Description</h3><div class="tkdesc${descOpen?'':' clip'}">${esc(d.description||((d.descImgs||[]).length?'':'Aucune description.'))}</div>${tkImgsHtml(d.descImgs)}${longDesc?`<button class="btn link" type="button" data-tk="desc">${descOpen?'Réduire':'Lire la suite'}</button>`:''}</section>
     ${d.solution?`<section class="tkcard ok"><h3>Solution</h3><div class="tkdesc">${esc(d.solution)}</div></section>`:''}
     <section class="tkcard tkconv"><div class="tkconvh"><h3>Conversation</h3><div class="seg vchips" role="tablist" aria-label="Afficher">${[['all','Tout'],['caller','Demandeur'],['pub','Échanges publics'],['priv','Notes internes']].map(([k,n])=>`<button type="button" data-tk="t${k}" aria-pressed="${tab===k}">${n}<small>${cnt(k)}</small></button>`).join('')}</div></div>
      <div class="tklog" id="tkLog">${msgs}</div>
      ${st!=='closed'?`<div class="tkcomp${TK.mode==='private'?' priv':''}"><div class="tkmode" role="radiogroup" aria-label="Destinataire"><button type="button" data-tk="mpub" aria-pressed="${TK.mode==='public'}">Répondre au demandeur</button><button type="button" data-tk="mpriv" aria-pressed="${TK.mode==='private'}">Note interne</button></div>
       <textarea id="tkMsg" placeholder="${TK.mode==='public'?`Votre message à ${esc(d.caller||'au demandeur')}…`:'Note interne, invisible du demandeur…'}" aria-label="Message">${esc(TK.draft)}</textarea>
-      <div class="row" style="align-items:center"><span class="hint since">${TK.mode==='public'?'Visible par le demandeur dans iTop.':'Visible seulement par les équipes support.'} Ctrl+Entrée pour envoyer.</span><button class="btn primary" type="button" data-tk="send" style="margin-left:auto"${TK.busy?' disabled':''}>${TK.mode==='public'?'Envoyer':'Ajouter la note'}</button></div></div>`:''}
+      ${(TK.imgs||[]).length?`<div class="tkpend">${TK.imgs.map((x,i)=>`<span class="tkpimg"><img src="${x.url}" alt="${esc(x.name)}"><button type="button" data-tk="imgrm" data-i="${i}" title="Retirer" aria-label="Retirer ${esc(x.name)}">✕</button></span>`).join('')}</div>`:''}
+      <div class="row" style="align-items:center"><button class="btn" type="button" data-tk="imgadd"${TK.busy?' disabled':''} title="Ajouter une image (ou Ctrl+V, ou glisser-déposer)">🖼 Image</button><span class="hint since">${TK.mode==='public'?'Visible par le demandeur dans iTop.':'Visible seulement par les équipes support.'} Ctrl+V pour coller une capture, Ctrl+Entrée pour envoyer.</span><button class="btn primary" type="button" data-tk="send" style="margin-left:auto"${TK.busy?' disabled':''}>${TK.sending||(TK.mode==='public'?'Envoyer':'Ajouter la note')}</button></div></div>`:''}
     </section></div>
    <aside class="tk2side">
     <section class="tkcard"><h3>Détails</h3><dl class="tkmeta"><dt>Priorité</dt><dd><span class="tkpri ${pri[2]}">${pri[0]} · ${esc(pri[1])}</span></dd><dt>Urgence</dt><dd>${esc((TK_URG.find(x=>x[0]===+d.urgency)||[0,'—'])[1])}</dd><dt>Impact</dt><dd>${esc((TK_IMP.find(x=>x[0]===+d.impact)||[0,'—'])[1])}</dd><dt>Organisation</dt><dd>${esc(d.org||'—')}</dd>${d.service?`<dt>Service</dt><dd>${esc(d.service)}</dd>`:''}<dt>Équipe</dt><dd>${esc(d.team||'—')}</dd><dt>Ouvert le</dt><dd>${esc(fmtTk(d.start)||'—')}</dd>${d.resolved?`<dt>Résolu le</dt><dd>${esc(fmtTk(d.resolved))}</dd>`:''}${d.pending&&st==='pending'?`<dt>En attente</dt><dd>${esc(d.pending)}</dd>`:''}</dl></section>
     <section class="tkcard"><div class="row" style="align-items:center;gap:8px"><h3 style="flex:1;margin:0">Pièces jointes${TK.att&&TK.att.length?` <small class="since">${TK.att.length}</small>`:''}</h3>${st!=='closed'?`<button class="btn link" type="button" data-tk="attpick"${TK.busy?' disabled':''}>Joindre</button>`:''}</div>${att}</section>
    </aside></div></div>`;
-  const lg=$('tkLog');if(lg)lg.scrollTop=lg.scrollHeight}
+  const lg=$('tkLog');if(lg)lg.scrollTop=lg.scrollHeight;tkMedia()}
 const fmtTk=t=>{if(!t)return'';const d=new Date(t.replace(' ','T'));return isNaN(d)?t:d.toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})};
 async function tkDo(x,ok){TK.busy=true;TK.err='';tkDraw();try{TK.d=await tkCall({class:TK.key.class,id:String(TK.key.id),...x});tkSeen(TK.key.class,TK.key.id,TK.d.update);TK.act='';if(ok)toast(ok);cnLoad('itop',true);if(ui.tab==='tickets')tqLoad(true)}catch(e){TK.err=e.message}TK.busy=false;tkDraw()}
 function tkJournal(dur){const d=TK.d;let e=TK.entry&&state.entries.find(x=>x.id===TK.entry);if(!e)e=[...state.entries].reverse().find(x=>(x.itop&&x.itop.id===d.id&&x.itop.class===d.class)||(x.nom||'').includes(d.ref));
@@ -3726,7 +3803,11 @@ R.addEventListener('click',ev=>{const b=ev.target.closest('[data-tk]');if(!b||b.
   if(a==='desc'){TK.descOpen=!TK.descOpen;return tkDraw()}
   if(a==='reply'){TK.mode='public';tkDraw();const m=$('tkMsg');if(m){m.scrollIntoView({block:'center',behavior:'smooth'});m.focus()}return}
   if(a==='mpub'||a==='mpriv'){TK.mode=a==='mpub'?'public':'private';tkDraw();return $('tkMsg').focus()}
-  if(a==='send'){const t=TK.draft.trim();if(!t)return $('tkMsg').focus();const m=TK.mode;tkDo({act:m,text:t},m==='public'?'Message envoyé au demandeur':'Note interne ajoutée').then(()=>{if(!TK.err)TK.draft='';tkDraw()});return}
+  if(a==='send')return tkSend();
+  if(a==='imgadd')return imgPick(fs=>tkAddImgs(fs));
+  if(a==='imgrm'){TK.imgs.splice(+b.dataset.i,1);return tkDraw()}
+  if(a==='img'){const im=TKIV[+b.dataset.g];if(im)imgShow(im.list,+b.dataset.i,null);return}
+  if(a==='attview')return tkAttView(b.dataset.id);
   if(a==='resolve'||a==='pending'){TK.act=a;if(a==='resolve'&&!TK.solDraft){const e=TK.entry&&state.entries.find(x=>x.id===TK.entry);TK.solDraft=e&&e.commentaire||''}tkDraw();const f=$(a==='resolve'?'tkSol':'tkPend');if(f)f.focus();return}
   if(a==='noact'){TK.act='';return tkDraw()}
   if(a==='doresolve'){const sol=$('tkSol').value.trim();if(!sol){TK.err='Décrivez la solution avant de résoudre.';return tkDraw()}const j=$('tkJour').checked,raw=$('tkDur').value.trim().replace(',','.'),dur=raw?Math.round(Number(raw))||0:0;
@@ -3736,6 +3817,49 @@ R.addEventListener('click',ev=>{const b=ev.target.closest('[data-tk]');if(!b||b.
   if(a==='close'){TK.act='close';return tkDraw()}
   if(a==='doclose')return tkDo({act:'close'},'Ticket clôturé')});}
 tkBind($('tkDlg'));
+/* Images et photos de profil iTop */
+const TKP={},TKU={},TKI={},TKA={},TKQ=new Set(),TKIV=[];
+const tkIsImg=x=>/^image\/(png|jpe?g|gif|webp|bmp)$/i.test(x.type||'')||/\.(png|jpe?g|gif|webp|bmp)$/i.test(x.name||'');
+function tkPidOf(l){const d=TK.d||{};if(l.uid&&TKU[l.uid])return TKU[l.uid];const u=(l.user||'').toLowerCase();if(!u)return'';if(d.caller&&u===d.caller.toLowerCase())return d.callerId;if(d.agent&&u===d.agent.toLowerCase())return d.agentId;return''}
+function tkImgsHtml(l){if(!l||!l.length)return'';const g=TKIV.push({list:l.map((x,i)=>({url:x.data||TKI[x.id]||'',n:'Image '+(i+1)}))})-1;
+  return `<div class="tkimgs">${l.map((x,i)=>{const u=x.data||(typeof TKI[x.id]==='string'?TKI[x.id]:'');return `<button type="button" class="tkimg${u?'':' wait'}" data-tk="img" data-g="${g}" data-i="${i}"${x.id?` data-tki="${esc(x.id)}"`:''} aria-label="Agrandir l'image ${i+1}">${u?`<img src="${u}" alt="">`:TKI[x.id]===false?'<span>Image indisponible</span>':'<span class="vspin"></span>'}</button>`}).join('')}</div>`}
+async function tkFetch(op,body){const r=await cnCall(op,cnCfg('itop'),body),j=await r.json();if(!r.ok)throw new Error(j.error||'iTop injoignable');return j}
+async function tkPhotos(pids){const need=[...new Set(pids.filter(p=>p&&!(p in TKP)&&!TKQ.has('p'+p)))];if(!need.length)return false;need.forEach(p=>TKQ.add('p'+p));
+  try{const j=await tkFetch('itopphoto',{ids:need.map(Number)});for(const p of need)TKP[p]=j.items[p]||''}catch(e){for(const p of need)TKP[p]=''}finally{need.forEach(p=>TKQ.delete('p'+p))}return true}
+function tkPaint(root){if(!root)return;for(const el of root.querySelectorAll('[data-tkp]')){const u=TKP[el.dataset.tkp];if(u&&!el.classList.contains('ph')){el.classList.add('ph');el.style.backgroundImage=`url('${u}')`}}
+  for(const el of root.querySelectorAll('[data-tki]')){const v=TKI[el.dataset.tki];if(typeof v==='string'&&el.classList.contains('wait')){el.classList.remove('wait');el.innerHTML=`<img src="${v}" alt="">`;const g=TKIV[+el.dataset.g];if(g)g.list[+el.dataset.i].url=v}else if(v===false&&el.classList.contains('wait')){el.classList.remove('wait');el.innerHTML='<span>Image indisponible</span>'}}
+  for(const el of root.querySelectorAll('[data-tka]')){const u=TKA[el.dataset.tka];if(u)el.style.backgroundImage=`url('${u}')`}}
+async function tkMedia(){const d=TK.d,k=TK.key;if(!d||!cnOn('itop'))return;const root=TK.pane?$('tkPane'):$('tkBody');
+  const logs=[...(d.public||[]),...(d.private||[])];
+  const uids=[...new Set(logs.map(l=>l.uid).filter(u=>u&&!(u in TKU)&&!TKQ.has('u'+u)))];
+  const imgs=[...new Set([...logs.flatMap(l=>l.imgs||[]),...(d.descImgs||[])].map(x=>x.id).filter(x=>x&&!(x in TKI)&&!TKQ.has('i'+x)))];
+  const jobs=[];
+  if(uids.length){uids.forEach(u=>TKQ.add('u'+u));jobs.push(tkFetch('itopphoto',{kind:'users',ids:uids.map(Number)}).then(j=>{for(const u of uids)TKU[u]=j.items[u]||''}).catch(()=>{for(const u of uids)TKU[u]=''}).finally(()=>uids.forEach(u=>TKQ.delete('u'+u))))}
+  if(imgs.length){imgs.forEach(x=>TKQ.add('i'+x));jobs.push(tkFetch('itopimg',{ids:imgs.slice(0,30).map(Number)}).then(j=>{for(const x of imgs)TKI[x]=j.items[x]||false}).catch(()=>{for(const x of imgs)TKI[x]=false}).finally(()=>imgs.forEach(x=>TKQ.delete('i'+x))))}
+  await Promise.all(jobs);if(TK.key!==k)return;
+  await tkPhotos([d.callerId,d.agentId,...logs.map(tkPidOf)]);if(TK.key!==k)return;
+  tkRelabel(root);tkPaint(root);tkAttThumbs()}
+function tkRelabel(root){if(!root||!TK.d)return;const all=[...(TK.d.public||[]),...(TK.d.private||[])];
+  for(const art of root.querySelectorAll('.tkmsg')){const av=art.querySelector('.tkav'),who=art.querySelector('header b');if(!av||!who||av.dataset.tkp)continue;const l=all.find(x=>(x.user||'?')===who.textContent);const p=l&&tkPidOf(l);if(p)av.dataset.tkp=p}}
+async function tkAttThumbs(){const k=TK.key;if(!Array.isArray(TK.att))return;const root=TK.pane?$('tkPane'):$('tkBody');
+  for(const x of TK.att.filter(x=>tkIsImg(x)&&!(x.id in TKA)&&x.size<6e6).slice(0,12)){TKA[x.id]='';try{const j=await tkFetch('itopatt',{class:k.class,id:String(k.id),code:String(x.id)}),y=j.items[0];if(y&&y.data)TKA[x.id]=`data:${/^image\//.test(y.type)?y.type:'image/png'};base64,${y.data}`}catch(e){}if(TK.key!==k)return;tkPaint(root)}}
+function tkAttView(id){const imgs=(TK.att||[]).filter(tkIsImg),i=imgs.findIndex(x=>String(x.id)===String(id));if(i<0||!TKA[id])return tkAttGet(id);imgShow(imgs.map(x=>({url:TKA[x.id]||'',n:x.name})),i,null)}
+async function tkAddImgs(files){TK.imgs=TK.imgs||[];for(const f of files){if(!/^image\/(png|jpeg|gif|webp|bmp)$/.test(f.type)){toast('Format d\'image non pris en charge : '+(f.name||f.type));continue}if(f.size>10e6){toast('Image trop lourde : 10 Mo au plus');continue}
+    const url=await new Promise((ok,ko)=>{const r=new FileReader();r.onload=()=>ok(String(r.result));r.onerror=ko;r.readAsDataURL(f)});TK.imgs.push({name:f.name||'capture.png',type:f.type,url})}tkDraw();const m=$('tkMsg');if(m)m.focus()}
+async function tkSend(){const t=TK.draft.trim(),imgs=TK.imgs||[];if(!t&&!imgs.length)return $('tkMsg').focus();const m=TK.mode,k=TK.key;
+  TK.busy=true;TK.err='';const inline=[],fallback=[];
+  for(let i=0;i<imgs.length;i++){const x=imgs[i];TK.sending=`Envoi de l'image ${i+1} sur ${imgs.length}…`;tkDraw();
+    const file={name:x.name,type:x.type,data:x.url.split(',')[1]||''};
+    try{const j=await tkFetch('itopact',{class:k.class,id:String(k.id),act:'inlineimg',org:+TK.d.orgId||0,file});inline.push({id:j.id,s:j.s});TKI[j.id]=x.url}
+    catch(e){try{await tkFetch('itopact',{class:k.class,id:String(k.id),act:'attach',org:+TK.d.orgId||0,file});fallback.push(x.name)}catch(e2){TK.err='Image non envoyée : '+e2.message;TK.busy=false;TK.sending='';return tkDraw()}}}
+  TK.sending='';const text=t+(fallback.length?`${t?'\n\n':''}Image${fallback.length>1?'s':''} en pièce jointe : ${fallback.join(', ')}`:'');
+  await tkDo({act:m,text,inline},m==='public'?'Message envoyé au demandeur':'Note interne ajoutée');
+  if(!TK.err){TK.draft='';TK.imgs=[];if(fallback.length){TK.att=null;tkAttLoad();toast('iTop a refusé les images intégrées : elles ont été jointes au ticket')}}tkDraw()}
+for(const R of[$('tkDlg'),$('v-tickets')]){if(!R)continue;
+  R.addEventListener('paste',ev=>{if(!ev.target.closest||!ev.target.closest('.tkcomp'))return;const f=[...(ev.clipboardData||{}).files||[]].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();tkAddImgs(f)}});
+  for(const t of['dragenter','dragover'])R.addEventListener(t,ev=>{const c=ev.target.closest&&ev.target.closest('.tkcomp');if(c&&[...ev.dataTransfer.types].includes('Files')){ev.preventDefault();c.classList.add('drop')}});
+  R.addEventListener('dragleave',ev=>{const c=ev.target.closest&&ev.target.closest('.tkcomp');if(c&&!c.contains(ev.relatedTarget))c.classList.remove('drop')});
+  R.addEventListener('drop',ev=>{const c=ev.target.closest&&ev.target.closest('.tkcomp');if(!c)return;c.classList.remove('drop');const f=[...ev.dataTransfer.files].filter(x=>/^image\//.test(x.type));if(f.length){ev.preventDefault();tkAddImgs(f)}})}
 async function tkTeams(){if(XT.teams)return;try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'teams'}),j=await r.json();if(!r.ok)throw new Error(j.error);XT.teams=j.items}catch(e){TK.err='Équipes indisponibles : '+e.message}tkDraw()}
 async function tkAgents(){const t=TK.aTeam;try{const r=await cnCall('itopref',cnCfg('itop'),{kind:'agents',team:t}),j=await r.json();if(!r.ok)throw new Error(j.error);if(TK.aTeam===t){TK.agents=j.items;tkDraw()}}catch(e){TK.err='Agents indisponibles : '+e.message;tkDraw()}}
 async function tkAttach(file){if(file.size>10e6){TK.err='Fichier trop lourd : 10 Mo au plus.';return tkDraw()}
@@ -3842,8 +3966,9 @@ function tqDrawList(){const me=tqMe();
   $('tqRows').innerHTML=l.length?l.map(t=>{const p=TK_PRI[t.priority]||['','','p4'];return `<button type="button" class="tqcard ${p[2]}${tqUnread(t)?' unread':''}" data-tq="open" data-c="${esc(t.class)}" data-i="${esc(t.id)}" aria-current="${sel===t.class+':'+t.id}">
     <span class="tqtop"><span class="tqref">${esc(t.ref)}</span>${p[0]?`<span class="tkpri ${p[2]}">${p[0]}</span>`:''}<span class="tqtype">${t.kind==='inc'?'Incident':'Demande'}</span><time>${esc(tkAgo(t.update))}</time></span>
     <b class="tqtitle">${esc(t.title)}</b>
-    <span class="tqbot">${tkAvatar(t.caller)}<span class="tqwho">${esc(t.caller||'—')}</span><span class="tkst ${tkStCls(t.status)}">${esc(CN_ST[t.status]||t.status)}</span></span>
-    <span class="tqas">${t.agent?'→ '+esc(t.agent):t.team?'→ équipe '+esc(t.team):'<em>Non affecté</em>'}</span></button>`}).join(''):TQ.items&&!TQ.busy?'<div class="tqempty"><b>Aucun ticket</b>Rien dans cette file pour l\'instant.</div>':''}
+    <span class="tqbot">${tkAvatar(t.caller,t.callerId)}<span class="tqwho">${esc(t.caller||'—')}</span><span class="tkst ${tkStCls(t.status)}">${esc(CN_ST[t.status]||t.status)}</span></span>
+    <span class="tqas">${t.agent?'→ '+esc(t.agent):t.team?'→ équipe '+esc(t.team):'<em>Non affecté</em>'}</span></button>`}).join(''):TQ.items&&!TQ.busy?'<div class="tqempty"><b>Aucun ticket</b>Rien dans cette file pour l\'instant.</div>':'';
+  if(l.length&&cnOn('itop'))tkPhotos(l.map(t=>t.callerId)).then(ch=>{if(ch)tkPaint($('tqRows'))})}
 function renderTq(auto){if(!TQ.view)TQ.view=prefs().tqView||'mine';
   if(!cnOn('itop')){$('tqRows').innerHTML='';$('tqInfo').textContent='';$('tkPane').innerHTML='<div class="tqempty"><b>iTop n\'est pas connecté</b>Configurez la connexion iTop pour gérer vos tickets ici.<p><button class="btn primary" type="button" data-tq="cfg">Configurer iTop</button></p></div>';return}
   tqDrawList();if(!TK.pane||!TK.key)tqPaneEmpty();if(auto&&(!TQ.items||Date.now()-TQ.at>6e4))tqLoad();
@@ -4159,7 +4284,7 @@ Réponds en français, uniquement avec l'objet JSON demandé.
 Appuie-toi d'abord sur la fiche NVD fournie. N'invente ni version, ni score, ni référence, ni exploit. Si une information est inconnue, écris « Non déterminé ».
 Pour savoir si la version installée est concernée, compare-la aux plages de versions vulnérables. Réponds « Indéterminé » si les données ne permettent pas de trancher, ou si la CVE ne vise pas l'outil indiqué.
 Reste concis et concret : chaque champ tient en une à quatre phrases.`;
-const X_FIELDS={titre:'titre court de la vulnérabilité',resume:'description en 3 à 5 phrases',severite:'Critical, High, Medium, Low ou Info',type:'type de faille',cwe:'CWE principale, par exemple CWE-79',versions_affectees:'plages de versions concernées',version_installee_concernee:'Oui, Non ou Indéterminé',justification_version:'pourquoi la version installée est concernée ou non',conditions:'conditions d\'exploitation : accès réseau, authentification, interaction',exploitation:'exploitation connue ou exploit public',impact:'conséquences pour le système',correctif:'version corrigée ou mise à jour à appliquer',contournement:'mesures temporaires si le correctif ne peut pas être appliqué',recommandations:'actions concrètes, de 2 à 5',confiance:'Élevée, Moyenne ou Faible',limites:'ce qui reste à vérifier'};
+const X_FIELDS={titre:'titre court de la vulnérabilité',resume:'description en 3 à 5 phrases',severite:'Critical, High, Medium, Low ou Info',type:'type de faille',cwe:'CWE principale, par exemple CWE-79',versions_affectees:'plages de versions concernées',version_installee_concernee:'Oui, Non ou Indéterminé',justification_version:'pourquoi la version installée est concernée ou non',conditions:'conditions d\'exploitation : accès réseau, authentification, interaction',exploitation:'exploitation connue ou exploit public',impact:'conséquences pour le système',correctif:'version corrigée ou mise à jour à appliquer',version_corrigee:'numéro de la première version corrigée pour la branche installée, sans texte autour (par exemple 7.2.11), vide si inconnue',contournement:'mesures temporaires si le correctif ne peut pas être appliqué',recommandations:'actions concrètes, de 2 à 5',confiance:'Élevée, Moyenne ou Faible',limites:'ce qui reste à vérifier'};
 const X_SCHEMA={type:'OBJECT',properties:Object.fromEntries(Object.entries(X_FIELDS).map(([k,d])=>[k,k==='recommandations'?{type:'ARRAY',items:{type:'STRING'},description:d}:
   {type:'STRING',description:d,...(k==='severite'?{enum:['Critical','High','Medium','Low','Info']}:k==='version_installee_concernee'?{enum:['Oui','Non','Indéterminé']}:k==='confiance'?{enum:['Élevée','Moyenne','Faible']}:{})}])),required:Object.keys(X_FIELDS)};
 function xPrompt(id,tool,ver,n){const l=[`CVE : ${id}`,`Outil : ${tool}`,`Version installée : ${ver||'non précisée'}`,''];
@@ -4171,7 +4296,7 @@ function xPrompt(id,tool,ver,n){const l=[`CVE : ${id}`,`Outil : ${tool}`,`Versio
     if(n.refs.length)l.push('- Références :',...n.refs.map(x=>'  - '+x))}
   return l.join('\n')}
 const xStr=(v,n=1500)=>String(v??'').trim().slice(0,n);
-function xClean(r){const o={};for(const k of Object.keys(X_FIELDS))o[k]=k==='recommandations'?(Array.isArray(r[k])?r[k]:[]).map(x=>xStr(x,400)).filter(Boolean).slice(0,8):xStr(r[k]);return o}
+function xClean(r){const o={};for(const k of Object.keys(X_FIELDS))o[k]=k==='version_corrigee'?xStr(r[k],60):k==='recommandations'?(Array.isArray(r[k])?r[k]:[]).map(x=>xStr(x,400)).filter(Boolean).slice(0,8):xStr(r[k]);return o}
 /* Une analyse : fiche NVD puis Gemini. Renvoie l'analyse, ou lève une erreur (raw : réponse brute). */
 async function nvdFetch(id){try{const r=await api('/api/veille',{method:'POST',body:JSON.stringify({kind:'cveid',arg:id})}),t=await r.text();if(!r.ok)throw new Error(t.trim());const n=nvdParse(JSON.parse(t));return n?{nvd:n,err:''}:{nvd:null,err:'CVE absente de la NVD'}}
   catch(e){return{nvd:null,err:e.message||'NVD injoignable'}}}
@@ -4209,8 +4334,8 @@ const xCur=()=>(state.cves||[]).find(x=>x.id===ui.xSel);
 const prodVerOf=a=>a.ver||((invFind(a.tool)||{}).version)||'';
 const pubOf=a=>{const p=a.nvd&&a.nvd.pub;return p&&/^\d{4}-\d{2}-\d{2}/.test(p)?p.slice(0,10):''};
 /* Réécrit dans la description les lignes de date de publication et de version en production */
-function ddLines(desc,pub,ver){const set=(t,k,v)=>{const re=new RegExp(`^\\*\\*${k}\\*\\* : .*$`,'m'),line=v?`**${k}** : ${v}`:'';return re.test(t)?t.replace(re,line).replace(/\n{3,}/g,'\n\n'):v?t.replace(/^(\*\*Outil\*\* : .*)$/m,`$1\n${line}`):t};
-  return set(set(desc,'Date de publication',pub?fDay(pub+'T12:00:00'):''),'Version en production',ver)}
+function ddLines(desc,pub,ver,rem){const set=(t,k,v)=>{const re=new RegExp(`^\\*\\*${k}\\*\\* : .*$`,'m'),line=v?`**${k}** : ${v}`:'';return re.test(t)?t.replace(re,line).replace(/\n{3,}/g,'\n\n'):v?t.replace(/^(\*\*Outil\*\* : .*)$/m,`$1\n${line}`):t};
+  return set(set(set(desc,'Date de publication',pub?fDay(pub+'T12:00:00'):''),'Version en production',ver),'Version de remédiation',rem||'')}
 function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'',pv=prodVerOf(a),pub=pubOf(a);
   const desc=[`**${a.cve}** : ${g.titre}`,'',nd(g.resume),'',`**Outil** : ${a.tool}${ver}`,pv&&`**Version en production** : ${pv}`,pub&&`**Date de publication** : ${fDay(pub+'T12:00:00')}`,nd(g.versions_affectees)&&`**Versions affectées** : ${g.versions_affectees}`,
     a.ver&&`**Version installée concernée** : ${g.version_installee_concernee}${nd(g.justification_version)?' : '+g.justification_version:''}`,nd(g.type)&&`**Type de faille** : ${g.type}`,
@@ -4219,7 +4344,8 @@ function xDraft(a){const n=a.nvd,g=a.ai,ver=a.ver?' '+a.ver:'',pv=prodVerOf(a),p
     `_Analyse rédigée par Gemini (${a.meta.model}) via Vesper le ${fDay(a.at)}${n?', à partir de la fiche NVD':''}. À vérifier._`].filter(x=>typeof x==='string').join('\n').replace(/\n{3,}/g,'\n\n').trim();
   const mit=[nd(g.correctif),nd(g.contournement)&&'Contournement : '+g.contournement,g.recommandations.length&&'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n')].filter(Boolean).join('\n\n');
   return{title:`${a.cve} - ${a.tool}${ver} : ${g.titre}`.slice(0,500),sev:n&&SEV_DD[n.sev]||(DD_SEVS.some(([k])=>k===g.severite)?g.severite:'Medium'),desc,mit,impact:nd(g.impact),
-    refs:[`https://nvd.nist.gov/vuln/detail/${a.cve}`,...(n?n.refs:[])].join('\n'),cvss:n&&n.vector||'',cwe:+((((n&&n.cwe[0])||g.cwe||'').match(/\d+/))||[0])[0],active:true,verified:false,pub,prodVer:pv}}
+    refs:[`https://nvd.nist.gov/vuln/detail/${a.cve}`,...(n?n.refs:[])].join('\n'),cvss:n&&n.vector||'',cwe:+((((n&&n.cwe[0])||g.cwe||'').match(/\d+/))||[0])[0],active:true,verified:false,pub,prodVer:pv,remVer:remVerOf(a),eps:[]}}
+function remVerOf(a){const g=a.ai||{},v=String(g.version_corrigee||'').trim();if(v&&nd(v))return v.slice(0,60);const m=String(g.correctif||'').match(/\b\d+(?:\.\d+){1,3}[a-z0-9-]*\b/gi);return m&&new Set(m).size===1?m[0]:''}
 function xText(a){const g=a.ai,n=a.nvd;return[`${a.cve} : ${g.titre}`,`${a.tool}${a.ver?' '+a.ver:''}, version installée concernée : ${g.version_installee_concernee}`,n&&n.score!=null?`CVSS ${n.cvssv} : ${n.score} ${n.sev}`:'',n&&n.kev?'Exploitée activement selon la CISA (KEV)':'','',
   ...[['Résumé',g.resume],['Versions affectées',g.versions_affectees],['Version installée',g.justification_version],['Conditions d\'exploitation',g.conditions],['Exploitation connue',g.exploitation],['Impact',g.impact],['Correctif',g.correctif],['Contournement',g.contournement]].filter(([,v])=>nd(v)).map(([k,v])=>`${k} : ${v}`),
   g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',`Analyse rédigée par Gemini, à vérifier. https://nvd.nist.gov/vuln/detail/${a.cve}`].filter((x,i,l)=>x||l[i-1]).join('\n').trim()}
@@ -4230,7 +4356,7 @@ const TK_URG=[[1,'Critique'],[2,'Haute'],[3,'Moyenne'],[4,'Basse']],TK_IMP=[[1,'
 function xTkDraft(a){const n=a.nvd,g=a.ai,sv=(n&&n.sev||String(g.severite||'')).toUpperCase(),pv=prodVerOf(a),iv=invFind(a.tool),c=prefs().itCorr||{};
   const pri={CRITICAL:[1,2],HIGH:[2,2],MEDIUM:[3,3],LOW:[4,3]}[sv]||[3,3];
   const text=[`Appliquer le correctif de la vulnérabilité ${a.cve} : ${g.titre}`,'',`Outil : ${a.tool}${pv?' '+pv+' (version en production)':''}`,n&&n.score!=null?`Gravité : CVSS ${n.score} (${SEV_FR[sv]||sv})`:nd(g.severite)&&`Gravité : ${g.severite}`,
-    n&&n.pub?`Publiée le ${fDay(n.pub)}`:'',nd(g.versions_affectees)&&`Versions affectées : ${g.versions_affectees}`,iv&&iv.lieu?`Machines concernées : ${iv.lieu}`:'',n&&n.kev?'Exploitation active connue (catalogue CISA KEV).':'','',
+    n&&n.pub?`Publiée le ${fDay(n.pub)}`:'',nd(g.versions_affectees)&&`Versions affectées : ${g.versions_affectees}`,a.dd&&a.dd.rem?`Version de remédiation : ${a.dd.rem}`:'',iv&&iv.lieu?`Machines concernées : ${iv.lieu}`:'',n&&n.kev?'Exploitation active connue (catalogue CISA KEV).':'','',
     nd(g.correctif)&&`Correctif : ${g.correctif}`,nd(g.contournement)&&`Contournement : ${g.contournement}`,g.recommandations&&g.recommandations.length?'Recommandations :\n'+g.recommandations.map(r=>'- '+r).join('\n'):'','',
     `Finding DefectDojo n° ${a.dd.id} : ${a.dd.link}`,`Fiche NVD : https://nvd.nist.gov/vuln/detail/${a.cve}`].filter(x=>typeof x==='string').join('\n').replace(/\n{3,}/g,'\n\n').trim();
   return{cls:c.cls||'UserRequest',org:c.org||0,team:c.team||0,caller:c.caller||0,callerName:c.callerName||'',q:'',people:[],urg:pri[0],imp:pri[1],title:`Appliquer le correctif ${a.cve} - ${a.tool}${pv?' '+pv:''}`.slice(0,250),text,note:true,err:'',busy:false}}
@@ -4266,32 +4392,90 @@ async function xTkSubmit(){const a=xCur(),d=ui.xTkD;if(!a||!d)return;d.err='';
     if(d.note&&cnOn('dojo')){try{const r2=await cnCall('dojo',cnCfg('dojo'),{kind:'note',findingId:a.dd.id,text:`Ticket de correction iTop ${a.itop.ref} : ${a.itop.link}`}),j2=await r2.json();if(!r2.ok)throw new Error(j2.error);msg+=', note ajoutée au finding'}catch(e){msg+=`, note non ajoutée au finding (${e.message})`}}
     ui.xTk=null;ui.xTkD=null;renderCve();toast(msg);if(cnOn('itop'))cnLoad('itop',true)}
   catch(e){d.busy=false;d.err=e.message;xTkRedraw()}}
-function xSendForm(){const d=ui.xDraft,c=cnCfg('dojo');return `<form class="xsend" id="xSendF" autocomplete="off"><h3>Envoi vers DefectDojo</h3>
-  <div class="xdest"><h4>Destination du finding</h4>
-   <div class="wzgrid xd3"><label class="f">Produit<select data-xd="products" disabled><option>Chargement…</option></select></label><label class="f">Engagement<select data-xd="engagements" disabled></select></label><label class="f">Test<select data-xd="tests" disabled></select></label></div>
-   <p class="since" data-xd="cur" style="margin:6px 0 0;overflow-wrap:anywhere">${d.dest.test?'Destination : '+esc(d.dest.label):'Choisissez le produit, l\'engagement puis le test.'}</p>
-   <label class="check"><input type="checkbox" data-xd="def"${d.dest.def?' checked':''}>Proposer cette destination par défaut aux prochains envois</label></div>
-  <div class="wzgrid"><label class="f">Titre<input type="text" data-d="title" maxlength="500" value="${esc(d.title)}"></label><label class="f">Gravité<select data-d="sev">${DD_SEVS.map(([k,l])=>`<option value="${k}"${k===d.sev?' selected':''}>${l}</option>`).join('')}</select></label></div>
-  <div class="wzgrid"><label class="f">Date de publication de la CVE<input type="date" data-d="pub" value="${esc(d.pub||'')}"></label><label class="f">Version de l'outil en production<input type="text" data-d="prodVer" maxlength="100" value="${esc(d.prodVer||'')}" placeholder="${esc(xCur()?xCur().tool:'')} : version installée"></label></div>
-  <label class="f">Description<textarea id="xsD" data-d="desc">${esc(d.desc)}</textarea></label>
-  <div class="wzgrid"><label class="f">Correctif et recommandations<textarea data-d="mit">${esc(d.mit)}</textarea></label><label class="f">Impact<textarea data-d="impact">${esc(d.impact)}</textarea></label></div>
-  <label class="f">Références, une par ligne<textarea data-d="refs" spellcheck="false">${esc(d.refs)}</textarea></label>
-  <div class="row" style="margin-top:8px"><label class="check"><input type="checkbox" data-d="active"${d.active?' checked':''}>Actif</label><label class="check"><input type="checkbox" data-d="verified"${d.verified?' checked':''}>Vérifié</label></div>
-  <p class="hint since" style="margin:6px 0 0">Seront aussi transmis : la CVE, l'outil${d.prodVer?' et sa version en production':''}${d.pub?', la date de publication':''}${d.cvss?', le vecteur CVSS':''}${d.cwe?', la CWE-'+d.cwe:''}.</p>
+function xSendForm(){const d=ui.xDraft,a=xCur();return `<form class="xsend" id="xSendF" autocomplete="off">
+  <div class="xshead"><div><h3>${a&&a.dd?'Envoyer vers une autre destination':'Envoyer vers DefectDojo'}</h3><p class="since">Deux étapes : où le créer et sur quels serveurs, puis vérifier le finding. Rien ne part avant votre clic sur Envoyer.</p></div><button class="iconbtn" type="button" data-x="cancel" title="Fermer" aria-label="Fermer">✕</button></div>
+  <section class="xstep" data-st="dest"><header><span class="xnum">1</span><h4>Destinations et serveurs</h4><span class="xok" data-xd="ok"></span></header>
+   <p class="since" style="margin:4px 0 0">Un finding est créé dans chaque destination, avec ses propres serveurs (endpoints).</p>
+   <div id="xDests">${d.dests.map((x,i)=>xDestHtml(i)).join('')}</div>
+   <button class="btn xdadd" type="button" data-xa="add">+ Ajouter une destination</button></section>
+  <section class="xstep" data-st="f"><header><span class="xnum">2</span><h4>Finding</h4></header>
+   <label class="f">Titre<input type="text" data-d="title" maxlength="500" value="${esc(d.title)}"></label>
+   <div class="f"><span class="flab">Gravité</span><div class="xsev" role="radiogroup" aria-label="Gravité">${DD_SEVS.map(([k,l])=>`<label class="xsv ${k}"><input type="radio" name="xsev" data-d="sev" value="${k}"${k===d.sev?' checked':''}><span>${l}</span></label>`).join('')}</div></div>
+   <div class="xvers">
+    <label class="f">Version en production<input type="text" data-d="prodVer" maxlength="100" value="${esc(d.prodVer||'')}" placeholder="version installée"></label>
+    <span class="xarr big" aria-hidden="true">→</span>
+    <label class="f">Version de remédiation<input type="text" data-d="remVer" maxlength="99" value="${esc(d.remVer||'')}" placeholder="version qui corrige"></label>
+    <label class="f">Publication de la CVE<input type="date" data-d="pub" value="${esc(d.pub||'')}"></label></div>
+   <div class="xsflags"><label class="xflag"><input type="checkbox" data-d="active"${d.active?' checked':''}><span>Actif</span></label><label class="xflag"><input type="checkbox" data-d="verified"${d.verified?' checked':''}><span>Vérifié</span></label>
+    ${d.cvss?`<span class="xmeta">CVSS ${esc(d.cvss.replace(/^CVSS:/,''))}</span>`:''}${d.cwe?`<span class="xmeta">CWE-${esc(d.cwe)}</span>`:''}<span class="xmeta">${esc(a?a.cve:'')}</span></div>
+   <details class="xstext"${ui.xTextOpen?' open':''}><summary>Texte du finding <small>description, correctif, impact, références : prérempli par l'analyse, modifiable</small></summary>
+    <label class="f">Description<textarea id="xsD" data-d="desc">${esc(d.desc)}</textarea></label>
+    <div class="wzgrid"><label class="f">Correctif et recommandations<textarea data-d="mit">${esc(d.mit)}</textarea></label><label class="f">Impact<textarea data-d="impact">${esc(d.impact)}</textarea></label></div>
+    <label class="f">Références, une par ligne<textarea data-d="refs" spellcheck="false">${esc(d.refs)}</textarea></label></details></section>
   <p class="lockerr" id="xsErr" role="alert"></p><div id="xsDup"></div>
-  <div class="row" style="margin-top:8px"><button class="btn primary" id="xsGo">Envoyer vers DefectDojo</button><button class="btn" type="button" data-x="cancel">Annuler</button></div></form>`}
+  <div class="xsfoot"><div class="xrecap" id="xsRecap">${xRecap()}</div><div class="row"><button class="btn" type="button" data-x="cancel">Annuler</button><button class="btn primary" id="xsGo">${xGoLabel()}</button></div></div></form>`}
+const xGoLabel=()=>{const n=ui.xDraft?ui.xDraft.dests.length:1;return n>1?`Créer ${n} findings`:'Envoyer vers DefectDojo'};
+const xDestOf=root=>{if(root==='#lSend')return ui.lotDest;const m=/^#xDest(\d+)$/.exec(root);return m&&ui.xDraft?ui.xDraft.dests[+m[1]]:null};
+function xNewDest(){return{prod:'',eng:'',test:0,label:'',prodLabel:'',eps:[],epQ:''}}
+function xDestHtml(i){const d=ui.xDraft,x=d.dests[i],multi=d.dests.length>1;return `<div class="xdest" id="xDest${i}" data-i="${i}">
+   <div class="xdesth">${multi?`<span class="xdn">Destination ${i+1}</span>`:''}<span class="since" data-xd="cur" style="overflow-wrap:anywhere;flex:1">${x.test?esc(x.label):'Choisissez le produit, l\'engagement puis le test.'}</span>${multi?`<button class="btn link del" type="button" data-xa="rm" title="Retirer cette destination">Retirer</button>`:''}</div>
+   <div class="xd3 xdpath"><label class="f">Produit<select data-xd="products" disabled><option>Chargement…</option></select></label><span class="xarr" aria-hidden="true">›</span><label class="f">Engagement<select data-xd="engagements" disabled></select></label><span class="xarr" aria-hidden="true">›</span><label class="f">Test<select data-xd="tests" disabled></select></label></div>
+   <div class="xepbox"><div class="xeph"><b>Serveurs concernés</b> <small class="since">(endpoints du produit)</small><span class="xok" data-epn></span></div><div class="xeps" id="xEps${i}">${xEpsHtml(i)}</div></div>
+   ${i===0?`<label class="check"><input type="checkbox" data-xd="def"${x.def?' checked':''}>Proposer cette destination par défaut aux prochains envois</label>`:''}</div>`}
+function xRecap(){const d=ui.xDraft;if(!d)return'';const sev=(DD_SEVS.find(([k])=>k===d.sev)||['',''])[1],ok=d.dests.filter(x=>x.test),n=d.dests.reduce((t,x)=>t+(x.eps||[]).length,0);
+  const it=[`<b>${esc(sev)}</b>`,ok.length<d.dests.length?`<span class="xmiss">${d.dests.length>1?plural(d.dests.length-ok.length,'destination')+' à compléter':'destination à choisir'}</span>`:d.dests.length>1?`<b>${plural(d.dests.length,'finding')}</b> (${d.dests.length} destinations)`:esc(ok[0].label),n?plural(n,'endpoint'):'aucun endpoint',d.remVer&&d.remVer.trim()?'remédiation '+esc(d.remVer.trim()):'<span class="xmiss2">sans version de remédiation</span>'];
+  return it.join('<span class="xdot">·</span>')}
+function xRecapUpd(){const d=ui.xDraft;if(!d)return;const r=$('xsRecap');if(r)r.innerHTML=xRecap();
+  d.dests.forEach((x,i)=>{const n=document.querySelector(`#xDest${i} [data-epn]`);if(n)n.textContent=(x.eps||[]).length?plural(x.eps.length,'sélectionné'):''});
+  const ok=document.querySelector('#xSendF [data-xd=ok]');if(ok)ok.textContent=d.dests.every(x=>x.test)?'✓':'';const g=$('xsGo');if(g&&!g.disabled)g.textContent=xGoLabel()}
+/* Endpoints du produit choisi */
+const XEP={};
+function xEpsHtml(i){const d=ui.xDraft;if(!d||!d.dests[i])return'';const x=d.dests[i],p=x.prod,l=p&&XEP[p];
+  if(!p)return'<p class="since xepnone">Choisissez d\'abord le produit : ses endpoints s\'afficheront ici.</p>';
+  if(l==='busy'||!l)return'<p class="since xepnone">Chargement des endpoints…</p>';
+  if(typeof l==='string')return`<p class="lockerr" style="margin:0">Endpoints indisponibles : ${esc(l)}</p><button class="btn" type="button" data-ep="reload">Réessayer</button>`;
+  const q=(x.epQ||'').toLowerCase(),sel=new Set(x.eps||[]),vis=l.filter(e=>!q||e.label.toLowerCase().includes(q));
+  return `<div class="xeptool">${l.length>6?`<input type="search" data-epq placeholder="Filtrer ${l.length} endpoints" value="${esc(x.epQ||'')}">`:''}${l.length?`<button class="btn link" type="button" data-ep="all">Tout cocher${q?' (filtrés)':''}</button><button class="btn link" type="button" data-ep="none">Aucun</button>`:''}</div>
+   ${l.length?`<div class="xeplist">${vis.map(e=>`<label class="xep${sel.has(e.id)?' on':''}"><input type="checkbox" data-ep="t" value="${e.id}"${sel.has(e.id)?' checked':''}><span>${esc(e.label)}</span></label>`).join('')||'<p class="since">Aucun endpoint ne correspond.</p>'}</div>`:'<p class="since xepnone">Ce produit n\'a encore aucun endpoint.</p>'}
+   <div class="xepadd"><input type="text" data-epnew placeholder="Ajouter un serveur : nom d'hôte ou adresse IP" spellcheck="false" maxlength="250"><button class="btn" type="button" data-ep="add">Ajouter</button></div>`}
+function xEpsDraw(i){const d=ui.xDraft;if(!d)return;for(const k of i==null?d.dests.map((_,n)=>n):[i]){const b=$('xEps'+k);if(b)b.innerHTML=xEpsHtml(k)}xRecapUpd()}
+async function xEpsLoad(i,force){const d=ui.xDraft,x=d&&d.dests[i],p=x&&x.prod;if(!p)return xEpsDraw(i);if(Array.isArray(XEP[p])&&!force)return xEpsDraw(i);if(XEP[p]==='busy')return;
+  XEP[p]='busy';xEpsDraw();
+  try{const r=await cnCall('dojo',cnCfg('dojo'),{kind:'endpoints',parent:+p}),j=await r.json();if(!r.ok)throw new Error(j.error||'DefectDojo injoignable');XEP[p]=j.items||[]}
+  catch(e){XEP[p]=e.message||'DefectDojo injoignable'}
+  if(ui.xDraft){const ids=new Set(Array.isArray(XEP[p])?XEP[p].map(e=>e.id):[]);for(const y of ui.xDraft.dests)if(y.prod===p)y.eps=(y.eps||[]).filter(n=>ids.has(n))}xEpsDraw()}
+const xDi=el=>{const c=el.closest('.xdest');return c?+c.dataset.i:-1};
+$('v-cve').addEventListener('click',async ev=>{const xa=ev.target.closest('button[data-xa]');if(xa&&ui.xDraft){const d=ui.xDraft;
+    if(xa.dataset.xa==='add'){const last=d.dests[d.dests.length-1];d.dests.push({...xNewDest(),prod:last.prod,prodLabel:last.prodLabel});xRedrawDests();const n=d.dests.length-1;xdInit();xEpsLoad(n);$('xDest'+n).scrollIntoView({block:'nearest',behavior:'smooth'});return}
+    if(xa.dataset.xa==='rm'){d.dests.splice(xDi(xa),1);xRedrawDests();d.dests.forEach((_,i)=>xdInit('#xDest'+i));return}}
+  const b=ev.target.closest('button[data-ep]');if(!b||!ui.xDraft)return;const di=xDi(b),x=ui.xDraft.dests[di];if(!x)return;const p=x.prod,l=Array.isArray(XEP[p])?XEP[p]:[];
+  const k=b.dataset.ep,q=(x.epQ||'').toLowerCase();
+  if(k==='reload')return xEpsLoad(di,true);
+  if(k==='all'){x.eps=[...new Set([...(x.eps||[]),...l.filter(e=>!q||e.label.toLowerCase().includes(q)).map(e=>e.id)])];return xEpsDraw(di)}
+  if(k==='none'){x.eps=[];return xEpsDraw(di)}
+  if(k==='add'){const inp=document.querySelector(`#xEps${di} [data-epnew]`),h=inp.value.trim();if(!h)return inp.focus();
+    const ex=l.find(e=>e.host.toLowerCase()===h.toLowerCase());if(ex){if(!x.eps.includes(ex.id))x.eps.push(ex.id);inp.value='';return xEpsDraw(di)}
+    b.disabled=true;try{const r=await cnCall('dojo',cnCfg('dojo'),{kind:'addendpoint',parent:+p,text:h}),j=await r.json();if(!r.ok)throw new Error(j.error);
+      l.push({id:j.id,label:j.label,host:j.host});l.sort((u,v)=>u.label.localeCompare(v.label,'fr'));x.eps.push(j.id);xEpsDraw();toast(`Endpoint ${j.host} créé dans DefectDojo`)}
+    catch(e){toast('Ajout impossible : '+(e.message||'DefectDojo injoignable'));b.disabled=false}}});
+function xRedrawDests(){const b=$('xDests');if(b)b.innerHTML=ui.xDraft.dests.map((x,i)=>xDestHtml(i)).join('');xRecapUpd()}
+$('v-cve').addEventListener('change',ev=>{const c=ev.target.closest('[data-ep=t]');if(!c||!ui.xDraft)return;const x=ui.xDraft.dests[xDi(c)];if(!x)return;const id=+c.value;x.eps=(x.eps||[]).filter(n=>n!==id);if(c.checked)x.eps.push(id);c.closest('.xep').classList.toggle('on',c.checked);xRecapUpd()});
+$('v-cve').addEventListener('input',ev=>{if(ev.target.matches('[data-epq]')&&ui.xDraft){const di=xDi(ev.target),x=ui.xDraft.dests[di];x.epQ=ev.target.value;const pos=ev.target.selectionStart;xEpsDraw(di);const n=document.querySelector(`#xEps${di} [data-epq]`);if(n){n.focus();n.setSelectionRange(pos,pos)}}});
+$('v-cve').addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.matches('[data-epnew]')){ev.preventDefault();const b=ev.target.parentElement.querySelector('[data-ep=add]');if(b)b.click()}});
+$('v-cve').addEventListener('toggle',ev=>{if(ev.target.classList&&ev.target.classList.contains('xstext'))ui.xTextOpen=ev.target.open},true);
 function xCard(a){const n=a.nvd,g=a.ai,sv=n&&n.sev||String(g.severite||'').toUpperCase(),sev=SEV_DD[sv]?sv:'';
   const vc={Oui:['yes','concernée'],Non:['no','non concernée']}[g.version_installee_concernee]||['unk','à vérifier'];
   const sec=(t,v)=>nd(v)?`<div class="xsec"><h4>${t}</h4><p>${esc(v)}</p></div>`:'';
   const cwe=n&&n.cwe.length?n.cwe.join(', '):nd(g.cwe),u=g.meta,m=a.meta,tk=m.u||{};
-  const dd=a.dd?`<span class="vok">Envoyée dans DefectDojo, finding n° ${esc(a.dd.id)}</span><button class="btn" data-x="ddopen">Ouvrir le finding</button>${a.itop?`<span class="vok">Ticket de correction ${esc(a.itop.ref)}</span>${a.itop.class==='UserRequest'?'<button class="btn" data-x="tkman">Gérer</button>':''}<button class="btn link" data-x="tkweb">Ouvrir dans iTop</button>`:cnOn('itop')&&ui.xTk!==a.id?'<button class="btn primary" data-x="tkprep">Créer un ticket de correction dans iTop</button>':''}`
+  const dds=a.dds||(a.dd?[a.dd]:[]);
+  const dd=a.dd?`${dds.length>1?`<span class="vok">Envoyée dans DefectDojo : ${dds.length} findings</span>${dds.map((r,i)=>`<button class="btn" data-x="ddopen" data-i="${i}" title="${esc(r.dest||'')}">n° ${esc(r.id)}${r.dest?' · '+esc(r.dest.split(' › ').pop()):''}</button>`).join('')}`:`<span class="vok">Envoyée dans DefectDojo, finding n° ${esc(a.dd.id)}</span><button class="btn" data-x="ddopen">Ouvrir le finding</button>`}${cnOn('dojo')&&ui.xSend!==a.id?'<button class="btn" data-x="prepmore">Autre destination…</button>':''}${a.itop?`<span class="vok">Ticket de correction ${esc(a.itop.ref)}</span>${a.itop.class==='UserRequest'?'<button class="btn" data-x="tkman">Gérer</button>':''}<button class="btn link" data-x="tkweb">Ouvrir dans iTop</button>`:cnOn('itop')&&ui.xTk!==a.id?'<button class="btn primary" data-x="tkprep">Créer un ticket de correction dans iTop</button>':''}`
     :cnOn('dojo')?(ui.xSend===a.id?'':'<button class="btn primary" data-x="prep">Préparer l\'envoi vers DefectDojo</button>'):'<button class="btn" data-x="ddcfg">Connecter DefectDojo</button>';
   return `<article class="xcard"><div class="xhead"><h2>${esc(a.cve)}</h2>${sev?`<span class="sev ${sev}">${esc((n&&n.score!=null?n.score+' ':'')+SEV_FR[sev])}</span>`:''}${a.ver?`<span class="xver ${vc[0]}">Version ${esc(a.ver)} ${vc[1]}</span>`:''}</div>
    <p class="xtitle">${esc(g.titre)}</p>
    <p class="since" style="margin:0">${esc(a.tool+(a.ver?' '+a.ver:''))}, analysée le ${esc(new Date(a.at).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'}))}${n?esc(`, NVD : ${n.status}${n.pub?', publiée le '+fDay(n.pub):''}`):''}</p>
    ${n&&n.kev?`<p class="xkev">Exploitée activement selon la CISA (catalogue KEV), ajoutée le ${esc(fDay(n.kev.add))}${n.kev.due?', correction attendue avant le '+esc(fDay(n.kev.due)):''}.</p>`:''}
    <p class="xwarn">${n?'Analyse rédigée par Gemini à partir de la fiche NVD. Vérifiez les versions et le correctif auprès de l\'éditeur.':`Fiche NVD indisponible (${esc(a.nvdErr||'erreur inconnue')}) : l'analyse repose uniquement sur Gemini et doit être vérifiée.`}</p>
-   <div class="xgrid">${sec('Résumé',g.resume)}${sec('Type de faille',[nd(g.type),cwe].filter(Boolean).join(', '))}${sec('Versions affectées',g.versions_affectees)}${a.ver?sec('Version installée',g.justification_version):''}${sec('Conditions d\'exploitation',g.conditions)}${sec('Exploitation connue',g.exploitation)}${sec('Impact',g.impact)}${sec('Correctif',g.correctif)}${sec('Contournement',g.contournement)}
+   <div class="xgrid">${sec('Résumé',g.resume)}${sec('Type de faille',[nd(g.type),cwe].filter(Boolean).join(', '))}${sec('Versions affectées',g.versions_affectees)}${a.ver?sec('Version installée',g.justification_version):''}${sec('Conditions d\'exploitation',g.conditions)}${sec('Exploitation connue',g.exploitation)}${sec('Impact',g.impact)}${sec('Correctif',g.correctif)}${sec('Version corrigée',g.version_corrigee)}${sec('Contournement',g.contournement)}
     ${g.recommandations.length?`<div class="xsec"><h4>Recommandations</h4><ul>${g.recommandations.map(r=>`<li>${esc(r)}</li>`).join('')}</ul></div>`:''}
     ${n&&n.desc?`<div class="xsec"><h4>Fiche officielle NVD</h4><p lang="en">${esc(n.desc)}</p>${n.vector?`<p class="since">CVSS ${esc(n.cvssv)} : ${esc(n.vector)}</p>`:''}</div>`:''}
     ${sec('Fiabilité de l\'analyse',[g.confiance&&'Confiance '+g.confiance.toLowerCase(),nd(g.limites)].filter(Boolean).join('. '))}
@@ -4308,18 +4492,18 @@ function renderCve(){if(!session)return;const b=$('xGo');b.disabled=XV.busy;b.te
   const l=state.cves||[];if(!xCur()&&!XV.busy)ui.xSel=l[0]&&l[0].id;const a=xCur();
   $('xOut').innerHTML=a?xCard(a):XV.busy?'':'<div class="xcard"><p class="since" style="margin:0">Saisissez une CVE, l\'outil et sa version pour obtenir une fiche d\'analyse.</p></div>';
   $('xHist').hidden=!l.length;$('xHist').innerHTML=`<h3>Analyses précédentes</h3>${l.map(x=>`<button class="xrow${x.id===ui.xSel?' sel':''}" data-x="hist" data-id="${x.id}" aria-pressed="${x.id===ui.xSel}"><b>${esc(x.cve)}</b> ${esc(x.tool+(x.ver?' '+x.ver:''))}<small>${esc([new Date(x.at).toLocaleDateString('fr-FR'),x.nvd&&x.nvd.score!=null?'CVSS '+x.nvd.score:'',x.ver?'version '+({Oui:'concernée',Non:'non concernée'}[x.ai.version_installee_concernee]||'à vérifier'):'',x.dd?'envoyée, n° '+x.dd.id:''].filter(Boolean).join(', '))}</small></button>`).join('')}`;
-  if(ui.xSend&&$('xSendF'))xdInit()}
+  if(ui.xSend&&$('xSendF')){xdInit();xRecapUpd()}}
 $('v-cve').addEventListener('click',async ev=>{const b=ev.target.closest('[data-x]');if(!b)return;const k=b.dataset.x,a=xCur();
   if(k==='gem')return openSettings('sGem');if(k==='ddcfg')return openSettings('sConn');
   if(k==='hist'){ui.xSel=b.dataset.id;ui.xSend=null;const x=xCur();if(x){$('xId').value=x.cve;$('xTool').value=x.tool;$('xVer').value=x.ver}XV.err='';renderCve();return}
   if(!a)return;
   if(k==='ref')favOpen({target:a.nvd.refs[+b.dataset.i]});
   if(k==='nvd')favOpen({target:'https://nvd.nist.gov/vuln/detail/'+encodeURIComponent(a.cve)});
-  if(k==='ddopen')favOpen({target:a.dd.link});
+  if(k==='ddopen'){const l=a.dds||[a.dd];favOpen({target:(l[+b.dataset.i||0]||a.dd).link})}
   if(k==='dupopen')favOpen({target:b.dataset.u});
   if(k==='copy')try{await navigator.clipboard.writeText(xText(a));toast('Analyse copiée')}catch(e){toast('La copie a échoué')}
   if(k==='del')undoable('Analyse supprimée',()=>{state.cves=state.cves.filter(x=>x.id!==a.id);ui.xSel=null;ui.xSend=null});
-  if(k==='prep'){const c=cnCfg('dojo');ui.xSend=a.id;ui.xDraft={...xDraft(a),dest:{test:c.test||0,label:c.testLabel||'',prod:c.prod||'',eng:c.eng||'',def:false}};ui.xForce=false;renderCve();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
+  if(k==='prep'||k==='prepmore'){const c=cnCfg('dojo');ui.xSend=a.id;ui.xDraft={...xDraft(a),dests:[{...xNewDest(),test:k==='prep'&&c.test||0,label:k==='prep'&&c.testLabel||'',prod:c.prod||'',eng:k==='prep'&&c.eng||'',def:false}]};{const d=ui.xDraft;d.desc=ddLines(d.desc,d.pub,(d.prodVer||'').trim(),(d.remVer||'').trim())}ui.xForce=false;ui.xTextOpen=false;renderCve();xEpsLoad(0);xRecapUpd();$('xSendF').scrollIntoView({block:'start',behavior:'smooth'})}
   if(k==='cancel'){ui.xSend=null;ui.xDraft=null;renderCve()}
   if(k==='tkweb')favOpen({target:a.itop.link,name:a.itop.ref});
   if(k==='tkman')tkOpen(a.itop.class,a.itop.id);
@@ -4396,8 +4580,8 @@ async function lotSend(b){const d=ui.lotDest,c=cnCfg('dojo'),msg=$('lSendMsg'),l
   const list=lot.ids.filter(i=>ui.lotPick.ids.has(i)).map(i=>(state.cves||[]).find(a=>a.id===i)).filter(a=>a&&!a.dd);let ok=0,dup=0,ko=0;b.disabled=true;
   for(const a of list){msg.textContent=`${a.cve} : envoi en cours (${ok+dup+ko+1} sur ${list.length})`;lastUse=Date.now();
     try{const r=await cnCall('dojo',c,{kind:'check',test:d.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);if(j.items.length){dup++;continue}
-      const x=xDraft(a),r2=await cnCall('dojo',c,{kind:'send',test:d.test,cve:a.cve,finding:{title:x.title,severity:x.sev,description:x.desc,mitigation:x.mit,impact:x.impact,references:x.refs,component:a.tool,componentVersion:x.prodVer,publishDate:x.pub,cvss:x.cvss,cwe:x.cwe,active:true,verified:false}}),j2=await r2.json();
-      if(!r2.ok)throw new Error(j2.error);a.dd={id:j2.id,link:j2.link,at:Date.now(),dest:d.label||''};ok++;commit()}
+      const x=xDraft(a),r2=await cnCall('dojo',c,{kind:'send',test:d.test,cve:a.cve,finding:{title:x.title,severity:x.sev,description:x.desc,mitigation:x.mit,impact:x.impact,references:x.refs,component:a.tool,componentVersion:x.prodVer,remediationVersion:x.remVer||'',publishDate:x.pub,cvss:x.cvss,cwe:x.cwe,active:true,verified:false}}),j2=await r2.json();
+      if(!r2.ok)throw new Error(j2.error);a.dd={id:j2.id,link:j2.link,at:Date.now(),dest:d.label||'',test:d.test,rem:x.remVer||''};ok++;commit()}
     catch(e){ko++;msg.textContent=`${a.cve} : ${e.message}`}}
   ui.lotPick.ids=new Set();renderLot();$('lSendMsg').textContent=`${ok} finding${ok>1?'s':''} créé${ok>1?'s':''}${dup?`, ${dup} déjà présent${dup>1?'s':''} dans le test`:''}${ko?`, ${plural(ko,'échec')} (voir le journal des erreurs)`:''}.`}
 
@@ -4405,35 +4589,36 @@ async function lotSend(b){const d=ui.lotDest,c=cnCfg('dojo'),msg=$('lSendMsg'),l
 const DD={busy:false,err:'',at:0};
 function ddLabel(st){if(!st)return['off','État inconnu'];if(!st.found)return['off','Introuvable'];if(st.mitigated)return['ok','Corrigé'];if(st.falseP)return['off','Faux positif'];if(st.riskAccepted)return['off','Risque accepté'];
   if(st.outOfScope)return['off','Hors périmètre'];if(st.duplicate)return['off','Doublon'];if(st.active)return[/Critical|High/.test(st.severity)?'crit':'act',st.verified?'Actif, vérifié':'Actif'];return['off','Inactif']}
-async function ddRefresh(){const l=(state.cves||[]).filter(a=>a.dd);if(DD.busy||!l.length||!cnOn('dojo'))return;DD.busy=true;DD.err='';renderDD();
-  try{const r=await cnCall('dojo',cnCfg('dojo'),{kind:'status',ids:l.map(a=>a.dd.id).slice(0,60)}),j=await r.json();if(!r.ok)throw new Error(j.error);
-    for(const st of j.items){const a=l.find(x=>x.dd.id===st.id);if(a){a.dd.st=st;a.dd.checked=Date.now()}}DD.at=Date.now();commit()}
+const ddRows=()=>(state.cves||[]).flatMap(a=>(a.dds||(a.dd?[a.dd]:[])).map(dd=>({a,dd})));
+async function ddRefresh(){const l=ddRows();if(DD.busy||!l.length||!cnOn('dojo'))return;DD.busy=true;DD.err='';renderDD();
+  try{const r=await cnCall('dojo',cnCfg('dojo'),{kind:'status',ids:l.map(x=>x.dd.id).slice(0,60)}),j=await r.json();if(!r.ok)throw new Error(j.error);
+    for(const st of j.items)for(const x of l.filter(y=>y.dd.id===st.id)){x.dd.st=st;x.dd.checked=Date.now()}DD.at=Date.now();commit()}
   catch(e){DD.err=e.message||'DefectDojo injoignable'}DD.busy=false;if(ui.tab==='cve'&&ui.xView==='dd')renderDD()}
-function renderDD(){const l=(state.cves||[]).filter(a=>a.dd).sort((a,b)=>b.dd.at-a.dd.at),box=$('xDD');
+function renderDD(){const l=ddRows().sort((x,y)=>y.dd.at-x.dd.at),box=$('xDD');
   if(!cnOn('dojo')){box.innerHTML='<div class="xcard"><p class="since" style="margin:0">Connectez DefectDojo dans Paramètres, section Connexions, pour suivre vos findings.</p><div class="row" style="margin-top:8px"><button class="btn" type="button" data-x="ddcfg">Connecter DefectDojo</button></div></div>';return}
   if(!l.length){box.innerHTML='<div class="xcard"><p class="since" style="margin:0">Aucun finding envoyé depuis Vesper pour le moment.</p></div>';return}
   if(!DD.busy&&!DD.err&&Date.now()-DD.at>6e5){setTimeout(ddRefresh);}
-  const labs=l.map(a=>ddLabel(a.dd.st)),cnt=k=>labs.filter(x=>x[1].startsWith(k)).length,last=Math.max(...l.map(a=>a.dd.checked||0));
+  const labs=l.map(x=>ddLabel(x.dd.st)),cnt=k=>labs.filter(x=>x[1].startsWith(k)).length,last=Math.max(...l.map(x=>x.dd.checked||0));
   box.innerHTML=`<div class="ddhead"><h3>Findings envoyés depuis Vesper</h3><span class="since" role="status">${DD.busy?'Lecture de DefectDojo':DD.err?'Erreur : '+esc(DD.err):last?'État relevé le '+esc(new Date(last).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})):''}</span><button class="btn" type="button" id="ddLoad" style="margin-left:auto"${DD.busy?' disabled':''}>Actualiser</button></div>
    <div class="ddsum"><span><b>${cnt('Actif')}</b>actifs</span><span><b>${cnt('Corrigé')}</b>corrigés</span><span><b>${cnt('Risque')}</b>risques acceptés</span><span><b>${cnt('Faux')+cnt('Hors')+cnt('Doublon')+cnt('Inactif')}</b>clos autrement</span>${cnt('Introuvable')?`<span><b>${cnt('Introuvable')}</b>introuvables</span>`:''}</div>
    <div class="tablewrap"><table class="ddtab"><thead><tr><th>Finding</th><th>CVE</th><th>Outil</th><th>Gravité</th><th>État</th><th>Envoyé le</th><th>Destination</th><th><span class="sr">Actions</span></th></tr></thead><tbody>
-   ${l.map((a,i)=>{const st=a.dd.st,[c,t]=labs[i];return `<tr data-id="${a.id}"><td>n° ${esc(a.dd.id)}</td><td><b>${esc(a.cve)}</b></td><td>${esc(a.tool+(a.ver?' '+a.ver:''))}</td><td>${esc(st&&st.severity||'')}</td><td><span class="dds ${c}">${esc(t)}</span>${st&&st.mitigated&&st.mitigatedAt?`<small class="since"> le ${esc(fDay(st.mitigatedAt))}</small>`:''}</td>
-     <td>${esc(new Date(a.dd.at).toLocaleDateString('fr-FR'))}</td><td class="since">${esc(a.dd.dest||'')}</td><td><button class="btn link" data-dd2="open">Ouvrir</button><button class="btn link" data-dd2="fiche">Fiche</button></td></tr>`}).join('')}</tbody></table></div>`;
+   ${l.map(({a,dd},i)=>{const st=dd.st,[c,t]=labs[i];return `<tr data-id="${a.id}" data-f="${esc(dd.id)}"><td>n° ${esc(dd.id)}</td><td><b>${esc(a.cve)}</b></td><td>${esc(a.tool+(a.ver?' '+a.ver:''))}</td><td>${esc(st&&st.severity||'')}</td><td><span class="dds ${c}">${esc(t)}</span>${st&&st.mitigated&&st.mitigatedAt?`<small class="since"> le ${esc(fDay(st.mitigatedAt))}</small>`:''}</td>
+     <td>${esc(new Date(dd.at).toLocaleDateString('fr-FR'))}</td><td class="since">${esc(dd.dest||'')}${dd.eps?` <small>· ${plural(dd.eps,'endpoint')}</small>`:''}</td><td><button class="btn link" data-dd2="open">Ouvrir</button><button class="btn link" data-dd2="fiche">Fiche</button></td></tr>`}).join('')}</tbody></table></div>`;
   $('ddLoad').onclick=()=>{DD.at=0;ddRefresh()}}
 $('xDD').addEventListener('click',ev=>{const b=ev.target.closest('[data-dd2]');if(!b)return;const a=(state.cves||[]).find(x=>x.id===b.closest('tr').dataset.id);if(!a)return;
-  if(b.dataset.dd2==='open')favOpen({target:a.dd.link});else{ui.xSel=a.id;ui.xView='one';renderCve();scrollTo(0,0)}});
+  if(b.dataset.dd2==='open'){const f=b.closest('tr').dataset.f,r=(a.dds||[a.dd]).find(x=>String(x.id)===f)||a.dd;favOpen({target:r.link})}else{ui.xSel=a.id;ui.xView='one';renderCve();scrollTo(0,0)}});
 
 /* Destination DefectDojo choisie au moment de l'envoi, listes gardées en mémoire */
 const XL={products:null,engagements:{},tests:{}};
 async function xdLoad(kind,parent){const have=kind==='products'?XL.products:XL[kind][parent];if(have)return have;
   const r=await cnCall('dojo',cnCfg('dojo'),{kind,parent:+parent||0}),j=await r.json();if(!r.ok)throw new Error(j.error||'DefectDojo injoignable');
   if(kind==='products')XL.products=j.items;else XL[kind][parent]=j.items;return j.items}
-function xdFill(kind,items,sel,root='#xSendF'){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(!s)return;s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}"${String(x.id)===String(sel)?' selected':''}>${esc(x.name)}</option>`).join('');s.disabled=!items.length}
-function xdClear(kind,root='#xSendF'){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(s){s.innerHTML='';s.disabled=true}}
-async function xdInit(root='#xSendF'){const d=root==='#xSendF'?ui.xDraft&&ui.xDraft.dest:ui.lotDest,m=document.querySelector(`${root} [data-xd=cur]`);if(!d)return;
+function xdFill(kind,items,sel,root){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(!s)return;s.innerHTML=`<option value="">${items.length?'Choisir':'Aucun élément'}</option>`+items.map(x=>`<option value="${x.id}"${String(x.id)===String(sel)?' selected':''}>${esc(x.name)}</option>`).join('');s.disabled=!items.length}
+function xdClear(kind,root){const s=document.querySelector(`${root} [data-xd=${kind}]`);if(s){s.innerHTML='';s.disabled=true}}
+async function xdInit(root){if(!root){if(ui.xDraft)ui.xDraft.dests.forEach((_,i)=>xdInit('#xDest'+i));return}const d=xDestOf(root),m=document.querySelector(`${root} [data-xd=cur]`);if(!d)return;
   try{xdFill('products',await xdLoad('products'),d.prod,root);if(d.prod){xdFill('engagements',await xdLoad('engagements',d.prod),d.eng,root);if(d.eng)xdFill('tests',await xdLoad('tests',d.eng),d.test,root)}}
   catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.'}}
-$('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data-xd]');if(!s)return;const root=s.closest('#lSend')?'#lSend':'#xSendF',d=root==='#lSend'?ui.lotDest:ui.xDraft&&ui.xDraft.dest;if(!d)return;
+$('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data-xd]');if(!s)return;const dv=s.closest('.xdest'),root=s.closest('#lSend')?'#lSend':dv?'#'+dv.id:'',d=root&&xDestOf(root);if(!d)return;
   const k=s.dataset.xd,m=document.querySelector(`${root} [data-xd=cur]`),txt=x=>{const e=document.querySelector(`${root} [data-xd=${x}]`);return e&&e.selectedOptions[0]?e.selectedOptions[0].textContent:''};
   if(k==='def'){d.def=s.checked;return}
   const er=$('xsErr');if(er)er.textContent='';
@@ -4441,22 +4626,31 @@ $('v-cve').addEventListener('change',async ev=>{const s=ev.target.closest('[data
     if(k==='engagements'){d.eng=s.value;d.test=0;d.label='';xdClear('tests',root);if(s.value)xdFill('tests',await xdLoad('tests',s.value),'',root)}
     if(k==='tests'){d.test=+s.value||0;d.label=d.test?`${txt('products')} › ${txt('engagements')} › ${txt('tests')}`:''}}
   catch(e){if(m)m.textContent='Les listes de DefectDojo sont indisponibles : '+e.message+'.';return}
-  if(m)m.textContent=d.test?'Destination : '+d.label:'Choisissez le produit, l\'engagement puis le test.'});
-$('v-cve').addEventListener('input',ev=>{const e=ev.target.closest('[data-d]');if(e&&ui.xDraft){const d=ui.xDraft;d[e.dataset.d]=e.type==='checkbox'?e.checked:e.value;if((e.dataset.d==='pub'||e.dataset.d==='prodVer')&&$('xsD')){d.desc=ddLines(d.desc,d.pub,(d.prodVer||'').trim());$('xsD').value=d.desc}}});
+  if(root==='#lSend'){if(m)m.textContent=d.test?'Destination : '+d.label:'Choisissez le produit, l\'engagement puis le test.';return}
+  if(m)m.textContent=d.test?d.label:'Choisissez le produit, l\'engagement puis le test.';
+  if(k==='products'){d.prodLabel=txt('products');d.epQ='';d.eps=[];xEpsLoad(xDi(s))}xRecapUpd()});
+$('v-cve').addEventListener('input',ev=>{const e=ev.target.closest('[data-d]');if(e&&ui.xDraft){const d=ui.xDraft;d[e.dataset.d]=e.type==='checkbox'?e.checked:e.value;if(['pub','prodVer','remVer'].includes(e.dataset.d)&&$('xsD')){d.desc=ddLines(d.desc,d.pub,(d.prodVer||'').trim(),(d.remVer||'').trim());$('xsD').value=d.desc}xRecapUpd()}});
 $('v-cve').addEventListener('submit',ev=>{if(ev.target.id==='xSendF'){ev.preventDefault();xSubmit()}});
-async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr'),b=$('xsGo');if(!a||!d||!e)return;e.textContent='';const dest=d.dest;
-  if(!dest.test){e.textContent='Choisissez d\'abord la destination : produit, engagement puis test.';return}
+async function xSubmit(){const a=xCur(),d=ui.xDraft,c=cnCfg('dojo'),e=$('xsErr'),b=$('xsGo');if(!a||!d||!e)return;e.textContent='';$('xsDup').innerHTML='';
+  const miss=d.dests.findIndex(x=>!x.test);if(miss>=0){e.textContent=d.dests.length>1?`Complétez la destination ${miss+1} : produit, engagement puis test.`:'Choisissez d\'abord la destination : produit, engagement puis test.';return}
+  const tests=d.dests.map(x=>x.test);if(new Set(tests).size<tests.length){e.textContent='Deux destinations pointent vers le même test : retirez le doublon.';return}
   if(!d.title.trim()||!d.desc.trim()){e.textContent='Le titre et la description sont obligatoires.';return}
-  b.disabled=true;lastUse=Date.now();
-  try{if(!ui.xForce){b.textContent='Recherche de doublons';const r=await cnCall('dojo',c,{kind:'check',test:dest.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);
-      if(j.items.length){$('xsDup').innerHTML=`<p class="cnwarn">Cette CVE figure déjà dans ce test : ${j.items.map(x=>'finding n° '+x.id+(x.active?'':', inactif')).join(' ; ')}.</p><div class="row"><button class="btn" type="button" data-x="dupopen" data-u="${esc(j.items[0].link)}">Ouvrir le finding existant</button><button class="btn" type="button" data-x="force">Envoyer quand même</button></div>`;return}}
-    b.textContent='Envoi en cours';
-    const r=await cnCall('dojo',c,{kind:'send',test:dest.test,cve:a.cve,finding:{title:d.title,severity:d.sev,description:ddLines(d.desc,d.pub,(d.prodVer||'').trim()),mitigation:d.mit,impact:d.impact,references:d.refs,component:a.tool,componentVersion:(d.prodVer||'').trim(),publishDate:d.pub||'',cvss:d.cvss,cwe:d.cwe,active:!!d.active,verified:!!d.verified}}),j=await r.json();
-    if(!r.ok)throw new Error(j.error);
-    a.dd={id:j.id,link:j.link,at:Date.now(),dest:dest.label||''};
-    if(dest.def)state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:dest.test,testLabel:dest.label,prod:dest.prod,eng:dest.eng}}};ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();toast(`Finding n° ${j.id} créé dans DefectDojo`)}
-  catch(x){e.textContent='Échec : '+(x.message||'DefectDojo injoignable')+'.'}
-  finally{if(document.contains(b)){b.disabled=false;b.textContent='Envoyer vers DefectDojo'}lastUse=Date.now()}}
+  b.disabled=true;lastUse=Date.now();const fin={title:d.title,severity:d.sev,description:ddLines(d.desc,d.pub,(d.prodVer||'').trim(),(d.remVer||'').trim()),mitigation:d.mit,impact:d.impact,references:d.refs,component:a.tool,componentVersion:(d.prodVer||'').trim(),remediationVersion:(d.remVer||'').trim(),publishDate:d.pub||'',cvss:d.cvss,cwe:d.cwe,active:!!d.active,verified:!!d.verified};
+  const done=[],warn=[];
+  try{if(!ui.xForce){b.textContent='Recherche de doublons';const dups=[];
+      for(const x of d.dests){const r=await cnCall('dojo',c,{kind:'check',test:x.test,cve:a.cve}),j=await r.json();if(!r.ok)throw new Error(j.error);if(j.items.length)dups.push([x,j.items])}
+      if(dups.length){$('xsDup').innerHTML=`<div class="cnwarn">${dups.map(([x,l])=>`<p style="margin:0">Cette CVE figure déjà dans <b>${esc(x.label)}</b> : ${l.map(y=>'finding n° '+y.id+(y.active?'':', inactif')).join(' ; ')}. <button class="btn link" type="button" data-x="dupopen" data-u="${esc(l[0].link)}">Ouvrir</button></p>`).join('')}</div><div class="row"><button class="btn" type="button" data-x="force">Envoyer quand même</button></div>`;return}}
+    for(let i=0;i<d.dests.length;i++){const x=d.dests[i];b.textContent=d.dests.length>1?`Envoi ${i+1} sur ${d.dests.length}`:'Envoi en cours';
+      const r=await cnCall('dojo',c,{kind:'send',test:x.test,cve:a.cve,finding:{...fin,endpoints:x.eps||[]}}),j=await r.json();
+      if(!r.ok)throw new Error((d.dests.length>1?x.label+' : ':'')+(j.error||'erreur'));
+      const rec={id:j.id,link:j.link,at:Date.now(),dest:x.label||'',test:x.test,eps:j.endpoints||0,rem:(d.remVer||'').trim()};
+      a.dds=[...(a.dds||(a.dd?[a.dd]:[])),rec];if(!a.dd)a.dd=rec;done.push(rec);if(j.epErr)warn.push(x.label+' : '+j.epErr);commit()}
+    const x0=d.dests[0];if(x0.def)state.secrets={...state.secrets,conn:{...state.secrets.conn,dojo:{...cnCfg('dojo'),test:x0.test,testLabel:x0.label,prod:x0.prod,eng:x0.eng}}};
+    ui.xSend=null;ui.xDraft=null;ui.xForce=false;commit();renderCve();
+    const ne=done.reduce((t,r)=>t+r.eps,0);toast(`${done.length>1?plural(done.length,'finding')+' créés':'Finding n° '+done[0].id+' créé'} dans DefectDojo${ne?', '+plural(ne,'endpoint')+' associé'+(ne>1?'s':''):''}${warn.length?'. Attention : '+warn.join(' ; '):''}`)}
+  catch(x){if(done.length){const ids=new Set(done.map(r=>r.test));d.dests=d.dests.filter(y=>!ids.has(y.test));if(!d.dests.length)d.dests=[xNewDest()];renderCve();xEpsLoad(0)}
+    const er=$('xsErr');if(er)er.textContent=(done.length?`${plural(done.length,'finding')} créé${done.length>1?'s':''} ; `:'')+'Échec : '+(x.message||'DefectDojo injoignable')+'.'}
+  finally{const g=$('xsGo');if(g){g.disabled=false;g.textContent=xGoLabel()}lastUse=Date.now()}}
 
 /* Inventaire : vos produits et leurs versions, réutilisés par la Veille et l'analyse CVE */
 const INV_TYPES=['Logiciel','Système','Équipement réseau','Firmware','Service en ligne','Autre'];

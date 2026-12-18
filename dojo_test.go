@@ -134,3 +134,72 @@ func TestCveURL(t *testing.T) {
 		}
 	}
 }
+
+func TestDojoEndpoints(t *testing.T) {
+	var sent map[string]any
+	linked := []float64{}
+	s := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		w.Header().Set("Content-Type", "application/json")
+		p := r.URL.Path
+		switch {
+		case p == "/api/v2/endpoints/" && r.Method == "GET":
+			if r.URL.Query().Get("product") != "3" {
+				t.Error(r.URL.RawQuery)
+			}
+			if r.URL.Query().Get("offset") == "" {
+				io.WriteString(w, `{"next":"http://x/api/v2/endpoints/?limit=500&offset=1&product=3","results":[{"id":1,"host":"fw01.lan","protocol":"https","port":443},{"id":2,"host":"srv02","port":8443,"path":"admin"}]}`)
+				return
+			}
+			io.WriteString(w, `{"next":null,"results":[{"id":3,"host":"srv03"}]}`)
+		case p == "/api/v2/endpoints/" && r.Method == "POST":
+			b, _ := io.ReadAll(r.Body)
+			json.Unmarshal(b, &sent)
+			w.WriteHeader(201)
+			io.WriteString(w, `{"id":9}`)
+		case p == "/api/v2/tests/4/":
+			io.WriteString(w, `{"test_type":1}`)
+		case p == "/api/v2/findings/" && r.Method == "POST":
+			b, _ := io.ReadAll(r.Body)
+			sent = nil
+			json.Unmarshal(b, &sent)
+			io.WriteString(w, `{"id":50}`)
+		case p == "/api/v2/findings/50/":
+			io.WriteString(w, `{"id":50,"endpoints":[1]}`)
+		case p == "/api/v2/endpoint_status/":
+			var b map[string]any
+			json.NewDecoder(r.Body).Decode(&b)
+			linked = append(linked, b["endpoint"].(float64))
+			io.WriteString(w, `{"id":1}`)
+		default:
+			w.WriteHeader(404)
+		}
+	}))
+	defer s.Close()
+	c := connReq{URL: s.URL, Secret: "K", Kind: "endpoints", Parent: 3}
+	res, err := dojo(c)
+	l, _ := res["items"].([]ddEndpoint)
+	if err != nil || len(l) != 3 || l[0].Label != "https://fw01.lan" || l[1].Label != "srv02:8443/admin" {
+		t.Fatal(res, err)
+	}
+	c.Kind, c.Text = "addendpoint", "srv; rm"
+	if _, err = dojo(c); err == nil {
+		t.Fatal("hôte invalide accepté")
+	}
+	c.Text = "srv-04.lan"
+	if res, err = dojo(c); err != nil || res["id"] != 9 || sent["host"] != "srv-04.lan" || sent["product"] != float64(3) {
+		t.Fatal(res, sent, err)
+	}
+	c.Kind, c.Test, c.CVE = "send", 4, "CVE-2024-3400"
+	c.Finding = &ddFinding{Title: "t", Severity: "High", Description: "d", RemediationVersion: "10.2.10", Endpoints: []int{1, 2, 0}}
+	res, err = dojo(c)
+	if err != nil || res["endpoints"] != 2 || sent["planned_remediation_version"] != "10.2.10" || sent["fix_version"] != "10.2.10" || sent["fix_available"] != true {
+		t.Fatal(res, sent, err)
+	}
+	if len(linked) != 1 || linked[0] != 2 {
+		t.Fatal(linked)
+	}
+	c.Finding.RemediationVersion, c.Finding.Endpoints = "", nil
+	if _, err = dojo(c); err != nil || sent["planned_remediation_version"] != nil || sent["endpoints"] != nil {
+		t.Fatal(sent, err)
+	}
+}

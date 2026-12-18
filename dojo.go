@@ -28,6 +28,85 @@ type ddFinding struct {
 	Component, ComponentVersion, CVSS, PublishDate               string
 	CWE                                                          int
 	Active, Verified                                             bool
+	// Version qui corrige la faille (planned_remediation_version et fix_version).
+	RemediationVersion string
+	// Endpoints du produit associés au finding.
+	Endpoints []int
+}
+
+var reHost = regexp.MustCompile(`^[A-Za-z0-9]([A-Za-z0-9.\-_]{0,250}[A-Za-z0-9])?$`)
+
+type ddEndpoint struct {
+	ID    int    `json:"id"`
+	Label string `json:"label"`
+	Host  string `json:"host"`
+}
+
+func ddEpLabel(proto, host, path string, port int) string {
+	l := host
+	if proto != "" {
+		l = proto + "://" + l
+	}
+	if port > 0 && !((proto == "https" && port == 443) || (proto == "http" && port == 80)) {
+		l += ":" + strconv.Itoa(port)
+	}
+	if path != "" {
+		if !strings.HasPrefix(path, "/") {
+			l += "/"
+		}
+		l += path
+	}
+	return cleanText(l, 300)
+}
+
+// ddEndpoints liste les endpoints d'un produit.
+func ddEndpoints(c connReq) (map[string]any, error) {
+	if c.Parent <= 0 {
+		return nil, errors.New("produit manquant")
+	}
+	out := []ddEndpoint{}
+	path := "endpoints/?limit=500&ordering=host&product=" + strconv.Itoa(c.Parent)
+	for page := 0; page < 10 && path != ""; page++ {
+		var r struct {
+			Next    string `json:"next"`
+			Results []struct {
+				ID       int    `json:"id"`
+				Host     string `json:"host"`
+				Protocol string `json:"protocol"`
+				Path     string `json:"path"`
+				Port     int    `json:"port"`
+			} `json:"results"`
+		}
+		if err := ddDo(c, "GET", path, nil, &r); err != nil {
+			return nil, err
+		}
+		for _, x := range r.Results {
+			out = append(out, ddEndpoint{ID: x.ID, Host: cleanText(x.Host, 255), Label: ddEpLabel(x.Protocol, x.Host, x.Path, x.Port)})
+		}
+		path = ""
+		if i := strings.Index(r.Next, "/api/v2/"); i >= 0 {
+			path = r.Next[i+len("/api/v2/"):]
+		}
+	}
+	return map[string]any{"items": out}, nil
+}
+
+// ddAddEndpoint crée un endpoint (nom d'hôte seul) dans le produit.
+func ddAddEndpoint(c connReq) (map[string]any, error) {
+	h := strings.TrimSpace(c.Text)
+	if c.Parent <= 0 || !reHost.MatchString(h) {
+		return nil, errors.New("nom d'hôte invalide")
+	}
+	var r struct {
+		ID int `json:"id"`
+	}
+	if err := ddDo(c, "POST", "endpoints/", map[string]any{"host": h, "product": c.Parent}, &r); err != nil {
+		return nil, err
+	}
+	if r.ID <= 0 {
+		return nil, errors.New("réponse inattendue de DefectDojo")
+	}
+	return map[string]any{"id": r.ID, "label": h, "host": h}, nil
 }
 
 func ddDo(c connReq, method, path string, body any, out any) error {
@@ -213,6 +292,20 @@ func ddSend(c connReq) (map[string]any, error) {
 	if f.PublishDate != "" {
 		p["publish_date"] = f.PublishDate
 	}
+	if v := clip(strings.TrimSpace(f.RemediationVersion), 99); v != "" {
+		p["planned_remediation_version"] = v
+		p["fix_version"] = v
+		p["fix_available"] = true
+	}
+	eps := []int{}
+	for _, id := range f.Endpoints {
+		if id > 0 && len(eps) < 500 {
+			eps = append(eps, id)
+		}
+	}
+	if len(eps) > 0 {
+		p["endpoints"] = eps
+	}
 	if reCVSS.MatchString(f.CVSS) {
 		p["cvssv3"] = f.CVSS
 	}
@@ -229,7 +322,44 @@ func ddSend(c connReq) (map[string]any, error) {
 		return nil, errors.New("réponse inattendue de DefectDojo")
 	}
 	base, _ := connBase(c.URL)
-	return map[string]any{"id": r.ID, "link": fmt.Sprintf("%s/finding/%d", base, r.ID)}, nil
+	out := map[string]any{"id": r.ID, "link": fmt.Sprintf("%s/finding/%d", base, r.ID)}
+	if len(eps) > 0 {
+		missing, err := ddLinkEndpoints(c, r.ID, eps)
+		if err != nil {
+			out["epErr"] = err.Error()
+		}
+		out["endpoints"] = len(eps) - missing
+	}
+	return out, nil
+}
+
+// ddLinkEndpoints vérifie que les endpoints sont rattachés au finding et
+// rattache ceux qui manquent (selon la version, DefectDojo ignore le champ à la création).
+func ddLinkEndpoints(c connReq, id int, eps []int) (int, error) {
+	var f struct {
+		Endpoints []int `json:"endpoints"`
+	}
+	have := map[int]bool{}
+	if err := ddDo(c, "GET", "findings/"+strconv.Itoa(id)+"/", nil, &f); err == nil {
+		for _, e := range f.Endpoints {
+			have[e] = true
+		}
+	}
+	missing := 0
+	var last error
+	for _, e := range eps {
+		if have[e] {
+			continue
+		}
+		if err := ddDo(c, "POST", "endpoint_status/", map[string]any{"endpoint": e, "finding": id}, nil); err != nil {
+			missing++
+			last = err
+		}
+	}
+	if last != nil {
+		return missing, fmt.Errorf("%d endpoint(s) non rattaché(s) : %v", missing, last)
+	}
+	return 0, nil
 }
 
 type ddState struct {
@@ -314,6 +444,10 @@ func dojo(c connReq) (map[string]any, error) {
 		return ddSend(c)
 	case "note":
 		return ddNote(c)
+	case "endpoints":
+		return ddEndpoints(c)
+	case "addendpoint":
+		return ddAddEndpoint(c)
 	}
 	return ddList(c)
 }

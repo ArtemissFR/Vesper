@@ -116,6 +116,7 @@ Vesper existe en version installable et en version portable, sans droits adminis
   - **Gestionnaire de tâches :** **Enregistrer** puis **Arrêter** mesure à intervalle régulier (1, 2 ou 5 s, arrêt automatique de 15 min à 8 h) le processeur, la mémoire et le disque de chaque processus avec le compte qui l'exécute. Pendant l'enregistrement : courbe en direct et processus les plus actifs. Le rapport donne les pics, une courbe processeur/mémoire survolable (processus les plus gourmands à chaque instant), les **moments de lenteur** (processeur ≥ 85 % ou mémoire ≥ 90 %) avec les processus et comptes responsables, un tableau par compte et un tableau des processus triable et filtrable, exportable en CSV. Les 5 derniers rapports sont gardés dans le coffre ; **Voir les événements de cette période** ouvre l'observateur sur la même plage. Lancé sans droits administrateur, Vesper ne lit pas le détail de certains processus système.
   - **Observateur d'événements :** lecture des journaux Windows (Système, Application, Sécurité, Installation, PowerShell, Planificateur de tâches, Bureau à distance, Windows Update, Defender, ou tout autre journal du poste) avec filtres par période, niveau, source et ID, recherche plein texte surlignée, regroupement des événements identiques (nombre d'occurrences), histogramme dans le temps et sources les plus fréquentes. Le journal Sécurité demande de lancer Vesper en administrateur.
 - **Module Tickets iTop (bêta, à activer dans les onglets) :** gestion complète des tickets sans ouvrir iTop. Files « Mes tickets », « Mon équipe », « Non affectés », « Tous ouverts » et « Résolus (7 j) », filtre Demandes/Incidents, recherche, tri par mise à jour, priorité ou ancienneté, point bleu sur les tickets modifiés depuis votre dernière lecture. Le détail s'ouvre à droite : échanges avec le demandeur, notes internes, prise en charge, affectation (équipe et agent), modification du titre, de l'urgence et de l'impact, mise en attente, résolution, réouverture, clôture, pièces jointes (consulter, joindre un fichier de 10 Mo au plus). **Nouveau ticket** crée une demande ou un incident (organisation, demandeur, équipe, agent, urgence, impact). Indiquez une fois « qui vous êtes » (votre fiche personne et votre équipe iTop). La liste se rafraîchit toutes les 2 minutes quand l'onglet est ouvert. Interface : liste en cartes (bande de couleur de priorité, demandeur, statut, affectation), compteurs cliquables (P1 et P2, Mis à jour, Nouveaux, En attente, Non affectés) ; fiche avec bandeau d'alerte (le demandeur a répondu, personne n'est affecté, sans activité depuis plusieurs jours…), demandeur, affectation, ancienneté et dernière activité en un coup d'œil, action principale mise en avant, conversation unique avec filtres Tout, Demandeur, Échanges publics et Notes internes, détails et pièces jointes sur le côté.
+  - **Photos et images :** les photos de profil iTop (champ Photo des personnes) remplacent les initiales du demandeur, de l'agent et des auteurs des messages. Les images intégrées aux messages et à la description d'un ticket s'affichent en vignettes et s'ouvrent dans la visionneuse ; les pièces jointes images ont un aperçu. Pour envoyer une image, utilisez le bouton **Image**, collez une capture (Ctrl+V) ou glissez-la dans la zone de réponse : elle est intégrée au message dans iTop, comme depuis l'interface d'iTop. Si le compte iTop n'a pas le droit de créer des images intégrées, l'image est jointe au ticket à la place. Associer un auteur de message à sa photo demande de lire les comptes utilisateurs ; sans ce droit, seules les photos du demandeur et de l'agent s'affichent.
 - **Tickets iTop gérés dans Vesper :** le bouton **Gérer** du panneau iTop, ou l'étiquette **iTop** d'une ligne du journal, ouvre le ticket : description, demandeur, affectation, échanges avec le demandeur (présentés comme une conversation) et notes internes. Depuis cette fenêtre : envoyer un message au demandeur (journal public) ou une note interne (journal privé), mettre en attente, résoudre (solution et type de résolution), rouvrir ou clôturer. À la résolution, Vesper peut noter la tâche au journal avec le temps passé. Le compte iTop doit avoir le droit de modifier les tickets (profil Support Agent ou équivalent) en plus de REST Services User.
 - **Images dans le journal :** collez une capture (Ctrl+V), glissez un fichier ou cliquez sur **Image** dans le formulaire ; une ligne existante reçoit une image par son action **Image**. Les miniatures s'affichent dans la ligne et s'ouvrent dans une visionneuse (copier, enregistrer, retirer). Les images sont réduites à 2 200 px au plus, chiffrées avec la clé du coffre et rangées dans le dossier `images` à côté du coffre ; elles sont aussi copiées dans le dossier de sauvegarde supplémentaire. Une image retirée de toutes les lignes est effacée après un jour.
 - **Panneaux Centreon et iTop repliables :** la flèche à gauche du titre réduit le panneau à une ligne qui garde le résumé (nombre de critiques et warnings, ou de demandes et incidents). L'état est mémorisé.
@@ -203,6 +204,8 @@ Les exports CSV et « Télécharger une copie non chiffrée » produisent des fi
 ## Compte rendu avec Gemini
 
 Cette fonction est facultative et nécessite une clé API Gemini. Elle se configure dans **Paramètres**, **Configurer Gemini**. La clé est conservée dans le coffre chiffré et n'est pas incluse dans la copie non chiffrée.
+
+Le modèle se choisit dans une liste déroulante : Vesper interroge Google avec votre clé et affiche les modèles disponibles pour votre compte (modèles stables d'abord, puis préversions). **Actualiser la liste** la recharge, et **Autre modèle** permet de saisir un nom à la main.
 
 Rien n'est envoyé automatiquement. La fenêtre **Générer avec Gemini** affiche les données à transmettre avant l'envoi.
 
@@ -295,7 +298,11 @@ L'onglet **Analyse CVE** est désactivé par défaut. Il s'active dans l'assista
 3. Gemini rédige une fiche en français à partir de ces données : résumé, versions affectées, version installée concernée ou non, conditions d'exploitation, impact, correctif, contournement et recommandations. Le score CVSS et la CWE affichés sont ceux de la NVD.
 Depuis l'onglet **Veille**, section Vulnérabilités, le bouton **Analyser** ouvre l'analyse avec la CVE et le produit déjà remplis, et reprend la version de votre dernière analyse de ce produit.
 
-4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un formulaire modifiable, où vous choisissez la destination du finding (produit, engagement et test). La destination enregistrée dans les Paramètres est proposée par défaut, et une case permet de retenir celle choisie. Vesper cherche d'abord un finding existant pour cette CVE dans le test choisi, puis crée le finding par l'API v2.
+4. Après relecture, **Préparer l'envoi vers DefectDojo** ouvre un panneau en deux étapes :
+   - **Destinations et serveurs** : pour chaque destination, produit › engagement › test, puis les endpoints du produit à cocher (filtre, Tout cocher, Aucun ; **Ajouter** crée un nouvel endpoint et le coche). **+ Ajouter une destination** permet d'appliquer la même CVE à plusieurs destinations : un finding est créé dans chacune, avec ses propres serveurs. La première destination peut être retenue par défaut. Après un envoi, **Autre destination…** envoie la même analyse ailleurs.
+   - **Finding** : titre, gravité en un clic, version en production → **version de remédiation** (préremplie avec la version corrigée trouvée par l'analyse), date de publication, Actif et Vérifié. Le texte complet (description, correctif, impact, références) reste modifiable dans **Texte du finding**.
+   
+   Une barre en bas résume ce qui sera envoyé. Vesper cherche d'abord un finding existant pour cette CVE dans chaque test choisi, puis crée le finding par l'API v2. La version de remédiation est transmise dans les champs `planned_remediation_version` et `fix_version` (avec `fix_available`), et les endpoints cochés sont rattachés au finding. Ces champs existent dans les versions récentes de DefectDojo ; une version plus ancienne les ignore.
 
 **Analyse en lot :** collez un bulletin, un e-mail ou une liste ; Vesper repère jusqu'à 25 identifiants CVE et les analyse un par un (environ 10 secondes chacun, à cause de la limite de la NVD). Sans outil indiqué, il cherche dans l'inventaire le produit cité par chaque fiche NVD et reprend sa version. Le résultat est un tableau trié par pertinence (version concernée, puis score CVSS), avec un envoi groupé vers DefectDojo de la sélection, qui ignore les CVE déjà présentes dans le test.
 
@@ -354,6 +361,17 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 | `vault.go` | Coffre chiffré, migrations et sauvegardes |
 | `vault_test.go` | Tests du cycle de vie, de la falsification et de la migration |
 | `app.html` | Interface complète, intégrée à l'exécutable à la compilation |
+| `conn.go` | Connexions Centreon, iTop et DefectDojo : coffre, certificats, appel direct sans proxy |
+| `itopticket.go` | Tickets iTop : lecture, actions (réponse, affectation, résolution…), création, pièces jointes |
+| `itopmedia.go` | Images des tickets iTop (images intégrées, envoi d'images) et photos de profil |
+| `itopinv.go` | Import de l'inventaire depuis iTop |
+| `dojo.go` | DefectDojo : destinations, endpoints, envoi des findings (version de remédiation), suivi |
+| `images.go` | Images du journal, des tâches et des notes, chiffrées avec la clé du coffre |
+| `gcal.go` | Lecture de Google Agenda |
+| `errlog.go` | Journal des erreurs, avec masquage des secrets |
+| `notify_windows.go`, `sound.go` | Notifications Windows et sons |
+| `debugproc*.go` | Onglet Debug : enregistreur de l'utilisation des processus |
+| `eventlog*.go` | Onglet Debug : lecture de l'Observateur d'événements |
 | `msg_windows.go`, `msg_other.go` | Affichage des erreurs fatales |
 | `resource_windows_amd64.syso`, `icon.ico`, `versioninfo.json`, `vesper.manifest` | Icône, version et manifeste de l'exécutable |
 | `assets/` | Icône de Vesper en SVG et en PNG |
@@ -361,7 +379,8 @@ Vesper est un petit serveur Go qui écoute sur `127.0.0.1:47613`. Il affiche l'i
 
 ## Limites connues
 
-- La fenêtre native, l'installateur, le lancement avec Windows et le sélecteur de dossier n'ont pas encore été validés sous Windows.
+- La fenêtre native, l'installateur, le lancement avec Windows, le sélecteur de dossier, les notifications, les sons et l'onglet Debug n'ont pas encore été validés sous Windows.
+- Les modules iTop (tickets, photos, images) et DefectDojo (destinations multiples, endpoints, version de remédiation) n'ont été testés qu'avec des serveurs simulés. La version de remédiation (`planned_remediation_version`, `fix_version`) et les photos de profil demandent des versions récentes de DefectDojo et d'iTop.
 - Le suivi de travail ne gère pas les congés ni les jours fériés, et une plage ne peut pas passer minuit.
 - Changer les horaires de base recalcule aussi les jours passés.
 - Les exécutables ne sont pas signés. AppLocker ou un antivirus peuvent les bloquer.
